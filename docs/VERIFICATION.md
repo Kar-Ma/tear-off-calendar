@@ -1,5 +1,24 @@
 # Verification record
 
+## 2 November 2026 (evening): after the second hand test ("it hangs after one tear")
+
+- **Reproduced:**
+  - **Browser:** a sheet crumpled into a knot at the grabbed corner and stayed stuck.
+  - **Node:** corner pulls squashed edges by up to 85 %.
+  - **Review copy:** a probe read the live simulation and showed the first row of cells flipped over the binding, with the cell tilt reading 178°.
+  - **Code reading:** the frame loop stepped only one simulation, so grabbing the next sheet while the last one was still falling froze it in your hand.
+- **Automated:** `npm test` runs 25 passing tests. New ones:
+  - a sideways pull doesn't squash or fold the paper;
+  - no cell flips;
+  - the tear controller with DOM stubs: two tears back to back, then back to rest with no animation loop. This test fails on the previous controller.
+- **Real WebKit (review copy):** pointer events were scripted from a probe, with animation at 53–75 fps.
+  - Three tears 300 ms apart went 28 → 31 Oct and ended idle, with the overlay hidden and the 2D sheet shown.
+  - The partial tear → hold → throw sequence ended idle on 29 Oct.
+  - A flat held sheet lined up exactly with the 2D sheet.
+- **Not verified:**
+  - Real-cursor tearing. Background automation drags reach the window but not the web page, and automation sends a mouse-down at (−1, −1), now ignored.
+  - Feel by hand, sound by ear, haptics.
+
 ## 2 November 2026 (later): fixes after the owner's first hand test
 
 - **Automated:** `npm test` runs 21 passing tests. Four are new: a 40 px tug doesn't tear, a tear stalls when the hand stops, a held torn-off sheet doesn't shake, and a throw is capped and follows the hand. Physics costs ~0.5 ms per frame.

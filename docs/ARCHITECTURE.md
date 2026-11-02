@@ -11,21 +11,21 @@ Tauri was considered in planning. The development Mac had no Rust toolchain, so 
 
 ## Module map
 
-| File                              | Responsibility                                                                                                                                           |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/main.js`                     | Entry point. UI text and controls, persistence, native bridge, time handling (midnight timer, wake), and the render cache. Wires the modules together.   |
-| `src/dates.js`                    | Local calendar-day arithmetic: `dateKey`, `addDays`, `daysBetween`, `daySerial`, `ordinal`, `msUntilNextDay`.                                            |
-| `src/state.js`                    | Persisted state shape, validation and migration (`readState`), and the tear ritual (`canTear`, `sheetsBehind`).                                          |
-| `src/content.js`                  | Development content pack with stable ids, the date → content schedule, and sheet labels in English and Tamil.                                            |
-| `src/sheet.js`                    | 2D typesetting of a sheet at device resolution, paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain-text reading. Cached. |
-| `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                |
-| `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.          |
-| `src/tear-view.js`                | Full-window WebGL overlay used only while a sheet moves, with custom sheet and shadow shaders; lazy creation and release.                                |
-| `src/audio.js`                    | Procedural tear sound (power-law crackle, rip bed, rustle, snap).                                                                                        |
-| `src/index.html`, `src/style.css` | Board, stack edges, canvases (`#under`, `#top`, `#stubs`), the input layer (`#canvasHost`), controls, settings, and the readable-text alternative.       |
-| `native/Dayleaf.swift`            | Menu bar, window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                              |
-| `build.mjs` / `build-mac.sh`      | Clean `dist/`, bundle and copy assets, then build, sign (hardened runtime, ad hoc) and assemble the arm64 `.app` beside the repository.                  |
-| `tests/*.test.mjs`                | `node:test` suites for calendar logic and physics.                                                                                                       |
+| File                              | Responsibility                                                                                                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.js`                     | Entry point. UI text and controls, persistence, native bridge, time handling (midnight timer, wake), and the render cache. Wires the modules together.                            |
+| `src/dates.js`                    | Local calendar-day arithmetic: `dateKey`, `addDays`, `daysBetween`, `daySerial`, `ordinal`, `msUntilNextDay`.                                                                     |
+| `src/state.js`                    | Persisted state shape, validation and migration (`readState`), and the tear ritual (`canTear`, `sheetsBehind`).                                                                   |
+| `src/content.js`                  | Development content pack with stable ids, the date → content schedule, and sheet labels in English and Tamil.                                                                     |
+| `src/sheet.js`                    | 2D typesetting of a sheet at device resolution, paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain-text reading. Cached.                          |
+| `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                                         |
+| `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.                                   |
+| `src/tear-view.js`                | Full-window WebGL overlay used only while a sheet moves, with custom sheet and shadow shaders; two mesh slots (the sheet in hand and the one falling); lazy creation and release. |
+| `src/audio.js`                    | Procedural tear sound (power-law crackle, rip bed, rustle, snap).                                                                                                                 |
+| `src/index.html`, `src/style.css` | Board, stack edges, canvases (`#under`, `#top`, `#stubs`), the input layer (`#canvasHost`), controls, settings, and the readable-text alternative.                                |
+| `native/Dayleaf.swift`            | Menu bar, window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                                                       |
+| `build.mjs` / `build-mac.sh`      | Clean `dist/`, bundle and copy assets, then build, sign (hardened runtime, ad hoc) and assemble the arm64 `.app` beside the repository.                                           |
+| `tests/*.test.mjs`                | `node:test` suites for calendar logic and physics.                                                                                                                                |
 
 `docs/TEAR.md` covers the tear in depth, and `docs/PERFORMANCE.md` the resource rules and measurements.
 

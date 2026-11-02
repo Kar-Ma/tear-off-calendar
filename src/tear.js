@@ -7,8 +7,11 @@
 //   held --release, binding intact--> settling --> idle (overlay hidden, 2D shown)
 //   held --release, binding partly broken--> settling --> hanging (static overlay)
 //   any --last binding point breaks--> onTorn() fires immediately, the new top sheet is
-//        drawn in 2D underneath, and the old sheet keeps falling in the overlay until it
-//        leaves the window --> idle
+//        drawn in 2D underneath, and the old sheet becomes the *falling* sheet: it stays
+//        in your hand until you let go, then falls until it leaves the window.
+// Two simulations can run at once: the falling sheet and the next sheet, which you may
+// grab straight away. (Until 2 Nov the loop only stepped one of them, so grabbing the
+// next sheet while the last was still falling froze it in your hand.)
 // The animation loop only runs while something is moving.
 import { createPaper } from './physics.js';
 
@@ -30,8 +33,10 @@ export function createTearController({
   onLockedTug, // () => void, explain why today's sheet does not tear
   haptic, // (kind) => void
 }) {
-  let sim = null; // simulation of the current top sheet (null when flat and idle)
-  let falling = null; // detached simulation still on screen
+  let sim = null; // the current top sheet (null when flat and idle)
+  let hanging = false; // sim is part torn and at rest: drawn, not stepped
+  let falling = null; // a torn-off sheet still on screen
+  let held = null; // whichever of sim / falling the pointer holds
   let pointerId = null;
   let script = null; // scripted pull for button/keyboard
   let raf = 0;
@@ -55,18 +60,25 @@ export function createTearController({
     });
   }
 
+  // Prepare the current sheet for interaction. False if there is no WebGL.
   function start() {
     if (!view.ensure()) return false;
-    const s = sim;
-    view.setSheet(sheet(), s.cols, s.rows);
+    if (!sim || sim.locked !== locked()) sim = newSim();
+    if (window.DAYLEAF_DEBUG) window.DAYLEAF_DEBUG.sim = sim; // dev: inspect the live sheet
+    hanging = false;
+    quiet = 0;
+    view.setSheet(sheet(), sim.cols, sim.rows);
     topCanvas.style.visibility = 'hidden';
     view.show();
     audio.begin();
-    if (!raf) {
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    }
+    kick();
     return true;
+  }
+
+  function kick() {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
   }
 
   function haptics(ev) {
@@ -83,65 +95,90 @@ export function createTearController({
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const r = rect();
-    const active = falling || sim;
+    const ev = { broke: [], damage: 0, detached: false, speed: 0 };
+    const merge = e => {
+      ev.broke.push(...e.broke);
+      ev.damage += e.damage;
+      ev.detached ||= e.detached;
+      ev.speed = Math.max(ev.speed, e.speed);
+      return e;
+    };
 
-    if (script && sim) script(dt);
-
-    if (active) {
-      const ev = active.step(dt);
-      audio.update(ev, dt);
-      haptics(ev);
-      if (ev.detached && active === sim) {
+    if (falling) merge(falling.step(dt));
+    if (sim && !hanging) {
+      if (script) script(dt);
+      const e = merge(sim.step(dt));
+      if (e.detached) {
+        // Torn off. A sheet still falling from before is dropped (its slot is reused).
+        view.detach();
         falling = sim;
+        falling.releasedAt = null;
         sim = null;
         script = null;
         onTorn({ all: tearAll });
         tearAll = false;
         topCanvas.style.visibility = 'visible';
+      } else {
+        quiet = e.speed < SETTLE_SPEED ? quiet + 1 : 0;
       }
-      view.draw(active, r);
     }
+    audio.update(ev, dt);
+    haptics(ev);
+    view.draw(sim, falling, r);
 
-    // Decide whether to keep animating.
-    if (falling) {
+    // The falling sheet is done once it has left the window, or a while after release.
+    if (falling && falling !== held) {
+      falling.releasedAt ??= falling.time;
       const gone = falling.top() + r.top > window.innerHeight + 20;
-      if (gone || falling.time - falling.detachedAt > FALL_TIMEOUT) {
-        falling = null;
-        finishMotion();
-        return;
-      }
-    } else if (sim && !sim.grab.active && !script) {
-      quiet = sim.lastSpeed < SETTLE_SPEED ? quiet + 1 : 0;
+      if (gone || falling.time - falling.releasedAt > FALL_TIMEOUT) falling = null;
+    }
+    // The sheet on the pad settles flat, or stays hanging if part torn.
+    if (sim && !hanging && sim !== held && !script) {
       const intact = sim.brokenFraction() === 0;
       const dev = sim.deviation();
-      if (intact && (dev < SETTLE_DEVIATION || (quiet > 20 && dev < 4))) {
-        sim = null;
-        finishMotion();
-        return;
-      }
-      if (quiet > 20) {
-        // Partly torn and at rest: leave it hanging on the static overlay.
-        finishMotion(true);
-        return;
-      }
+      if (intact && (dev < SETTLE_DEVIATION || (quiet > 20 && dev < 4))) sim = null;
+      else if (quiet > 20) hanging = true;
     }
-    raf = requestAnimationFrame(frame);
+
+    if (falling || (sim && !hanging) || script) raf = requestAnimationFrame(frame);
+    else stop();
   }
 
-  function finishMotion(keepOverlay = false) {
+  // Nothing moves any more: hand back to the 2D canvas unless a part-torn sheet hangs.
+  function stop() {
     audio.end();
     quiet = 0;
-    if (keepOverlay) return;
+    if (sim) {
+      view.draw(sim, null, rect()); // hanging: keep the static overlay
+      return;
+    }
     view.hide();
     topCanvas.style.visibility = 'visible';
     view.scheduleRelease();
   }
 
-  // Keep a hanging, partly torn sheet aligned if the page scrolls or resizes.
-  function redrawStatic() {
-    if (sim && !raf && view.visible) view.draw(sim, rect());
+  // Drop everything in motion and show the 2D sheet.
+  function clear() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    pointerId = null;
+    held = null;
+    script = null;
+    falling = null;
+    sim = null;
+    hanging = false;
+    tearAll = false;
+    stop();
   }
-  window.addEventListener('scroll', redrawStatic, { passive: true });
+
+  // Keep a hanging, partly torn sheet aligned if the page scrolls.
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (sim && hanging && !raf && view.visible) view.draw(sim, null, rect());
+    },
+    { passive: true },
+  );
 
   // WebKit stops animation frames entirely while the window is hidden or fully covered
   // (found in the Mac app). Without this, a tear in progress would freeze with the top
@@ -156,36 +193,17 @@ export function createTearController({
   });
   function settleHidden() {
     if (!document.hidden || !(sim || falling || script)) return;
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    pointerId = null;
-    script = null;
-    falling = null;
-    if (sim && sim.brokenFraction() >= sim.params.assistFraction) {
-      sim = null;
-      onTorn({ all: tearAll });
-    } else sim = null;
-    tearAll = false;
-    finishMotion();
+    const commit = sim && !sim.locked && sim.brokenFraction() >= sim.params.assistFraction;
+    const all = tearAll;
+    clear();
+    if (commit) onTorn({ all });
   }
-  window.addEventListener('resize', () => {
-    if (sim && !raf) {
-      // A resize changes the sheet's pixel size; let a partial tear heal rather than distort.
-      sim = null;
-      finishMotion();
-    }
-  });
 
-  // Record each step's average speed on the simulation for settle detection.
-  function track(s) {
-    const raw = s.step;
-    s.step = dt => {
-      const ev = raw(dt);
-      s.lastSpeed = ev.speed;
-      return ev;
-    };
-    return s;
-  }
+  // A resize changes the sheet's pixel size; let a hanging partial tear heal rather than
+  // distort.
+  window.addEventListener('resize', () => {
+    if (sim && hanging && !raf) clear();
+  });
 
   // --- Pointer input -------------------------------------------------------------------
 
@@ -200,7 +218,6 @@ export function createTearController({
       else onTorn({ all: false });
       return;
     }
-    if (!sim || sim.locked !== locked()) sim = track(newSim());
     if (!start()) {
       sim = null;
       if (locked()) onLockedTug();
@@ -209,6 +226,7 @@ export function createTearController({
     }
     const r = rect();
     sim.grabAt(e.clientX - r.left, e.clientY - r.top);
+    held = sim;
     if (sim.locked) onLockedTug();
     pointerId = e.pointerId;
     e.preventDefault();
@@ -220,23 +238,17 @@ export function createTearController({
   });
 
   host.addEventListener('pointermove', e => {
-    if (e.pointerId !== pointerId) return;
+    if (e.pointerId !== pointerId || !held) return;
     const r = rect();
-    const target = sim || falling;
-    if (!target) return;
-    if (target === sim) sim.drag(e.clientX - r.left, e.clientY - r.top);
-    else if (falling.grab.active) falling.drag(e.clientX - r.left, e.clientY - r.top);
+    held.drag(e.clientX - r.left, e.clientY - r.top);
   });
 
   const up = e => {
     if (e.pointerId !== pointerId) return;
     pointerId = null;
-    sim?.release();
-    falling?.release();
-    if (!raf && (sim || falling)) {
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    }
+    held?.release();
+    held = null;
+    if (sim || falling) kick();
   };
   host.addEventListener('pointerup', up);
   host.addEventListener('pointercancel', up);
@@ -244,9 +256,10 @@ export function createTearController({
 
   // --- Scripted tear (button, Enter/Space, catch-up) -----------------------------------
 
-  // A hand-like pull from the lower right: lift, then draw down and to the left.
+  // A hand-like pull from the lower right: lift, then draw down and a little left, and
+  // keep pulling (up to 2.5 s) until the sheet comes off.
   function scriptedPull(all) {
-    if (pointerId !== null || script || falling) return;
+    if (pointerId !== null || script) return;
     tearAll = all;
     if (reducedMotion()) {
       if (locked()) onLockedTug();
@@ -256,7 +269,6 @@ export function createTearController({
       }
       return;
     }
-    if (!sim || sim.locked !== locked()) sim = track(newSim());
     if (!start()) {
       sim = null;
       if (locked()) onLockedTug();
@@ -264,27 +276,28 @@ export function createTearController({
       tearAll = false;
       return;
     }
-    const w = sim.width;
-    const h = sim.height;
-    const gx = w * 0.93;
-    const gy = h * 0.92;
-    const isLocked = sim.locked;
-    if (isLocked) onLockedTug();
-    sim.grabAt(gx, gy);
+    const s = sim;
+    const w = s.width;
+    const h = s.height;
+    const gx = w * 0.97;
+    const gy = h * 0.97;
+    if (s.locked) onLockedTug();
+    s.grabAt(gx, gy);
     let t = 0;
-    const duration = isLocked ? 0.45 : 0.9;
+    const duration = s.locked ? 0.45 : 0.9;
     script = dt => {
       t += dt;
       const f = Math.min(1, t / duration);
       const ease = f * f * (3 - 2 * f);
       // Lift first (upwards and towards the viewer), then pull down and left.
       const lift = Math.sin(Math.min(1, f * 1.6) * Math.PI) * h * 0.18;
-      const dx = -w * 0.32 * ease;
-      const dy = (isLocked ? h * 0.08 : h * 0.75) * ease - lift;
-      if (sim) sim.drag(gx + dx, gy + dy);
-      if (f >= 1) {
+      const more = Math.max(0, t - duration) * h * 0.5; // still attached: pull further
+      const dx = -w * 0.18 * ease;
+      const dy = (s.locked ? h * 0.08 : h * 0.6 * ease + more) - lift;
+      s.drag(gx + dx, gy + dy);
+      if ((f >= 1 && s.locked) || t > 2.5) {
         script = null;
-        sim?.release();
+        s.release();
       }
     };
   }
@@ -292,15 +305,11 @@ export function createTearController({
   return {
     tear: (all = false) => scriptedPull(all),
     busy: () => !!(pointerId !== null || script || falling || (sim && raf)),
-    // The sheet content changed (date, language, undo, size): drop any partial tear.
+    // The sheet content changed (date, language, undo, size): drop any partial tear and
+    // any sheet still falling.
     reset() {
-      if (pointerId !== null || script || falling) return false;
-      if (sim) {
-        sim = null;
-        if (raf) cancelAnimationFrame(raf);
-        raf = 0;
-        finishMotion();
-      }
+      if (pointerId !== null || script) return false;
+      if (sim || falling) clear();
       return true;
     },
     dispose() {

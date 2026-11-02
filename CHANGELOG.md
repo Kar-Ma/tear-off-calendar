@@ -4,6 +4,13 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: review and rework by Claude (2 November 2026, branch `feat/physical-tear-and-review-fixes`)
 
+### After the owner's second hand test ("after one tear the whole thing hangs")
+
+- **You can tear sheet after sheet.** Grabbing the next sheet while the last one was still falling froze it in your hand; both now animate at once.
+- **No more knots or twists:** corner grabs take the corner itself; sideways pulls buckle the paper towards you instead of squashing it; the first row can no longer flip over the binding.
+- **A tear fits in the window:** first break ≈ 45 px, torn off ≈ 100 px straight down (it still stops when you stop pulling).
+- **Native:** a mouse-down outside the window's content can no longer start a window drag.
+
 ### After the owner's first hand test (docs/TEAR.md, "First hand test")
 
 - **Settings and Hide work in the Mac app.** The header's button areas never reached the native side (a failed `[[Double]]` cast), so every click there started a window drag.

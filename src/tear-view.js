@@ -99,16 +99,49 @@ export function createTearView({ onContextLost } = {}) {
   let renderer = null;
   let scene;
   let camera;
-  let geometry = null;
-  let texture = null;
-  let sheetMat;
-  let shadowMat;
-  let sourceCanvas = null;
   let releaseTimer = null;
   let size = [0, 0];
   let releasing = false;
+  // Two sheets can be on screen at once: the one in your hand (or on the pad) and the one
+  // you just tore off, still falling. Each has its own mesh, materials and texture.
+  let slots = null;
 
   const view = { visible: false };
+
+  function makeSlot() {
+    const sheetMat = new ShaderMaterial({
+      uniforms: { map: { value: null }, viewport: { value: [1, 1] } },
+      vertexShader: sheetVertex,
+      fragmentShader: sheetFragment,
+      side: 2, // DoubleSide
+      transparent: true, // only for the fade at the window's edges
+    });
+    const shadowMat = new ShaderMaterial({
+      uniforms: { map: { value: null }, strength: { value: 1 }, pad: { value: [0, 0, 0, 0] } },
+      vertexShader: shadowVertex,
+      fragmentShader: shadowFragment,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      side: 2,
+    });
+    return {
+      sheetMat,
+      shadowMat,
+      geometry: null,
+      sheet: null,
+      shadow: null,
+      texture: null,
+      source: null,
+    };
+  }
+
+  function disposeSlot(slot) {
+    slot.texture?.dispose();
+    slot.geometry?.dispose();
+    slot.sheetMat.dispose();
+    slot.shadowMat.dispose();
+  }
 
   view.ensure = () => {
     clearTimeout(releaseTimer);
@@ -135,22 +168,7 @@ export function createTearView({ onContextLost } = {}) {
     document.body.append(el);
     scene = new Scene();
     camera = new PerspectiveCamera(30, 1, 1, 10000);
-    sheetMat = new ShaderMaterial({
-      uniforms: { map: { value: null }, viewport: { value: [1, 1] } },
-      vertexShader: sheetVertex,
-      fragmentShader: sheetFragment,
-      side: 2, // DoubleSide
-      transparent: true, // only for the fade at the window's edges
-    });
-    shadowMat = new ShaderMaterial({
-      uniforms: { map: { value: null }, strength: { value: 1 }, pad: { value: [0, 0, 0, 0] } },
-      vertexShader: shadowVertex,
-      fragmentShader: shadowFragment,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-      side: 2,
-    });
+    slots = { active: makeSlot(), falling: makeSlot() };
     return true;
   };
 
@@ -169,30 +187,47 @@ export function createTearView({ onContextLost } = {}) {
     camera.updateProjectionMatrix();
   }
 
-  // Use `canvas` (a rendered sheet) on a mesh with the simulation's grid resolution.
+  // Use `canvas` (a rendered sheet) for the sheet in hand, on a mesh with the
+  // simulation's grid resolution.
   view.setSheet = (canvas, cols, rows) => {
     if (!renderer) return;
-    if (!geometry || geometry.parameters.widthSegments !== cols) {
-      if (geometry) {
-        scene.clear();
-        geometry.dispose();
+    const slot = slots.active;
+    if (!slot.geometry || slot.geometry.parameters.widthSegments !== cols) {
+      if (slot.geometry) {
+        scene.remove(slot.sheet, slot.shadow);
+        slot.geometry.dispose();
       }
-      geometry = new PlaneGeometry(1, 1, cols, rows);
-      const shadow = new Mesh(geometry, shadowMat);
-      const sheet = new Mesh(geometry, sheetMat);
-      shadow.renderOrder = 0;
-      sheet.renderOrder = 1;
-      shadow.frustumCulled = sheet.frustumCulled = false;
-      scene.add(shadow, sheet);
+      slot.geometry = new PlaneGeometry(1, 1, cols, rows);
+      slot.shadow = new Mesh(slot.geometry, slot.shadowMat);
+      slot.sheet = new Mesh(slot.geometry, slot.sheetMat);
+      slot.shadow.renderOrder = 0;
+      slot.sheet.renderOrder = 2;
+      slot.shadow.frustumCulled = slot.sheet.frustumCulled = false;
+      slot.sheet.visible = slot.shadow.visible = false;
+      scene.add(slot.shadow, slot.sheet);
     }
-    if (canvas !== sourceCanvas) {
-      texture?.dispose();
-      texture = new CanvasTexture(canvas);
-      texture.minFilter = LinearMipmapLinearFilter;
-      texture.magFilter = LinearFilter;
-      texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      sheetMat.uniforms.map.value = shadowMat.uniforms.map.value = texture;
-      sourceCanvas = canvas;
+    if (canvas !== slot.source) {
+      slot.texture?.dispose();
+      slot.texture = new CanvasTexture(canvas);
+      slot.texture.minFilter = LinearMipmapLinearFilter;
+      slot.texture.magFilter = LinearFilter;
+      slot.texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      slot.sheetMat.uniforms.map.value = slot.shadowMat.uniforms.map.value = slot.texture;
+      slot.source = canvas;
+    }
+  };
+
+  // The sheet in hand has just torn off: it becomes the falling sheet, keeping its mesh
+  // and texture, and the next setSheet() prepares a fresh one for the sheet below.
+  view.detach = () => {
+    if (!renderer) return;
+    const old = slots.falling;
+    slots.falling = slots.active;
+    slots.active = old;
+    if (slots.falling.sheet) slots.falling.sheet.renderOrder = 3; // the torn sheet is in front
+    if (slots.active.sheet) {
+      slots.active.sheet.renderOrder = 2;
+      slots.active.sheet.visible = slots.active.shadow.visible = false;
     }
   };
 
@@ -209,11 +244,11 @@ export function createTearView({ onContextLost } = {}) {
     view.visible = false;
   };
 
-  // Copy simulated positions (sheet px, y down) into the mesh at the paper's screen rect.
-  view.draw = (sim, rect) => {
-    if (!renderer || !geometry) return;
-    resize();
-    const arr = geometry.attributes.position.array;
+  function place(slot, sim, rect) {
+    const on = !!(sim && slot.geometry);
+    if (slot.sheet) slot.sheet.visible = slot.shadow.visible = on;
+    if (!on) return;
+    const arr = slot.geometry.attributes.position.array;
     const p = sim.pos;
     for (let i = 0; i < sim.count; i++) {
       const o = i * 3;
@@ -221,13 +256,22 @@ export function createTearView({ onContextLost } = {}) {
       arr[o + 1] = -(rect.top + p[o + 1]);
       arr[o + 2] = p[o + 2];
     }
-    geometry.attributes.position.needsUpdate = true;
-    geometry.computeVertexNormals();
-    sheetMat.uniforms.viewport.value = size;
-    shadowMat.uniforms.pad.value = [rect.left, rect.top, rect.right, rect.bottom];
-    shadowMat.uniforms.strength.value = sim.detached
+    slot.geometry.attributes.position.needsUpdate = true;
+    slot.geometry.computeVertexNormals();
+    slot.sheetMat.uniforms.viewport.value = size;
+    slot.shadowMat.uniforms.pad.value = [rect.left, rect.top, rect.right, rect.bottom];
+    slot.shadowMat.uniforms.strength.value = sim.detached
       ? Math.max(0, 1 - (sim.time - sim.detachedAt) / 0.3)
       : 1;
+  }
+
+  // Draw the sheet in hand (`active`, may be null) and the falling sheet (may be null),
+  // both given as simulations in sheet px (y down), at the paper's screen rect.
+  view.draw = (active, falling, rect) => {
+    if (!renderer) return;
+    resize();
+    place(slots.active, active, rect);
+    place(slots.falling, falling, rect);
     renderer.render(scene, camera);
   };
 
@@ -241,14 +285,12 @@ export function createTearView({ onContextLost } = {}) {
     clearTimeout(releaseTimer);
     if (!renderer) return;
     releasing = true;
-    texture?.dispose();
-    geometry?.dispose();
-    sheetMat?.dispose();
-    shadowMat?.dispose();
+    disposeSlot(slots.active);
+    disposeSlot(slots.falling);
     renderer.dispose();
     renderer.forceContextLoss?.();
     renderer.domElement.remove();
-    renderer = geometry = texture = sourceCanvas = null;
+    renderer = slots = null;
     size = [0, 0];
     view.visible = false;
     releasing = false;

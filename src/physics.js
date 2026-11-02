@@ -37,17 +37,17 @@ export const PAPER_DEFAULTS = {
   substeps: 16,
   gravity: 2400, // px/s^2
   wallLean: 0.12, // fraction of gravity pressing the attached sheet against the pad
-  shearCompliance: 1e-7,
+  shearCompliance: 2e-6,
   bendCompliance: 1.2e-5, // curvature compliance: lower is stiffer paper
   damping: 1.6, // linear velocity damping, 1/s
   holdDamping: 4, // extra damping while a torn-off sheet hangs from the pointer, 1/s
   airDrag: 0.0011, // quadratic drag along the normal, 1/px
   contactFriction: 0.35,
   // Tearing while held (loads are pixels of pull beyond the paper's reach).
-  tearLoad: 60, // load at which an intact binding point starts to fail
+  tearLoad: 45, // load at which an intact binding point starts to fail
   crackTip: 0.35, // threshold multiplier next to a broken point
   edgeTip: 0.8, // threshold multiplier at the two outer points
-  pullGain: 2, // damage per threshold-unit of further pull while overloaded; fails at 1
+  pullGain: 3, // damage per threshold-unit of further pull while overloaded; fails at 1
   creepRate: 0.6, // damage per second per threshold-unit of excess load, held still
   strengthJitter: 0.3,
   give: 22, // px the grabbed point may be pulled past the paper's reach (soft limit)
@@ -58,6 +58,8 @@ export const PAPER_DEFAULTS = {
   assistFraction: 0.5, // after release, a sheet this torn finishes tearing under its weight
   liftPerPixel: 0.4, // how much the grabbed point lifts towards the viewer while dragging
   maxLift: 0.25, // as a fraction of sheet height
+  buckle: 0.5, // nudge (per px of compression) that starts compressed paper buckling
+  edgeSnap: 2, // cells: a grab this close to a side or the bottom takes the edge itself
   holdLift: 0.12, // how far a torn-off sheet is held off the pad, fraction of sheet height
   maxThrow: 1600, // px/s cap on the velocity a torn-off sheet is thrown with
 };
@@ -135,9 +137,10 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     strain: new Float64Array(ca.length),
   };
 
-  // Curvature constraints: (a, b, c) consecutive along a row or a column. Column triples
-  // starting on the binding row are skipped while that binding point holds: the
-  // perforation is a hinge, so the sheet may leave the binding at any angle.
+  // Curvature constraints: (a, b, c) consecutive along a row or a column. They also act
+  // across the binding row: an earlier version skipped them there (a "hinge"), and the
+  // first row of cells could then flip over the binding, mirrored, which every distance
+  // constraint accepts; the sheet looked twisted and enlarged.
   const ta = [];
   const tb = [];
   const tc = [];
@@ -203,9 +206,16 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
   };
 
   // Index of the grid particle nearest to a point on the flat sheet.
+  // Within `edgeSnap` cells of a side or the bottom it snaps onto that edge: fingers
+  // pinch the edge, and a grab one cell inside left a loose flap that folded up.
   sim.nearest = (x, y) => {
-    const ix = Math.round(Math.min(1, Math.max(0, x / width)) * cols);
-    const iy = Math.round(Math.min(1, Math.max(0, y / height)) * rows);
+    const fx = Math.min(1, Math.max(0, x / width)) * cols;
+    const fy = Math.min(1, Math.max(0, y / height)) * rows;
+    let ix = Math.round(fx);
+    let iy = Math.round(fy);
+    if (fx < P.edgeSnap) ix = 0;
+    else if (fx > cols - P.edgeSnap) ix = cols;
+    if (fy > rows - P.edgeSnap) iy = rows;
     return idx(ix, Math.max(1, iy));
   };
 
@@ -470,12 +480,22 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
         pos[ob] += dx * k * wb;
         pos[ob + 1] += dy * k * wb;
         pos[ob + 2] += dz * k * wb;
+        // Compressed paper buckles out of its plane, and with the pad behind it, only
+        // towards the viewer. Lying exactly flat on z = 0 it is perfectly symmetric, so
+        // nothing would ever start the buckle and it would squash in-plane instead. A
+        // compressed pair still lying on the pad gets a tiny nudge (at most 1.5 px)
+        // towards the viewer; the constraints then buckle it physically. Only while held
+        // and attached: a released sheet must settle back flat.
+        if (err < 0 && grab.active && !sim.detached) {
+          const pop = -err * P.buckle;
+          if (pos[oa + 2] < 1.5) pos[oa + 2] += Math.min(pop, 1.5 - pos[oa + 2]) * wa;
+          if (pos[ob + 2] < 1.5) pos[ob + 2] += Math.min(pop, 1.5 - pos[ob + 2]) * wb;
+        }
       }
 
       // XPBD curvature constraints: C = p_a - 2 p_b + p_c, per axis, gradient (1, -2, 1).
       for (let t = 0; t < T.a.length; t++) {
         const a = T.a[t];
-        if (a < nx && !pinBroken[a] && T.c[t] === a + 2 * nx) continue; // hinge at binding
         const b = T.b[t];
         const c = T.c[t];
         const wa = a === grabbed ? 0 : w[a];

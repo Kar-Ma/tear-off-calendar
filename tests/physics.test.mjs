@@ -102,9 +102,9 @@ test('after detaching, the sheet falls away', () => {
   assert.ok(sim.top() > H * 0.8, `top edge fell (top y ${sim.top()})`);
 });
 
-test('starting a tear takes a firm pull: 40 px straight down tears nothing', () => {
+test('starting a tear takes a firm pull: 30 px straight down tears nothing', () => {
   const sim = createPaper({ width: W, height: H, seed: 17 });
-  pull(sim, { gx: W - 30, gy: H - 30, dx: 0, dy: 40, seconds: 0.3, hold: 1, after: 0 });
+  pull(sim, { gx: W - 30, gy: H - 30, dx: 0, dy: 30, seconds: 0.3, hold: 1, after: 0 });
   assert.equal(sim.brokenFraction(), 0);
 });
 
@@ -159,6 +159,59 @@ test('a throw is capped and goes the way the hand went', () => {
   vx /= sim.count;
   assert.ok(vx > 200, `moves right (${vx.toFixed(0)} px/s)`);
   assert.ok(vx <= sim.params.maxThrow * 1.1, `capped (${vx.toFixed(0)} px/s)`);
+});
+
+test('pulling a corner sideways does not fold the paper up (no in-plane squash)', () => {
+  // Before 2 Nov a corner grab landed one cell inside the corner and the loose flap
+  // folded into a knot; sideways pulls also squashed the sheet flat on the pad.
+  for (const [dt, px] of [
+    [1 / 60, 4],
+    [1 / 30, 30],
+  ]) {
+    const sim = createPaper({ width: W, height: H, seed: 7 });
+    sim.grabAt(W * 0.95, H * 0.93);
+    let worst = 1;
+    for (let d = 0; d < 400 && !sim.detached; d += px) {
+      sim.drag(W * 0.95 - d / 2, H * 0.93 + d);
+      sim.step(dt);
+      for (let iy = 1; iy < sim.ny; iy++)
+        for (let ix = 0; ix < sim.cols; ix++) {
+          const a = (iy * sim.nx + ix) * 3;
+          const b = a + 3;
+          const p = sim.pos;
+          const l = Math.hypot(p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]);
+          worst = Math.min(worst, l / (W / sim.cols));
+        }
+    }
+    assert.ok(worst > 0.75, `an edge shrank to ${(worst * 100).toFixed(0)} % (dt ${dt})`);
+  }
+});
+
+test('no part of the sheet flips over (a mirrored cell) during a sideways partial tear', () => {
+  // A row of cells flipped over the binding once, because the solver accepts mirrored
+  // cells; the sheet looked twisted and enlarged. Pull the right half off and keep going.
+  const sim = createPaper({ width: W, height: H, seed: 9338 });
+  sim.grabAt(W * 0.97, H * 0.97);
+  for (let i = 1; i <= 40; i++) {
+    const f = i / 40;
+    sim.drag(W * (0.97 - 0.12 * f), H * (0.97 + 0.2 * f));
+    sim.step(FRAME);
+  }
+  for (let i = 0; i < 120; i++) sim.step(FRAME);
+  const p = sim.pos;
+  let worst = 1;
+  for (let iy = 0; iy < sim.rows; iy++)
+    for (let ix = 0; ix < sim.cols; ix++) {
+      const a = (iy * sim.nx + ix) * 3;
+      const r = a + 3;
+      const d = a + sim.nx * 3;
+      const ux = [p[r] - p[a], p[r + 1] - p[a + 1], p[r + 2] - p[a + 2]];
+      const uy = [p[d] - p[a], p[d + 1] - p[a + 1], p[d + 2] - p[a + 2]];
+      const nz = ux[0] * uy[1] - ux[1] * uy[0];
+      const n = Math.hypot(ux[1] * uy[2] - ux[2] * uy[1], ux[2] * uy[0] - ux[0] * uy[2], nz);
+      worst = Math.min(worst, nz / n);
+    }
+  assert.ok(worst > -0.3, `a cell faces away from the viewer (normal z ${worst.toFixed(2)})`);
 });
 
 test('a frame of simulation costs well under a millisecond on average', () => {
