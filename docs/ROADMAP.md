@@ -1,14 +1,21 @@
 # Remaining work
 
 ## Next iteration
-- Independent review of fidelity and tear mechanics.
-- Refactor sheet layout/rendering/state/UI into understandable modules.
-- Resolve tear point tracking, directional release, clipping, cancellation, and native window drag interactions.
-- Test date/undo/catch-up/midnight/restart flows in the running app.
-- Tune materials against actual references and desktop size.
-- Improve accessible reading order and controls; test VoiceOver/reduced motion.
+
+The owner has signed off the tear mechanics after five hand-test rounds (docs/HANDOFF.md). What's left is tinkering:
+
+- **Sound by ear:** tune the rip texture. If it isn't convincing, use real paper-tear recordings (the owner offered to help; ask before downloading CC0 clips), played through the existing damage-driven scheduler.
+- **Feel details** from the owner's sessions, using the tuning table in docs/TEAR.md. Re-run `npm test` and `tools/review/stress.js` after each change.
+- **Haptics** checked by hand on a Force Touch trackpad.
+- **Before release:** turn off or remove the 2027 test pad.
+- **Window dragging** checked with a real cursor (synchronous drag region), plus the desktop and floating levels, Spaces, multiple monitors, and sleep/wake across midnight.
+- **Declarative sheet layout** with per-field budgets and overflow tests, replacing the coordinates hardcoded in `sheet.js`.
+- **One message catalogue** for UI and sheet strings, before adding any language.
+- **Accessibility:** VoiceOver reading order, keyboard-only tearing, and a reduced-motion pass.
+- **Partial tears and creases:** persist partial tears; optionally add crease memory after hard folds.
 
 ## Content foundation
+
 - Versioned editorial schema and validated layout budgets.
 - A reviewed annual pack; deterministic question/next-day-answer pairing.
 - More verified Thirukkural entries and language-appropriate adaptations.
@@ -17,6 +24,7 @@
 - Separate regional edition from language.
 
 ## Distribution
+
 - Stable application/bundle identity with migration, app icon and About panel.
 - Apple signing/notarization and a tested installer/update path.
 - Decide App Sandbox and distribution route.
@@ -24,6 +32,7 @@
 - Windows shell selection/build/testing without assuming native parity.
 
 ## Later possibilities
+
 Shared web landing calendar, browser new-tab extension, mobile companion/widget, alternate culture/board packs, visual saved-sheet archive, sharing/export.
 
 These are possible next steps, not implemented features or promised launch dates.

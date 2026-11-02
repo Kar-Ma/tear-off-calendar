@@ -25,3 +25,24 @@ This is a reconstructed decision record from the project conversation, not a ver
 Temporary fetched web-page bodies and one-off editing scripts were not committed. Their useful source pointers and design implications are summarized in SOURCES.md and this documentation. Installed dependencies and generated binaries belong outside source history.
 
 11. User shortened the final name to **Tear Off Calendar**. App display names, package name, repository, documentation, and preview release were updated.
+
+12. The owner asked Claude to review the Codex build objectively, then to fix what it found. The priorities were the tear's physics, look and sound, zero idle resource use, and thorough documentation and commit messages so Codex can continue the work. Work happened on branch `feat/physical-tear-and-review-fixes`:
+    - formatting;
+    - the morning ritual and content schedule;
+    - the physically simulated tear with sound and haptics;
+    - native fixes;
+    - fixes found by driving the native app with a real mouse;
+    - documentation (TEAR.md, PERFORMANCE.md, AGENTS.md, CHANGELOG.md).
+13. `history/kizhi.html` is Claude's earlier single-file concept prototype from the same day (research write-up plus a 2D DOM tear). It's archived for reference. Its ideas, such as the pinned-pivot tear, the missed-days bundle and the birthday sheet, aren't requirements.
+14. The owner hand-tested the app five times on 2 November and Claude fixed what each round found. These rounds covered:
+
+    - tear firmness and paper stiffness;
+    - the hang after one tear;
+    - the NaN that stopped all tearing;
+    - wind sound and flutter;
+    - peek limits;
+    - the sound;
+    - the corner bow;
+    - sheet wording.
+
+    A 2027 test pad with Reset was added at the owner's request. The owner then signed off the mechanics ("this seems good for now"), and the branch was merged to `main`. docs/HANDOFF.md has the round-by-round account.

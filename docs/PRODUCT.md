@@ -29,11 +29,40 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 6. Small Pleasures stays for now.
 7. Keep content/layout editable as the concept evolves.
 
-## Current behaviour chosen during implementation
+## Daily ritual (revised 2 November 2026)
 
-Today can be torn to expose tomorrow; later dates resist. This fixes the earlier prototype's misleading gesture, which blocked today's sheet entirely. The user asked to make tearing work and reveal the next answer; this exact date gate is an implementation interpretation and should be reviewed in use.
+The owner agreed with this change after Claude's review.
 
-Undo is provided for accidental tears. Practice mode is isolated from normal progress. No account, sync, external content generation, tracking, or notifications is implemented.
+- **Tear yesterday in the morning to reveal today.** Only sheets older than today can be torn. Today's sheet stays up all day; you can lift a corner to peek at tomorrow, but it won't tear.
+- **A fresh install starts on yesterday's sheet**, so the first thing a new user does is a real tear.
+- In 0.1.0, today's sheet could be torn, which then left _tomorrow's_ date showing for the rest of the day. Codex chose this because a fresh install had nothing to tear.
+- After days away, the top sheet is the last one torn. You can tear sheets one by one or use **Catch up**, which takes them off in one go.
+- **Undo** restores the previous sheet. It survives a restart.
+- Practice mode tears without limit and never touches real progress.
+- **Peeking is limited:** today's sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).
+
+## 2027 test pad (owner's request, 2 November 2026; temporary)
+
+While the tear is being tuned, the owner wants a simple pad to test with: the **2027 calendar from 1 January**, every sheet tearable, and a **Reset to 1 January** button. It is on by default in the development build and can be switched off in Settings ("2027 test pad"), which returns to the daily calendar above. It keeps its own day and undo (`padDay`, `padUndo` in `src/state.js`), so the daily calendar is untouched. Practice mode is hidden while the pad is on. Remove or default it off before release.
+
+## The tear
+
+The owner asked for a tear that feels and sounds physical, and that costs nothing while the calendar sits open. docs/TEAR.md describes the behaviour contract; docs/PERFORMANCE.md covers the resource rules. In short:
+
+- The paper follows your hand.
+- It tears from the side you pull, with jagged, fibrous edges.
+- It leaves a stub that builds up into a fringe over the year.
+- It falls past the pad, fluttering only once it is falling free (held paper doesn't flutter).
+- It crackles when sound is on, and gives trackpad ticks on a Force Touch trackpad. There's no sound unless paper is actually breaking (no wind or rustle; owner, 2 Nov).
+
+## Sheet wording (owner, 2 November 2026)
+
+- The metadata band shows the **month name only**; the year is already in the date.
+- The main box is headed **"Wisdom of the day"** (Tamil: இன்றைய அறிவுரை, awaiting fluent review). The owner first asked for "Your thought of the day", then for a term that suits the Kural better; the Thirukkural is a book of ethics and practical wisdom. The text is credited simply as "Thirukkural 391", with no "English adaptation" label on the sheet. The Settings note still says the English lines are original adaptations.
+- **Section headings** are quieter than the content under them: smaller, semibold, letter-spaced, in a muted tint of the day's ink.
+- **The bottom line** used to be "Small pleasures". It's now something fun about the day (`src/days.js`): a fixed-date observance ("Today is World Poetry Day"), a fact about the date itself (Friday the 13th, the 100th day, the middle of the year, leap day), or otherwise a short true "Did you know" fact.
+
+No account, sync, external content generation, tracking or notifications is implemented.
 
 ## Deliberately removed or rejected
 

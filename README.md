@@ -2,24 +2,28 @@
 
 A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Former working names: Dayleaf and, in an external concept, Kizhi.
 
-**Status: working Mac development prototype, not a release-ready product.** Built on 2 November 2026. English and Tamil sample editions; Apple Silicon macOS 13+. Content repeats from a small pack. No Windows build yet.
+**Status: working Mac development prototype, not a release-ready product.** It was built on 2 November 2026, then reviewed and reworked by Claude the same day over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The owner is happy with the tear mechanics, and what remains is details. The development build opens on a **2027 test pad**. It has English and Tamil sample editions and runs on Apple Silicon with macOS 13 or later. Content repeats from a small pack. There's no Windows build yet.
 
 ## Start here
 
-- [Reviewer handoff](docs/REVIEW.md): objective review brief, known weaknesses, suggested checks.
-- [Product and design decisions](docs/PRODUCT.md): what the user actually wants, including corrections.
-- [Architecture](docs/ARCHITECTURE.md): code map, data, animation, native shell.
-- [Content specification](docs/CONTENT.md): exact sheet grid and editorial requirements.
+- **[Handoff](docs/HANDOFF.md): read this first.** It covers where things stand, the owner's decisions, every hand-test round (feedback → cause → change), and what's next.
+- [AGENTS.md](AGENTS.md): working conventions, invariants and gotchas for whoever picks this up next (Codex, Claude or a person).
+- [Changelog](CHANGELOG.md): what changed, and why.
+- [Product and design decisions](docs/PRODUCT.md): what the owner wants, including corrections.
+- [The tear](docs/TEAR.md): behaviour contract, simulation, look, sound, research and the tuning table.
+- [Performance and energy](docs/PERFORMANCE.md): the zero-idle rules and measurements.
+- [Architecture](docs/ARCHITECTURE.md): module map, layers, state, native bridge.
+- [Content specification](docs/CONTENT.md): sheet grid, scheduling and editorial requirements.
 - [Verification](docs/VERIFICATION.md): what was tested and what was not.
-- [Development history](docs/HISTORY.md): iterations, rejected directions, and retained artifacts.
-- [Sources and asset provenance](docs/SOURCES.md).
-- [Roadmap](docs/ROADMAP.md): incomplete work, not delivery promises.
+- [Review findings and status](docs/REVIEW.md).
+- [Development history](docs/HISTORY.md), [Sources](docs/SOURCES.md), [Roadmap](docs/ROADMAP.md).
 
 ## Run and build
 
 Requires Node.js/npm. The Mac build also needs Swift/Xcode command-line tools and codesign.
 
     npm ci
+    npm run format:check
     npm test
     npm run build
     python3 -m http.server 8765 --directory dist
@@ -29,13 +33,32 @@ Open http://localhost:8765 for the shared web renderer. Native window placement 
     ./build-mac.sh
     open "../Tear Off Calendar.app"
 
+To check the real app automatically (a review copy plus probe scripts, including the 25-tear stress test):
+
+    tools/review/build-review.sh tools/review/stress.js
+
 The build produces an arm64 .app beside the repository. It is ad-hoc signed, not notarized. Do not treat it as a public-distribution package. GitHub Releases contains a convenience Mac preview archive.
 
 ## Use
 
-Pull downward from a lower part of the sheet or press **Tear sheet**. Today can be torn once to reveal tomorrow. Tomorrow cannot be torn until its date arrives, except in practice mode. **Undo tear** restores the previous sheet. Yesterday's riddle answer appears on today's front; there is no flip or reverse-side interaction.
+- **2027 test pad (default in this development build):** starts on 1 January 2027. Every sheet can be torn, and **Reset to 1 January** starts over. Untick "2027 test pad" in Settings to use the daily calendar described below.
+- **Tearing:** each morning, tear off yesterday's sheet to reveal today. Grab a lower corner and pull down and away; the paper tears from the side you pull. You can also press **Tear sheet**, or focus the sheet and press Enter or Space.
+- **Today's sheet** stays up until tomorrow. You can lift a corner (it bows out towards you) to peek at tomorrow's sheet, about a third of the way, but it won't tear.
+- **After days away**, tear the missed sheets one by one, or press **Catch up**.
+- **Undo tear** restores the previous sheet, even after a restart.
+- **Yesterday's riddle answer** appears on today's sheet.
 
-Settings offers board/stack appearance, English/Tamil, optional synthesized paper sound, reduced motion, practice mode, and window positioning. Kept sheets are currently text excerpts, not a full visual archive.
+Settings:
+
+- board or bare stack;
+- English or Tamil;
+- paper sound (a procedural rip that plays only while paper is breaking; off by default);
+- 2027 test pad;
+- reduced motion;
+- practice mode (tear freely without touching your progress);
+- window level (ordinary, behind app windows, above app windows).
+
+A Force Touch trackpad gives haptic ticks while you tear. Kept sheets are still text excerpts, not a visual archive.
 
 ## Repository scope
 

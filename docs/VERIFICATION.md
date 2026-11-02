@@ -1,45 +1,128 @@
-# Verification record · 2 November 2026
+# Verification record
 
-## Automated
+## 2 November 2026 (late): sound and sheet design after the fourth hand test
 
-npm test: six passing Node tests at the latest functional revision:
-1. DST-adjacent date arithmetic, leap years, year boundaries.
-2. Today can tear; tomorrow cannot; practice may advance.
-3. Malformed and implausibly future saved dates recover.
-4. All sample days expose a riddle, answer, and numbered verse in both languages.
-5. Next-date answer matches the previous riddle across year boundaries.
-6. A legitimate one-day-ahead state persists on restart.
+- `npm test` runs 30 passing tests. The new one checks the day note: observances, date facts, and that consecutive fact days differ.
+- Checked on screen in the review copy (2027 pad, 21 Mar): "WISDOM OF THE DAY", muted headings, "TODAY IS World Poetry Day", and "World Water Day" on the next sheet.
+- **Not verified:** the new sound by ear. The design follows the analysis in docs/TEAR.md.
+- **Corner bow:** checked on screen in the review copy, where the sheet bows out with its front facing you. The stress probe (25 mixed tears with peek lifts) had 0 failures and ended idle.
 
-These are model tests, not renderer or native integration tests.
+## 2 November 2026 (night): after the third hand test ("after a few pages nothing tears")
 
-npm run build and the Swift Mac build succeeded. codesign --verify --deep --strict passed for the ad-hoc-signed app.
+- **Reproduced in the real WebKit view** (review copy) with a stress probe of 25 mixed tears: both corners, slow and fast, partial-then-re-grab, holds, and grabs while the last sheet was still falling.
+  - 22 of 25 failed after a few tears.
+  - The live simulation (`DAYLEAF_DEBUG.sim`) showed `pinLoad` = NaN.
+  - The cause was a zero or negative frame step (see docs/TEAR.md).
+- **After the fix:** three stress runs with different seeds had 0 failures, ending idle with the 2D sheet shown (Jan 3 → Feb 1, and on through March and April).
+- **Automated:** `npm test` runs 29 passing tests. New ones:
+  - a bad time step doesn't produce NaN;
+  - frame timestamps that are early or equal don't break tearing;
+  - today's sheet lifts only part of the way;
+  - the 2027 pad's state.
+  - The previous controller fails the controller tests through the zero-step path.
+- **Checked on screen in the review copy:**
+  - the 2027 pad, with "APRIL" (no year), "YOUR THOUGHT OF THE DAY" and "Thirukkural 391";
+  - Reset to 1 January (padDay became 2027-01-01);
+  - the limited peek on today's sheet in daily mode.
+- **Not verified:** real-cursor tearing by hand, sound by ear (the wind loops are removed in code), haptics.
 
-## Manual native checks observed
+## 2 November 2026 (evening): after the second hand test ("it hangs after one tear")
 
-- Earlier iteration: startup, board/stack preference persistence, practice isolated from actual date, English/Tamil text rendering.
-- Latest functional revision: dragged November 2 from lower right downward; saw deformation, then November 3.
-- November 3 showed “A clock. Its hands point to the time.”, the correct answer to November 2's riddle.
-- Undo returned to November 2.
-- Revised Tamil grid rendered without visible clipping in the inspected 680 px-wide window.
-- Restored English, board on, normal date, settings closed for user handoff.
-- Latest persisted-Undo change passed model tests/build; restart-specific Undo was not separately exercised manually.
+- **Reproduced:**
+  - **Browser:** a sheet crumpled into a knot at the grabbed corner and stayed stuck.
+  - **Node:** corner pulls squashed edges by up to 85 %.
+  - **Review copy:** a probe read the live simulation and showed the first row of cells flipped over the binding, with the cell tilt reading 178°.
+  - **Code reading:** the frame loop stepped only one simulation, so grabbing the next sheet while the last one was still falling froze it in your hand.
+- **Automated:** `npm test` runs 25 passing tests. New ones:
+  - a sideways pull doesn't squash or fold the paper;
+  - no cell flips;
+  - the tear controller with DOM stubs: two tears back to back, then back to rest with no animation loop. This test fails on the previous controller.
+- **Real WebKit (review copy):** pointer events were scripted from a probe, with animation at 53–75 fps.
+  - Three tears 300 ms apart went 28 → 31 Oct and ended idle, with the overlay hidden and the 2D sheet shown.
+  - The partial tear → hold → throw sequence ended idle on 29 Oct.
+  - A flat held sheet lined up exactly with the 2D sheet.
+- **Not verified:**
+  - Real-cursor tearing. Background automation drags reach the window but not the web page, and automation sends a mouse-down at (−1, −1), now ignored.
+  - Feel by hand, sound by ear, haptics.
 
-The computer-use session displayed screenshots but did not save them as repository artifacts. Archived generated images are design studies, not screenshots of the running app.
+## 2 November 2026 (later): fixes after the owner's first hand test
 
-## Not established
+- **Automated:** `npm test` runs 21 passing tests. Four are new: a 40 px tug doesn't tear, a tear stalls when the hand stops, a held torn-off sheet doesn't shake, and a throw is capped and follows the hand. Physics costs ~0.5 ms per frame.
+- **Feel, measured in Node** (scripted pulls on a 622 × 440 sheet; old → new):
+  - Slow pull down and across: first break 28 → 73 px, torn off 85 → 268 px.
+  - Straight down: 33/80 → 68/150 px.
+  - Stopping at 30 % torn: ran on to 100 % in 0.75 s → stays at about 48 % after 2 s.
+- **Settings:** reproduced in a Dock-visible review copy with a real click; the log showed "Window move completed without beginning". After the fix the same click opened Settings.
+- **Browser preview:** checked by eye:
+  - lifting a corner, a partial tear, a torn sheet held at the cursor, and a throw;
+  - the edge fade at the window border;
+  - a tear surviving a momentary hide caused by a screenshot.
+- **Not verified:** the feel by hand (that's next, with the owner), sound by ear, haptics, and the Settings fix in the menu-bar build itself (it was verified in the review copy built from the same source).
 
-- Realistic material/tear feel: remains subjective and needs the user's review.
-- Correctness across all viewport sizes and all content lengths.
-- Sound playback quality, VoiceOver usability, reduced-motion end-to-end flow.
-- Slow/fast pulls from both corners, interrupted drag/window resize, context loss/recovery.
-- Midnight/wake/time-zone changes in a running native app.
-- Catch-up plus Undo across a multi-day gap.
-- Multi-monitor/Spaces, desktop and floating levels.
-- Intel Mac, Windows, mobile, browser extensions.
-- Full annual content, fluent Tamil accuracy, other languages.
-- Memory/energy profiling or long-running stability.
-- Notarization, sandboxing, public distribution, automated updates.
+## 2 November 2026: Claude's review-and-fix pass (branch `feat/physical-tear-and-review-fixes`)
 
-## Review procedure
+### Automated
 
-Run model tests and a fresh build. Compare the running object with user-calendar-reference-3.png. Test today's drag, tomorrow limit, Undo, practice entry/exit, saved sheet viewing, board/stack, Tamil, and reduced motion. Try a narrow window, a long riddle, and a year boundary. Inspect whether an animation is physically convincing rather than merely present.
+`npm test` runs 17 passing `node:test` tests.
+
+- **tests/calendar.test.mjs (10):**
+  - DST changes in the EU and the US, leap years and year ends.
+  - The midnight timer's range.
+  - A fresh install starts on yesterday; only past sheets tear; practice tears anything.
+  - Corrupt, impossible and future states recover.
+  - Missing preferences fall back to defaults.
+  - Undo survives restart after a catch-up.
+  - Every date for 800 days has complete content in both languages.
+  - No consecutive repeats over 3 years, including 31 Dec → 1 Jan.
+  - The previous answer pairs correctly across year boundaries and leap days.
+- **tests/physics.test.mjs (7):**
+  - The tear starts on the pulled side.
+  - The grabbed point follows the pointer exactly.
+  - A locked sheet never tears and settles flat.
+  - A small tug doesn't tear.
+  - A sheet released at least half torn finishes tearing.
+  - A detached sheet falls away.
+  - A frame costs under 2 ms; measured ~0.35 ms (~0.5 ms after the later fixes).
+
+These checks also pass: `npm run format:check`, `npm run build` and `./build-mac.sh`. The app is ad-hoc signed with `flags=0x10002(adhoc,runtime)`.
+
+### Browser preview (scripted pointer events, in Claude's built-in browser)
+
+- **Fresh install:** opens on 1 Nov with "Good morning. Pull a lower corner to tear off yesterday."
+- **Tear:**
+  - Lifting the lower-right corner curls it towards the viewer, showing the paper's back and a shadow.
+  - Pulling down and to the left tears the binding.
+  - The sheet hangs from the pointer, rotated and curled, with 2 Nov showing beneath it.
+  - On release it falls past the pad.
+  - State is committed, Undo is offered and the overlay is hidden.
+- **Today's sheet:**
+  - A downward tug gives slightly and springs back, with the explanation shown.
+  - Lifting a corner reveals tomorrow beneath it, and nothing tears.
+- **Other controls:**
+  - Undo returns to 1 Nov.
+  - The Tear button runs the scripted physical pull.
+  - A 13-day catch-up works in Tamil with reduced motion, committing instantly.
+  - Tamil sheet rendering checked visually.
+
+### Native Mac app (real pointer input on a Dock-visible review copy; see AGENTS.md)
+
+- Found and fixed three bugs: a date font fallback caused by a render-cache race, a tear freezing when the window is covered, and empty overlay compositing on hover. The details are in commit `0dff8df`.
+- After the fixes, a real mouse drag tore 1 Nov, committed 2 Nov, showed Undo and the correct status, and hid the overlay.
+- The single-instance guard works: a second launch while another copy was running handed off and quit.
+- Idle CPU and memory were measured against 0.1.0; see docs/PERFORMANCE.md.
+- A saved 0.1.0 state whose day was tomorrow loaded as today.
+
+### Not verified
+
+- **Window dragging by the header with a real cursor.** The new synchronous drag region is implemented, but synthetic background drags can't move windows, and the test window was on a second display. Needs a manual check.
+- **Feel, by hand:** trackpad versus mouse, slow and fast pulls from both corners, and throwing a detached sheet.
+- **Sound** levels and character have not been checked by ear. **Haptics** haven't been felt on a Force Touch trackpad.
+- **Window levels:** desktop and floating levels, Spaces, multiple monitors, and sleep/wake across midnight in the running app.
+- **Accessibility:** VoiceOver and keyboard-only use of the tear.
+- **Other hardware:** Retina (2×) rendering scale and Intel Macs.
+- **GPU memory** being returned after the overlay is released.
+- **Content:** fluent Tamil review and a full annual pack.
+
+## 2 November 2026: Codex's first prototype (0.1.0)
+
+Codex's record, kept for history: six model tests passed, and the npm and Swift builds succeeded. In manual native checks, a tear from 2 Nov showed 3 Nov with the correct previous answer, Undo worked, and the Tamil grid didn't clip at 680 px. Codex noted that many native and feel aspects were unverified.
