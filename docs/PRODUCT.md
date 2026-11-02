@@ -39,6 +39,11 @@ The owner agreed with this change after Claude's review.
 - After days away, the top sheet is the last one torn. You can tear sheets one by one or use **Catch up**, which takes them off in one go.
 - **Undo** restores the previous sheet. It survives a restart.
 - Practice mode tears without limit and never touches real progress.
+- **Peeking is limited:** today's sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).
+
+## 2027 test pad (owner's request, 2 November 2026; temporary)
+
+While the tear is being tuned, the owner wants a simple pad to test with: the **2027 calendar from 1 January**, every sheet tearable, and a **Reset to 1 January** button. It is on by default in the development build and can be switched off in Settings ("2027 test pad"), which returns to the daily calendar above. It keeps its own day and undo (`padDay`, `padUndo` in `src/state.js`), so the daily calendar is untouched. Practice mode is hidden while the pad is on. Remove or default it off before release.
 
 ## The tear
 
@@ -47,8 +52,13 @@ The owner asked for a tear that feels and sounds physical, and that costs nothin
 - The paper follows your hand.
 - It tears from the side you pull, with jagged, fibrous edges.
 - It leaves a stub that builds up into a fringe over the year.
-- It falls and flutters past the pad.
-- It crackles when sound is on, and gives trackpad ticks on a Force Touch trackpad.
+- It falls past the pad, fluttering only once it is falling free (held paper doesn't flutter).
+- It crackles when sound is on, and gives trackpad ticks on a Force Touch trackpad. There's no sound unless paper is actually breaking (no wind or rustle; owner, 2 Nov).
+
+## Sheet wording (owner, 2 November 2026)
+
+- The metadata band shows the **month name only**; the year is already in the date.
+- The main box is headed **"Your thought of the day"** (Tamil: இன்றைய சிந்தனை). The text is from the Thirukkural and is credited simply as "Thirukkural 391", with no "English adaptation" label on the sheet. The Settings note still says the English lines are original adaptations.
 
 No account, sync, external content generation, tracking or notifications is implemented.
 

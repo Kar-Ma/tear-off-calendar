@@ -4,6 +4,14 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: review and rework by Claude (2 November 2026, branch `feat/physical-tear-and-review-fixes`)
 
+### After the owner's third hand test ("after a few pages I cannot tear any more")
+
+- **Fixed the real stability bug:** a zero or negative frame step turned the paper simulation into NaN, after which nothing could be torn. Steps are now clamped, and a corrupted sheet is dropped. A 25-tear stress test in the real app passes 3 times out of 3 (it failed 22 of 25 before).
+- **2027 test pad:** starts on 1 January, every sheet tears, and **Reset to 1 January** brings you back. It's on by default in this development build and can be switched off in Settings.
+- **No wind:** the noise bed and rustle that started on grab are gone; held paper no longer flutters (air drag only while falling, more damping while held).
+- **Peeking is limited:** today's sheet curls back about a third of the way and springs back.
+- **Sheet wording:** month name without the year; "Your thought of the day" credited "Thirukkural 391".
+
 ### After the owner's second hand test ("after one tear the whole thing hangs")
 
 - **You can tear sheet after sheet.** Grabbing the next sheet while the last one was still falling froze it in your hand; both now animate at once.

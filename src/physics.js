@@ -40,8 +40,8 @@ export const PAPER_DEFAULTS = {
   shearCompliance: 2e-6,
   bendCompliance: 1.2e-5, // curvature compliance: lower is stiffer paper
   damping: 1.6, // linear velocity damping, 1/s
-  holdDamping: 4, // extra damping while a torn-off sheet hangs from the pointer, 1/s
-  airDrag: 0.0011, // quadratic drag along the normal, 1/px
+  holdDamping: 8, // extra damping while the sheet is held (attached or torn off), 1/s
+  airDrag: 0.0007, // quadratic drag along the normal while falling free, 1/px
   contactFriction: 0.35,
   // Tearing while held (loads are pixels of pull beyond the paper's reach).
   tearLoad: 45, // load at which an intact binding point starts to fail
@@ -52,6 +52,7 @@ export const PAPER_DEFAULTS = {
   strengthJitter: 0.3,
   give: 22, // px the grabbed point may be pulled past the paper's reach (soft limit)
   lockedGive: 28, // px of rubber-band give when tugging today's sheet downwards
+  peekReach: 0.55, // how far today's sheet lifts to peek, fraction of its height
   // Tearing under the sheet's own weight, after release.
   tearStrain: 0.03, // solver strain at which binding fibres fail
   strainRate: 300, // damage per second per unit of excess strain
@@ -289,14 +290,15 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     const [ox, oy] = grab.pointer;
     let dx = x - ox;
     let dy = y - oy;
-    if (sim.locked && dy > 0) {
+    if (sim.locked) {
       // Today's sheet resists a downward tug with a short rubber band instead of
-      // buckling; lifting a corner upwards to peek stays free.
-      const R = P.lockedGive;
-      const m = Math.hypot(dx, dy);
-      const k = (R * Math.tanh(m / R)) / m;
-      dx *= k;
-      dy *= k;
+      // buckling, and can be lifted only part of the way to peek: folding it right over
+      // looked as if it had come off (owner, 2 Nov). Sideways and upward moves ease out
+      // towards `peekReach` of the sheet's height.
+      const soft = (v, R) => R * Math.tanh(v / R);
+      const reach = P.peekReach * height;
+      dx = soft(dx, reach);
+      dy = dy > 0 ? soft(dy, P.lockedGive) : soft(dy, reach);
     }
     const moved = Math.hypot(dx, dy);
     const lift = sim.detached
@@ -377,7 +379,8 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
 
   // Advance by dt seconds. Returns events for sound, haptics and the controller.
   sim.step = dtIn => {
-    const dt = Math.min(dtIn, 1 / 30);
+    // Never step by zero, a negative or a non-finite time (that produced NaN everywhere).
+    const dt = Number.isFinite(dtIn) && dtIn > 0 ? Math.min(dtIn, 1 / 30) : 1 / 240;
     const S = P.substeps;
     const h = dt / S;
     lastH = h;
@@ -419,9 +422,12 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     }
 
     const lean = sim.detached ? 0 : P.wallLean;
-    const holding = sim.detached && grab.active;
+    const holding = grab.active; // held paper settles quickly: no swinging or fluttering
     const damp = Math.max(0, 1 - (P.damping + (holding ? P.holdDamping : 0)) * h);
     const tearStrain = sim.assisted ? P.tearStrain * 0.25 : P.tearStrain;
+    // Air drag only for a sheet falling free. While held it made the paper flutter as if
+    // in a strong wind (owner, 2 Nov).
+    const airDrag = sim.detached && !grab.active ? P.airDrag : 0;
     const h2 = h * h;
     const bendAlpha = P.bendCompliance / h2;
 
@@ -435,7 +441,7 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
         const vz = (pos[o + 2] - prev[o + 2]) * damp;
         // Quadratic drag along the normal (velocities in px per substep -> px/s).
         const vn = (vx * normals[o] + vy * normals[o + 1] + vz * normals[o + 2]) / h;
-        const drag = -P.airDrag * vn * Math.abs(vn) * h2;
+        const drag = -airDrag * vn * Math.abs(vn) * h2;
         prev[o] = pos[o];
         prev[o + 1] = pos[o + 1];
         prev[o + 2] = pos[o + 2];
@@ -563,6 +569,12 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     grab.from = grab.to.slice();
     sim.time += dt;
     return ev;
+  };
+
+  // False if any coordinate has gone non-finite (the controller then drops the sheet).
+  sim.ok = () => {
+    for (let i = 0; i < n * 3; i++) if (!Number.isFinite(pos[i])) return false;
+    return true;
   };
 
   // Largest distance of any particle from its flat rest position.

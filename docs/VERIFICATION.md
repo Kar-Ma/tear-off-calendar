@@ -1,5 +1,24 @@
 # Verification record
 
+## 2 November 2026 (night): after the third hand test ("after a few pages nothing tears")
+
+- **Reproduced in the real WebKit view** (review copy) with a stress probe of 25 mixed tears: both corners, slow and fast, partial-then-re-grab, holds, and grabs while the last sheet was still falling.
+  - 22 of 25 failed after a few tears.
+  - The live simulation (`DAYLEAF_DEBUG.sim`) showed `pinLoad` = NaN.
+  - The cause was a zero or negative frame step (see docs/TEAR.md).
+- **After the fix:** three stress runs with different seeds had 0 failures, ending idle with the 2D sheet shown (Jan 3 → Feb 1, and on through March and April).
+- **Automated:** `npm test` runs 29 passing tests. New ones:
+  - a bad time step doesn't produce NaN;
+  - frame timestamps that are early or equal don't break tearing;
+  - today's sheet lifts only part of the way;
+  - the 2027 pad's state.
+  - The previous controller fails the controller tests through the zero-step path.
+- **Checked on screen in the review copy:**
+  - the 2027 pad, with "APRIL" (no year), "YOUR THOUGHT OF THE DAY" and "Thirukkural 391";
+  - Reset to 1 January (padDay became 2027-01-01);
+  - the limited peek on today's sheet in daily mode.
+- **Not verified:** real-cursor tearing by hand, sound by ear (the wind loops are removed in code), haptics.
+
 ## 2 November 2026 (evening): after the second hand test ("it hangs after one tear")
 
 - **Reproduced:**

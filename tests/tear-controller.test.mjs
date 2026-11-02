@@ -7,11 +7,12 @@ const W = 660;
 const H = 468;
 let frames = [];
 let now = 0;
+let skew = 0; // ms by which performance.now() runs ahead of frame timestamps
 const listeners = {};
 const on = target => (type, fn) => (listeners[target + type] ||= []).push(fn);
 globalThis.window = { addEventListener: on('window'), innerHeight: 900 };
 globalThis.document = { addEventListener: on('document'), hidden: false };
-globalThis.performance = { now: () => now };
+globalThis.performance = { now: () => now + skew };
 globalThis.requestAnimationFrame = cb => frames.push(cb) && frames.length;
 globalThis.cancelAnimationFrame = () => {};
 
@@ -76,10 +77,10 @@ function harness() {
   });
   const tick = (n = 1) => {
     for (let i = 0; i < n; i++) {
-      now += 1000 / 60;
       const q = frames;
       frames = [];
-      q.forEach(cb => cb(now));
+      q.forEach(cb => cb(now)); // a frame's timestamp is its start
+      now += 1000 / 60;
     }
   };
   // A pull from the lower right that tears a sheet off, ending with the pointer at (x, y).
@@ -134,4 +135,25 @@ test('after a tear, the overlay hands back to the 2D sheet once everything has f
   assert.equal(h.view.visible, false, 'overlay hidden');
   assert.equal(h.ctl.busy(), false, 'controller idle');
   assert.equal(frames.length, 0, 'no animation loop at rest');
+});
+
+test('frame timestamps earlier than the moment a tear started do not break the paper', () => {
+  // WebKit passes the frame's start time, which can precede the performance.now() taken
+  // when a grab kicked off the loop. A negative step once turned the simulation into NaN
+  // and nothing could be torn afterwards.
+  skew = 4;
+  try {
+    const h = harness();
+    for (let n = 1; n <= 6; n++) {
+      h.mark();
+      h.tearOff();
+      assert.equal(h.torn.length, n, `tear ${n} went through`);
+      h.host.handlers.pointerup(h.ev(300, 900));
+      h.tick(n % 2 ? 10 : 400); // sometimes grab the next while this one falls
+    }
+    h.tick(60 * 5);
+    assert.equal(h.ctl.busy(), false, 'idle again');
+  } finally {
+    skew = 0;
+  }
 });

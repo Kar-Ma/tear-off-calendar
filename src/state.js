@@ -10,11 +10,17 @@
 // A fresh install therefore starts on yesterday's sheet, so the very first gesture is a
 // real tear that reveals today. (Version 0.1.0 allowed tearing today's sheet, which left
 // tomorrow's date showing all day; see docs/PRODUCT.md.)
+//
+// Test pad (owner's request, 2 Nov 2026, while the tear is being tuned): a 2027 pad that
+// starts on 1 January, where every sheet can be torn and Reset returns to 1 January.
+// It has its own day (`padDay`) and undo, so the daily calendar above is untouched, and it
+// is on by default in this development build. Turn it off in Settings.
 import { addDays, daysBetween, isDateKey } from './dates.js';
 
 export const STORAGE_KEY = 'dayleaf.v1'; // kept from the prototype so preferences survive
 export const LANGUAGES = ['en', 'ta'];
 export const LEVELS = ['normal', 'desktop', 'floating'];
+export const PAD_START = '2027-01-01';
 
 export function defaultState(today) {
   return {
@@ -26,6 +32,8 @@ export function defaultState(today) {
     reduced: false,
     level: 'normal',
     saved: [],
+    pad: true,
+    padDay: PAD_START,
   };
 }
 
@@ -47,7 +55,10 @@ export function readState(raw, today) {
     reduced: typeof s.reduced === 'boolean' ? s.reduced : base.reduced,
     level: LEVELS.includes(s.level) ? s.level : base.level,
     saved: Array.isArray(s.saved) ? s.saved.filter(isDateKey).slice(-100) : [],
+    pad: typeof s.pad === 'boolean' ? s.pad : base.pad,
+    padDay: isDateKey(s.padDay) ? s.padDay : base.padDay,
   };
+  if (isDateKey(s.padUndo) && s.padUndo < state.padDay) state.padUndo = s.padUndo;
   // Undo survives a restart as long as it still points backwards from the current sheet.
   if (isDateKey(s.undoDay) && s.undoDay < state.day) state.undoDay = s.undoDay;
   return state;

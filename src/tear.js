@@ -92,8 +92,12 @@ export function createTearController({
 
   function frame(now) {
     raf = 0;
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
+    // WebKit's frame timestamp is the frame's start, which can be earlier than the
+    // performance.now() taken when the loop was kicked off; a zero or negative step
+    // turned the simulation into NaN and no sheet could be torn after that (found with a
+    // stress test of 25 tears in the Mac app). Clamp to a sane range.
+    const dt = Math.min(0.05, Math.max(1 / 240, (now - last) / 1000));
+    last = Math.max(last, now);
     const r = rect();
     const ev = { broke: [], damage: 0, detached: false, speed: 0 };
     const merge = e => {
@@ -121,6 +125,18 @@ export function createTearController({
       } else {
         quiet = e.speed < SETTLE_SPEED ? quiet + 1 : 0;
       }
+    }
+    // Belt and braces: a simulation that has gone non-finite is dropped rather than left
+    // to block every later tear.
+    if (sim && !sim.ok()) {
+      if (held === sim) held = null;
+      sim = null;
+      script = null;
+      topCanvas.style.visibility = 'visible';
+    }
+    if (falling && !falling.ok()) {
+      if (held === falling) held = null;
+      falling = null;
     }
     audio.update(ev, dt);
     haptics(ev);

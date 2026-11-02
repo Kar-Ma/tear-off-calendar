@@ -2,16 +2,16 @@
 
 The current sheet is 1200 × 850 logical pixels; the board is separate and taller.
 
-| Area                             | Position / content                                    | Behaviour                                                               |
-| -------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
-| Date                             | Top, almost full width                                | Huge D-M-YYYY; black weekdays, vermilion weekends                       |
-| Metadata band                    | Month/year · reversed weekday · day of year/days left | Computed Gregorian data, localized names                                |
-| Main box                         | Left, beneath band                                    | Thirukkural of the day, number, English adaptation label where relevant |
-| Upper right                      | Today's riddle                                        | Short question; no same-sheet answer                                    |
-| Lower right within riddle column | Yesterday's answer                                    | Exact answer from contentFor(previous local day)                        |
-| Bottom left                      | Embrace / Avoid                                       | Two compact, playful suggestions                                        |
-| Bottom right                     | Today's prediction                                    | One humorous, broadly relatable sentence                                |
-| Footer                           | Small Pleasures                                       | One small observation                                                   |
+| Area                             | Position / content                               | Behaviour                                                                |
+| -------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------ |
+| Date                             | Top, almost full width                           | Huge D-M-YYYY; black weekdays, vermilion weekends                        |
+| Metadata band                    | Month · reversed weekday · day of year/days left | Computed Gregorian data, localized names (no year: it is in the date)    |
+| Main box                         | Left, beneath band                               | "Your thought of the day": a Thirukkural verse, credited "Thirukkural N" |
+| Upper right                      | Today's riddle                                   | Short question; no same-sheet answer                                     |
+| Lower right within riddle column | Yesterday's answer                               | Exact answer from contentFor(previous local day)                         |
+| Bottom left                      | Embrace / Avoid                                  | Two compact, playful suggestions                                         |
+| Bottom right                     | Today's prediction                               | One humorous, broadly relatable sentence                                 |
+| Footer                           | Small Pleasures                                  | One small observation                                                    |
 
 ## Actual pack
 

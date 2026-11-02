@@ -196,9 +196,8 @@ function typeset(g, k, lang) {
   g.moveTo(842, 310);
   g.lineTo(842, 398);
   g.stroke();
-  fit(g, d.toLocaleDateString(lang, { month: 'long' }).toUpperCase(), 173, 353, 270, 43, display);
-  g.font = '21px Arial';
-  g.fillText(String(d.getFullYear()), 173, 385);
+  // Month name only: the year is already in the date above (owner, 2 Nov).
+  fit(g, d.toLocaleDateString(lang, { month: 'long' }).toUpperCase(), 173, 370, 270, 50, display);
   g.fillRect(320, 310, 522, 88);
   g.fillStyle = PAPER;
   fit(g, d.toLocaleDateString(lang, { weekday: 'long' }).toUpperCase(), 581, 371, 490, 55, display);
@@ -222,7 +221,7 @@ function typeset(g, k, lang) {
   wrap(g, c.kural[lang].join(' '), 42, 493, 680, lang === 'ta' ? 30 : 34, 45, 3, '600', ink, lang);
   g.font = `19px ${fontFor(lang)}`;
   g.fillStyle = ink;
-  g.fillText(`${t.kural} ${c.kural.number}${t.adaptation ? ' · ' + t.adaptation : ''}`, 42, 640);
+  g.fillText(`${t.kural} ${c.kural.number}`, 42, 640);
   wrap(g, c.riddle, 768, 481, 386, 28, 33, 2, '700', ink, lang);
   heading(t.answer, 768, 588);
   wrap(g, c.previousAnswer, 768, 619, 386, 21, 25, 2, '500', ink, lang);

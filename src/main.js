@@ -10,7 +10,7 @@
 //   tear.js       pointer/keyboard controller tying physics, view, sound and haptics
 //   audio.js      procedural tear sound
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
-import { STORAGE_KEY, readState, canTear, sheetsBehind } from './state.js';
+import { STORAGE_KEY, PAD_START, readState, canTear, sheetsBehind } from './state.js';
 import { contentFor, LABELS, PACK_SIZE } from './content.js';
 import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
 import { createTearView } from './tear-view.js';
@@ -54,14 +54,16 @@ function persist() {
 }
 
 const today = () => dateKey();
-const current = () => (practice ? practiceDay : state.day);
+// The sheet on top: practice, the 2027 test pad (state.js) or the real daily calendar.
+const current = () => (practice ? practiceDay : state.pad ? state.padDay : state.day);
+const free = () => practice || state.pad; // every sheet tears
 const lang = () => state.language;
 const L = (en, ta) => (lang() === 'ta' ? ta : en);
 const status = s => ($('#status').textContent = s);
 const reducedMotion = () => state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Undo target: persisted for the real calendar, in-memory for practice.
 let practiceUndo = null;
-const undoDay = () => (practice ? practiceUndo : state.undoDay);
+const undoDay = () => (practice ? practiceUndo : state.pad ? state.padUndo : state.undoDay);
 
 // --- Rendering (only when something actually changed) ------------------------------------
 
@@ -120,6 +122,7 @@ const TEXT = {
     practice: 'Try the tear · practice mode',
     practiceEnd: 'Finish practice',
     undo: 'Undo tear',
+    reset: 'Reset to 1 January',
   },
   ta: {
     settingsButton: 'அமைப்புகள்',
@@ -133,6 +136,7 @@ const TEXT = {
     practice: 'கிழித்துப் பழகு',
     practiceEnd: 'பயிற்சியை முடி',
     undo: 'மீட்டெடு',
+    reset: 'ஜனவரி 1க்குத் திரும்பு',
   },
 };
 
@@ -143,6 +147,11 @@ function statusText() {
     return L(
       `Practice · ${k} · tear as many as you like; your calendar is unchanged`,
       `பயிற்சி · ${k} · உங்கள் நாள்காட்டி மாறாது`,
+    );
+  if (state.pad)
+    return L(
+      '2027 test pad: tear as many sheets as you like. Reset goes back to 1 January.',
+      '2027 சோதனைத் தாள்கட்டு: விருப்பம்போல் கிழிக்கலாம்.',
     );
   if (behind === 0)
     return L(
@@ -169,6 +178,7 @@ function ui() {
     labelBoard: ['Illustrated cardboard board', 'படத்துடன் அட்டை'],
     labelSound: ['Paper sound', 'காகித ஒலி'],
     labelReduced: ['Reduced motion', 'குறைந்த அசைவு'],
+    labelPad: ['2027 test pad (tear freely)', '2027 சோதனைத் தாள்கட்டு'],
     kuralSource: ['Thirukkural source · Project Madurai', 'திருக்குறள் மூலம் · மதுரைத் திட்டம்'],
   };
   for (const [id, v] of Object.entries(captions)) $('#' + id).textContent = L(...v);
@@ -185,14 +195,18 @@ function ui() {
   $('#board').checked = state.board;
   $('#sound').checked = state.sound;
   $('#reduced').checked = state.reduced;
+  $('#pad').checked = state.pad;
   $('#level').value = state.level;
   $('#object').classList.toggle('bare', !state.board);
 
   $('#undo').hidden = !undoDay();
   $('#undo').textContent = t.undo;
   $('#practice').textContent = practice ? t.practiceEnd : t.practice;
+  $('#practice').hidden = $('#practiceNote').hidden = state.pad;
+  $('#reset').hidden = !state.pad || practice;
+  $('#reset').textContent = t.reset;
   $('#tear').textContent = practice ? t.tearPractice : t.tear;
-  $('#catchup').hidden = practice || sheetsBehind(current(), today()) < 2;
+  $('#catchup').hidden = free() || sheetsBehind(current(), today()) < 2;
   $('#save').textContent = state.saved.includes(current()) ? t.saved : t.save;
   $('#readable summary').textContent = L('Read this sheet as text', 'தாளை உரையாகப் படி');
   $('#settings h2').textContent = L('Make it yours', 'உங்கள் விருப்பம்');
@@ -264,7 +278,7 @@ const tear = createTearController({
   audio,
   seedFor: () => daySerial(current()) * 31 + 7,
   sheet: () => renderSheet(current(), lang(), sheetScale()),
-  locked: () => !canTear(current(), today(), practice),
+  locked: () => !canTear(current(), today(), free()),
   reducedMotion,
   haptic: kind => native && bridge('haptic', kind),
   onLockedTug: () =>
@@ -279,6 +293,10 @@ const tear = createTearController({
     if (practice) {
       practiceUndo = old;
       practiceDay = addDays(old, 1);
+    } else if (state.pad) {
+      state.padUndo = old;
+      state.padDay = addDays(old, 1);
+      persist();
     } else {
       state.day = all ? today() : addDays(old, 1);
       state.undoDay = old;
@@ -303,6 +321,10 @@ $('#undo').onclick = () => {
   if (practice) {
     practiceDay = back;
     practiceUndo = null;
+  } else if (state.pad) {
+    state.padDay = back;
+    delete state.padUndo;
+    persist();
   } else {
     state.day = back;
     delete state.undoDay;
@@ -355,7 +377,15 @@ $('#level').onchange = e => {
       ),
     );
 };
-for (const id of ['language', 'board', 'sound', 'reduced'])
+$('#reset').onclick = () => {
+  if (!tear.reset()) return;
+  state.padDay = PAD_START;
+  delete state.padUndo;
+  $('#detached').hidden = true;
+  persist();
+  sync();
+};
+for (const id of ['language', 'board', 'sound', 'reduced', 'pad'])
   $('#' + id).onchange = e => {
     if (!tear.reset()) return ui();
     state[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -403,7 +433,13 @@ window.dayleaf = {
     bridge('fit');
   },
   refresh,
-  snapshot: () => ({ day: current(), practice, busy: tear.busy(), webgl: view.ready() }),
+  snapshot: () => ({
+    day: current(),
+    practice,
+    pad: state.pad,
+    busy: tear.busy(),
+    webgl: view.ready(),
+  }),
 };
 
 document.addEventListener('visibilitychange', () => !document.hidden && refresh());

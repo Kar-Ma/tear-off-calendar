@@ -8,13 +8,15 @@
 //     from that distribution, at a rate proportional to the simulated binding damage.
 //   - Each binding point that breaks gives a slightly larger grain; the final break gives
 //     a "snap" with a small low thump of the sheet coming free.
-//   - A continuous band-passed noise bed follows the tear speed, so a slow pull sounds
-//     like a slow zip and a yank sounds like a rip.
-//   - A low, quiet rustle follows how fast the sheet itself is moving (the fall).
+//   - Nothing plays unless paper is actually breaking. An earlier version also ran a
+//     continuous noise bed (following tear speed) and a rustle (following sheet speed);
+//     both started on grab and sounded like wind howling (owner, 2 Nov), so they are gone.
+//     A slow pull still sounds like a slow zip and a yank like a rip, because the crackle
+//     density follows the damage rate.
 //
 // Resource rules: the AudioContext is created lazily on the first tear with sound on
-// (it needs a user gesture anyway), loops exist only while a sheet is moving, and the
-// context is suspended two seconds after the last sound so the audio hardware can sleep.
+// (it needs a user gesture anyway), and it is suspended two seconds after the last sound
+// so the audio hardware can sleep.
 
 const ALPHA = 1.8; // power-law exponent of crackle energies
 const MAX_GRAINS_PER_FRAME = 8;
@@ -23,10 +25,7 @@ export function createTearAudio() {
   let ctx = null;
   let master = null;
   let noise = null;
-  let bed = null;
-  let rustle = null;
   let idleTimer = null;
-  let rate = 0; // smoothed damage rate
 
   function ensure() {
     if (!ctx) {
@@ -43,29 +42,6 @@ export function createTearAudio() {
     clearTimeout(idleTimer);
     if (ctx.state === 'suspended') ctx.resume();
     return true;
-  }
-
-  function loop(type, freq, q) {
-    const src = ctx.createBufferSource();
-    src.buffer = noise;
-    src.loop = true;
-    const filter = ctx.createBiquadFilter();
-    filter.type = type;
-    filter.frequency.value = freq;
-    filter.Q.value = q;
-    const gain = ctx.createGain();
-    gain.gain.value = 0;
-    src.connect(filter).connect(gain).connect(master);
-    src.start(0, Math.random() * 1.5);
-    return { src, filter, gain };
-  }
-
-  function stopLoop(l) {
-    if (!l) return;
-    const t = ctx.currentTime;
-    l.gain.gain.cancelScheduledValues(t);
-    l.gain.gain.setTargetAtTime(0, t, 0.05);
-    l.src.stop(t + 0.4);
   }
 
   function grain(amp, { low = 2200, high = 7000, dur = 0.004 + Math.random() * 0.01 } = {}) {
@@ -91,21 +67,14 @@ export function createTearAudio() {
     enabled: false,
 
     begin() {
-      if (!this.enabled || !ensure()) return;
-      if (!bed) bed = loop('bandpass', 2400, 0.9);
-      if (!rustle) rustle = loop('lowpass', 900, 0.5);
+      if (this.enabled) ensure();
     },
 
     // Called once per animation frame with the physics step's events.
-    update(ev, dt) {
-      if (!this.enabled || !ctx || !bed) return;
-      const t = ctx.currentTime;
-      rate += (ev.damage / Math.max(dt, 1e-3) - rate) * 0.35;
-      bed.gain.gain.setTargetAtTime(Math.min(0.32, rate * 0.016), t, 0.02);
-      bed.filter.frequency.setTargetAtTime(1800 + Math.min(2600, rate * 90), t, 0.03);
-      rustle.gain.gain.setTargetAtTime(Math.min(0.09, ev.speed / 9000), t, 0.05);
+    update(ev) {
+      if (!this.enabled || !ctx || ctx.state === 'closed') return;
       // Crackle grains, Poisson-ish around the expected count for this frame.
-      const expected = ev.damage * 2.2;
+      const expected = ev.damage * 3;
       let count = Math.floor(expected) + (Math.random() < expected % 1 ? 1 : 0);
       count = Math.min(count, MAX_GRAINS_PER_FRAME);
       for (let i = 0; i < count; i++) grain(crackleAmp(0.035));
@@ -131,10 +100,6 @@ export function createTearAudio() {
 
     end() {
       if (!ctx) return;
-      stopLoop(bed);
-      stopLoop(rustle);
-      bed = rustle = null;
-      rate = 0;
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => ctx && ctx.state === 'running' && ctx.suspend(), 2000);
     },

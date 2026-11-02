@@ -214,6 +214,31 @@ test('no part of the sheet flips over (a mirrored cell) during a sideways partia
   assert.ok(worst > -0.3, `a cell faces away from the viewer (normal z ${worst.toFixed(2)})`);
 });
 
+test("today's sheet lifts only part of the way to peek, however far you drag", () => {
+  const sim = createPaper({ width: W, height: H, seed: 31, locked: true });
+  sim.grabAt(W - 30, H - 30);
+  for (let i = 1; i <= 60; i++) {
+    sim.drag(W - 30 - i * 4, H - 30 - i * 14); // drag far up and over the top
+    sim.step(FRAME);
+  }
+  let top = Infinity;
+  for (let i = 1; i < sim.pos.length; i += 3) top = Math.min(top, sim.pos[i]);
+  const corner = sim.pos[sim.grab.index * 3 + 1];
+  assert.ok(corner > H * 0.4, `the corner stays in the lower part (y ${corner.toFixed(0)})`);
+  assert.ok(top > -5, `nothing folds up over the binding (top ${top.toFixed(0)})`);
+  assert.equal(sim.brokenFraction(), 0);
+});
+
+test('a zero, negative or non-finite time step never produces NaN', () => {
+  const sim = createPaper({ width: W, height: H, seed: 37 });
+  sim.grabAt(W - 30, H - 30);
+  for (const dt of [0, -0.004, NaN, Infinity, 1 / 60]) {
+    sim.drag(W - 60, H + 40);
+    sim.step(dt);
+  }
+  assert.ok(sim.ok() && finite(sim));
+});
+
 test('a frame of simulation costs well under a millisecond on average', () => {
   const sim = createPaper({ width: W, height: H, seed: 1 });
   sim.grabAt(W - 30, H - 30);

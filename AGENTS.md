@@ -36,6 +36,8 @@ Update the relevant doc in the same commit when behaviour changes (PRODUCT, TEAR
 - **Hidden windows** stop `requestAnimationFrame` entirely in WebKit, and in background browser tabs too. Animation checks need a visible window.
 - **Synchronous reactions:** anything that has to react to the same native mouse event (window drag) must be handled natively. Script messages arrive too late.
 - **Separate UserDefaults:** the browser preview's `localStorage` and the Mac app's UserDefaults are separate states.
+- **Frame timestamps:** a `requestAnimationFrame` timestamp can be earlier than a `performance.now()` you took just before. Never divide by an unclamped frame delta (it produced NaN and stopped all tearing).
+- **Background browser panes** throttle animation to ~2 fps, which makes tear timing meaningless there. Judge feel in Node (scripted pulls) or in the Mac review copy.
 
 ## Checking the native app automatically
 
@@ -48,7 +50,7 @@ The app is menu-bar-only (`LSUIElement`, `.accessory`), so screen-automation too
 5. Run `defaults write local.dayleaf.review windowLevel floating` so the window isn't covered (a covered window stops animating).
 6. Ad-hoc sign the copy and run its binary directly to read stdout.
 
-Synthetic background drags can't move windows (`performDrag` follows the real cursor), so check window dragging by hand.
+Synthetic background drags can't move windows (`performDrag` follows the real cursor), so check window dragging by hand. Background automation drags reach the window but **not** the web page, so to drive tears in real WebKit, dispatch `PointerEvent`s from the probe script. Set `window.DAYLEAF_DEBUG = {}` in the probe to read the live simulation (`DAYLEAF_DEBUG.sim`). A stress probe that does 25 mixed tears (both corners, slow and fast, partial then re-grab, holds, grabs during falls) and counts the ones that didn't commit is the best stability check we have; see docs/VERIFICATION.md.
 
 ## Where things stand
 
