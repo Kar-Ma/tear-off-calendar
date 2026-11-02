@@ -1,4 +1,4 @@
-# Tear Off Your Calendar
+# Tear Off Calendar
 
 A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Former working names: Dayleaf and, in an external concept, Kizhi.
 
@@ -27,7 +27,7 @@ Requires Node.js/npm. The Mac build also needs Swift/Xcode command-line tools an
 Open http://localhost:8765 for the shared web renderer. Native window placement is available only in the Mac app.
 
     ./build-mac.sh
-    open "../Tear Off Your Calendar.app"
+    open "../Tear Off Calendar.app"
 
 The build produces an arm64 .app beside the repository. It is ad-hoc signed, not notarized. Do not treat it as a public-distribution package. GitHub Releases contains a convenience Mac preview archive.
 

@@ -8,7 +8,7 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 
 ## Confirmed direction
 
-- Current name: **Tear Off Your Calendar**, explicitly chosen by the user. Dayleaf was provisional; Kizhi was rejected as hard to pronounce internationally.
+- Current name: **Tear Off Calendar**, explicitly chosen by the user. Dayleaf was provisional; Kizhi was rejected as hard to pronounce internationally.
 - Preserve the **landscape rectangular paper pad**. The request for a taller object referred to the **backboard**, not the paper.
 - Dense printed content is part of the aesthetic. Do not turn this into a minimal quote card.
 - Oversized condensed full numeric date, straight black rules, reversed weekday strip, compact cells.

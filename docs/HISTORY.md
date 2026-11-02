@@ -11,7 +11,7 @@ This is a reconstructed decision record from the project conversation, not a ver
 7. First native prototype used large date, a Kural strip, discovery, riddle, vocabulary, forecast, Small Pleasures, reverse answer, practice mode, board/stack and English/Tamil.
 8. User reported the tear not working. Inspection found normal mode deliberately blocked today, making the main gesture unhelpful on a fresh install.
 9. Latest functional revision moved Kural into discovery, removed under-date text, removed flipping, moved answers onto next date, added Embrace/Avoid, rewrote predictions, strengthened texture/depth, allowed today's tear and added Undo.
-10. User requested the name **Tear Off Your Calendar**, full documentation and GitHub sharing for Claude's independent review. Current visible naming and repository reflect that request; internal persistence names remain compatible.
+10. User requested the name **Tear Off Your Calendar**, full documentation and GitHub sharing for Claude's independent review. Internal persistence names remain compatible.
 
 ## Archived artifacts
 
@@ -23,3 +23,5 @@ This is a reconstructed decision record from the project conversation, not a ver
 - references/user-calendar-reference-1/2/3.png: original reference images, where available.
 
 Temporary fetched web-page bodies and one-off editing scripts were not committed. Their useful source pointers and design implications are summarized in SOURCES.md and this documentation. Installed dependencies and generated binaries belong outside source history.
+
+11. User shortened the final name to **Tear Off Calendar**. App display names, package name, repository, documentation, and preview release were updated.

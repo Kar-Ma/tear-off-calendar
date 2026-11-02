@@ -31,7 +31,7 @@ State includes version, displayed day, language, board/sound/reduced-motion pref
 
 Today and overdue sheets may tear; tomorrow is preserved across restart, while more distant stored dates reset to today. Catch-up jumps to today when multiple sheets are overdue. Practice has a separate in-memory date.
 
-Internal names intentionally remain dayleaf.v1, DAYLEAF_STATE, window.dayleaf, bridge handler dayleaf, local.dayleaf.prototype, executable Dayleaf, and native/Dayleaf.swift. This avoids losing existing prototype preferences. Visible app title/name/package identity are Tear Off Your Calendar. A stable shipping bundle ID and migration strategy remain release work.
+Internal names intentionally remain dayleaf.v1, DAYLEAF_STATE, window.dayleaf, bridge handler dayleaf, local.dayleaf.prototype, executable Dayleaf, and native/Dayleaf.swift. This avoids losing existing prototype preferences. Visible app title/name/package identity are Tear Off Calendar. A stable shipping bundle ID and migration strategy remain release work.
 
 ## Tear mechanics: what actually exists
 

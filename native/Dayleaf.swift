@@ -23,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let width: CGFloat = min(680, screen.width - 80)
         let height: CGFloat = min(880, screen.height - 40)
         window = CalendarWindow(contentRect: NSRect(x:screen.midX-width/2,y:screen.maxY-height-20,width:width,height:height), styleMask: [.borderless,.resizable], backing: .buffered, defer: false)
-        window.title = "Tear Off Your Calendar"
+        window.title = "Tear Off Calendar"
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = false
@@ -40,9 +40,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let settings = NSMenuItem(title:"Settings",action:#selector(showSettings),keyEquivalent: ","); settings.target = self; menu.addItem(settings)
         let reset = NSMenuItem(title:"Reset position",action:#selector(resetPosition),keyEquivalent: ""); reset.target = self; menu.addItem(reset)
         menu.addItem(.separator())
-        let quit = NSMenuItem(title:"Quit Tear Off Your Calendar",action:#selector(quit),keyEquivalent: "q"); quit.target = self; menu.addItem(quit)
+        let quit = NSMenuItem(title:"Quit Tear Off Calendar",action:#selector(quit),keyEquivalent: "q"); quit.target = self; menu.addItem(quit)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName:"calendar",accessibilityDescription:"Tear Off Your Calendar")
+        statusItem.button?.image = NSImage(systemSymbolName:"calendar",accessibilityDescription:"Tear Off Calendar")
         statusItem.menu = menu
         let mainMenu = NSMenu(); let root = NSMenuItem(); mainMenu.addItem(root); root.submenu = menu.copy() as? NSMenu; NSApp.mainMenu = mainMenu
         guard let rootURL = Bundle.main.resourceURL?.appendingPathComponent("web"), FileManager.default.fileExists(atPath: rootURL.appendingPathComponent("index.html").path) else { showError("Calendar files are missing."); return }
@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         showCalendar()
         NSWorkspace.shared.notificationCenter.addObserver(self,selector:#selector(wake),name:NSWorkspace.didWakeNotification,object:nil)
     }
-    func showError(_ text:String) { let alert = NSAlert();alert.messageText="Tear Off Your Calendar couldn't start";alert.informativeText=text;alert.runModal() }
+    func showError(_ text:String) { let alert = NSAlert();alert.messageText="Tear Off Calendar couldn't start";alert.informativeText=text;alert.runModal() }
     @objc func showCalendar(){ window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps:true) }
     @objc func showSettings(){showCalendar();web.evaluateJavaScript("window.dayleaf?.showSettings()")}
     @objc func resetPosition(){window.center();showCalendar()}
