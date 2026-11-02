@@ -1,0 +1,16 @@
+DAYLEAF — DESIGN STUDY, 2 NOVEMBER 2026
+Status: image reference, not implemented app. Working name only.
+
+Desktop first: Mac and Windows. Preserve a shared calendar surface for potential web and new-tab editions. No native packaging or extension work completed yet.
+
+Visual direction: full numeric date in heavy condensed type, strong rules, reversed weekday band, one rotating curiosity panel. Matte fresh uncoated paper; subtle fibres at actual display size, irregular edges, thin layered sheets. Rectangular printed cardboard with exposed fibre edges; secular regional artwork. Black weekdays, vermilion weekends. Material illustration exaggerates texture for inspection: dial it down in the actual desktop rendering.
+
+Content: rotate puzzles, verified facts, jokes, short cultural stories and optional creative prompts. No permanent Good for/Avoid framework. Puzzle answers on reverse, accessible before discarding. Generated artwork's maze is decoration, not a tested puzzle. Content shown is sample copy.
+
+Tear hypothesis: deform a subdivided sheet mesh, constrain upper binding points, map pointer to grabbed point, resist early movement, progressively release binding constraints at a threshold. Propagate a jagged tear along the binding with narrow residual stub. Correlate dry paper audio with fracture progression rather than one delayed sound. Settle and release with gravity; support cancel before fracture, click/keyboard alternatives and reduced motion. This is proposed engineering, not verified simulation. Test slow pull, fast pull, release, touch cancellation and day-change boundaries. Avoid paper stretching like rubber or moving as a flat rigid card.
+
+Localization scope target: English plus the 22 scheduled Indian languages: Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu, Urdu. Scope target, not delivered translations. One selected language throughout the sheet and interface. Region and language separate. Script choice needed for languages with multiple scripts; Urdu and relevant Kashmiri/Sindhi editions need RTL layouts. Typography must support shaping, conjuncts and native numerals without forcing Latin condensation onto Indian scripts. Test long month/weekday names and font metrics. Fluent review of jokes and riddles required; translate meaning and wordplay, not mechanically. Raster images do not validate language rendering.
+
+Research limitation: search service returned 503 and direct URLs failed DNS in this turn. No claim of completed new research. Study is based on supplied calendar photographs, supplied context and prior findings.
+
+Generated using built-in image generation; two passes, second reduces ageing and removes answer-spoiling towel illustration. Existing HTML intentionally unchanged in this turn.

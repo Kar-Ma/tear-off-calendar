@@ -1,0 +1,25 @@
+# Development history
+
+This is a reconstructed decision record from the project conversation, not a verbatim transcript or a fabricated Git history. Work occurred on 2 November 2026; the repository begins with a handoff snapshot.
+
+1. User supplied three Tamil daily-sheet calendar references and described the childhood ritual, density, festival colours, sayings and horoscopes. Wanted a secular, enjoyable digital interpretation.
+2. User supplied a Claude research/concept document as reference only. Its Kizhi name was rejected; broader appeal was important.
+3. Early HTML appearance was rejected as too generic and insufficiently related to Tamil calendars. Subsequent date hierarchy/grid was an improvement.
+4. Material studies explored matte paper, board, Indian motifs, and alternative content. One study incorrectly made the paper taller. User clarified that only the board should be taller and that the page should remain dense and landscape.
+5. Content grid discussion established a dense multi-cell structure with flexible future revisions.
+6. Mac-first build planning considered shared web rendering/Tauri. Actual implementation used Swift/AppKit + WKWebView because Swift tools were available.
+7. First native prototype used large date, a Kural strip, discovery, riddle, vocabulary, forecast, Small Pleasures, reverse answer, practice mode, board/stack and English/Tamil.
+8. User reported the tear not working. Inspection found normal mode deliberately blocked today, making the main gesture unhelpful on a fresh install.
+9. Latest functional revision moved Kural into discovery, removed under-date text, removed flipping, moved answers onto next date, added Embrace/Avoid, rewrote predictions, strengthened texture/depth, allowed today's tear and added Undo.
+10. User requested the name **Tear Off Your Calendar**, full documentation and GitHub sharing for Claude's independent review. Current visible naming and repository reflect that request; internal persistence names remain compatible.
+
+## Archived artifacts
+
+- history/dayleaf.html: earlier standalone HTML mockup, not the latest app.
+- history/dayleaf-material-study.png and prompts: generated material explorations.
+- history/dayleaf-content-directions.png and prompt: rejected taller-paper exploration. Do not implement its aspect ratio.
+- history/dayleaf-design-notes.txt: dated intermediate notes; several content choices are superseded.
+- references/claude-research-user-supplied.md: supplied external research; not automatically verified or binding.
+- references/user-calendar-reference-1/2/3.png: original reference images, where available.
+
+Temporary fetched web-page bodies and one-off editing scripts were not committed. Their useful source pointers and design implications are summarized in SOURCES.md and this documentation. Installed dependencies and generated binaries belong outside source history.
