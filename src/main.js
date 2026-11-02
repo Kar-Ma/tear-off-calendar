@@ -82,7 +82,13 @@ function blit(canvas, source) {
   canvas.getContext('2d').drawImage(source, 0, 0);
 }
 
+// Set once the date font has loaded. Sheets are cached, so drawing one before the font
+// is ready would cache a fallback-serif date (this happened in the Mac app, where the
+// ResizeObserver below fires before start() finishes waiting for the font).
+let fontsReady = false;
+
 function render() {
+  if (!fontsReady) return;
   const k = current();
   const scale = sheetScale();
   const key = `${k}|${lang()}|${scale}`;
@@ -325,10 +331,18 @@ $('#hide').onclick = () => {
       ),
     );
 };
-// Window dragging by the header is done natively (see native/Dayleaf.swift).
-$('#handle').addEventListener('mousedown', e => {
-  if (!e.target.closest('button')) bridge('drag');
-});
+// Window dragging by the header is handled natively and synchronously: tell the shell
+// where the header is and which controls inside it must stay clickable.
+function reportDragRegion() {
+  if (!native) return;
+  const header = $('#handle').getBoundingClientRect();
+  const exclude = [...$('#handle').querySelectorAll('button')].map(b => {
+    const r = b.getBoundingClientRect();
+    return [r.left, r.top, r.width, r.height];
+  });
+  bridge('dragRegion', { height: header.bottom, exclude });
+}
+new ResizeObserver(reportDragRegion).observe($('#handle'));
 $('#level').onchange = e => {
   state.level = e.target.value;
   persist();
@@ -413,6 +427,7 @@ async function start() {
   boardGrain();
   await document.fonts.load('200px DatePrint');
   await document.fonts.ready;
+  fontsReady = true;
   sync();
   scheduleMidnight();
   bridge('ready');

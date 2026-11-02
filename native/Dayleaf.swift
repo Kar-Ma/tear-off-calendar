@@ -21,10 +21,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var window: CalendarWindow!
     var web: WKWebView!
     var statusItem: NSStatusItem!
-    /// Most recent mouse-down in our window. Window dragging from the HTML header needs the
-    /// originating event; NSApp.currentEvent is unreliable by the time an asynchronous
-    /// script message arrives.
-    var lastMouseDown: NSEvent?
+    /// The draggable header, reported by the page in CSS pixels from the top-left of the
+    /// web view: its height and the rectangles of controls inside it. Mouse-downs inside it
+    /// start a native window drag synchronously, like Electron's -webkit-app-region. (0.1.0
+    /// started the drag from an asynchronous script message, which arrives too late for a
+    /// quick drag.)
+    var dragHeight: CGFloat = 0
+    var dragExclusions: [NSRect] = []
     var mouseMonitor: Any?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -72,8 +75,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         mouseMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) {
             [weak self] event in
-            if event.window === self?.window { self?.lastMouseDown = event }
-            return event
+            guard let self = self, event.window === self.window,
+                let content = self.window.contentView
+            else { return event }
+            let p = event.locationInWindow
+            let point = NSPoint(x: p.x, y: content.bounds.height - p.y)  // top-left origin
+            guard point.y < self.dragHeight,
+                !self.dragExclusions.contains(where: { $0.contains(point) })
+            else { return event }
+            self.window.performDrag(with: event)
+            return nil
         }
 
         guard let rootURL = Bundle.main.resourceURL?.appendingPathComponent("web"),
@@ -207,10 +218,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 UserDefaults.standard.set(value, forKey: "calendarState")
             }
         case "hide": window.orderOut(nil)
-        case "drag":
-            // Only while the button that started it is still held down.
-            if let down = lastMouseDown, NSEvent.pressedMouseButtons & 1 == 1 {
-                window.performDrag(with: down)
+        case "dragRegion":
+            if let region = body["value"] as? [String: Any] {
+                dragHeight = CGFloat(region["height"] as? Double ?? 0)
+                dragExclusions = (region["exclude"] as? [[Double]] ?? []).compactMap { r in
+                    r.count == 4 ? NSRect(x: r[0], y: r[1], width: r[2], height: r[3]) : nil
+                }
             }
         case "haptic": haptic(body["value"] as? String ?? "tick")
         case "level": if let level = body["value"] as? String { applyLevel(level) }

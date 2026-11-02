@@ -134,6 +134,25 @@ export function createTearController({
     if (sim && !raf && view.visible) view.draw(sim, rect());
   }
   window.addEventListener('scroll', redrawStatic, { passive: true });
+
+  // WebKit stops animation frames entirely while the window is hidden or fully covered
+  // (found in the Mac app). Without this, a tear in progress would freeze with the top
+  // sheet hidden. Settle the outcome immediately instead: a sheet that was at least half
+  // torn comes off (gravity would have finished it), anything less heals.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden || !(sim || falling || script)) return;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    pointerId = null;
+    script = null;
+    falling = null;
+    if (sim && sim.brokenFraction() >= sim.params.assistFraction) {
+      sim = null;
+      onTorn({ all: tearAll });
+    } else sim = null;
+    tearAll = false;
+    finishMotion();
+  });
   window.addEventListener('resize', () => {
     if (sim && !raf) {
       // A resize changes the sheet's pixel size; let a partial tear heal rather than distort.

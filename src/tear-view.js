@@ -105,6 +105,7 @@ export function createTearView({ onContextLost } = {}) {
     renderer.setClearColor(0x000000, 0);
     const el = renderer.domElement;
     el.id = 'tearLayer';
+    el.style.display = 'none'; // three.js sets display:block; stay hidden until a tear starts
     el.setAttribute('aria-hidden', 'true');
     el.addEventListener('webglcontextlost', e => {
       e.preventDefault();
