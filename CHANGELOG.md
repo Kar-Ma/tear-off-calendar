@@ -1,0 +1,58 @@
+# Changelog
+
+Newest first. Each entry says what changed and why. The commit messages have the full detail and evidence.
+
+## Unreleased: review and rework by Claude (2 November 2026, branch `feat/physical-tear-and-review-fixes`)
+
+### Ritual and content
+
+- **You now tear yesterday's sheet in the morning to reveal today.** Today's sheet stays up all day; you can lift it to peek but not tear it. A fresh install starts on yesterday's sheet. _Why:_ 0.1.0 let you tear today, which left tomorrow's date showing all day.
+- **Content is scheduled by a continuous day count with stable ids.** _Why:_ 31 Dec and 1 Jan printed identical sheets, which would have happened on launch day.
+- **Undo survives a restart**, including after Catch up, and missing preferences fall back to defaults instead of `undefined`.
+
+### The tear (docs/TEAR.md)
+
+- **New physically simulated paper:**
+  - The grabbed point follows the pointer exactly.
+  - The paper goes taut instead of stretching.
+  - The binding fails progressively from the side you pull.
+  - A sheet released half torn finishes under its weight.
+  - A detached sheet hangs from your hand, can be thrown, and floats down past the pad with flutter.
+- **Torn edges and stubs:** each date has its own jagged, fibrous tear line, and the stubs of sheets torn this year build up into a fringe at the binding.
+- **WebGL only while paper moves:** the 3D overlay covers the whole window, so nothing is clipped, and it renders exactly like the 2D sheet when flat. It's released 20 s after the last tear.
+- **Procedural sound:** power-law fibre crackle driven by the simulated damage, a rip bed that follows tear speed, a rustle during the fall, and a snap. Off by default.
+- **Trackpad haptics** while tearing, on Force Touch trackpads.
+
+### Performance (docs/PERFORMANCE.md)
+
+- **Idle CPU went from 0.67 s per 70 s to 0.00 s per 60 s**, and summed memory from ~368 MB to ~210 MB.
+  - The 60 s polling is gone, replaced by a midnight timer plus wake and date-change events.
+  - There's no WebGL at rest.
+  - Paper grain is drawn from a cached tile.
+  - Audio suspends when silent.
+
+### Mac shell
+
+- **Window dragging** is now a synchronous native drag region (needs a manual check).
+- **Single instance:** a second launch hands off to the copy already running, so two copies no longer overwrite each other's state.
+- **Date refresh** on wake, at midnight and on clock or time-zone changes.
+- **Hardened runtime** signing.
+
+### Fixes found by testing the real Mac app
+
+- The date font fell back to a serif because of a render-cache race.
+- A tear froze when the window was covered.
+- An empty overlay was composited on hover.
+
+### Engineering
+
+- Prettier formatting and `format` scripts.
+- Modules split out: `dates`, `state`, `content`, `sheet`, `physics`, `tear`, `tear-view`, `audio`.
+- `dist/` is cleaned on every build, and the regex bundling wrapper is replaced.
+- Dead flip and vocabulary code removed.
+- 17 tests.
+- Added AGENTS.md (conventions and the native review-copy technique), TEAR.md and PERFORMANCE.md.
+
+## 0.1.0: first Mac prototype by Codex (2 November 2026)
+
+A Swift/AppKit shell with a WKWebView, and a dense landscape sheet with Thirukkural, riddle, yesterday's answer, Embrace/Avoid, prediction and Small Pleasures. It had an illustrated board or a bare stack, English and Tamil, practice mode, Undo, and window levels. See docs/HISTORY.md.

@@ -2,27 +2,34 @@
 
 The current sheet is 1200 × 850 logical pixels; the board is separate and taller.
 
-| Area | Position / content | Behaviour |
-| --- | --- | --- |
-| Date | Top, almost full width | Huge D-M-YYYY; black weekdays, vermilion weekends |
-| Metadata band | Month/year · reversed weekday · day of year/days left | Computed Gregorian data, localized names |
-| Main box | Left, beneath band | Thirukkural of the day, number, English adaptation label where relevant |
-| Upper right | Today's riddle | Short question; no same-sheet answer |
-| Lower right within riddle column | Yesterday's answer | Exact answer from contentFor(previous local day) |
-| Bottom left | Embrace / Avoid | Two compact, playful suggestions |
-| Bottom right | Today's prediction | One humorous, broadly relatable sentence |
-| Footer | Small Pleasures | One small observation |
+| Area                             | Position / content                                    | Behaviour                                                               |
+| -------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| Date                             | Top, almost full width                                | Huge D-M-YYYY; black weekdays, vermilion weekends                       |
+| Metadata band                    | Month/year · reversed weekday · day of year/days left | Computed Gregorian data, localized names                                |
+| Main box                         | Left, beneath band                                    | Thirukkural of the day, number, English adaptation label where relevant |
+| Upper right                      | Today's riddle                                        | Short question; no same-sheet answer                                    |
+| Lower right within riddle column | Yesterday's answer                                    | Exact answer from contentFor(previous local day)                        |
+| Bottom left                      | Embrace / Avoid                                       | Two compact, playful suggestions                                        |
+| Bottom right                     | Today's prediction                                    | One humorous, broadly relatable sentence                                |
+| Footer                           | Small Pleasures                                       | One small observation                                                   |
 
 ## Actual pack
 
-- Seven English riddle/content entries; two Tamil entries; repeated by ordinal day.
-- Two Thirukkural verses: 391 and 423, checked against Project Madurai.
-- English Kural lines are original adaptations, not quoted published translations.
-- Seven English Embrace/Avoid pairs and seven predictions; two Tamil pairs/predictions.
-- Old unused discovery and vocabulary fields remain in the data model.
-- No completed 365/366-day editorial pack, festival dataset, or multi-language translation corpus.
+- Seven English entries and two Tamil entries, each with a stable id (`en-towel`, `ta-clock`, …), a riddle, its answer and a small pleasure.
+- Seven English Embrace/Avoid pairs and seven predictions; two Tamil pairs and two Tamil predictions.
+- Two Thirukkural verses, 391 and 423, checked against Project Madurai. The English lines are original adaptations, not quoted published translations.
+- No completed 365/366-day pack, festival dataset or translation corpus yet.
 
-The previous answer is computed from the previous date, including January 1 → December 31. Selection restarts at each year's ordinal day; a production scheduling scheme should be explicit.
+## Scheduling (src/content.js)
+
+A date resolves to content in one of two ways:
+
+1. **An explicit override** in `SCHEDULE[lang][date] = entryId`. This is empty in the development pack. Use it for festivals, anniversaries and hand-placed content.
+2. **Otherwise, rotation by `daySerial`** (days since 2000-01-01). Riddles, Kurals, pairs and predictions each rotate through their own list.
+
+Rotation is continuous across years. The old scheme used day-of-year, which restarted every 1 January, so 31 December and 1 January printed identical sheets, on the planned launch day.
+
+"Yesterday's answer" is always taken from the entry scheduled for the previous date. Editing or reordering the pack therefore can't pair a riddle with the wrong answer. Tests check that consecutive days never repeat an entry over three years and that answers pair correctly across 31 Dec → 1 Jan and 28/29 Feb.
 
 ## Editorial direction for annual content
 

@@ -2,60 +2,101 @@
 
 ## Stack
 
-- Swift/AppKit borderless transparent window with WKWebView.
-- Local, offline HTML/CSS/JavaScript; Three.js 0.180.0.
-- esbuild 0.25.11 bundles the renderer; npm lockfile committed.
-- Canvas-generated 1200 × 850 print texture mapped onto a subdivided sheet mesh.
-- No backend, accounts, cloud database, or runtime API dependency.
+- Swift/AppKit menu-bar app: a borderless transparent window hosting a `WKWebView` (`native/Dayleaf.swift`).
+- An offline HTML/CSS/JavaScript renderer, bundled by esbuild into one IIFE (`build.mjs`). It's an IIFE with no top-level `await` because WKWebView blocks module scripts loaded from `file://`.
+- Three.js 0.180.0, used only for the WebGL tear overlay.
+- No backend, accounts, network content, analytics or runtime AI.
 
-Tauri was considered in planning. The development Mac had Swift/Xcode but no Rust toolchain, so the first build used a small native shell. The web core remains reusable, but Windows packaging is not done.
+Tauri was considered in planning. The development Mac had no Rust toolchain, so the shell is plain Swift. The web core is shell-agnostic apart from the small bridge described below.
 
-## File map
+## Module map
 
-| File | Responsibility |
-| --- | --- |
-| src/model.js | Local-day arithmetic, state validation, sample content, Thirukkural entries, layout rectangles |
-| src/app.js | Canvas typesetting, paper material, Three.js scene, gesture/animation, controls, persistence bridge |
-| src/style.css | Cardboard, stack, staples, controls, responsive presentation |
-| src/index.html | UI structure, settings, readable text alternative |
-| native/Dayleaf.swift | Menu bar, native window levels, WKWebView, saved native state, external links, wake handling |
-| build.mjs | Bundle JS and copy local assets to dist |
-| build-mac.sh | Create arm64 app, Info.plist, compile Swift, ad-hoc sign |
-| tests/model.test.mjs | Six focused model tests |
+| File                              | Responsibility                                                                                                                                           |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.js`                     | Entry point. UI text and controls, persistence, native bridge, time handling (midnight timer, wake), and the render cache. Wires the modules together.   |
+| `src/dates.js`                    | Local calendar-day arithmetic: `dateKey`, `addDays`, `daysBetween`, `daySerial`, `ordinal`, `msUntilNextDay`.                                            |
+| `src/state.js`                    | Persisted state shape, validation and migration (`readState`), and the tear ritual (`canTear`, `sheetsBehind`).                                          |
+| `src/content.js`                  | Development content pack with stable ids, the date → content schedule, and sheet labels in English and Tamil.                                            |
+| `src/sheet.js`                    | 2D typesetting of a sheet at device resolution, paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain-text reading. Cached. |
+| `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                |
+| `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.          |
+| `src/tear-view.js`                | Full-window WebGL overlay used only while a sheet moves, with custom sheet and shadow shaders; lazy creation and release.                                |
+| `src/audio.js`                    | Procedural tear sound (power-law crackle, rip bed, rustle, snap).                                                                                        |
+| `src/index.html`, `src/style.css` | Board, stack edges, canvases (`#under`, `#top`, `#stubs`), the input layer (`#canvasHost`), controls, settings, and the readable-text alternative.       |
+| `native/Dayleaf.swift`            | Menu bar, window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                              |
+| `build.mjs` / `build-mac.sh`      | Clean `dist/`, bundle and copy assets, then build, sign (hardened runtime, ad hoc) and assemble the arm64 `.app` beside the repository.                  |
+| `tests/*.test.mjs`                | `node:test` suites for calendar logic and physics.                                                                                                       |
 
-## Date and persistence model
+`docs/TEAR.md` covers the tear in depth, and `docs/PERFORMANCE.md` the resource rules and measurements.
 
-Date keys use local YYYY-MM-DD calendar days. Arithmetic uses local noon for parsing and UTC day serials for differences, avoiding common daylight-saving 23/25-hour subtraction errors.
+## Layers of the sheet area
 
-State includes version, displayed day, language, board/sound/reduced-motion preferences, window level, saved date keys, and undoDay. Web uses localStorage; native injects a UserDefaults JSON snapshot and receives save messages. Saved sheets are limited to 100 date keys, not immutable content snapshots.
+From back to front inside `#paper`:
 
-Today and overdue sheets may tear; tomorrow is preserved across restart, while more distant stored dates reset to today. Catch-up jumps to today when multiple sheets are overdue. Practice has a separate in-memory date.
+1. `.edges`: CSS stack edges.
+2. `canvas#under`: tomorrow's sheet, which shows when the top sheet is lifted or torn.
+3. `canvas#top`: the current sheet at rest. It's hidden while the WebGL overlay draws it.
+4. `canvas#stubs`: the binding band and the stubs of sheets already torn.
+5. `.staple`: the two staples.
+6. `#canvasHost`: a transparent input layer (pointer and keyboard).
 
-Internal names intentionally remain dayleaf.v1, DAYLEAF_STATE, window.dayleaf, bridge handler dayleaf, local.dayleaf.prototype, executable Dayleaf, and native/Dayleaf.swift. This avoids losing existing prototype preferences. Visible app title/name/package identity are Tear Off Calendar. A stable shipping bundle ID and migration strategy remain release work.
+`canvas#tearLayer` is appended to `<body>`. It's fixed, full-window, `pointer-events: none` and `display: none` except during a tear. That's how a sheet can lift past and fall beyond the pad without being clipped.
 
-## Tear mechanics: what actually exists
+Each sheet canvas is cut along that date's tear line. The band above the line is drawn by the stub canvas instead, so a torn sheet leaves its stub behind with no extra work.
 
-- Pointer capture, downward drag, preview deformation, release threshold min(65 px, 16% sheet height).
-- A 40 × 30 subdivided plane with procedural vertex displacement; progressive top release; approximately 900 ms fall/rotation.
-- Next sheet is already rendered below the top sheet.
-- A narrow decorative torn stub appears after a completed tear.
-- Optional synthesized high-pass noise; no sound recording dependency.
-- Reduced motion commits without the full animation; button/Enter/Space alternatives exist.
+## Data and state
 
-This is **not** a physically simulated fracture or constraint solver. The pointer does not pin the exact grabbed mesh point; release is not yet directionally tailored to the chosen corner. The calendar-sized rendering viewport can clip the departing sheet. The stub is decorative and does not accumulate over the year. Sound is one short noise burst rather than fracture-synchronized audio. These are primary review targets.
+State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In the Mac app it's also saved as `UserDefaults['calendarState']` and injected at start-up as `window.DAYLEAF_STATE`.
 
-## Material rendering
+```
+{ version: 1, day: 'YYYY-MM-DD', language: 'en'|'ta', board, sound, reduced,
+  level: 'normal'|'desktop'|'floating', saved: ['YYYY-MM-DD', …≤100], undoDay? }
+```
 
-Procedural canvas fibres/flecks, warm paper shading, matte mesh materials, CSS layered stack edges/contact shadows, procedural board grain, and a generated printed board image. The materials are approximations rather than captured paper scans. Evaluate them at actual desktop sizes, not just enlarged screenshots.
+- `day` is the date on the top sheet. A fresh install starts at yesterday. A stored day later than today is clamped back to today.
+- `readState` merges with defaults, validates every field and drops anything invalid. Unknown or old fields (for example 0.1.0's `lower`) are ignored.
+- `undoDay` is kept whenever it is earlier than `day`, so Undo survives a restart and a multi-day catch-up.
+- Practice mode keeps its own in-memory day and undo, and never writes state.
+- Kept sheets are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
 
-## Native behaviour
+Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler, the bundle id `local.dayleaf.prototype` and the executable `Dayleaf`, so prototype preferences survive. A shipping bundle id and a migration remain release work.
 
-Accessory app (menu bar rather than Dock); hide/show/settings/quit; transparent borderless resizable window; ordinary, above-window, and desktop-level modes; saved frame; basic fit-to-content; wake refresh. External HTTP(S) links open in the browser.
+## Native bridge
 
-Native shell is not App Sandbox enabled. Build is ad-hoc signed, not notarized. No updater or installer. Window levels/Spaces/multi-monitor interactions need testing. A WebGL failure uses flat canvas where possible; context loss asks the user to reopen.
+The page calls `window.webkit.messageHandlers.dayleaf.postMessage({ action, value })`. All of these are optional, and the browser build ignores them.
 
-## Technical debt
+| Action         | Effect                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `save`         | Store the state JSON in UserDefaults.                                                                                                   |
+| `ready`, `fit` | Fit the window height to the page content.                                                                                              |
+| `hide`         | Order the window out (it stays reachable from the menu bar).                                                                            |
+| `level`        | `normal` / `desktop` (behind app windows, on all Spaces) / `floating`.                                                                  |
+| `dragRegion`   | `{ height, exclude: [[x, y, w, h], …] }` in CSS px. Mouse-downs inside it start `performDrag` synchronously from a local event monitor. |
+| `haptic`       | `tick` or `snap` → `NSHapticFeedbackManager`.                                                                                           |
+| `reset`        | Centre the window.                                                                                                                      |
 
-The JS is densely formatted and mixes rendering, UI, and state orchestration. Layout rectangles are partly configurable, but many coordinates/type metrics remain hardcoded. Old unused discovery/word data, copy labels, and reverse flags remain in source even though the UI no longer exposes those concepts. Refactoring is warranted; avoid mistaking dead data for approved features.
+Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change) and `window.dayleaf.showSettings()`. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
 
-build.mjs wraps source in an async function using regular expressions around import statements. This works for the current source format but is fragile for future multiline imports. Native build is arm64 only. There is no enforced Node engine or automatic CI workflow yet.
+## Time
+
+`refresh()` re-reads state against the real date and updates the status, buttons and lock. It runs on these triggers:
+
+- a timer armed for the next local midnight, re-armed after every refresh because timers drift during sleep;
+- `visibilitychange`;
+- the native notifications listed above.
+
+The sheet itself doesn't change at midnight. The ritual is that yesterday's sheet becomes tearable.
+
+## Robustness notes (learned the hard way)
+
+- **Fonts versus the render cache:** sheets are cached, so nothing may render before the `DatePrint` font has loaded. In WKWebView the `ResizeObserver` fired first, and a serif date was cached (`fontsReady` in `main.js`).
+- **Hidden windows:** WebKit stops `requestAnimationFrame` completely when the window is hidden or fully covered. The tear controller resolves any tear in progress on `visibilitychange`.
+- **Async messages are late:** anything that must react to the same mouse event, such as starting a window drag, has to be decided natively and synchronously.
+- **WebGL context loss:** the overlay releases itself, and the next tear recreates it. Its own `forceContextLoss()` is not reported as an error.
+
+## Technical debt and limits
+
+- Sheet layout coordinates are still hardcoded in `sheet.js` `typeset()`. The roadmap calls for a declarative layout with per-field budgets and overflow tests.
+- Labels and UI strings live in two places (`content.js` LABELS for the sheet, `main.js` TEXT and inline `L()` calls for the UI). A proper message catalogue is needed before adding languages.
+- The build is arm64 only. It's ad-hoc signed with hardened runtime, not notarized, and has no updater or installer.
+- No CI yet. Run `npm run format:check && npm test && npm run build` before committing.

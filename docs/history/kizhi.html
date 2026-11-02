@@ -1,0 +1,932 @@
+<meta charset="utf-8">
+<title>Kizhi Daily Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Hind+Madurai:wght@400;500;700&family=Noto+Sans+Tamil:wght@500;800&display=swap">
+<style>
+/* Layout: a distemper-washed wall. The live calendar hangs on it up top; research reads below like notes pinned beside it. */
+:root{
+  --wall:#cfe2dd; --wall-2:#bed6d0; --fg:#18231f; --muted:#4a5d57; --rule:#9fbbb4;
+  --red:#c41f2a; --red-on-wall:#b01b25;
+  --paper:#f8f7f2; --paper-edge:#d9d6cc; --ink:#121212; --card:#e4efec;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Hind Madurai","Noto Sans Tamil",system-ui,sans-serif;
+  --tamil:"Noto Sans Tamil","Hind Madurai",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --wall:#12201d; --wall-2:#0d1816; --fg:#e3eeea; --muted:#9fb5ae; --rule:#2c4540;
+  --red-on-wall:#ff6b6f; --paper:#ebe8de; --paper-edge:#a9a597; --card:#1a2c28; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#12201d; --wall-2:#0d1816; --fg:#e3eeea; --muted:#9fb5ae; --rule:#2c4540;
+  --red-on-wall:#ff6b6f; --paper:#ebe8de; --paper-edge:#a9a597; --card:#1a2c28; color-scheme:dark}
+
+html{background:var(--wall)}
+body{background:var(--wall);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;
+  background-image:radial-gradient(ellipse at 20% 0%,var(--wall-2),transparent 60%);overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--red-on-wall);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red-on-wall);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto}
+.col{max-width:760px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:start;padding-block:48px 24px}
+.hero-copy{padding-top:24px;min-width:0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,10vw,120px);line-height:.9;margin:.15em 0 .1em;letter-spacing:.01em}
+h1 .ta{font-family:var(--tamil);font-weight:800;font-size:.42em;color:var(--red-on-wall);display:block;margin-top:.25em;letter-spacing:0}
+.lede{font-size:19px;max-width:34em;text-wrap:pretty}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.seg{display:inline-flex;border:1.5px solid var(--fg);border-radius:999px;overflow:hidden}
+.seg button,.btn{font:600 14px var(--body);padding:8px 14px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--wall)}
+.btn{border:1.5px solid var(--fg);border-radius:999px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.clock{margin-top:22px;padding:12px 14px;border:1px dashed var(--rule);border-radius:6px;background:var(--card)}
+.clock .now{font-weight:700}
+.clock .controls{margin-top:8px}
+.hint{font-size:14px;color:var(--muted);margin-top:12px}
+.hint kbd{font:600 12px var(--body);border:1px solid var(--rule);border-radius:3px;padding:0 4px}
+
+/* ---------- calendar stage ---------- */
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0;position:relative}
+.hang{width:100%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.hang.swing{animation:swing 1.6s cubic-bezier(.3,.6,.4,1)}
+@keyframes swing{0%{transform:rotate(0)}15%{transform:rotate(2deg)}35%{transform:rotate(-1.5deg)}55%{transform:rotate(.9deg)}75%{transform:rotate(-.4deg)}100%{transform:rotate(0)}}
+#mount{width:100%;display:flex;justify-content:center}
+.nail{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8e8e8,#6b6b6b 60%,#333);box-shadow:0 2px 3px rgba(0,0,0,.35);position:relative;z-index:6}
+.string{width:100%;height:34px;margin-top:-6px}
+.string svg{display:block;margin:0 auto}
+
+/* board variant */
+.board{width:min(520px,100%);padding:14px;border-radius:4px;
+  background:linear-gradient(135deg,#6e5214,#e8c96a 18%,#9c7522 36%,#f7e6a4 52%,#8a6519 70%,#d8b450 88%,#7a5a17);
+  box-shadow:0 18px 30px -12px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,240,190,.5)}
+.board-in{background:#5c1414;padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:inset 0 0 0 3px #8c6a1e,inset 0 0 0 5px #3a0c0c}
+.art{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;overflow:hidden}
+.art canvas{width:100%;height:100%;display:block}
+.brand{text-align:center;background:#f3e3b0;color:#3a0c0c;padding:4px 6px 3px}
+.brand b{font-family:var(--display);font-weight:400;font-size:clamp(22px,5vw,32px);letter-spacing:.06em;line-height:1;display:block;color:#1f2a7a}
+.brand span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#1e6b3a;color:#fff;padding:1px 8px;border-radius:3px}
+.board-row{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,2.4fr) minmax(0,.55fr);gap:8px;align-items:center}
+.side{background:#c41f2a;color:#fff6dc;font-family:var(--display);font-size:clamp(10px,2vw,14px);line-height:1.1;text-align:center;padding:10px 4px;
+  clip-path:polygon(0 4%,100% 0,96% 100%,4% 96%);letter-spacing:.03em;overflow-wrap:anywhere}
+
+/* pad */
+.pad{width:100%;container-type:inline-size;position:relative}
+.pad-solo{width:min(420px,100%)}
+.binding{height:6cqw;background:linear-gradient(#4a1d14,#2b0f0a);border-radius:1.2cqw 1.2cqw 0 0;position:relative;z-index:5;box-shadow:0 1px 0 #000}
+.binding::before,.binding::after{content:"";position:absolute;top:1.9cqw;width:2.2cqw;height:2.2cqw;border-radius:50%;background:radial-gradient(circle,#111 40%,#9a9a9a 45%,#555 70%)}
+.binding::before{left:22%}.binding::after{right:22%}
+.stack{position:relative;aspect-ratio:10/11;max-width:100%}
+.depth{position:absolute;inset:0;background:var(--paper);border-radius:0 0 .8cqw .8cqw}
+.stubs{position:absolute;inset:0;z-index:4;pointer-events:none}
+.stub{position:absolute;inset:0;background:var(--paper)}
+.stub.old{filter:drop-shadow(0 .5px .5px rgba(0,0,0,.35))}
+.toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:20;background:var(--fg);color:var(--wall);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;
+  opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1}
+
+/* wrapped 2027 pad */
+.wrapped{position:absolute;inset:0;z-index:2;cursor:pointer;border:0;padding:0;background:transparent;font:inherit}
+.wrapped .half{position:absolute;top:0;bottom:0;width:50.5%;background:#b48a5a;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.12));transition:transform .9s cubic-bezier(.5,-.2,.6,1),opacity .9s}
+.wrapped .l{left:0;border-radius:0 0 0 .8cqw}.wrapped .r{right:0;border-radius:0 0 .8cqw 0}
+.wrapped .twine-v{position:absolute;left:50%;top:0;bottom:0;width:1.2cqw;transform:translateX(-50%);background:repeating-linear-gradient(45deg,#e7d7b4 0 3px,#bfa77a 3px 6px);transition:opacity .3s}
+.wrapped .twine-h{position:absolute;top:58%;left:0;right:0;height:1.2cqw;background:repeating-linear-gradient(45deg,#e7d7b4 0 3px,#bfa77a 3px 6px);transition:opacity .3s}
+.wrapped .label{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-3deg);background:#f8f2e2;color:#3b2a1a;padding:3cqw 5cqw;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:opacity .3s;width:62cqw}
+.wrapped .label b{font-family:var(--display);font-weight:400;font-size:12cqw;line-height:1;display:block}
+.wrapped .label span{font-size:3.6cqw;font-weight:600;line-height:1.3;display:block}
+.wrapped.open .l{transform:translate(-70%,10%) rotate(-28deg);opacity:0}
+.wrapped.open .r{transform:translate(70%,10%) rotate(28deg);opacity:0}
+.wrapped.open .twine-v,.wrapped.open .twine-h,.wrapped.open .label{opacity:0}
+
+/* the sheet (global so a torn sheet can fly in a fixed wrapper) */
+.sheet{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:9cqw 6cqw 4.5cqw;display:flex;flex-direction:column;
+  border-radius:0 0 .8cqw .8cqw;font-family:var(--body);line-height:1.25;user-select:none;-webkit-user-select:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sheet.top{z-index:2;cursor:grab;touch-action:none}
+.sheet.top.grabbing{cursor:grabbing}
+.sheet.next{z-index:1}
+.sheet.wad{box-shadow:0 1px 0 var(--paper-edge),0 2px 0 var(--paper),0 3px 0 var(--paper-edge),0 4px 0 var(--paper),0 5px 0 var(--paper-edge),0 6px 0 var(--paper),0 7px 0 var(--paper-edge)}
+.sheet .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(170deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.16));opacity:0}
+.flying{position:fixed;z-index:50;container-type:inline-size;pointer-events:none}
+.s-head{display:flex;justify-content:space-between;align-items:center;font-size:3.3cqw;font-weight:600;letter-spacing:.04em}
+.s-head .ta{font-family:var(--tamil);font-weight:500;letter-spacing:0}
+.s-head .moon{display:flex;align-items:center;gap:1.4cqw}
+.s-head svg{width:5cqw;height:5cqw}
+.band{margin:2cqw -6cqw 0;background:var(--red);color:#fff6dc;font-family:var(--display);font-size:4.6cqw;letter-spacing:.08em;text-align:center;padding:.8cqw 0 .5cqw}
+.sheet.bday .band{background:#1f6e3a}
+.s-date{position:relative;text-align:center;margin-top:1.5cqw}
+.s-date .num{font-family:var(--display);font-size:16.5cqw;line-height:.95;letter-spacing:-.15cqw;text-shadow:.25cqw .15cqw 0 rgba(0,0,0,.08)}
+.sheet.sun .s-date .num,.sheet.sun .s-day b{color:var(--red)}
+.sheet.multi .num span:nth-child(5n+1){color:#c41f2a}.sheet.multi .num span:nth-child(5n+2){color:#1f6e3a}
+.sheet.multi .num span:nth-child(5n+3){color:#1f2a7a}.sheet.multi .num span:nth-child(5n+4){color:#b06a00}.sheet.multi .num span:nth-child(5n){color:#7a1f6e}
+.s-day{display:flex;justify-content:center;align-items:baseline;gap:3cqw;border-block:.4cqw solid var(--ink);padding:.8cqw 0 .4cqw;margin-top:1cqw}
+.s-day b{font-family:var(--display);font-weight:400;font-size:6cqw;letter-spacing:.08em}
+.s-day span{font-family:var(--tamil);font-weight:800;font-size:5cqw}
+.s-ctx{font-size:3.6cqw;font-style:italic;text-align:center;margin-top:2cqw;color:#3b3b3b;text-wrap:balance}
+.s-ctx .ta{font-family:var(--tamil);font-style:normal;font-weight:500}
+.s-delight{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:1.2cqw;padding:2cqw 2cqw 0}
+.s-delight .lbl{font-size:3cqw;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.s-delight .tl{font-family:var(--tamil);font-weight:500;font-size:4cqw;line-height:1.35}
+.s-delight p{margin:0;font-size:5.2cqw;font-weight:500;line-height:1.28;text-wrap:balance}
+.s-foot{display:flex;justify-content:space-between;font-size:2.8cqw;color:#5c5c5c;margin-top:2cqw}
+.doodle{display:block;width:10cqw;height:10cqw;margin:0 auto}
+.candle{cursor:pointer;touch-action:manipulation}
+.candle .flame{transform-origin:20px 14px;animation:flick .5s ease-in-out infinite alternate}
+.candle.out .flame{display:none}
+.candle .smoke{opacity:0}
+.candle.out .smoke{animation:smoke 1.4s ease-out forwards}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
+.wadtag{position:absolute;left:50%;bottom:-3.2cqw;transform:translateX(-50%);z-index:3;background:var(--ink);color:var(--paper);font-size:3.2cqw;font-weight:600;padding:.6cqw 2.4cqw;border-radius:99px;white-space:nowrap}
+
+/* torn-sheet tray */
+.meta{font-size:14px;color:var(--muted);text-align:center}
+.tray{width:min(420px,100%);display:grid;gap:10px}
+.tray-empty{background:var(--card);border:1px dashed var(--rule);border-radius:6px;padding:14px 16px;font-size:15px;color:var(--muted)}
+.card{perspective:900px}
+.card .inner{position:relative;display:grid;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.card .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);border-radius:4px;padding:14px 16px;box-shadow:0 4px 12px -6px rgba(0,0,0,.4);min-height:120px}
+.card .back{transform:rotateY(180deg);background-image:repeating-linear-gradient(transparent 0 27px,rgba(31,42,122,.18) 27px 28px)}
+.card h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5c5c5c}
+.card .d{font-family:var(--display);font-size:28px;line-height:1.1}
+.card .x{margin:4px 0 0;font-size:15px}
+.card .ans{display:inline-block;transform:rotate(180deg);font-weight:700;margin-top:6px}
+.card.crumpled .inner{animation:crumple .7s cubic-bezier(.5,0,.7,.4) forwards}
+@keyframes crumple{0%{transform:none;filter:none}40%{transform:scale(.7,.55) rotate(-8deg);filter:contrast(1.3)}100%{transform:translate(120px,80px) scale(.08) rotate(220deg);opacity:0}}
+.tray-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tray-actions .btn{font-size:13px;padding:6px 12px}
+.shoebox{font-size:14px;color:var(--muted)}
+.shoebox b{color:var(--fg)}
+
+/* ---------- prose sections ---------- */
+section{padding-block:56px 8px;border-top:1px solid var(--rule)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1;margin:0 0 .35em;letter-spacing:.01em;text-wrap:balance}
+h2 small{display:block;font-family:var(--body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-wall);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;margin:1.6em 0 .3em;text-wrap:balance}
+p{margin:.5em 0 1em;text-wrap:pretty}
+.muted{color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td .ta{font-family:var(--tamil);font-weight:500}
+td.keep{font-weight:500}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.tag.k{background:#1f6e3a;color:#fff}.tag.r{background:#1f2a7a;color:#fff}.tag.d{background:#7c7c74;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:20px 0}
+.note{background:var(--card);border-radius:6px;padding:16px 18px;min-width:0}
+.note h3{margin:0 0 6px;font-size:17px}
+.note p{margin:0;font-size:15px;line-height:1.55}
+.note .src{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin:20px 0;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.stat{background:var(--wall);padding:14px 16px}
+.stat b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+ul.ideas{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+ul.ideas li{padding-left:22px;position:relative}
+ul.ideas li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--red-on-wall);clip-path:polygon(0 0,100% 30%,80% 100%,10% 85%)}
+.principles{counter-reset:p;list-style:none;padding:0;display:grid;gap:14px;margin:18px 0}
+.principles li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline}
+.principles li::before{content:counter(p);font-family:var(--display);font-size:32px;color:var(--red-on-wall);line-height:1}
+.formula{font-family:var(--display);font-size:clamp(24px,4vw,34px);line-height:1.15;margin:20px 0 8px;letter-spacing:.02em}
+.formula span{color:var(--red-on-wall)}
+.timeline{display:grid;margin:18px 0;border-left:2px solid var(--fg)}
+.timeline div{padding:6px 0 14px 18px;position:relative}
+.timeline div::before{content:"";position:absolute;left:-7px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--wall);border:2px solid var(--fg)}
+.timeline div.hot::before{background:var(--red-on-wall);border-color:var(--red-on-wall)}
+.timeline b{display:block;font-variant-numeric:tabular-nums}
+.callout{border-left:4px solid var(--red-on-wall);padding:4px 0 4px 16px;margin:20px 0;font-size:18px}
+ol.src-list{font-size:14px;color:var(--muted);padding-left:20px}
+ol.src-list a{color:var(--fg)}
+
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}.hero-copy{padding-top:0}}
+@media (max-width:480px){.board-row{grid-template-columns:minmax(0,1fr)}.side{display:none}.board{padding:9px}.board-in{padding:7px}}
+@media (prefers-reduced-motion:reduce){.hang.swing{animation:none}.candle .flame{animation:none}.card .inner,.wrapped .half{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Concept &amp; prototype · v2 · 2 Nov 2026</div>
+      <h1>Kizhi<span class="ta">கிழி · tear it</span></h1>
+      <p class="lede">The Tamil daily-sheet calendar, rebuilt for screens. Every morning you tear off yesterday to reveal today: a big date, a line about the Tamil month, and one small good thing.</p>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Calendar style">
+          <button type="button" id="v-board" aria-pressed="true">With board</button>
+          <button type="button" id="v-pad" aria-pressed="false">Pad only</button>
+        </div>
+        <button type="button" class="btn" id="sound" aria-pressed="true">Sound on</button>
+        <button type="button" class="btn" id="restack">Restack</button>
+      </div>
+      <div class="clock">
+        <div>Pretend it's the morning of <span class="now" id="now"></span>.</div>
+        <div class="controls">
+          <button type="button" class="btn primary" id="tear-btn">Tear yesterday</button>
+          <button type="button" class="btn" id="next-day">Next morning</button>
+          <button type="button" class="btn" id="away">Back from a week away</button>
+        </div>
+      </div>
+      <p class="hint">Grab a bottom corner and pull. The rip follows your hand along the top; let go once it's free and the sheet drops. Today's sheet won't tear until tomorrow. After a trip, the missed days come off as one bundle. On the keyboard, focus the sheet and press <kbd>Enter</kbd>.</p>
+    </div>
+
+    <div class="stage">
+      <div class="hang" id="hang">
+        <div class="nail" aria-hidden="true"></div>
+        <div class="string" id="string" aria-hidden="true"><svg width="180" height="34" viewBox="0 0 180 34"><path d="M90 1 L22 33 M90 1 L158 33" stroke="#3a2a20" stroke-width="1.4" fill="none"/></svg></div>
+        <div id="mount"></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="meta" id="meta"></div>
+      <div class="tray" id="tray"></div>
+    </div>
+  </header>
+
+  <div class="col">
+  <section id="v2">
+    <h2><small>What changed in v2</small>Less on the sheet, more in the hand</h2>
+    <ul class="ideas">
+      <li><b>One good thing per sheet.</b> v1 crammed eight blocks onto every sheet, which made the text tiny and nothing stood out. Now each sheet has the date, a line about the Tamil month, and a single delight that rotates through a couplet, a riddle, a fact, a fortune, a small task, a Tamil word or a food note.</li>
+      <li><b>The rip follows your hand.</b> The tear starts at the corner you grab and moves across the top as you pull. Pull slowly and it creeps; pull hard and it races. Once torn it stays torn, so a half-ripped sheet hangs crooked until you finish.</li>
+      <li><b>Tear yesterday to reveal today.</b> Today's sheet resists. Come back after a week and the missed days come off as one thick bundle.</li>
+      <li><b>Things to do with a torn sheet.</b> Turn it over for the answer or a note, keep it in the shoebox, or crumple it.</li>
+      <li><b>Special days look different.</b> A Sunday prints in red, Deepavali gets a lamp and coloured digits, and a birthday has a candle you can blow out. On 15 November the 2027 pad arrives wrapped in brown paper and twine.</li>
+      <li><b>Sample copy is marked as such.</b> The festival dates, facts and Tamil lines in this demo still need a fluent reviewer and a source check before anything ships.</li>
+    </ul>
+  </section>
+
+  <section id="anatomy">
+    <h2><small>01 · The object</small>What's printed on one sheet</h2>
+    <p>Your third photo is the sheet for today, 2 November 2026. It packs about fifteen separate pieces of information into a palm-sized square of newsprint. Here is each one, what it means, and what Kizhi does with it.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>On the sheet</th><th>What it is</th><th>Kizhi</th></tr></thead>
+      <tbody>
+        <tr><td><b>2-11-2026</b></td><td>The Gregorian date, set in huge condensed black type. Sundays and holidays print in red.</td><td class="keep"><span class="tag k">Keep</span>The hero of every sheet. Red Sundays, coloured digits on festival days and birthdays.</td></tr>
+        <tr><td><span class="ta">எல்லா உணர்வுகளையும் நீ வெளிப்படுத்த தேவையில்லை</span></td><td>A one-line saying under the date: "You don't need to express every feeling." It's already secular.</td><td class="keep"><span class="tag k">Keep</span>Becomes the daily delight. A Thirukkural couplet is one of seven kinds.</td></tr>
+        <tr><td><span class="ta">பராபவ ஐப்பசி 16</span></td><td>Tamil year name (Parabhava, from a 60-year cycle), Tamil solar month and day.</td><td class="keep"><span class="tag k">Keep</span>In the header, plus one line about the month: Aippasi rain, Margazhi music and kolams at dawn.</td></tr>
+        <tr><td><b>NOV-MON</b> · <span class="ta">திங்கள்</span></td><td>Weekday in English and Tamil.</td><td class="keep"><span class="tag k">Keep</span>Both scripts, every day.</td></tr>
+        <tr><td><span class="ta">ஜமாதி லவல் 21</span></td><td>The Hijri (Islamic) date. One sheet serves Hindu, Muslim and Christian homes.</td><td><span class="tag r">Rework</span>Optional second calendar. Users choose which communities' holidays appear.</td></tr>
+        <tr><td>Panchangam line</td><td>Tithi (Ashtami), star (Poosam), yoga timings, plus temple processions in named towns.</td><td><span class="tag d">Drop</span>Only the moon phase stays, as a small icon.</td></tr>
+        <tr><td><span class="ta">நல்ல நேரம்</span> · Rahu, Kuligai, Emagandam</td><td>Auspicious and inauspicious windows of the day.</td><td><span class="tag r">Rework</span>Sometimes the delight is a playful fortune: "A good day to use the good tumbler."</td></tr>
+        <tr><td><span class="ta">சூலம் கிழக்கு · பரிகாரம் தயிர்</span></td><td>Soolam: the direction to avoid travelling (east). Parigaram: the remedy if you must go (eat curd).</td><td><span class="tag r">Rework</span>Material for the fortune voice, used sparingly.</td></tr>
+        <tr><td><span class="ta">கீழ் நோக்கு நாள்</span> ↓</td><td>A "downward-looking day", traditionally good for digging and sowing. Upward days suit raising things.</td><td><span class="tag d">Drop</span>Charming but too much for one sheet.</td></tr>
+        <tr><td><span class="ta">இராசிபலன்</span></td><td>One-word forecasts for the 12 signs.</td><td><span class="tag d">Drop</span>The fortune delight carries this playfulness without the zodiac.</td></tr>
+        <tr><td>Planet grid, chandrashtamam</td><td>Planetary positions; the birth star that should lie low today.</td><td><span class="tag d">Drop</span></td></tr>
+        <tr><td>Bottom line</td><td>A home remedy, here ground aalivithai seeds for indigestion.</td><td><span class="tag r">Rework</span>The food-note delight. Household wisdom, never medical claims.</td></tr>
+        <tr><td>The back</td><td>Some pads print stories or recipes on the back. Most are blank, which is why they became notepaper.</td><td class="keep"><span class="tag k">Keep</span>Every sheet has a back: an answer, a little more reading, or lines to write on.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="ritual">
+    <h2><small>02 · The ritual</small>Why people loved tearing it</h2>
+    <p>The calendar was never mainly about the date. It was a tiny daily ceremony that the whole household took part in. These are the behaviours worth bringing back, because they are what people will feel nostalgic about.</p>
+    <div class="grid">
+      <div class="note"><h3>Children fought over it</h3><p>Kids competed to tear off the day's sheet, so families kept a strict rota for whose turn it was.</p><span class="src">Sriram V, 2026</span></div>
+      <div class="note"><h3>The sheet had a second life</h3><p>Torn sheets became paper boats, shopping lists and scratch paper, or were folded into little packets for vibhuti, kumkum or sugar. In Taiwan, torn almanac pages are kept as scratch paper too.</p><span class="src">Sriram V; Yun Hai</span></div>
+      <div class="note"><h3>It swung on its nail</h3><p>Under a ceiling fan the calendar swayed all day, sometimes rubbing a circle into the wall.</p><span class="src">Sriram V, 2026</span></div>
+      <div class="note"><h3>It was a gift with a name on it</h3><p>Shops, jewellers, banks and political parties hand calendars out between Deepavali and Pongal. Their name stays on your wall for a whole year.</p><span class="src">DT Next, 2024 and 2026</span></div>
+      <div class="note"><h3>The first glance of the morning</h3><p>Check the date, check the good time, then leave the house. The sheet decided when you set out.</p><span class="src">Common practice</span></div>
+      <div class="note"><h3>The board outlived the year</h3><p>When the pad ran out, the picture stayed up. Devotional boards often ended up in the prayer room.</p><span class="src">Open Magazine; Sriram V</span></div>
+    </div>
+    <p class="callout">Tearing a sheet closes the day. A Russian brand reviving tear-off calendars describes it the same way: people want a small daily ritual that marks a day as finished.</p>
+  </section>
+
+  <section id="industry">
+    <h2><small>03 · The industry</small>Sivakasi still prints them by the crore</h2>
+    <p>Almost all of these calendars come from Sivakasi in Virudhunagar district. The art comes out of the lithographic calendar-art tradition of Raja Ravi Varma and C. Kondiah Raju, whose paintings sold through the Sivakasi presses from the 1950s. Print is still growing there.</p>
+    <div class="stats">
+      <div class="stat"><b>~100</b><span>calendar units in Sivakasi</span></div>
+      <div class="stat"><b>4.5 crore</b><span>daily and monthly calendars a year (~45M)</span></div>
+      <div class="stat"><b>+5%</b><span>output for 2026, pushed by election orders</span></div>
+      <div class="stat"><b>₹15–5,000</b><span>from a plain pad to a gold-foil "Porkaalam" board</span></div>
+    </div>
+    <ul class="ideas">
+      <li><b>Daily sheets survive because of timings.</b> The makers' association says they stay popular because people want the auspicious times. Kizhi has to replace that with its own reason to look each morning.</li>
+      <li><b>Premium finishes are the trend:</b> gold foil, embossing, glitter, acrylic, wooden frames. The board is a decor object people pay for.</li>
+      <li><b>Sivakasi is already going digital.</b> For 2026 one maker added a QR code to each daily sheet that opens information about one of Tamil Nadu's 234 constituencies.</li>
+      <li><b>The design market is open.</b> Urban buyers now pick calendars as decor, and at least one Indian studio sells a tear-a-day calendar inspired by the Tamil format. I found no app that does the Tamil daily sheet with a real tear.</li>
+    </ul>
+  </section>
+
+  <section id="cousins">
+    <h2><small>04 · Cousins</small>Tear-off calendars elsewhere</h2>
+    <p>Several cultures arrived at the same object. Each one suggests something for Kizhi.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Where</th><th>What's on the sheet</th><th>Steal this</th></tr></thead>
+      <tbody>
+        <tr><td><b>India</b> · Kalnirnay</td><td>Regional almanacs since 1973, including Tamil, Telugu and Kannada editions. Monthly pages, with recipes, articles and horoscopes on the reverse.</td><td>Proof that the back of the page sells. The closest Indian cousin, though it's monthly.</td></tr>
+        <tr><td><b>Japan</b> · himekuri</td><td>Quotes, trivia, seasonal notes, the six-day rokuyō luck cycle. Traditionally a company's year-end gift to staff.</td><td>Design-led editions (NOTON's are collected) and the corporate-gift channel.</td></tr>
+        <tr><td><b>China, Taiwan</b> · huangli</td><td>Lunar date, solar terms, zodiac, and two lists: <i>yi</i> (good for today) and <i>ji</i> (avoid today).</td><td>A playful "good for" line is a secular stand-in for nalla neram. SCMP reports young people using almanac apps; the article was paywalled, so I haven't read the details.</td></tr>
+        <tr><td><b>USSR, Russia</b> · otryvnoy kalendar</td><td>The back of each sheet had an article, recipe, chess problem or advice. One edition printed 16.2 million copies.</td><td>The back of the sheet as a content surface. Now being revived as a "closing the day" ritual.</td></tr>
+        <tr><td><b>Germany, USA</b> · Abreißkalender, tear-a-day</td><td>Local printers gave them to clients with a short story or local note per day.</td><td>The "compliments of" business-gift model, same as Sivakasi.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="concept">
+    <h2><small>05 · The concept</small>Kizhi: one sheet a day, torn by you</h2>
+    <p class="muted">Working name. Kizhi (கிழி) means "tear". Other options: Thedhi (தேதி, date), Naal (நாள், day), Daily Sheet.</p>
+    <ol class="principles">
+      <li><div><b>The tear is the product.</b> It follows your hand, resists a little, makes a sound and leaves a ragged stub. A button-triggered animation won't tell us whether the ritual works.</div></li>
+      <li><div><b>One sheet, one good thing.</b> No feed, no scrolling ahead, no wall of boxes. Ordinary days stay quiet so special days stand out.</div></li>
+      <li><div><b>Yesterday reveals today.</b> You tear the old day, not the new one. Missed days never become a chore or a broken streak.</div></li>
+      <li><div><b>It should feel printed.</b> Newsprint grain, heavy condensed numerals, selective colour. It shouldn't look like a generic app card.</div></li>
+      <li><div><b>Rooted, not religious.</b> Tamil months, Thirukkural, kolam art and household wisdom carry the culture. Festivals appear, chosen by the user; rituals and timings don't.</div></li>
+      <li><div><b>Made to be shared.</b> The original was a household object and a gift. Keep both: a family pad and a branded board you can give away.</div></li>
+    </ol>
+
+    <p class="formula">Date <span>+</span> month line <span>+</span> one delight</p>
+    <p>The delight rotates through seven kinds, so no two days in a row feel the same:</p>
+    <ul class="ideas">
+      <li><b>Kural.</b> A Thirukkural couplet in Tamil with a plain English line. 1,330 couplets is more than three years of mornings.</li>
+      <li><b>Riddle.</b> The answer is printed upside down on the back.</li>
+      <li><b>On this day.</b> Verified anniversaries, tilted towards Tamil and Indian history.</li>
+      <li><b>Fortune.</b> A playful, harmless prediction in the voice of the old rasi palan.</li>
+      <li><b>Try this.</b> A tiny invitation: find the oldest thing in your kitchen and ask who it came from.</li>
+      <li><b>Word of the day.</b> One Tamil word, with a reason it's interesting today.</li>
+      <li><b>Food note.</b> A dish or kitchen custom that belongs to the season.</li>
+    </ul>
+    <p>The month line is the cultural layer. Each Tamil month has its own associations (Aippasi's relentless rain, Margazhi's music season and dawn kolams, Thai's harvest), so the line changes with the season. It should be written as Tamil Nadu custom, not as a weather report for wherever the user lives.</p>
+
+    <h3>More interactions for later</h3>
+    <ul class="ideas">
+      <li><b>Paper boats.</b> Fold a torn sheet into a boat that sails onto a "This year's boats" shelf. On 31 December the shelf becomes your year in review.</li>
+      <li><b>It swings.</b> On desktop the calendar sways on its nail when you drag the window or tear a sheet. An optional "fan on" setting keeps it swaying.</li>
+      <li><b>Family pad.</b> One shared pad for a household spread across Chennai, Bengaluru and Toronto. It knows whose turn it is: "Paati tore today's sheet."</li>
+      <li><b>Personal days.</b> Birthdays and anniversaries get their own sheet design, like the candle in the demo.</li>
+      <li><b>Compliments of…</b> Businesses, teams and families design a board with their own name band and gift it by link. That's the Sivakasi business model.</li>
+      <li><b>Share the sheet</b> as a story-sized image. The format is distinctive enough to work as its own advert.</li>
+    </ul>
+  </section>
+
+  <section id="platforms">
+    <h2><small>06 · Where it lives</small>Platforms</h2>
+    <p>The tear decides this. <a href="https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities">Apple's widget documentation</a> limits interaction to buttons and toggles, and <a href="https://developer.android.com/develop/ui/views/appwidgets/overview">Android's</a> limits gestures because the widget shares the home screen with the launcher. Neither supports drag-to-tear, so the real tear has to happen in an app window.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Platform</th><th>Real tear?</th><th>Always visible?</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Web</b></td><td>Yes</td><td>No</td><td>Fastest to build. The shared core for everything else, and the home of share links and gift boards.</td></tr>
+        <tr><td><b>Mac / Windows desk widget</b></td><td>Yes</td><td>Yes</td><td>A transparent, borderless, always-on-desktop window, like Lucky Dangle. Wrap the web core with Tauri or Electron. Closest to "on the wall".</td></tr>
+        <tr><td><b>iPhone app + widget</b></td><td>In the app</td><td>Widget shows today's sheet</td><td>Full tear with haptics in the app. The widget shows the sheet; a button can flip to today with a simple transition, or open the app to tear.</td></tr>
+        <tr><td><b>Android app + widget</b></td><td>In the app</td><td>Widget shows today's sheet</td><td>Same pattern. Large Tamil-speaking user base.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="callout">Recommendation: test the tear on the web, ship the Mac/Windows desk widget from that same code first, then the iPhone app with its widget.</p>
+  </section>
+
+  <section id="content">
+    <h2><small>07 · Content</small>Filling 365 sheets a year</h2>
+    <p>With one delight per sheet, a year is about 365 delights plus 12 sets of month lines. That's far more manageable than v1's eight items a day, but every one still needs checking.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Piece</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Date, weekday, Tamil month and day, moon phase</td><td>Calculated on the device. No panchangam service needed.</td></tr>
+        <tr><td>Month lines</td><td>Written per Tamil month and reviewed by a fluent Tamil speaker.</td></tr>
+        <tr><td>Kurals</td><td>Original text is public domain. Use G. U. Pope's 1886 translation (also public domain) or fresh English lines, checked by a Tamil scholar.</td></tr>
+        <tr><td>On this day</td><td>Wikipedia's date pages (CC BY-SA, needs attribution), each fact checked against a second source.</td></tr>
+        <tr><td>Holidays</td><td>A curated list per region and community, with each date confirmed for the year. Users pick which appear.</td></tr>
+        <tr><td>Riddles, fortunes, try-this, food notes</td><td>Drafted in batches with Claude, then edited by a person. Ship the whole year inside the app so it works offline.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="timeline">
+    <h2><small>08 · Timing</small>59 days to 1-1-2027</h2>
+    <div class="timeline">
+      <div><b>2 – 15 Nov</b>Tune the tear. A week-long trial with people who grew up with these calendars and people who didn't. Write January.</div>
+      <div><b>16 – 30 Nov</b>Mac/Windows desk widget from the web core. Board designs. Write February.</div>
+      <div><b>1 – 20 Dec</b>iPhone app and widget on TestFlight. Share images, gift boards, landing page.</div>
+      <div class="hot"><b>~20 Dec</b>Launch: "Hang your 2027 calendar."</div>
+      <div class="hot"><b>1 Jan 2027</b>Everyone unwraps the new pad. Pongal in mid-January and Tamil New Year on 14 April are the next two moments.</div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <h2><small>09 · Open questions</small>For you to decide</h2>
+    <ul class="ideas">
+      <li><b>Name.</b> Kizhi, Thedhi, Naal, or something in English for a wider audience?</li>
+      <li><b>Audience.</b> Tamil families in India, the diaspora, or anyone who likes the object? This sets how much Tamil is on the sheet.</li>
+      <li><b>First platform.</b> The Mac desk widget (fastest, and like Lucky Dangle) or the phone (bigger audience)?</li>
+      <li><b>Money.</b> Free with paid board designs, paid "compliments of" boards for businesses, or both?</li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <h2><small>Sources</small>Further reading</h2>
+    <ol class="src-list">
+      <li><a href="https://sriramv.com/2026/02/18/the-lost-charm-of-new-year-calendars-and-greeting-cards/">Sriram V, "The lost charm of New Year calendars and greeting cards" (2026)</a></li>
+      <li><a href="https://www.dtnext.in/news/tamilnadu/prints-enduring-premium-in-digital-era-poll-season-lifts-sivakasi-calendar-output-by-5">DT Next, "Poll season lifts Sivakasi calendar output by 5%" (Jan 2026)</a></li>
+      <li><a href="https://www.dtnext.in/amp/story/news/tamilnadu/demand-for-calendars-spike-gold-foil-a-hit-758502">DT Next, "Demand for calendars spike, gold foil a hit" (Jan 2024)</a></li>
+      <li><a href="https://magzter.com/stories/newspaper/The-New-Indian-Express/NOT-JUST-DATE-SCAN-SIVAKASI-SMART-CALENDAR-TO-KNOW-YOUR-CONSTITUENCY">New Indian Express, "Scan Sivakasi smart calendar to know your constituency"</a></li>
+      <li><a href="https://openthemagazine.com/art-culture/the-changing-look-of-indian-calendars">Open Magazine, "The changing look of Indian calendars" (Dec 2025)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/C._Kondiah_Raju">Wikipedia, C. Kondiah Raju</a> · <a href="https://www.dtnext.in/news/chennai/showcasing-the-once-vibrant-calendar-art-of-sivakasi-in-chennai">DT Next, Sivakasi calendar art exhibition</a></li>
+      <li><a href="https://aaa.org.hk/collections/search/library/gods-in-the-bazaar-the-economies-of-indian-calendar-art">Kajri Jain, <i>Gods in the Bazaar: The Economies of Indian Calendar Art</i></a></li>
+      <li><a href="https://www.kalnirnay.com/about-us/">Kalnirnay, About us</a> · <a href="https://www.newindianexpress.com/cities/chennai/2024/Apr/13/cultural-chronicles-in-calendar">New Indian Express, "Cultural chronicles in calendar" (Tamil months and their customs)</a></li>
+      <li><a href="https://developer.apple.com/documentation/widgetkit/adding-interactivity-to-widgets-and-live-activities">Apple, Adding interactivity to widgets</a> · <a href="https://developer.android.com/develop/ui/views/appwidgets/overview">Android, App widgets overview</a></li>
+      <li><a href="https://www.scmp.com/lifestyle/chinese-culture/article/3345506/what-chinese-calendar-gen-z-looks-grandmas-tear-almanac-app">SCMP, Gen Z and the tear-off almanac app</a> (paywalled, not read) · <a href="https://yunhai.shop/products/yun-hai-2026-lunisolar-almanac">Yun Hai 2026 almanac</a></li>
+      <li><a href="https://yosekastationery.com/blogs/yoseka-stationery-new-arrival-updates/shinnippon-tear-off-calendars">Japanese himekuri calendars</a> · <a href="https://noton.info/?na=v&amp;id=65">NOTON</a></li>
+      <li><a href="https://ceeol.com/search/article-detail?id=134611">"Medium für 365 Tage", a Soviet tear-off calendar</a> · <a href="https://snob.ru/society/novyi-staryi-ritual-pochemu-otryvnye-kalendari-vozvrashchaiutsia-v-nashu-zhizn/">Snob, tear-off calendars return (Dec 2025)</a></li>
+    </ol>
+  </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Sample pad: 2–14 Nov 2026. Each day: month line (ctx), one delight, and what's on the back.
+  const DAYS = [
+    {ctx:["ஐப்பசி அடைமழை","Aippasi rain doesn't stop."],
+     d:{lbl:"Kural 391",tl:"கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக",p:"Learn what's worth learning, learn it well, then live by it."},
+     back:"There are 1,330 kurals. At one a morning you'd finish in the spring of 2030."},
+    {ctx:[null,"If it's pouring at five, someone is making bajji."],
+     d:{lbl:"On this day · 1957",p:"Laika the dog orbits Earth aboard Sputnik 2."},
+     back:"Laika didn't come home. Her flight showed that a living thing could survive launch and orbit."},
+    {ctx:[null,"Umbrella season. Count the umbrellas you own, then the ones you can find."],
+     d:{lbl:"Riddle",p:"What has a neck but no head?"},
+     back:{ans:"A bottle"}},
+    {ctx:[null,"Murukku season. Deepavali snacks start three days early in most kitchens."],
+     d:{lbl:"Fortune",p:"Someone will ask for your chutney recipe. Give it."},
+     back:null},
+    {ctx:[null,"Two days to Deepavali. The tailor isn't picking up."],
+     d:{lbl:"Try this",p:"Find the oldest thing in your kitchen. Ask who it came from."},
+     back:null},
+    {ctx:[null,"Deepavali eve. The first crackers go off long before anyone's ready."],
+     d:{lbl:"On this day · 1888",p:"C. V. Raman is born near Tiruchirappalli."},
+     back:"In 1930 he won the Nobel Prize in Physics for the Raman effect: light changes colour slightly when it scatters off molecules."},
+    {fest:"DEEPAVALI",doodle:"lamp",ctx:[null,"Oil bath before sunrise, new clothes, then sweets."],
+     d:{lbl:"Food note",p:"Deepavali lehyam: a dark, gingery paste eaten after the sweets to settle the stomach."},
+     back:"Tamil greeting: தீபாவளி நல்வாழ்த்துகள் (Deepavali nalvazhthukal)."},
+    {band:"AMAVASAI · NEW MOON",ctx:[null,"The darkest sky of the month."],
+     d:{lbl:"Word of the day",tl:"திங்கள்",p:"Thingal: moon. Also Monday, which today is. There's no moon tonight."},
+     back:"Other Tamil words for the moon: நிலா (nilaa), மதி (mathi)."},
+    {ctx:[null,"After Deepavali, the sweet boxes start doing the rounds between neighbours."],
+     d:{lbl:"Riddle",p:"The more you take, the more you leave behind. What am I?"},
+     back:{ans:"Footsteps"}},
+    {bday:true,doodle:"candle",ctx:[null,"Someone in this house is a year older."],
+     d:{lbl:"Birthday",p:"Happy birthday! Blow out the candle, then make a wish."},
+     back:"Birthdays and anniversaries you add get their own sheet. This one's a keeper."},
+    {ctx:[null,"Salim Ali, India's birdman, was born today in 1896. Look up."],
+     d:{lbl:"Kural 102",tl:"காலத்தி னாற்செய்த நன்றி சிறிதெனினும் ஞாலத்தின் மாணப் பெரிது",p:"Help given at the right moment, however small, is bigger than the world."},
+     back:"Kural 102 is from the chapter on gratitude."},
+    {ctx:[null,"World Kindness Day."],
+     d:{lbl:"Try this",p:"Pay for someone's chai."},
+     back:null},
+    {fest:"CHILDREN'S DAY",doodle:"kite",ctx:[null,"Rain permitting, kite weather."],
+     d:{lbl:"Fortune",p:"The youngest person in the house tears today's sheet. It's the rule."},
+     back:"Children's Day in India falls on Jawaharlal Nehru's birthday. He was born on 14 November 1889."}
+  ];
+  const NEW_YEAR = {ctx:[null,"Margazhi: music season in Chennai, kolams at dawn."],multi:true,band:"HAPPY NEW YEAR",
+     d:{lbl:"Kural 396",tl:"தொட்டனைத் தூறும் மணற்கேணி மாந்தர்க்குக் கற்றனைத் தூறும் அறிவு",p:"A sand-well gives as much water as you dig. A mind gives as much wisdom as you learn."},
+     back:"364 sheets to go."};
+
+  const WD = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+  const WD_TA = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+  const START = new Date(2026,10,2), JAN1 = new Date(2027,0,1), NEW_MOON = new Date(2026,10,9);
+  const DAY = 864e5;
+  const $ = s => document.querySelector(s);
+  const mount = $("#mount"), hang = $("#hang"), meta = $("#meta"), tray = $("#tray"), toastEl = $("#toast");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+
+  // state
+  let variant = "board", soundOn = true;
+  let idx = 0;            // index of top sheet in DAYS; DAYS.length = wrapped 2027 pad; DAYS.length+1 = Jan 1 sheet
+  let today = 1;          // simulated today, as an index from START (1 = 3 Nov)
+  let stubCount = 0, kept = [];
+  const dateOf = i => i > DAYS.length ? JAN1 : new Date(2026,10,2+i);
+
+  // deterministic jagged perforation per sheet, shared by sheet and stub so they meet exactly
+  function jag(seed){
+    let s = seed*9301+49297;
+    const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+    const pts = []; const n = 30;
+    for (let k=0;k<=n;k++) pts.push([k/n*100, 4.2 + (rnd()-.5)*1.6]);
+    return pts;
+  }
+  const P = pts => pts.map(([x,y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(",");
+  const sheetClip = pts => `polygon(${P(pts)},100% 100%,0 100%)`;
+  const stubClip = pts => `polygon(0 0,100% 0,${P([...pts].reverse())})`;
+
+  function moonSVG(date){
+    const age = (((date - NEW_MOON)/DAY) % 29.53 + 29.53) % 29.53, p = age/29.53;
+    const r = 10, c = 12, rx = Math.abs(Math.cos(2*Math.PI*p))*r, illum = (1-Math.cos(2*Math.PI*p))/2;
+    let lit = "";
+    if (illum > .02){
+      const wax = p < .5, cres = illum < .5;
+      lit = wax ? `M${c} ${c-r}A${r} ${r} 0 0 1 ${c} ${c+r}A${rx} ${r} 0 0 ${cres?0:1} ${c} ${c-r}Z`
+                : `M${c} ${c-r}A${r} ${r} 0 0 0 ${c} ${c+r}A${rx} ${r} 0 0 ${cres?1:0} ${c} ${c-r}Z`;
+    }
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2a2a2a"/>${lit?`<path d="${lit}" fill="#f1e7c6"/>`:""}<circle cx="12" cy="12" r="10" fill="none" stroke="#121212"/></svg>`;
+  }
+  function doodle(kind){
+    if (kind==="lamp") return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c4 6 5 10 0 15-5-5-4-9 0-15z" fill="#f2a516"/><path d="M20 9c2 3 2 6 0 8-2-2-2-5 0-8z" fill="#c41f2a"/><path d="M5 22h30c-2 9-8 13-15 13S7 31 5 22z" fill="#b5541c"/><path d="M8 25h24" stroke="#f3d27a" stroke-width="1.6"/></svg>`;
+    if (kind==="kite") return `<svg class="doodle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 34 16 20 30 6 16z" fill="#1f2a7a"/><path d="M20 2v28M6 16h28" stroke="#f8f7f2" stroke-width="1.2"/><path d="M20 2 34 16H20z" fill="#c41f2a"/><path d="M20 30c-3 3 3 4 0 7s2 3 1 3" stroke="#121212" stroke-width="1" fill="none"/></svg>`;
+    if (kind==="candle") return `<svg class="doodle candle" viewBox="0 0 40 40" role="button" tabindex="0" aria-label="Blow out the candle"><rect x="15" y="16" width="10" height="20" rx="1.5" fill="#d94f7a"/><path d="M15 22l10-3M15 28l10-3M15 34l10-3" stroke="#fff" stroke-width="1.6"/><path d="M20 16v-3" stroke="#121212" stroke-width="1.2"/><g class="flame"><path d="M20 3c3 4 4 7 0 10-4-3-3-6 0-10z" fill="#f2a516"/><path d="M20 7c1.4 2 1.6 3.6 0 5-1.6-1.4-1.4-3 0-5z" fill="#fff3b0"/></g><path class="smoke" d="M20 12c-2-2 2-4 0-6s2-4 0-6" stroke="#888" stroke-width="1" fill="none"/></svg>`;
+    return "";
+  }
+
+  function dataOf(i){ return i > DAYS.length ? NEW_YEAR : DAYS[i]; }
+  function tamilDay(i){ return i > DAYS.length ? ["மார்கழி",17] : ["ஐப்பசி",16+i]; }
+  function dayOfYear(dt){ return Math.round((dt - new Date(dt.getFullYear(),0,1))/DAY)+1; }
+  function leftInYear(dt){ return Math.round((new Date(dt.getFullYear(),11,31) - dt)/DAY)+1; }
+
+  function sheetHTML(i, cls, extra){
+    const d = dataOf(i), dt = dateOf(i), wd = dt.getDay(), [tm,td] = tamilDay(i);
+    const dateStr = `${dt.getDate()}-${dt.getMonth()+1}-${dt.getFullYear()}`;
+    const multi = d.fest || d.bday || d.multi;
+    const digits = multi ? [...dateStr].map(ch => `<span>${ch}</span>`).join("") : dateStr;
+    const classes = ["sheet",cls, wd===0?"sun":"", multi?"multi":"", d.bday?"bday":"", extra||""].join(" ");
+    const band = d.fest || d.band || (d.bday ? "HAPPY BIRTHDAY" : "");
+    const ctx = d.ctx[0] ? `<span class="ta">${esc(d.ctx[0])}</span> · ${esc(d.ctx[1])}` : esc(d.ctx[1]);
+    const hasBack = d.back && (typeof d.back === "string" || d.back.ans);
+    return `<div class="${classes}" data-i="${i}" style="clip-path:${sheetClip(jag(i+3))}" ${cls==="top"?`tabindex="0" role="button" aria-label="Sheet for ${fmt(dt)}. Press Enter to tear it off."`:'aria-hidden="true"'}>
+      <div class="s-head"><span>PARABHAVA · <span class="ta">${tm} ${td}</span></span><span class="moon">${moonSVG(dt)}DAY ${dayOfYear(dt)}</span></div>
+      ${band?`<div class="band">${esc(band)}</div>`:""}
+      <div class="s-date"><div class="num">${digits}</div></div>
+      <div class="s-day"><b>${WD[wd]}</b><span>${WD_TA[wd]}</span></div>
+      <div class="s-ctx">${ctx}</div>
+      <div class="s-delight">${d.doodle?doodle(d.doodle):""}<div class="lbl">${esc(d.d.lbl)}</div>${d.d.tl?`<div class="tl">${esc(d.d.tl)}</div>`:""}<p>${esc(d.d.p)}</p></div>
+      <div class="s-foot"><span>${hasBack?"More on the back ↺":"Back: room for a note"}</span><span>Sample copy</span></div>
+      <div class="shade"></div>
+    </div>`;
+  }
+
+  function padHTML(){
+    return `<div class="pad ${variant==="pad"?"pad-solo":""}">
+      <div class="binding"></div>
+      <div class="stack" id="stack"><div class="depth" id="depth"></div><div class="stubs" id="stubs"></div></div>
+    </div>`;
+  }
+  function boardHTML(){
+    return `<div class="board"><div class="board-in">
+      <div class="art"><canvas id="kolam" role="img" aria-label="Kolam pattern in rice-flour white on a vermilion board"></canvas></div>
+      <div class="brand"><b>KIZHI &amp; CO.</b><span>Daily sheets · since 1-1-2027</span></div>
+      <div class="board-row">
+        <div class="side">COMPLI&shy;MENTS FROM YOUR NAME HERE</div>
+        ${padHTML()}
+        <div class="side">ORDERS FOR ALL OCCA&shy;SIONS</div>
+      </div>
+    </div></div>`;
+  }
+
+  function build(){
+    mount.innerHTML = variant==="board" ? boardHTML() : padHTML();
+    $("#string").hidden = variant==="board";
+    const stubs = $("#stubs");
+    for (let s=Math.max(0,stubCount-6); s<stubCount; s++) addOldStub(stubs, s+1000);
+    if (variant==="board") drawKolam();
+    renderStack();
+  }
+  function addOldStub(stubs, seed){
+    const st = document.createElement("div");
+    st.className = "stub old"; st.style.clipPath = stubClip(jag(seed));
+    stubs.prepend(st);
+    while (stubs.querySelectorAll(".stub.old").length > 6) stubs.querySelector(".stub.old:last-of-type")?.remove();
+  }
+
+  // ---------- rendering the stack ----------
+  const missed = () => idx < DAYS.length ? today - idx : 0;
+  function renderStack(){
+    const stack = $("#stack"), stubs = $("#stubs");
+    stack.querySelectorAll(".sheet,.wrapped,.wadtag").forEach(n => n.remove());
+    stubs.querySelector(".stub.cur")?.remove();
+    const top = idx;
+    const dt = top < DAYS.length ? dateOf(top) : top === DAYS.length ? new Date(2026,11,31) : JAN1;
+    const left = top === DAYS.length ? 365 : leftInYear(dt);
+    const layers = Math.max(1, Math.min(9, Math.ceil(left/7)));
+    $("#depth").style.boxShadow = Array.from({length:layers},(_,k)=>`0 ${k+1}px 0 ${k%2?"var(--paper)":"var(--paper-edge)"}`).join(",") + `,0 ${layers+4}px 8px -4px rgba(0,0,0,.4)`;
+
+    if (top < DAYS.length){
+      const m = missed();
+      const nextI = m > 1 ? today : top+1;
+      if (nextI < DAYS.length) stack.insertAdjacentHTML("beforeend", sheetHTML(nextI,"next"));
+      else stack.insertAdjacentHTML("beforeend", wrappedHTML(true));
+      stack.insertAdjacentHTML("beforeend", sheetHTML(top,"top", m>1?"wad":""));
+      if (m > 1) stack.insertAdjacentHTML("beforeend", `<div class="wadtag">${m} missed days · they tear as one</div>`);
+      const cur = document.createElement("div");
+      cur.className = "stub cur"; cur.style.clipPath = stubClip(jag(top+3));
+      stubs.appendChild(cur);
+      bindTop(stack.querySelector(".sheet.top"));
+      meta.textContent = `${left} sheets left in 2026`;
+    } else if (top === DAYS.length){
+      stack.insertAdjacentHTML("beforeend", sheetHTML(DAYS.length+1,"next"));
+      stack.insertAdjacentHTML("beforeend", wrappedHTML(false));
+      const w = stack.querySelector(".wrapped");
+      w.addEventListener("click", unwrap);
+      meta.textContent = "The sample skips 15 Nov to 31 Dec. Your 2027 pad has arrived.";
+    } else {
+      stack.insertAdjacentHTML("beforeend", sheetHTML(DAYS.length+1,"top"));
+      const t = stack.querySelector(".sheet.top");
+      t.style.cursor = "default";
+      t.addEventListener("pointerdown", () => toast("That's today. It tears tomorrow morning."));
+      meta.textContent = "Day 1 of 2027 · 365 sheets on the pad";
+    }
+    updateClock();
+  }
+  function wrappedHTML(inert){
+    return `<button type="button" class="wrapped" ${inert?'tabindex="-1" aria-hidden="true" style="z-index:1"':'aria-label="Unwrap the 2027 pad"'}>
+      <span class="half l"></span><span class="half r"></span><span class="twine-v"></span><span class="twine-h"></span>
+      <span class="label"><b>2027</b><span>365 daily sheets<br>Unwrap me</span></span></button>`;
+  }
+  function unwrap(e){
+    const w = e.currentTarget; if (w.classList.contains("open")) return;
+    w.classList.add("open"); rip(.5); swing();
+    setTimeout(() => { idx = DAYS.length+1; stubCount = 0; build(); }, reduce ? 0 : 950);
+  }
+
+  function updateClock(){
+    const simDate = idx > DAYS.length ? JAN1 : new Date(2026,10,2+today);
+    $("#now").textContent = fmt(simDate);
+    const canTear = idx < DAYS.length && today > idx;
+    $("#tear-btn").disabled = !canTear;
+    $("#tear-btn").textContent = missed() > 1 ? `Tear ${missed()} missed days` : "Tear yesterday";
+    $("#next-day").disabled = idx > DAYS.length || today >= DAYS.length;
+    $("#away").disabled = idx > DAYS.length || today >= DAYS.length;
+  }
+
+  // ---------- the tear ----------
+  function bindTop(el){
+    const locked = () => today <= idx;
+    let st = null;
+    const shade = el.querySelector(".shade");
+    const local = e => { const r = $("#stack").getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top, W:r.width, H:r.height}; };
+
+    function pose(){
+      const perfY = st.H*0.042;
+      const px = st.side>0 ? st.W*(1-st.p) : st.W*st.p;
+      st.pivot = {x:px, y:perfY};
+      let a = Math.atan2(st.q.y-perfY, st.q.x-px) - Math.atan2(st.g.y-perfY, st.g.x-px);
+      a = Math.atan2(Math.sin(a), Math.cos(a));
+      const lim = locked() ? 0.035 : 1.15;
+      a = st.side>0 ? Math.max(0, Math.min(lim, a)) : Math.max(-lim, Math.min(0, a));
+      st.a = a;
+      el.style.transformOrigin = `${px}px ${perfY}px`;
+      el.style.transform = `rotate(${a}rad)`;
+      shade.style.opacity = Math.min(1, Math.abs(a)*1.6);
+    }
+
+    el.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || e.target.closest(".candle")) return;
+      e.preventDefault();
+      const l = local(e);
+      st = {g:l, q:l, W:l.W, H:l.H, side: l.x > l.W/2 ? 1 : -1, p: el._p || 0, a:0, held:false, hist:[]};
+      if (el._side && el._p > 0) st.side = el._side;
+      st.p0 = st.p;
+      el.classList.add("grabbing"); el.style.transition = "none";
+      noiseStart();
+      addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    });
+
+    function move(e){
+      if (!st) return;
+      const l = local(e);
+      st.hist.push({x:e.clientX, y:e.clientY, t:performance.now()}); if (st.hist.length > 5) st.hist.shift();
+      if (st.held){ held(e); return; }
+      st.q = l;
+      if (!locked()){
+        const dist = Math.hypot(l.x-st.g.x, l.y-st.g.y);
+        const target = Math.min(1, st.p0 + Math.max(0, (dist - 14) / (st.W*0.95)));
+        if (target > st.p){
+          const dp = target - st.p;
+          noiseLevel(Math.min(.9, dp*45));
+          if (Math.floor(target*12) > Math.floor(st.p*12)) { try{ navigator.vibrate && navigator.vibrate(4) }catch(_){} }
+          st.p = target;
+        } else noiseLevel(0);
+      }
+      pose();
+      if (st.p >= 1) detach(e);
+    }
+
+    function detach(e){
+      // the sheet is free: move it to a fixed layer and let the hand carry it
+      const r = $("#stack").getBoundingClientRect();
+      const fly = document.createElement("div");
+      fly.className = "flying";
+      Object.assign(fly.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+      document.body.appendChild(fly);
+      el.classList.remove("top","grabbing"); el.removeAttribute("tabindex");
+      fly.appendChild(el);
+      st.held = true; st.fly = fly; st.top0 = r.top; st.origin = {x:e.clientX, y:e.clientY}; st.tx = 0; st.ty = 0;
+      noiseStop(); rip(1); swing();
+      advance();
+    }
+    function held(e){
+      st.tx = e.clientX - st.origin.x; st.ty = e.clientY - st.origin.y;
+      el.style.transform = `translate(${st.tx}px,${st.ty}px) rotate(${st.a}rad)`;
+    }
+    function up(){
+      removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+      if (!st) return;
+      noiseStop();
+      if (st.held){
+        const h = st.hist, a = h[0], b = h[h.length-1], dt = Math.max(16, (b?.t||0)-(a?.t||0));
+        fall(el, st.fly, st.tx, st.ty, st.a, h.length>1 ? (b.x-a.x)/dt : 0, h.length>1 ? (b.y-a.y)/dt : 0, st.side, st.top0);
+      } else if (st.p > 0.85 && !locked()){
+        // nearly free: finish the tear instead of making them grab it again
+        el._p = st.p; el._side = st.side; st = null; el._auto(); return;
+      } else {
+        el._p = st.p; el._side = st.side;
+        el.classList.remove("grabbing");
+        if (!reduce){
+          el.style.transition = "transform .5s cubic-bezier(.3,1.5,.5,1)";
+          el.style.transform = `rotate(${st.side*st.p*0.06}rad)`; // a half-torn sheet hangs a little crooked
+        } else el.style.transform = "";
+        shade.style.opacity = st.p*0.3;
+        if (locked()) toast("That's today. It tears tomorrow morning.");
+      }
+      st = null;
+    }
+
+    el.addEventListener("keydown", e => {
+      if (e.key==="Enter" || e.key===" " || e.key==="ArrowDown"){ e.preventDefault(); autoTear(); }
+    });
+    el._auto = () => {
+      if (locked()){ toast("That's today. It tears tomorrow morning."); return; }
+      const r = $("#stack").getBoundingClientRect();
+      const sd = el._side || 1;
+      st = {g:{x:sd>0?r.width*0.92:r.width*0.08,y:r.height*0.9}, W:r.width, H:r.height, side:sd, p:el._p||0, a:0, hist:[]};
+      st.q = {...st.g};
+      const t0 = performance.now(), dur = reduce ? 1 : 650;
+      noiseStart(); noiseLevel(.6);
+      const stepF = now => {
+        const k = Math.min(1, (now-t0)/dur);
+        st.p = Math.max(st.p, k);
+        st.q = {x:st.g.x - sd*k*r.width*0.1, y:st.g.y + k*r.height*0.35};
+        pose();
+        if (k < 1) requestAnimationFrame(stepF);
+        else {
+          detach({clientX:0, clientY:0});
+          const s = st; st = null;
+          fall(el, s.fly, 0, 0, s.a, sd*0.08, 0.15, sd, s.top0);
+          const t = $("#stack .sheet.top"); (t || $("#next-day")).focus();
+        }
+      };
+      requestAnimationFrame(stepF);
+    };
+    function autoTear(){ el._auto(); }
+  }
+
+  function fall(el, fly, tx, ty, a, vx, vy, side, top0){
+    if (reduce){ fly.remove(); return; }
+    let last = performance.now(), va = side*0.0018 + vx*0.002;
+    const stepF = now => {
+      const dt = Math.min(40, now-last); last = now;
+      vy += 0.0024*dt; vx *= 0.995;
+      tx += vx*dt; ty += vy*dt; a += va*dt;
+      el.style.transform = `translate(${tx}px,${ty}px) rotate(${a}rad)`;
+      if (top0 + ty < innerHeight + 200) requestAnimationFrame(stepF); else fly.remove();
+    };
+    requestAnimationFrame(stepF);
+  }
+
+  function advance(){
+    const m = missed(), from = idx;
+    const torn = m > 1 ? Array.from({length:m},(_,k)=>from+k) : [from];
+    idx = from + torn.length;
+    stubCount += torn.length;
+    const stubs = $("#stubs"), cur = stubs.querySelector(".stub.cur");
+    if (cur){ cur.classList.remove("cur"); cur.classList.add("old"); }
+    renderStack();
+    showTorn(torn);
+  }
+
+  // ---------- tray: turn over, keep, crumple ----------
+  function showTorn(list){
+    const i = list[list.length-1], d = DAYS[i], dt = dateOf(i);
+    let back;
+    if (!d.back) back = `<p class="x" style="opacity:.55">Nothing printed here. In a later version you could write a note on it.</p>`;
+    else if (d.back.ans) back = `<p class="x">The answer:</p><span class="ans">${esc(d.back.ans)}</span>`;
+    else back = `<p class="x">${esc(d.back)}</p>`;
+    const many = list.length > 1 ? `<p class="x">${list.length} sheets torn at once, ${dateOf(list[0]).getDate()}–${dt.getDate()} Nov. This is the last of the bundle.</p>` : "";
+    tray.innerHTML = `
+      <div class="card" id="card"><div class="inner">
+        <div class="face front"><h3>Torn off</h3><div class="d">${dt.getDate()}-${dt.getMonth()+1}-${dt.getFullYear()}</div><p class="x"><b>${esc(d.d.lbl)}.</b> ${esc(d.d.p)}</p>${many}</div>
+        <div class="face back"><h3>Back of ${dt.getDate()} Nov</h3>${back}</div>
+      </div></div>
+      <div class="tray-actions">
+        <button type="button" class="btn" id="flip">Turn over</button>
+        <button type="button" class="btn" id="keep">Keep it</button>
+        <button type="button" class="btn" id="crumple">Crumple it</button>
+      </div>
+      <div class="shoebox" id="shoebox">${shoeboxText()}</div>`;
+    const card = $("#card");
+    $("#flip").onclick = e => { card.classList.toggle("flipped"); e.currentTarget.textContent = card.classList.contains("flipped") ? "Turn back" : "Turn over"; };
+    $("#keep").onclick = () => {
+      if (!kept.includes(i)) kept.push(i);
+      $("#shoebox").innerHTML = shoeboxText();
+      $("#keep").disabled = true; $("#crumple").disabled = true; $("#keep").textContent = "In the shoebox";
+    };
+    $("#crumple").onclick = () => {
+      $("#keep").disabled = true; $("#crumple").disabled = true; $("#flip").disabled = true;
+      rip(.35);
+      if (reduce){ card.remove(); return; }
+      card.classList.add("crumpled");
+      setTimeout(() => card.remove(), 720);
+    };
+  }
+  const shoeboxText = () => kept.length
+    ? `Shoebox: <b>${kept.map(i => `${dateOf(i).getDate()} Nov`).join(", ")}</b>`
+    : "Shoebox: empty. Keep a sheet and it goes here.";
+  function resetTray(){
+    tray.innerHTML = `<div class="tray-empty">Torn sheets land here. Turn one over, keep it, or crumple it.</div><div class="shoebox">${shoeboxText()}</div>`;
+  }
+
+  // ---------- feedback ----------
+  let tt;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 1800); }
+  function swing(){ if (reduce) return; hang.classList.remove("swing"); void hang.offsetWidth; hang.classList.add("swing"); }
+
+  let actx = null, noise = null;
+  function ctx(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); return actx; }catch(_){ return null; } }
+  function noiseBuffer(c, dur){
+    const len = Math.floor(c.sampleRate*dur), b = c.createBuffer(1,len,c.sampleRate), ch = b.getChannelData(0);
+    for (let k=0;k<len;k++) ch[k] = (Math.random()*2-1) * (Math.random()<.08 ? 1 : .3);
+    return b;
+  }
+  function noiseStart(){
+    if (!soundOn) return; const c = ctx(); if (!c) return;
+    noiseStop();
+    const src = c.createBufferSource(); src.buffer = noiseBuffer(c, 1); src.loop = true;
+    const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = .7;
+    const g = c.createGain(); g.gain.value = 0;
+    src.connect(bp).connect(g).connect(c.destination); src.start();
+    noise = {src, g};
+  }
+  function noiseLevel(v){ if (noise && actx) noise.g.gain.setTargetAtTime(v, actx.currentTime, .03); }
+  function noiseStop(){ if (!noise) return; try{ noise.g.gain.setTargetAtTime(0, actx.currentTime, .02); noise.src.stop(actx.currentTime+.1); }catch(_){} noise = null; }
+  function rip(vol){
+    if (!soundOn) return; const c = ctx(); if (!c) return;
+    try{
+      const dur = .22, len = Math.floor(c.sampleRate*dur), b = c.createBuffer(1,len,c.sampleRate), ch = b.getChannelData(0);
+      for (let k=0;k<len;k++){ const t=k/len; ch[k] = (Math.random()*2-1)*(Math.random()<.1?1:.35)*Math.pow(1-t,2)*Math.min(1,t*40); }
+      const s = c.createBufferSource(); s.buffer = b;
+      const bp = c.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1900; bp.Q.value=.6;
+      const g = c.createGain(); g.gain.value = .6*vol;
+      s.connect(bp).connect(g).connect(c.destination); s.start();
+    }catch(_){}
+  }
+
+  function drawKolam(){
+    const cv = $("#kolam"); if (!cv) return;
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio||1);
+    if (!w || !h) return;
+    cv.width = w*dpr; cv.height = h*dpr;
+    const x = cv.getContext("2d"); x.scale(dpr,dpr);
+    const g = x.createRadialGradient(w/2,h*.55,10,w/2,h*.55,w*.7);
+    g.addColorStop(0,"#b8322a"); g.addColorStop(1,"#5a1010");
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    const cols = 11, rows = 5, s = Math.min(w/(cols+1), h/(rows+1)), ox = (w-(cols-1)*s)/2, oy = (h-(rows-1)*s)/2;
+    x.strokeStyle = "rgba(250,244,228,.92)"; x.lineWidth = Math.max(1.3, s*.06); x.lineCap = "round"; x.lineJoin = "round";
+    const loop = (cx,cy,rad) => { x.beginPath();
+      x.moveTo(cx, cy-rad);
+      x.quadraticCurveTo(cx+rad*.15, cy-rad*.15, cx+rad, cy);
+      x.quadraticCurveTo(cx+rad*.15, cy+rad*.15, cx, cy+rad);
+      x.quadraticCurveTo(cx-rad*.15, cy+rad*.15, cx-rad, cy);
+      x.quadraticCurveTo(cx-rad*.15, cy-rad*.15, cx, cy-rad); x.stroke(); };
+    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){
+      const cx = ox+c*s, cy = oy+r*s;
+      if ((r+c)%2===0) loop(cx,cy,s*.98);
+      x.beginPath(); x.arc(cx,cy,s*.32,0,Math.PI*2); x.stroke();
+    }
+    x.fillStyle = "rgba(250,244,228,.95)";
+    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){ x.beginPath(); x.arc(ox+c*s, oy+r*s, Math.max(1.5,s*.07), 0, Math.PI*2); x.fill(); }
+  }
+
+  // ---------- controls ----------
+  const setVariant = v => {
+    variant = v;
+    $("#v-board").setAttribute("aria-pressed", v==="board");
+    $("#v-pad").setAttribute("aria-pressed", v==="pad");
+    try{ localStorage.setItem("kizhi-variant", v) }catch(_){}
+    build();
+  };
+  $("#v-board").onclick = () => setVariant("board");
+  $("#v-pad").onclick = () => setVariant("pad");
+  $("#tear-btn").onclick = () => { const t = $("#stack .sheet.top"); if (t && t._auto) t._auto(); };
+  $("#next-day").onclick = () => { today = Math.min(DAYS.length, today+1); renderStack(); };
+  $("#away").onclick = () => { today = Math.min(DAYS.length, today+7); renderStack(); toast("Welcome back. The missed days are waiting."); };
+  $("#restack").onclick = () => { idx = 0; today = 1; stubCount = 0; kept = []; resetTray(); build(); };
+  $("#sound").onclick = e => { soundOn = !soundOn; e.currentTarget.setAttribute("aria-pressed", soundOn); e.currentTarget.textContent = soundOn ? "Sound on" : "Sound off"; };
+  document.addEventListener("click", e => {
+    const c = e.target.closest(".candle"); if (!c || c.classList.contains("out")) return;
+    c.classList.add("out"); c.setAttribute("aria-label","Candle blown out"); toast("Make a wish.");
+  });
+  document.addEventListener("keydown", e => {
+    const c = e.target.closest && e.target.closest(".candle");
+    if (c && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.stopPropagation(); c.dispatchEvent(new MouseEvent("click",{bubbles:true})); }
+  }, true);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawKolam, 120); });
+
+  try{ const v = localStorage.getItem("kizhi-variant"); if (v==="pad"||v==="board") variant = v; }catch(_){}
+  resetTray();
+  setVariant(variant);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawKolam);
+})();
+</script>

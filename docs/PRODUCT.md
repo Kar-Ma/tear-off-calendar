@@ -29,11 +29,28 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 6. Small Pleasures stays for now.
 7. Keep content/layout editable as the concept evolves.
 
-## Current behaviour chosen during implementation
+## Daily ritual (revised 2 November 2026)
 
-Today can be torn to expose tomorrow; later dates resist. This fixes the earlier prototype's misleading gesture, which blocked today's sheet entirely. The user asked to make tearing work and reveal the next answer; this exact date gate is an implementation interpretation and should be reviewed in use.
+The owner agreed with this change after Claude's review.
 
-Undo is provided for accidental tears. Practice mode is isolated from normal progress. No account, sync, external content generation, tracking, or notifications is implemented.
+- **Tear yesterday in the morning to reveal today.** Only sheets older than today can be torn. Today's sheet stays up all day; you can lift a corner to peek at tomorrow, but it won't tear.
+- **A fresh install starts on yesterday's sheet**, so the first thing a new user does is a real tear.
+- In 0.1.0, today's sheet could be torn, which then left _tomorrow's_ date showing for the rest of the day. Codex chose this because a fresh install had nothing to tear.
+- After days away, the top sheet is the last one torn. You can tear sheets one by one or use **Catch up**, which takes them off in one go.
+- **Undo** restores the previous sheet. It survives a restart.
+- Practice mode tears without limit and never touches real progress.
+
+## The tear
+
+The owner asked for a tear that feels and sounds physical, and that costs nothing while the calendar sits open. docs/TEAR.md describes the behaviour contract; docs/PERFORMANCE.md covers the resource rules. In short:
+
+- The paper follows your hand.
+- It tears from the side you pull, with jagged, fibrous edges.
+- It leaves a stub that builds up into a fringe over the year.
+- It falls and flutters past the pad.
+- It crackles when sound is on, and gives trackpad ticks on a Force Touch trackpad.
+
+No account, sync, external content generation, tracking or notifications is implemented.
 
 ## Deliberately removed or rejected
 
