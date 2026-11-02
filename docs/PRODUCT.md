@@ -58,7 +58,9 @@ The owner asked for a tear that feels and sounds physical, and that costs nothin
 ## Sheet wording (owner, 2 November 2026)
 
 - The metadata band shows the **month name only**; the year is already in the date.
-- The main box is headed **"Your thought of the day"** (Tamil: இன்றைய சிந்தனை). The text is from the Thirukkural and is credited simply as "Thirukkural 391", with no "English adaptation" label on the sheet. The Settings note still says the English lines are original adaptations.
+- The main box is headed **"Wisdom of the day"** (Tamil: இன்றைய அறிவுரை, awaiting fluent review). The owner first asked for "Your thought of the day", then for a term that suits the Kural better; the Thirukkural is a book of ethics and practical wisdom. The text is credited simply as "Thirukkural 391", with no "English adaptation" label on the sheet. The Settings note still says the English lines are original adaptations.
+- **Section headings** are quieter than the content under them: smaller, semibold, letter-spaced, in a muted tint of the day's ink.
+- **The bottom line** used to be "Small pleasures". It's now something fun about the day (`src/days.js`): a fixed-date observance ("Today is World Poetry Day"), a fact about the date itself (Friday the 13th, the 100th day, the middle of the year, leap day), or otherwise a short true "Did you know" fact.
 
 No account, sync, external content generation, tracking or notifications is implemented.
 

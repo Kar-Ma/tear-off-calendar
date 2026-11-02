@@ -11,6 +11,7 @@
 // This is sample copy for development. See docs/CONTENT.md for the editorial schema
 // the annual pack should follow.
 import { addDays, daySerial } from './dates.js';
+import { dayNote } from './days.js';
 
 // English lines are original adaptations, not quotations of a published translation.
 // Tamil text checked against Project Madurai (docs/SOURCES.md).
@@ -35,43 +36,36 @@ const ENTRIES = {
       id: 'en-towel',
       riddle: 'What gets wetter as it dries?',
       answer: 'A towel. It takes up water while drying something else.',
-      pleasure: 'The first sip before anyone needs anything.',
     },
     {
       id: 'en-piano',
       riddle: 'What has many keys but opens no locks?',
       answer: 'A piano. Its keys make notes rather than open doors.',
-      pleasure: 'Finding a patch of sunshine on the floor.',
     },
     {
       id: 'en-bottle',
       riddle: 'What has a neck but no head?',
       answer: 'A bottle. Its narrow upper part is called a neck.',
-      pleasure: 'A pencil sharpened just the way you like it.',
     },
     {
       id: 'en-name',
       riddle: 'What belongs to you, but other people use more?',
       answer: 'Your name. Other people say it to address you.',
-      pleasure: 'Hearing a familiar voice after a long time.',
     },
     {
       id: 'en-clock',
       riddle: 'What has hands but cannot clap?',
       answer: 'A clock. Its hands point to the time.',
-      pleasure: 'Laughing before you have finished telling the joke.',
     },
     {
       id: 'en-stamp',
       riddle: 'What can travel around the world while staying in a corner?',
       answer: 'A postage stamp, in the corner of an envelope.',
-      pleasure: 'A well-used mug that feels right in your hand.',
     },
     {
       id: 'en-needle',
       riddle: 'What has an eye but cannot see?',
       answer: 'A needle. Its eye is the hole the thread passes through.',
-      pleasure: 'The smell of rain through an open window.',
     },
   ],
   ta: [
@@ -79,13 +73,11 @@ const ENTRIES = {
       id: 'ta-towel',
       riddle: 'பிறரை உலர்த்தும்போது தானே ஈரமாகுவது எது?',
       answer: 'துண்டு. நீரை உறிஞ்சி மற்றவற்றை உலர்த்துகிறது.',
-      pleasure: 'முதல் தேநீர் மிடறு.',
     },
     {
       id: 'ta-clock',
       riddle: 'கைகள் உண்டு; கைதட்ட முடியாது. அது என்ன?',
       answer: 'கடிகாரம். அதன் முட்கள் நேரத்தைக் காட்டுகின்றன.',
-      pleasure: 'ஜன்னல் வழியாக வரும் காற்று.',
     },
   ],
 };
@@ -129,9 +121,8 @@ export const SCHEDULE = { en: {}, ta: {} };
 export const LABELS = {
   en: {
     riddle: 'TODAY’S RIDDLE',
-    pleasure: 'SMALL PLEASURES',
     kural: 'Thirukkural',
-    kuralOfDay: 'YOUR THOUGHT OF THE DAY',
+    kuralOfDay: 'WISDOM OF THE DAY',
     answer: 'YESTERDAY’S ANSWER',
     embrace: 'EMBRACE',
     avoid: 'AVOID',
@@ -141,9 +132,8 @@ export const LABELS = {
   },
   ta: {
     riddle: 'இன்றைய விடுகதை',
-    pleasure: 'சின்னச் சின்ன மகிழ்ச்சிகள்',
     kural: 'திருக்குறள்',
-    kuralOfDay: 'இன்றைய சிந்தனை',
+    kuralOfDay: 'இன்றைய அறிவுரை',
     answer: 'நேற்றைய விடை',
     embrace: 'வரவேற்போம்',
     avoid: 'தவிர்ப்போம்',
@@ -173,11 +163,11 @@ export function contentFor(k, lang = 'en') {
     id: entry.id,
     riddle: entry.riddle,
     answer: entry.answer,
-    pleasure: entry.pleasure,
     previousAnswer: entryFor(addDays(k, -1), lang).answer,
     embrace,
     avoid,
     forecast: rotate(FORECASTS[lang], k),
     kural: rotate(KURALS, k),
+    note: dayNote(k, lang), // the bottom line: src/days.js
   };
 }

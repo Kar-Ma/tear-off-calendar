@@ -66,7 +66,8 @@ test('every date in two languages has a riddle, previous answer and a two-line v
   for (const l of ['en', 'ta'])
     for (let i = 0; i < 800; i++) {
       const c = contentFor(addDays('2026-01-01', i), l);
-      assert.ok(c.riddle && c.answer && c.previousAnswer && c.pleasure && c.forecast);
+      assert.ok(c.riddle && c.answer && c.previousAnswer && c.forecast);
+      assert.ok(c.note.label && c.note.text, `${l} ${addDays('2026-01-01', i)} has a day note`);
       assert.ok(c.embrace && c.avoid);
       assert.equal(c.kural[l].length, 2);
       assert.ok(KURALS.includes(c.kural));
@@ -113,4 +114,23 @@ test('the 2027 test pad starts on 1 January, persists, and keeps its own undo', 
     readState(JSON.stringify({ version: 1, day: '2026-10-30', padDay: 'x' }), TODAY).padDay,
     PAD_START,
   );
+});
+
+test('the day note names fixed observances and date facts, and otherwise rotates', async () => {
+  const { dayNote } = await import('../src/days.js');
+  assert.equal(dayNote('2027-03-21', 'en').text, 'World Poetry Day');
+  assert.equal(dayNote('2027-03-21', 'en').label, 'TODAY IS');
+  assert.equal(dayNote('2027-01-01', 'en').text, 'The first day of the year.');
+  assert.equal(dayNote('2028-02-29', 'en').text.startsWith('Leap day'), true);
+  assert.equal(dayNote('2027-08-13', 'en').text, 'Friday the 13th.'); // 13 Aug 2027 is a Friday
+  assert.equal(
+    dayNote('2027-07-02', 'en').text,
+    'The middle of the year: 182 days behind, 182 ahead.',
+  );
+  for (let i = 0; i < 400; i++) {
+    const a = addDays('2027-01-01', i);
+    const b = addDays(a, 1);
+    if (dayNote(a, 'en').label === 'DID YOU KNOW' && dayNote(b, 'en').label === 'DID YOU KNOW')
+      assert.notEqual(dayNote(a, 'en').text, dayNote(b, 'en').text, `${a} -> ${b}`);
+  }
 });

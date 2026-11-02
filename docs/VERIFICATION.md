@@ -1,5 +1,11 @@
 # Verification record
 
+## 2 November 2026 (late): sound and sheet design after the fourth hand test
+
+- `npm test` runs 30 passing tests. The new one checks the day note: observances, date facts, and that consecutive fact days differ.
+- Checked on screen in the review copy (2027 pad, 21 Mar): "WISDOM OF THE DAY", muted headings, "TODAY IS World Poetry Day", and "World Water Day" on the next sheet.
+- **Not verified:** the new sound by ear. The design follows the analysis in docs/TEAR.md.
+
 ## 2 November 2026 (night): after the third hand test ("after a few pages nothing tears")
 
 - **Reproduced in the real WebKit view** (review copy) with a stress probe of 25 mixed tears: both corners, slow and fast, partial-then-re-grab, holds, and grabs while the last sheet was still falling.

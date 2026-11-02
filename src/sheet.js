@@ -165,10 +165,16 @@ function typeset(g, k, lang) {
   const t = LABELS[lang];
   const ink = [0, 6].includes(d.getDay()) ? '#ac3025' : '#24231f';
   const display = lang === 'ta' ? '"Tamil Sangam MN"' : 'DatePrint';
+  // Section headings are quieter than the content under them (owner, 2 Nov): smaller,
+  // semibold, letter-spaced and in a muted tint of the day's ink.
   const heading = (s, x, y) => {
+    g.save();
     g.fillStyle = ink;
-    g.font = `700 21px ${fontFor(lang)}`;
+    g.globalAlpha = 0.58;
+    g.font = `600 17px ${fontFor(lang)}`;
+    if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
     g.fillText(s, x, y);
+    g.restore();
   };
   const box = (x, y, w, h) => g.strokeRect(x, y, w, h);
 
@@ -236,10 +242,18 @@ function typeset(g, k, lang) {
   heading(t.prediction, 542, 696);
   wrap(g, c.forecast, 542, 731, 610, 26, 31, 2, '600', ink, lang);
 
-  // Small pleasures.
+  // Something fun about the day (src/days.js): a quiet label, then the note.
   box(26, 792, 1148, 42);
+  g.save();
   g.fillStyle = ink;
-  fit(g, `${t.pleasure} · ${c.pleasure}`, 42, 820, 1110, 22, fontFor(lang));
+  g.globalAlpha = 0.58;
+  g.font = `600 16px ${fontFor(lang)}`;
+  if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
+  g.fillText(c.note.label, 42, 819);
+  const lw = g.measureText(c.note.label).width;
+  g.restore();
+  g.fillStyle = ink;
+  fit(g, c.note.text, 42 + lw + 14, 820, 1110 - lw - 14, 22, fontFor(lang));
 }
 
 const sheetCache = new Map();
@@ -319,6 +333,6 @@ export function sheetText(k, lang) {
     `${t.answer}: ${c.previousAnswer}`,
     `${t.embrace}: ${c.embrace}. ${t.avoid}: ${c.avoid}.`,
     `${t.prediction}: ${c.forecast}`,
-    `${t.pleasure}: ${c.pleasure}`,
+    `${c.note.label}: ${c.note.text}`,
   ];
 }
