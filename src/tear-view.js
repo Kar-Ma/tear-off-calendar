@@ -23,19 +23,27 @@ const LIGHT = 'vec3(-0.35, 0.5, 0.8)';
 const sheetVertex = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormal;
+  varying vec2 vScreen;
   void main() {
     vUv = uv;
     vNormal = normal;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vScreen = clip.xy / clip.w; // -1..1 across the window
+    gl_Position = clip;
   }`;
 
 // Lambert-style shading normalised so that a flat sheet facing the viewer renders exactly
-// like the 2D canvas (shade == 1): swapping between the two is seamless. The back of the
-// sheet is plain paper with the front's ink faintly showing through, mirrored.
+// like the 2D canvas (shade == 1): swapping between the two is seamless. The range is kept
+// narrow: calendar paper is matte, and strong light/dark bands read as fabric sheen. The
+// back of the sheet is plain, opaque paper (printed ink showing through read as
+// translucent in the first hand test). Near the window's edges the sheet fades out, so a
+// sheet thrown off the window leaves softly instead of being cut off by the edge.
 const sheetFragment = /* glsl */ `
   uniform sampler2D map;
+  uniform vec2 viewport; // CSS px
   varying vec2 vUv;
   varying vec3 vNormal;
+  varying vec2 vScreen;
   void main() {
     vec4 c = texture2D(map, vUv);
     if (c.a < 0.5) discard;
@@ -44,35 +52,46 @@ const sheetFragment = /* glsl */ `
     vec3 col = c.rgb;
     if (!gl_FrontFacing) {
       n = -n;
-      float ink = 1.0 - dot(c.rgb, vec3(0.299, 0.587, 0.114));
-      col = vec3(0.945, 0.918, 0.85) * (1.0 - 0.12 * ink);
+      col = vec3(0.93, 0.905, 0.845);
     }
-    float shade = clamp(1.0 + 0.75 * (dot(n, L) - L.z), 0.6, 1.12);
-    gl_FragColor = vec4(col * shade, 1.0);
+    float shade = clamp(1.0 + 0.5 * (dot(n, L) - L.z), 0.78, 1.06);
+    vec2 edge = (1.0 - abs(vScreen)) * 0.5 * viewport; // px to the nearest edge, per axis
+    float fade = smoothstep(0.0, 22.0, min(edge.x, edge.y));
+    if (fade <= 0.0) discard;
+    gl_FragColor = vec4(col * shade, fade);
   }`;
 
 // The lifted sheet's shadow on the pad: the same mesh flattened onto z = 0, offset away
-// from the light in proportion to height, and darker the higher the paper is.
+// from the light in proportion to height and fainter the higher the paper is (a soft,
+// spread shadow). It is clipped to the pad, since the page around it is much further
+// back, and fades out once the sheet is torn off (strength).
 const shadowVertex = /* glsl */ `
+  uniform float strength;
   varying vec2 vUv;
   varying float vAlpha;
+  varying vec2 vFlat;
   void main() {
     vUv = uv;
     vec3 p = position;
     float h = max(p.z, 0.0);
-    p.x += h * 0.32;
-    p.y -= h * 0.48;
+    p.x += h * 0.25;
+    p.y -= h * 0.4;
     p.z = 0.0;
-    vAlpha = clamp(h / 45.0, 0.0, 1.0) * 0.2;
+    vFlat = p.xy;
+    vAlpha = smoothstep(0.0, 40.0, h) * (1.0 - smoothstep(60.0, 220.0, h)) * 0.14 * strength;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }`;
 
 const shadowFragment = /* glsl */ `
   uniform sampler2D map;
+  uniform vec4 pad; // left, top, right, bottom in CSS px (y down)
   varying vec2 vUv;
   varying float vAlpha;
+  varying vec2 vFlat;
   void main() {
-    if (texture2D(map, vUv).a < 0.5) discard;
+    vec2 q = vec2(vFlat.x, -vFlat.y);
+    if (q.x < pad.x || q.x > pad.z || q.y < pad.y || q.y > pad.w) discard;
+    if (vAlpha <= 0.0 || texture2D(map, vUv).a < 0.5) discard;
     gl_FragColor = vec4(0.16, 0.11, 0.05, vAlpha);
   }`;
 
@@ -117,13 +136,14 @@ export function createTearView({ onContextLost } = {}) {
     scene = new Scene();
     camera = new PerspectiveCamera(30, 1, 1, 10000);
     sheetMat = new ShaderMaterial({
-      uniforms: { map: { value: null } },
+      uniforms: { map: { value: null }, viewport: { value: [1, 1] } },
       vertexShader: sheetVertex,
       fragmentShader: sheetFragment,
       side: 2, // DoubleSide
+      transparent: true, // only for the fade at the window's edges
     });
     shadowMat = new ShaderMaterial({
-      uniforms: { map: { value: null } },
+      uniforms: { map: { value: null }, strength: { value: 1 }, pad: { value: [0, 0, 0, 0] } },
       vertexShader: shadowVertex,
       fragmentShader: shadowFragment,
       transparent: true,
@@ -203,6 +223,11 @@ export function createTearView({ onContextLost } = {}) {
     }
     geometry.attributes.position.needsUpdate = true;
     geometry.computeVertexNormals();
+    sheetMat.uniforms.viewport.value = size;
+    shadowMat.uniforms.pad.value = [rect.left, rect.top, rect.right, rect.bottom];
+    shadowMat.uniforms.strength.value = sim.detached
+      ? Math.max(0, 1 - (sim.time - sim.detachedAt) / 0.3)
+      : 1;
     renderer.render(scene, camera);
   };
 

@@ -1,5 +1,19 @@
 # Verification record
 
+## 2 November 2026 (later): fixes after the owner's first hand test
+
+- **Automated:** `npm test` runs 21 passing tests. Four are new: a 40 px tug doesn't tear, a tear stalls when the hand stops, a held torn-off sheet doesn't shake, and a throw is capped and follows the hand. Physics costs ~0.5 ms per frame.
+- **Feel, measured in Node** (scripted pulls on a 622 × 440 sheet; old → new):
+  - Slow pull down and across: first break 28 → 73 px, torn off 85 → 268 px.
+  - Straight down: 33/80 → 68/150 px.
+  - Stopping at 30 % torn: ran on to 100 % in 0.75 s → stays at about 48 % after 2 s.
+- **Settings:** reproduced in a Dock-visible review copy with a real click; the log showed "Window move completed without beginning". After the fix the same click opened Settings.
+- **Browser preview:** checked by eye:
+  - lifting a corner, a partial tear, a torn sheet held at the cursor, and a throw;
+  - the edge fade at the window border;
+  - a tear surviving a momentary hide caused by a screenshot.
+- **Not verified:** the feel by hand (that's next, with the owner), sound by ear, haptics, and the Settings fix in the menu-bar build itself (it was verified in the review copy built from the same source).
+
 ## 2 November 2026: Claude's review-and-fix pass (branch `feat/physical-tear-and-review-fixes`)
 
 ### Automated
@@ -23,7 +37,7 @@
   - A small tug doesn't tear.
   - A sheet released at least half torn finishes tearing.
   - A detached sheet falls away.
-  - A frame costs under 2 ms; measured ~0.35 ms.
+  - A frame costs under 2 ms; measured ~0.35 ms (~0.5 ms after the later fixes).
 
 These checks also pass: `npm run format:check`, `npm run build` and `./build-mac.sh`. The app is ad-hoc signed with `flags=0x10002(adhoc,runtime)`.
 

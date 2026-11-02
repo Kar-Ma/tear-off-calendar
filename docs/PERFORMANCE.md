@@ -26,7 +26,7 @@ Apple Silicon Mac, macOS 27, external 1920 × 1050 display, window visible, no i
 
 0.1.0's idle cost came from a 60-second `setInterval` that regenerated two 1200 × 850 textures and re-rendered WebGL, and from a WebGL context kept alive permanently.
 
-While a sheet moves, the physics costs ~0.35 ms per 60 Hz frame (`tests/physics.test.mjs` prints it). WebGL draws one 432-cell mesh twice (sheet and shadow).
+While a sheet moves, the physics costs ~0.5 ms per 60 Hz frame (16 substeps with curvature constraints since the first hand test; ~0.35 ms before) (`tests/physics.test.mjs` prints it). WebGL draws one 432-cell mesh twice (sheet and shadow).
 
 ## How to measure
 

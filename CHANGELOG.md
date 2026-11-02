@@ -4,6 +4,15 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: review and rework by Claude (2 November 2026, branch `feat/physical-tear-and-review-fixes`)
 
+### After the owner's first hand test (docs/TEAR.md, "First hand test")
+
+- **Settings and Hide work in the Mac app.** The header's button areas never reached the native side (a failed `[[Double]]` cast), so every click there started a window drag.
+- **Paper, not fabric:** curvature-based bending replaces skip-one springs, shear is near rigid and shading is matte, so the sheet curls in large smooth curves.
+- **A firm, controllable tear:** the binding now fails from how far you pull past the paper's reach. First break ≈ 70 px of pull (was 28), and the tear advances as you pull and stalls when you stop (it used to run away).
+- **A steady hold and a sensible throw:** a torn-off sheet follows a low-passed hand, is held off the pad and damped; a throw takes the hand's smoothed velocity, capped at 1600 px/s.
+- **No odd shadows or translucency:** the shadow stays on the pad and fades after tearing off; the back of the sheet is opaque; the sheet fades at the window's edge instead of being cut off.
+- **A momentary window hide no longer cancels a tear in progress** (it now waits 600 ms).
+
 ### Ritual and content
 
 - **You now tear yesterday's sheet in the morning to reveal today.** Today's sheet stays up all day; you can lift it to peek but not tear it. A fresh install starts on yesterday's sheet. _Why:_ 0.1.0 let you tear today, which left tomorrow's date showing all day.

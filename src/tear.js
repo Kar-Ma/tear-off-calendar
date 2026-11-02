@@ -44,7 +44,15 @@ export function createTearController({
 
   function newSim() {
     const r = rect();
-    return createPaper({ width: r.width, height: r.height, seed: seedFor(), locked: locked() });
+    // `window.DAYLEAF_PAPER` (normally unset) overrides PAPER_DEFAULTS for live tuning in
+    // the browser preview; see docs/TEAR.md.
+    return createPaper({
+      width: r.width,
+      height: r.height,
+      seed: seedFor(),
+      locked: locked(),
+      params: window.DAYLEAF_PAPER,
+    });
   }
 
   function start() {
@@ -137,9 +145,16 @@ export function createTearController({
 
   // WebKit stops animation frames entirely while the window is hidden or fully covered
   // (found in the Mac app). Without this, a tear in progress would freeze with the top
-  // sheet hidden. Settle the outcome immediately instead: a sheet that was at least half
-  // torn comes off (gravity would have finished it), anything less heals.
+  // sheet hidden. If the window stays hidden, settle the outcome: a sheet that was at
+  // least half torn comes off (gravity would have finished it), anything less heals.
+  // Brief hides (a screenshot tool, a Space switch) must not cancel a tear in hand, so
+  // wait a moment first; frames simply resume if the window comes back.
+  let hiddenTimer = 0;
   document.addEventListener('visibilitychange', () => {
+    clearTimeout(hiddenTimer);
+    if (document.hidden) hiddenTimer = setTimeout(settleHidden, 600);
+  });
+  function settleHidden() {
     if (!document.hidden || !(sim || falling || script)) return;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
@@ -152,7 +167,7 @@ export function createTearController({
     } else sim = null;
     tearAll = false;
     finishMotion();
-  });
+  }
   window.addEventListener('resize', () => {
     if (sim && !raf) {
       // A resize changes the sheet's pixel size; let a partial tear heal rather than distort.
@@ -196,8 +211,12 @@ export function createTearController({
     sim.grabAt(e.clientX - r.left, e.clientY - r.top);
     if (sim.locked) onLockedTug();
     pointerId = e.pointerId;
-    host.setPointerCapture(e.pointerId);
     e.preventDefault();
+    try {
+      host.setPointerCapture(e.pointerId);
+    } catch {
+      // Synthetic events (tests, automation) have no capturable pointer; moves still arrive.
+    }
   });
 
   host.addEventListener('pointermove', e => {

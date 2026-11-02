@@ -5,24 +5,28 @@
 // to tune it. Short version:
 //
 //   - The sheet is a (cols+1) x (rows+1) particle grid integrated with position Verlet,
-//     solved with XPBD distance constraints in many small substeps (one iteration per
-//     substep, after Macklin et al., "Small Steps in Physics Simulation", 2019).
-//   - Stretch constraints are effectively inextensible; shear and skip-one "bend"
-//     constraints are compliant. A small out-of-plane smoothing term gives paper its
-//     stiffness at small bending angles, where skip-one constraints are weak.
-//   - The top row is the perforated binding. Each binding point carries a strength with
-//     random jitter (fibre variability) and accumulates damage while its constraints are
-//     strained beyond a threshold. A broken neighbour multiplies damage (stress
-//     concentration at the crack tip), so the tear runs along the binding as a front,
-//     from the side you pull hardest towards the other side.
-//   - The grabbed particle is kinematic and follows the pointer exactly. Its target is
-//     limited to how far the paper can physically reach from the intact binding, plus a
-//     small overshoot. The overshoot is what strains the binding; when the sheet is
-//     locked (today's sheet) the overshoot is tiny and the binding cannot break, so you
-//     can lift and peek but not tear.
+//     solved with XPBD constraints in many small substeps (one iteration per substep,
+//     after Macklin et al., "Small Steps in Physics Simulation", 2019).
+//   - Stretch constraints are inextensible and shear constraints nearly so. Bending uses
+//     a discrete curvature constraint on every run of three particles along a row or
+//     column (p[i-1] - 2 p[i] + p[i+1] = 0 at rest). Unlike the usual skip-one distance
+//     "bend" springs, it resists bending from the very first degree, so the sheet makes
+//     the large smooth curls of stiff paper instead of the small wrinkles of cloth.
+//   - The top row is the perforated binding. While the sheet is held, the load on each
+//     binding point is how far the hand has pulled beyond what the paper can reach from
+//     that point (a pull "force" for a mouse, which has none). A point fails once its
+//     load has exceeded its threshold for long enough. Thresholds carry random jitter
+//     (fibre variability) and drop sharply next to an already broken point (stress
+//     concentration at the crack tip): starting a tear takes a firm pull, running it
+//     along the binding takes much less, and it only advances while you keep pulling.
+//   - The grabbed particle is kinematic and follows the pointer exactly while the paper
+//     can reach it. Beyond that it gives only a few pixels (a soft limit), so a pull
+//     against the binding shows as the sheet holding back, not as stretching.
+//   - When nobody holds it, a part-torn sheet hangs from its remaining binding; once it
+//     was released at least half torn, its weight finishes the tear (solver strain).
 //   - After the last binding point breaks the sheet falls under gravity with quadratic
 //     air drag along the surface normal, which produces the float and flutter of a
-//     falling sheet.
+//     falling sheet. A throw takes the hand's smoothed velocity, capped.
 //
 // Units: CSS pixels. Origin at the sheet's top-left corner, x right, y down, z towards
 // the viewer. The pad surface is z = 0.
@@ -30,26 +34,32 @@
 export const PAPER_DEFAULTS = {
   cols: 24,
   rows: 17,
-  substeps: 10,
-  gravity: 2600, // px/s^2 (exaggerated slightly for snappy desktop scale)
+  substeps: 16,
+  gravity: 2400, // px/s^2
   wallLean: 0.12, // fraction of gravity pressing the attached sheet against the pad
-  shearCompliance: 2e-6,
-  bendCompliance: 2e-5,
-  stiffness: 0.18, // out-of-plane smoothing per substep (paper rigidity)
+  shearCompliance: 1e-7,
+  bendCompliance: 1.2e-5, // curvature compliance: lower is stiffer paper
   damping: 1.6, // linear velocity damping, 1/s
+  holdDamping: 4, // extra damping while a torn-off sheet hangs from the pointer, 1/s
   airDrag: 0.0011, // quadratic drag along the normal, 1/px
   contactFriction: 0.35,
-  tearStrain: 0.03, // strain at which binding fibres start failing
-  tearRate: 300, // damage per second per unit of excess strain
-  crackBoost: 2.4, // multiplier next to an already broken binding point
-  edgeBoost: 1.6, // free edges concentrate stress too
-  strengthJitter: 0.45,
-  overshoot: 0.14, // how far past full reach the grab may pull, as a fraction of reach
-  lockedOvershoot: 0.012,
+  // Tearing while held (loads are pixels of pull beyond the paper's reach).
+  tearLoad: 60, // load at which an intact binding point starts to fail
+  crackTip: 0.35, // threshold multiplier next to a broken point
+  edgeTip: 0.8, // threshold multiplier at the two outer points
+  pullGain: 2, // damage per threshold-unit of further pull while overloaded; fails at 1
+  creepRate: 0.6, // damage per second per threshold-unit of excess load, held still
+  strengthJitter: 0.3,
+  give: 22, // px the grabbed point may be pulled past the paper's reach (soft limit)
   lockedGive: 28, // px of rubber-band give when tugging today's sheet downwards
-  liftPerPixel: 0.45, // how much the grabbed point lifts towards the viewer while dragging
-  maxLift: 0.32, // as a fraction of sheet height
+  // Tearing under the sheet's own weight, after release.
+  tearStrain: 0.03, // solver strain at which binding fibres fail
+  strainRate: 300, // damage per second per unit of excess strain
   assistFraction: 0.5, // after release, a sheet this torn finishes tearing under its weight
+  liftPerPixel: 0.4, // how much the grabbed point lifts towards the viewer while dragging
+  maxLift: 0.25, // as a fraction of sheet height
+  holdLift: 0.12, // how far a torn-off sheet is held off the pad, fraction of sheet height
+  maxThrow: 1600, // px/s cap on the velocity a torn-off sheet is thrown with
 };
 
 function mulberry32(seed) {
@@ -90,12 +100,14 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
   const pinStrength = new Float64Array(nx);
   const pinDamage = new Float64Array(nx);
   const pinBroken = new Uint8Array(nx);
+  const pinLoad = new Float64Array(nx); // px of pull beyond reach, while held
+  const pinLoadSeen = new Float64Array(nx); // load at the previous step
   for (let ix = 0; ix < nx; ix++) {
     w[idx(ix, 0)] = 0;
     pinStrength[ix] = locked ? Infinity : 1 + (rand() * 2 - 1) * P.strengthJitter;
   }
 
-  // Constraints.
+  // Distance constraints: stretch (inextensible) and shear.
   const ca = [];
   const cb = [];
   const crest = [];
@@ -114,8 +126,6 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
         add(idx(ix, iy), idx(ix + 1, iy + 1), P.shearCompliance);
         add(idx(ix + 1, iy), idx(ix, iy + 1), P.shearCompliance);
       }
-      if (ix < cols - 1) add(idx(ix, iy), idx(ix + 2, iy), P.bendCompliance);
-      if (iy < rows - 1) add(idx(ix, iy), idx(ix, iy + 2), P.bendCompliance);
     }
   const C = {
     a: Int32Array.from(ca),
@@ -124,10 +134,31 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     comp: Float64Array.from(ccomp),
     strain: new Float64Array(ca.length),
   };
-  // Constraints touching each binding point, for strain measurement.
+
+  // Curvature constraints: (a, b, c) consecutive along a row or a column. Column triples
+  // starting on the binding row are skipped while that binding point holds: the
+  // perforation is a hinge, so the sheet may leave the binding at any angle.
+  const ta = [];
+  const tb = [];
+  const tc = [];
+  for (let iy = 0; iy < ny; iy++)
+    for (let ix = 1; ix < cols; ix++) {
+      ta.push(idx(ix - 1, iy));
+      tb.push(idx(ix, iy));
+      tc.push(idx(ix + 1, iy));
+    }
+  for (let ix = 0; ix < nx; ix++)
+    for (let iy = 1; iy < rows; iy++) {
+      ta.push(idx(ix, iy - 1));
+      tb.push(idx(ix, iy));
+      tc.push(idx(ix, iy + 1));
+    }
+  const T = { a: Int32Array.from(ta), b: Int32Array.from(tb), c: Int32Array.from(tc) };
+
+  // Stretch constraints from each binding point into the sheet, for strain measurement.
   const pinConstraints = Array.from({ length: nx }, () => []);
   for (let c = 0; c < C.a.length; c++) {
-    if (C.comp[c] !== 0) continue; // only the stiff stretch constraints carry the load
+    if (C.comp[c] !== 0) continue; // only the stretch constraints carry the load
     const a = C.a[c];
     const b = C.b[c];
     if (a < nx && b >= nx) pinConstraints[a].push(c);
@@ -135,7 +166,15 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
   }
 
   const normals = new Float64Array(n * 3);
-  const grab = { index: -1, from: [0, 0, 0], to: [0, 0, 0], active: false };
+  const grab = {
+    index: -1,
+    from: [0, 0, 0],
+    to: [0, 0, 0],
+    hand: [0, 0, 0], // where the pointer is, before any reach limit
+    vel: [0, 0, 0], // smoothed velocity of the hand, px/s
+    active: false,
+  };
+  let lastH = 1 / 600;
   const sim = {
     params: P,
     width,
@@ -153,6 +192,7 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     time: 0,
     detachedAt: 0,
     pinBroken,
+    pinLoad,
     grab,
   };
 
@@ -176,16 +216,33 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     grab.origin = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]];
     grab.from = grab.origin.slice();
     grab.to = grab.origin.slice();
+    grab.hand = grab.origin.slice();
+    grab.vel = [0, 0, 0];
     grab.pointer = [x, y];
     return i;
   };
 
-  // Limit the target to what the paper can reach from the intact binding. Pulling away
-  // from the binding makes paper go taut, so lift (z) is given up first; only then is the
-  // target pulled back along the line to the binding point under most strain.
+  // Measure how hard the hand pulls on each intact binding point (its distance beyond
+  // the paper's reach from that point) and limit the target to what the paper can reach
+  // plus a soft `give`. Pulling away from the binding makes paper go taut, so lift (z)
+  // is given up first; only then is the target pulled back along the line to the binding
+  // point under most strain.
   function reachLimit(t) {
     const i = grab.index;
-    const allowance = sim.locked ? P.lockedOvershoot : sim.assisted ? 0 : P.overshoot;
+    const give = sim.locked ? 3 : P.give;
+    const allowed = new Float64Array(nx);
+    for (let ix = 0; ix < nx; ix++) {
+      if (pinBroken[ix]) {
+        pinLoad[ix] = 0;
+        continue;
+      }
+      const p = ix * 3;
+      const restLen = Math.hypot(rest[i * 3] - rest[p], rest[i * 3 + 1] - rest[p + 1]);
+      const len = Math.hypot(t[0] - pos[p], t[1] - pos[p + 1], t[2] - pos[p + 2]);
+      const load = Math.max(0, len - restLen);
+      pinLoad[ix] = load;
+      allowed[ix] = restLen + give * Math.tanh(load / give);
+    }
     for (let pass = 0; pass < 3; pass++) {
       let worst = 0;
       let wp = -1;
@@ -193,13 +250,11 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
       for (let ix = 0; ix < nx; ix++) {
         if (pinBroken[ix]) continue;
         const p = ix * 3;
-        const restLen = Math.hypot(rest[i * 3] - rest[p], rest[i * 3 + 1] - rest[p + 1]);
-        const max = restLen * (1 + allowance);
         const len = Math.hypot(t[0] - pos[p], t[1] - pos[p + 1], t[2] - pos[p + 2]);
-        if (len - max > worst) {
-          worst = len - max;
+        if (len - allowed[ix] > worst) {
+          worst = len - allowed[ix];
           wp = p;
-          wmax = max;
+          wmax = allowed[ix];
         }
       }
       if (wp < 0) break;
@@ -218,7 +273,7 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     return t;
   }
 
-  // Move the grabbed point towards a pointer position given in flat sheet coordinates.
+  // Move the hand to a pointer position given in flat sheet coordinates.
   sim.drag = (x, y) => {
     if (!grab.active) return;
     const [ox, oy] = grab.pointer;
@@ -234,15 +289,46 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
       dy *= k;
     }
     const moved = Math.hypot(dx, dy);
-    const lift = Math.min(P.maxLift * height, moved * P.liftPerPixel);
-    const t = [dx + grab.origin[0], dy + grab.origin[1], lift];
-    grab.to = sim.detached ? t : reachLimit(t);
+    const lift = sim.detached
+      ? P.holdLift * height // a torn-off sheet is held up off the pad, towards you
+      : Math.min(P.maxLift * height, moved * P.liftPerPixel);
+    grab.hand = [dx + grab.origin[0], dy + grab.origin[1], lift];
+    // A torn-off sheet follows the hand through a short low-pass in step(), so uneven
+    // pointer event timing does not shake it.
+    if (!sim.detached) grab.to = reachLimit(grab.hand.slice());
   };
 
+  // Let go. A torn-off sheet leaves with the hand's smoothed velocity (capped), and the
+  // sheet's internal wobble is mostly discarded, so a throw goes where the hand went.
   sim.release = () => {
     if (!grab.active) return;
     grab.active = false;
-    if (!sim.detached && sim.brokenFraction() >= P.assistFraction) sim.assisted = true;
+    if (sim.detached) {
+      let [vx, vy, vz] = grab.vel;
+      const m = Math.hypot(vx, vy);
+      if (m > P.maxThrow) {
+        vx *= P.maxThrow / m;
+        vy *= P.maxThrow / m;
+      }
+      vz = Math.max(-300, Math.min(300, vz));
+      let mx = 0;
+      let my = 0;
+      let mz = 0;
+      for (let o = 0; o < n * 3; o += 3) {
+        mx += pos[o] - prev[o];
+        my += pos[o + 1] - prev[o + 1];
+        mz += pos[o + 2] - prev[o + 2];
+      }
+      mx /= n;
+      my /= n;
+      mz /= n;
+      const h = lastH;
+      for (let o = 0; o < n * 3; o += 3) {
+        prev[o] = pos[o] - (vx * h + 0.3 * (pos[o] - prev[o] - mx));
+        prev[o + 1] = pos[o + 1] - (vy * h + 0.3 * (pos[o + 1] - prev[o + 1] - my));
+        prev[o + 2] = pos[o + 2] - (vz * h + 0.3 * (pos[o + 2] - prev[o + 2] - mz));
+      }
+    } else if (sim.brokenFraction() >= P.assistFraction) sim.assisted = true;
   };
 
   function computeNormals() {
@@ -270,38 +356,82 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
       }
   }
 
+  function breakPin(ix, ev) {
+    pinBroken[ix] = 1;
+    pinLoad[ix] = 0;
+    w[idx(ix, 0)] = 1;
+    ev.broke.push(ix);
+  }
+
+  const tipOf = ix => (ix > 0 && pinBroken[ix - 1]) || (ix < cols && pinBroken[ix + 1]);
+
   // Advance by dt seconds. Returns events for sound, haptics and the controller.
   sim.step = dtIn => {
     const dt = Math.min(dtIn, 1 / 30);
     const S = P.substeps;
     const h = dt / S;
+    lastH = h;
     const g = P.gravity;
     const ev = { broke: [], damage: 0, detached: false, speed: 0 };
     computeNormals();
+
+    if (grab.active) {
+      if (sim.detached) {
+        // Hanging from the hand: follow it through a 25 ms low-pass.
+        const k = 1 - Math.exp(-dt / 0.025);
+        for (let j = 0; j < 3; j++) grab.to[j] = grab.from[j] + (grab.hand[j] - grab.from[j]) * k;
+      }
+      for (let j = 0; j < 3; j++)
+        grab.vel[j] = grab.vel[j] * 0.6 + ((grab.to[j] - grab.from[j]) / dt) * 0.4;
+    }
     const from = grab.from;
     const to = grab.to;
+
+    // Held: each intact binding point under more load than it can bear accumulates
+    // damage, mostly in proportion to how much further the hand pulls (so the tear
+    // advances as you pull and nearly stalls when you stop) plus a slow creep. It fails
+    // at 1. Thresholds drop next to a break (the crack tip).
+    if (grab.active && !sim.detached) {
+      for (let ix = 0; ix < nx; ix++) {
+        if (pinBroken[ix]) continue;
+        const rise = Math.max(0, pinLoad[ix] - pinLoadSeen[ix]);
+        pinLoadSeen[ix] = pinLoad[ix];
+        let thr = P.tearLoad * pinStrength[ix];
+        if (ix === 0 || ix === cols) thr *= P.edgeTip;
+        if (tipOf(ix)) thr *= P.crackTip;
+        const excess = pinLoad[ix] - thr;
+        if (excess <= 0) continue;
+        const d = (P.pullGain * Math.min(rise, excess) + P.creepRate * excess * dt) / P.tearLoad;
+        pinDamage[ix] += d;
+        ev.damage += d;
+      }
+      for (let ix = 0; ix < nx; ix++) if (!pinBroken[ix] && pinDamage[ix] >= 1) breakPin(ix, ev);
+    }
+
     const lean = sim.detached ? 0 : P.wallLean;
-    const stiff = sim.detached ? P.stiffness * 0.35 : P.stiffness;
+    const holding = sim.detached && grab.active;
+    const damp = Math.max(0, 1 - (P.damping + (holding ? P.holdDamping : 0)) * h);
     const tearStrain = sim.assisted ? P.tearStrain * 0.25 : P.tearStrain;
+    const h2 = h * h;
+    const bendAlpha = P.bendCompliance / h2;
 
     for (let s = 1; s <= S; s++) {
       // Integrate.
-      const damp = Math.max(0, 1 - P.damping * h);
       for (let i = 0; i < n; i++) {
         if (w[i] === 0) continue;
         const o = i * 3;
-        let vx = (pos[o] - prev[o]) * damp;
-        let vy = (pos[o + 1] - prev[o + 1]) * damp;
-        let vz = (pos[o + 2] - prev[o + 2]) * damp;
+        const vx = (pos[o] - prev[o]) * damp;
+        const vy = (pos[o + 1] - prev[o + 1]) * damp;
+        const vz = (pos[o + 2] - prev[o + 2]) * damp;
         // Quadratic drag along the normal (velocities in px per substep -> px/s).
         const vn = (vx * normals[o] + vy * normals[o + 1] + vz * normals[o + 2]) / h;
-        const drag = -P.airDrag * vn * Math.abs(vn) * h * h;
+        const drag = -P.airDrag * vn * Math.abs(vn) * h2;
         prev[o] = pos[o];
         prev[o + 1] = pos[o + 1];
         prev[o + 2] = pos[o + 2];
         pos[o] += vx + drag * normals[o];
-        pos[o + 1] += vy + g * h * h + drag * normals[o + 1];
-        pos[o + 2] += vz - lean * g * h * h + drag * normals[o + 2];
+        pos[o + 1] += vy + g * h2 + drag * normals[o + 1];
+        pos[o + 2] += vz - lean * g * h2 + drag * normals[o + 2];
       }
 
       // Kinematic grab, interpolated across substeps so fast pointer moves stay smooth.
@@ -318,7 +448,6 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
       const grabbed = grab.active ? grab.index : -1;
 
       // XPBD distance constraints, one iteration per substep.
-      const h2 = h * h;
       for (let c = 0; c < C.a.length; c++) {
         const a = C.a[c];
         const b = C.b[c];
@@ -343,20 +472,28 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
         pos[ob + 2] += dz * k * wb;
       }
 
-      // Paper rigidity: pull each particle's z towards its neighbours' average.
-      for (let iy = 1; iy < ny; iy++)
-        for (let ix = 0; ix < nx; ix++) {
-          const i = idx(ix, iy);
-          if (w[i] === 0 || i === grabbed) continue;
-          let sum = 0;
-          let cnt = 0;
-          if (ix > 0) (sum += pos[(i - 1) * 3 + 2]), cnt++;
-          if (ix < cols) (sum += pos[(i + 1) * 3 + 2]), cnt++;
-          sum += pos[(i - nx) * 3 + 2];
-          cnt++;
-          if (iy < rows) (sum += pos[(i + nx) * 3 + 2]), cnt++;
-          pos[i * 3 + 2] += (sum / cnt - pos[i * 3 + 2]) * stiff;
+      // XPBD curvature constraints: C = p_a - 2 p_b + p_c, per axis, gradient (1, -2, 1).
+      for (let t = 0; t < T.a.length; t++) {
+        const a = T.a[t];
+        if (a < nx && !pinBroken[a] && T.c[t] === a + 2 * nx) continue; // hinge at binding
+        const b = T.b[t];
+        const c = T.c[t];
+        const wa = a === grabbed ? 0 : w[a];
+        const wb = b === grabbed ? 0 : w[b];
+        const wc = c === grabbed ? 0 : w[c];
+        const ws = wa + 4 * wb + wc;
+        if (ws === 0) continue;
+        const inv = 1 / (ws + bendAlpha);
+        const oa = a * 3;
+        const ob = b * 3;
+        const oc = c * 3;
+        for (let j = 0; j < 3; j++) {
+          const l = -(pos[oa + j] - 2 * pos[ob + j] + pos[oc + j]) * inv;
+          pos[oa + j] += wa * l;
+          pos[ob + j] -= 2 * wb * l;
+          pos[oc + j] += wc * l;
         }
+      }
 
       // The pad: paper cannot pass behind the stack.
       for (let i = 0; i < n; i++) {
@@ -369,8 +506,9 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
         }
       }
 
-      // Binding damage and fracture.
-      if (!sim.detached) {
+      // Not held: binding points fail under the sheet's own weight only when strained
+      // past `tearStrain` (a quarter of it once released at least half torn).
+      if (!sim.detached && !grab.active) {
         for (let ix = 0; ix < nx; ix++) {
           if (pinBroken[ix]) continue;
           let strain = 0;
@@ -378,24 +516,21 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
           const excess = strain - tearStrain;
           if (excess <= 0) continue;
           let boost = 1;
-          if (ix === 0 || ix === cols) boost *= P.edgeBoost;
-          if ((ix > 0 && pinBroken[ix - 1]) || (ix < cols && pinBroken[ix + 1]))
-            boost *= P.crackBoost;
-          const d = excess * P.tearRate * boost * h;
+          if (ix === 0 || ix === cols) boost /= P.edgeTip;
+          if (tipOf(ix)) boost /= P.crackTip;
+          const d = (excess * P.strainRate * boost * h) / pinStrength[ix];
           pinDamage[ix] += d;
           ev.damage += d;
-          if (pinDamage[ix] >= pinStrength[ix]) {
-            pinBroken[ix] = 1;
-            w[idx(ix, 0)] = 1;
-            ev.broke.push(ix);
-          }
-        }
-        if (ev.broke.length && sim.brokenFraction() === 1) {
-          sim.detached = true;
-          sim.detachedAt = sim.time;
-          ev.detached = true;
+          if (pinDamage[ix] >= 1) breakPin(ix, ev);
         }
       }
+    }
+
+    if (!sim.detached && ev.broke.length && sim.brokenFraction() === 1) {
+      sim.detached = true;
+      sim.detachedAt = sim.time;
+      ev.detached = true;
+      grab.hand = grab.to.slice();
     }
 
     // Average speed in px/s (for rustle sound and settle detection).
@@ -418,7 +553,7 @@ export function createPaper({ width, height, seed = 1, locked = false, params = 
     return m;
   };
 
-  // Lowest on-screen extent of the sheet (largest y), used to know when it has fallen away.
+  // Highest on-screen point of the sheet (smallest y), used to know when it has fallen away.
   sim.top = () => {
     let m = Infinity;
     for (let i = 1; i < n * 3; i += 3) m = Math.min(m, pos[i]);
