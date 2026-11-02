@@ -22,20 +22,22 @@
         </div>
         <div id="paper">
           <div class="edges"></div>
+          <canvas id="under" aria-hidden="true"></canvas>
+          <canvas id="top" aria-hidden="true"></canvas>
+          <canvas id="stubs" aria-hidden="true"></canvas>
+          <div class="staple left"></div>
+          <div class="staple right"></div>
           <div
             id="canvasHost"
             tabindex="0"
             role="button"
-            aria-label="Calendar sheet. Drag down to tear, or press Enter to tear."
+            aria-label="Calendar sheet. Drag a lower corner down to tear, or press Enter."
           ></div>
-          <div class="staple left"></div>
-          <div class="staple right"></div>
-          <div class="stub" id="stub"></div>
         </div>
       </section>
       <p id="status" role="status" aria-live="polite"></p>
       <nav id="actions">
-        <button id="undo" hidden>Undo tear</button><button id="tear">Tear yesterday</button
+        <button id="undo" hidden>Undo tear</button><button id="tear">Tear sheet</button
         ><button id="save">Keep this sheet</button><button id="catchup" hidden>Catch up</button>
       </nav>
       <section id="detached" hidden>
@@ -45,7 +47,6 @@
         <h2 id="answerHeading">The answer</h2>
         <p id="answer"></p>
         <p id="extra"></p>
-        <a id="source" target="_blank" rel="noreferrer" hidden>Read the source</a>
       </section>
       <section id="settings" hidden>
         <h2>Make it yours</h2>

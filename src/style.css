@@ -139,13 +139,34 @@ main {
 #canvasHost:active {
   cursor: grabbing;
 }
-#canvasHost canvas {
-  display: block;
+#under,
+#top {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+/* The stub fringe: bands of paper left at the binding by sheets already torn. */
+#stubs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1200/44;
+  pointer-events: none;
+}
+/* Full-window WebGL layer used only while a sheet is moving (src/tear-view.js). */
+#tearLayer {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  z-index: 30;
 }
 .staple {
   position: absolute;
+  z-index: 1;
   top: 1.6%;
   height: 3px;
   width: 23px;
@@ -158,37 +179,6 @@ main {
 }
 .staple.right {
   right: 23%;
-}
-.stub {
-  position: absolute;
-  left: 1%;
-  right: 1%;
-  top: 0;
-  height: 7px;
-  opacity: 0;
-  background: #e6decc;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 60%,
-    96% 85%,
-    90% 45%,
-    84% 90%,
-    77% 40%,
-    70% 85%,
-    64% 50%,
-    58% 90%,
-    52% 50%,
-    45% 85%,
-    39% 50%,
-    30% 90%,
-    25% 45%,
-    18% 80%,
-    12% 50%,
-    5% 90%,
-    0 50%
-  );
-  pointer-events: none;
 }
 #status {
   text-align: center;
@@ -350,6 +340,6 @@ body.native #level {
     1px 6px #b1a383,
     2px 10px 12px #33281845;
 }
-#canvasHost {
+#top {
   filter: drop-shadow(0 2px 2px #392a1730);
 }
