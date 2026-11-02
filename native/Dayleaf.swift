@@ -220,9 +220,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "hide": window.orderOut(nil)
         case "dragRegion":
             if let region = body["value"] as? [String: Any] {
-                dragHeight = CGFloat(region["height"] as? Double ?? 0)
-                dragExclusions = (region["exclude"] as? [[Double]] ?? []).compactMap { r in
-                    r.count == 4 ? NSRect(x: r[0], y: r[1], width: r[2], height: r[3]) : nil
+                // WebKit hands numbers over as NSNumber; a mix of integers and fractions
+                // does not bridge to [[Double]] (that cast silently failed in 0.2 and made
+                // the Settings and Hide buttons start window drags), so read each one.
+                func num(_ v: Any?) -> CGFloat { CGFloat((v as? NSNumber)?.doubleValue ?? 0) }
+                dragHeight = num(region["height"])
+                dragExclusions = (region["exclude"] as? [[Any]] ?? []).compactMap { r in
+                    r.count == 4
+                        ? NSRect(x: num(r[0]), y: num(r[1]), width: num(r[2]), height: num(r[3]))
+                        : nil
                 }
             }
         case "haptic": haptic(body["value"] as? String ?? "tick")
