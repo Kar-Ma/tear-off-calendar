@@ -34,3 +34,15 @@ Temporary fetched web-page bodies and one-off editing scripts were not committed
     - fixes found by driving the native app with a real mouse;
     - documentation (TEAR.md, PERFORMANCE.md, AGENTS.md, CHANGELOG.md).
 13. `history/kizhi.html` is Claude's earlier single-file concept prototype from the same day (research write-up plus a 2D DOM tear). It's archived for reference. Its ideas, such as the pinned-pivot tear, the missed-days bundle and the birthday sheet, aren't requirements.
+14. The owner hand-tested the app five times on 2 November and Claude fixed what each round found. These rounds covered:
+
+    - tear firmness and paper stiffness;
+    - the hang after one tear;
+    - the NaN that stopped all tearing;
+    - wind sound and flutter;
+    - peek limits;
+    - the sound;
+    - the corner bow;
+    - sheet wording.
+
+    A 2027 test pad with Reset was added at the owner's request. The owner then signed off the mechanics ("this seems good for now"), and the branch was merged to `main`. docs/HANDOFF.md has the round-by-round account.

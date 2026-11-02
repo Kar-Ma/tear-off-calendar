@@ -61,5 +61,6 @@ The findings are ordered by impact. The fixes are on branch `feat/physical-tear-
 - Content is still a placeholder: there's no annual pack, no Tamil calendar dates (for example Aippasi 16), no festivals, and the Tamil text hasn't had a fluent review.
 - Sheet layout coordinates are hardcoded.
 - UI strings live in two places.
-- Sound and haptics haven't been tuned by ear or by hand.
+- Sound hasn't been signed off by ear; the third design is in (docs/TEAR.md). Haptics haven't been felt by hand.
+- Tear mechanics: signed off by the owner after five hand-test rounds (docs/HANDOFF.md).
 - Window levels, Spaces, VoiceOver and Retina rendering haven't been tested.

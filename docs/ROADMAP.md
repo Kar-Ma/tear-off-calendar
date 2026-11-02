@@ -2,8 +2,12 @@
 
 ## Next iteration
 
-- **Hands-on checks** of the new tear on a real trackpad and mouse: slow and fast pulls, both corners, throwing, peeking. Tune using the table in docs/TEAR.md.
-- **Sound and haptics** tuned by ear and by hand. Consider a small set of recorded paper grains played through the existing power-law scheduler.
+The owner has signed off the tear mechanics after five hand-test rounds (docs/HANDOFF.md). What's left is tinkering:
+
+- **Sound by ear:** tune the rip texture. If it isn't convincing, use real paper-tear recordings (the owner offered to help; ask before downloading CC0 clips), played through the existing damage-driven scheduler.
+- **Feel details** from the owner's sessions, using the tuning table in docs/TEAR.md. Re-run `npm test` and `tools/review/stress.js` after each change.
+- **Haptics** checked by hand on a Force Touch trackpad.
+- **Before release:** turn off or remove the 2027 test pad.
 - **Window dragging** checked with a real cursor (synchronous drag region), plus the desktop and floating levels, Spaces, multiple monitors, and sleep/wake across midnight.
 - **Declarative sheet layout** with per-field budgets and overflow tests, replacing the coordinates hardcoded in `sheet.js`.
 - **One message catalogue** for UI and sheet strings, before adding any language.

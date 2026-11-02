@@ -1,6 +1,6 @@
 # Working on Tear Off Calendar (for Codex, Claude and people)
 
-Read [README.md](README.md) first, then [docs/PRODUCT.md](docs/PRODUCT.md) (decisions the owner made), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TEAR.md](docs/TEAR.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md). [CHANGELOG.md](CHANGELOG.md) summarises what changed and why.
+Read [docs/HANDOFF.md](docs/HANDOFF.md) first (state, decisions, every hand-test round and what's next), then [README.md](README.md), [docs/PRODUCT.md](docs/PRODUCT.md) (decisions the owner made), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TEAR.md](docs/TEAR.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md). [CHANGELOG.md](CHANGELOG.md) summarises what changed and why.
 
 ## Before every commit
 
@@ -41,7 +41,7 @@ Update the relevant doc in the same commit when behaviour changes (PRODUCT, TEAR
 
 ## Checking the native app automatically
 
-The app is menu-bar-only (`LSUIElement`, `.accessory`), so screen-automation tools can't see it. Build a throwaway **review copy** in a scratch folder (never commit it):
+The app is menu-bar-only (`LSUIElement`, `.accessory`), so screen-automation tools can't see it. `tools/review/build-review.sh <probe.js>` does all of the following; `tools/review/stress.js` is the 25-tear stress probe. By hand, build a throwaway **review copy** in a scratch folder (never commit it):
 
 1. Copy `../Tear Off Calendar.app`.
 2. With PlistBuddy, set `CFBundleIdentifier` to `local.dayleaf.review` (this gives it a separate defaults domain and avoids the single-instance hand-off) and delete `LSUIElement`.
@@ -54,4 +54,4 @@ Synthetic background drags can't move windows (`performDrag` follows the real cu
 
 ## Where things stand
 
-See docs/REVIEW.md (findings and their status) and docs/ROADMAP.md.
+See docs/HANDOFF.md ("What is next"), docs/REVIEW.md (findings and their status) and docs/ROADMAP.md. After any change to the tear, run `npm test` and the stress probe.

@@ -1,0 +1,82 @@
+# Handoff: where the project stands and why (2 November 2026)
+
+This is the single place to start if you are picking the project up (Codex, Claude or a person). It summarises the state, the owner's decisions, what was tried, what changed after each hand test and why. The detail lives in the documents it links to and in the commit messages, which each say why, what and how verified.
+
+## State in one paragraph
+
+A working Mac development prototype: a menu-bar app (Swift/AppKit around a `file://` WKWebView) showing a dense, landscape, Tamil-style daily sheet on an illustrated board. The owner is **happy with the tear mechanics** after five rounds of hand testing ("this seems good for now; from here on out it's tinkering and details"). The tear is a real-time paper simulation (XPBD curvature-bending cloth with load-based fracture along the perforation) drawn in a WebGL overlay only while paper moves; at rest the app costs nothing (no timers, no WebGL, audio suspended). By default the app shows a **2027 test pad** that starts on 1 January, where every sheet tears and **Reset to 1 January** starts over. The daily ritual calendar is still there behind a Settings switch. Content is a small development pack. 30 automated tests pass. A stress probe of 25 mixed tears in the real WebKit view passes with no failures.
+
+## How the work went (owner feedback → cause → change)
+
+Every row was reproduced or measured before it was fixed. docs/TEAR.md has the full tables with numbers.
+
+| Round         | Owner said                                                                                                                                                                                             | What was actually wrong                                                                                                                                                                                                                                                                                     | What changed                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Review        | "Give me your honest read"                                                                                                                                                                             | Tearing today showed tomorrow all day; the tear was a canned animation clipped by its canvas; minified source; 31 Dec = 1 Jan; 0.67 CPU-s/70 s idle; and more (docs/REVIEW.md)                                                                                                                              | Morning ritual (tear yesterday), physical tear, Prettier and modules, day-serial content, zero-idle rendering                                                                                                 |
+| 1st hand test | Tears too easily; silky like fabric; vibrates when held; weird shadows; translucent; throws fly oddly and get cropped; Settings won't open                                                             | Fracture came from solver strain (any downward pull); skip-one bend springs; the sheet was held by one jumping point and lay on the pad plane; the shadow was drawn off the pad; the back showed mirrored ink; raw release velocity; a native `[[Double]]` cast failed, so header clicks dragged the window | Load-based fracture with a soft reach limit; curvature bending; hand low-pass, hold lift and damping; the shadow clipped to the pad; an opaque back; a capped, smoothed throw; an edge fade; NSNumber parsing |
+| 2nd hand test | After one tear the next sheet hangs                                                                                                                                                                    | The loop stepped only one simulation, so grabbing during a fall froze; corner grabs left a flap that folded into a knot; a "hinge" let the first row flip over the binding; a full tear needed more room than the window has                                                                                | Two simulations and two mesh slots; edge snap; a bounded buckle nudge; bending across the binding; tear effort fitted to the window                                                                           |
+| 3rd hand test | After a few pages nothing tears; wind sound on grab; paper flutters as if in wind; peek folds the sheet right over; drop the year under the month; rename the Kural box; give me a 2027 pad with Reset | **A zero or negative frame step** (WebKit frame timestamps can precede `performance.now()`) turned the simulation into NaN, and a NaN sheet blocked every later tear. The noise bed and rustle loops; air drag on held paper; an unbounded upward peek                                                      | dt clamped and validated, `sim.ok()` drops a corrupted sheet; the loops removed; air drag only while falling; `holdDamping` for any held sheet; `peekReach`; the test pad; wording                            |
+| 4th hand test | Mechanics good. Sound like wood breaking; corner folds inwards; better name than "thought"; quieter headings; replace "Small pleasures" with something fun about the day                               | Resonant sparse clicks plus a low thump; little lift, so the corner rolled back over the front                                                                                                                                                                                                              | A broadband rip texture driven by damage rate, pops and a bright snap; lift 0.8/0.5 so the corner bows out towards you; "Wisdom of the day"; muted headings; the day note (`src/days.js`)                     |
+| 5th           | "This seems good for now"                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                             | This handoff, then merged to `main`                                                                                                                                                                           |
+
+## Decisions the owner made (don't undo without asking)
+
+- **Ritual:** tear yesterday's sheet in the morning to reveal today. Today's sheet only peeks, limited to about a third of the way. A fresh install starts on yesterday. (The 2027 test pad is a temporary testing aid on top of this; see docs/PRODUCT.md.)
+- **Dense landscape sheet** on an illustrated board; secular content; one language per sheet.
+- **Tear feel:** firm to start, advances as you pull, stalls when you stop, no wind or flutter while held, a corner that bows out towards you. Current numbers: first break after about 45 px of pull; torn off after about 100 px straight down or about 200 px down and across.
+- **Sound:** nothing unless paper is breaking. It must sound like paper, not wood or wind. The owner offered to help get real recordings if synthesis isn't convincing.
+- **Sheet wording:** month name only (no year); "Wisdom of the day" credited "Thirukkural N"; quieter headings; the bottom line is something fun about the day.
+- **Zero idle cost** and thorough documentation and commit messages.
+
+## Where things are
+
+- **Code:**
+
+  - `src/physics.js`: simulation, with all tuning in `PAPER_DEFAULTS`.
+  - `src/tear.js`: input and lifecycle.
+  - `src/tear-view.js`: WebGL.
+  - `src/audio.js`: sound.
+  - `src/sheet.js`: 2D sheet.
+  - `src/content.js` and `src/days.js`: content.
+  - `src/state.js`: ritual and test pad.
+  - `src/main.js`: UI.
+  - `native/Dayleaf.swift`: Mac shell.
+
+  docs/ARCHITECTURE.md has the map.
+
+- **Docs:**
+  - docs/TEAR.md: mechanics, research, every hand-test table, tuning.
+  - docs/PRODUCT.md: decisions.
+  - docs/CONTENT.md: sheet grid, day-note rules, editorial review list.
+  - docs/PERFORMANCE.md.
+  - docs/VERIFICATION.md: what was and wasn't tested, newest first.
+  - CHANGELOG.md.
+  - AGENTS.md: conventions, invariants, gotchas.
+- **Tests:** `npm test` runs these.
+  - `tests/calendar.test.mjs`: dates, ritual, state, content, day notes, test pad.
+  - `tests/physics.test.mjs`: tear contract, firmness, stall, no shake, throw, no squash, no flipped cells, peek limit, bad time steps, cost.
+  - `tests/tear-controller.test.mjs`: the real controller with DOM stubs: back-to-back tears, return to rest, skewed frame timestamps.
+- **Real-app checks:**
+  - `tools/review/build-review.sh <probe.js>` builds a Dock-visible review copy that runs a probe script in the page.
+  - `tools/review/stress.js` runs the 25-tear stress test.
+  - Set `window.DAYLEAF_DEBUG = {}` in a probe to read the live simulation, and `window.DAYLEAF_PAPER = {...}` to try parameters.
+
+## What is next (tinkering and details)
+
+1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
+2. **Feel details** from the owner's next sessions. The tuning table in docs/TEAR.md maps a complaint to a parameter. Re-run `npm test` and the stress probe after any change.
+3. **Content:** an annual pack, more verified Kurals, an editorial check of the day notes (docs/CONTENT.md), and fluent Tamil review, including இன்றைய அறிவுரை.
+4. **Before release:**
+   - turn the 2027 test pad off by default, or remove it;
+   - get a stable bundle id, Developer ID signing and notarization;
+   - QA window levels, Spaces, multiple monitors, VoiceOver, Retina and Intel.
+5. **Engineering:** a declarative sheet layout instead of hardcoded coordinates; one message catalogue (docs/ROADMAP.md).
+
+## Things that bit us (read before changing the tear)
+
+- `requestAnimationFrame` timestamps can be earlier than a `performance.now()` you just took. **Never divide by an unclamped frame delta.**
+- A hidden or covered WebKit window stops animation frames. Browser panes in the background run at about 2 fps, so judge feel in Node or the review copy, never there.
+- Position-based solvers accept **mirrored cells**: keep bending constraints active across the binding, and keep the no-flip test.
+- A sheet lying exactly flat on z = 0 can't start buckling on its own. The bounded `buckle` nudge must stay bounded (an unbounded one ballooned it 280 px).
+- Background automation drags reach the Mac window but not the web page. Drive tears from a probe with synthetic `PointerEvent`s.
+- WebKit hands mixed integer and fractional numbers to Swift as NSNumber; read each value rather than casting arrays.
