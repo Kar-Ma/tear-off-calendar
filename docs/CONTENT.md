@@ -11,7 +11,7 @@ The current sheet is 1200 × 850 logical pixels; the board is separate and talle
 | Lower right within riddle column | Yesterday's answer                               | Exact answer from contentFor(previous local day)                      |
 | Bottom left                      | Embrace / Avoid                                  | Two compact, playful suggestions                                      |
 | Bottom right                     | Today's prediction                               | One humorous, broadly relatable sentence                              |
-| Footer                           | Small Pleasures                                  | One small observation                                                 |
+| Footer                           | Something fun about the day                      | Observance, date fact or "did you know"                               |
 
 ## Actual pack
 
