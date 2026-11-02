@@ -80,7 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             else { return event }
             let p = event.locationInWindow
             let point = NSPoint(x: p.x, y: content.bounds.height - p.y)  // top-left origin
-            guard point.y < self.dragHeight,
+            guard content.bounds.contains(p), point.y < self.dragHeight,
                 !self.dragExclusions.contains(where: { $0.contains(point) })
             else { return event }
             self.window.performDrag(with: event)
