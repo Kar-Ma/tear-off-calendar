@@ -57,8 +57,8 @@ export const PAPER_DEFAULTS = {
   tearStrain: 0.03, // solver strain at which binding fibres fail
   strainRate: 300, // damage per second per unit of excess strain
   assistFraction: 0.5, // after release, a sheet this torn finishes tearing under its weight
-  liftPerPixel: 0.4, // how much the grabbed point lifts towards the viewer while dragging
-  maxLift: 0.25, // as a fraction of sheet height
+  liftPerPixel: 0.8, // how much the grabbed point lifts towards the viewer while dragging
+  maxLift: 0.5, // as a fraction of sheet height
   buckle: 0.5, // nudge (per px of compression) that starts compressed paper buckling
   edgeSnap: 2, // cells: a grab this close to a side or the bottom takes the edge itself
   holdLift: 0.12, // how far a torn-off sheet is held off the pad, fraction of sheet height

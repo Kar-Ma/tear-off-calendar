@@ -5,6 +5,7 @@
 - `npm test` runs 30 passing tests. The new one checks the day note: observances, date facts, and that consecutive fact days differ.
 - Checked on screen in the review copy (2027 pad, 21 Mar): "WISDOM OF THE DAY", muted headings, "TODAY IS World Poetry Day", and "World Water Day" on the next sheet.
 - **Not verified:** the new sound by ear. The design follows the analysis in docs/TEAR.md.
+- **Corner bow:** checked on screen in the review copy, where the sheet bows out with its front facing you. The stress probe (25 mixed tears with peek lifts) had 0 failures and ended idle.
 
 ## 2 November 2026 (night): after the third hand test ("after a few pages nothing tears")
 

@@ -6,6 +6,8 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ### After the owner's fourth hand test ("tear mechanics good; sound like wood breaking")
 
+- **A lifted corner bows out towards you** instead of folding back over the sheet (more lift towards the viewer).
+
 - **A new tear sound:** a dense, bright rip texture that plays only while paper is breaking, plus perforation pops and a bright snap. No resonant clicks and no low thump, which is what made it sound woody.
 - **Sheet design:** "Wisdom of the day"; quieter grey section headings; the bottom line is now something fun about the day (an observance, a fact about the date, or a "did you know") instead of "Small pleasures".
 
