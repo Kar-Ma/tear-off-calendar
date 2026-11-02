@@ -47,7 +47,7 @@ These checks also pass: `npm run format:check`, `npm run build` and `./build-mac
 
 ### Native Mac app (real pointer input on a Dock-visible review copy; see AGENTS.md)
 
-- Found and fixed three bugs: a date font fallback caused by a render-cache race, a tear freezing when the window is covered, and empty overlay compositing on hover. The details are in commit `5509ab2`.
+- Found and fixed three bugs: a date font fallback caused by a render-cache race, a tear freezing when the window is covered, and empty overlay compositing on hover. The details are in commit `0dff8df`.
 - After the fixes, a real mouse drag tore 1 Nov, committed 2 Nov, showed Undo and the correct status, and hid the overlay.
 - The single-instance guard works: a second launch while another copy was running handed off and quit.
 - Idle CPU and memory were measured against 0.1.0; see docs/PERFORMANCE.md.
