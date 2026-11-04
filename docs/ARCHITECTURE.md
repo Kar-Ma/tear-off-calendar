@@ -46,17 +46,20 @@ Each sheet canvas is cut along that date's tear line. The band above the line is
 
 ## Data and state
 
-State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In the Mac app it's also saved as `UserDefaults['calendarState']` and injected at start-up as `window.DAYLEAF_STATE`.
+State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In the Mac app it's also saved as `UserDefaults['calendarState']` and handed to the page at document start as `window.DAYLEAF_STATE`. The native shell replaces that injected copy on every save, and the page takes whichever of the two copies has the higher `rev` (save count), so a reload or WebContent crash recovery never rolls state back (Codex review, 3 Nov 2026).
 
 ```
 { version: 1, day: 'YYYY-MM-DD', language: 'en'|'ta', board, sound, reduced,
-  level: 'normal'|'desktop'|'floating', saved: ['YYYY-MM-DD', …≤100], undoDay? }
+  level: 'normal'|'desktop'|'floating', saved: ['YYYY-MM-DD', …≤100], undoDay?,
+  pad: boolean, padDay: 'YYYY-MM-DD', padUndo?, rev: number }
 ```
 
 - `day` is the date on the top sheet. A fresh install starts at yesterday. A stored day later than today is clamped back to today.
 - `readState` merges with defaults, validates every field and drops anything invalid. Unknown or old fields (for example 0.1.0's `lower`) are ignored.
 - `undoDay` is kept whenever it is earlier than `day`, so Undo survives a restart and a multi-day catch-up.
 - Practice mode keeps its own in-memory day and undo, and never writes state.
+- Exactly one mode is active, `mode()` in `src/main.js`: `pad` if `state.pad`, else `practice` for the session, else `daily`. Switching the pad ends practice.
+- `rev` increments on every save; see above.
 - Kept sheets are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
 
 Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler, the bundle id `local.dayleaf.prototype` and the executable `Dayleaf`, so prototype preferences survive. A shipping bundle id and a migration remain release work.

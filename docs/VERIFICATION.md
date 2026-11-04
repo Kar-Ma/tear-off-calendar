@@ -1,5 +1,13 @@
 # Verification record
 
+## 4 November 2026: Phase 0 fixes after Codex's review
+
+- `npm test`: 32 tests pass, including new ones for newest-copy hydration and for releasing WebGL after a hover.
+- Browser preview: pad off → practice → pad on → pad off switches cleanly between modes, and the right buttons show each time. Sheet checked by eye in English and Tamil: headings readable, Kural centred, nothing overflows.
+- Native review copy, reload probe: switch the board off, reload the document. The board stays off, and the injected `DAYLEAF_STATE` matches it. Before the fix it came back on (Codex reproduced this).
+- Native review copy, stress probe (now switches the pad on itself): this build reported 6, 6 and 7 non-committing pulls out of 25. The **unchanged `5a37995` build reported 3 and 6 on the same machine and day**, and Codex measured 0 on its machine. Every run ended idle (busy false, overlay hidden, 2D sheet visible), and the pad advanced about 28 days per 25 attempts. That points to probe timing (the 80 ms check after release) rather than broken tears. It is not resolved: re-baseline the probe before trusting it as a pass/fail gate.
+- Not checked: crash recovery by actually killing WebContent, and a real hover with a real cursor (synthetic events only).
+
 ## 2 November 2026 (late): sound and sheet design after the fourth hand test
 
 - `npm test` runs 30 passing tests. The new one checks the day note: observances, date facts, and that consecutive fact days differ.

@@ -29,7 +29,6 @@ function harness() {
   const draws = [];
   const view = {
     visible: false,
-    ensure: () => true,
     setSheet() {},
     detach() {},
     show() {
@@ -39,8 +38,19 @@ function harness() {
       this.visible = false;
     },
     draw: (a, f) => draws.push({ active: a, falling: f, ay: a?.pos[a.grab.index * 3 + 1] }),
-    scheduleRelease() {},
-    release() {},
+    releaseIn: null, // ms of the pending release, null if none
+    alive: false,
+    ensure() {
+      this.releaseIn = null; // like the real view: ensure() cancels a pending release
+      return (this.alive = true);
+    },
+    scheduleRelease(ms = 20000) {
+      this.releaseIn = ms;
+    },
+    release() {
+      this.alive = false;
+      this.releaseIn = null;
+    },
   };
   const audio = { begin() {}, update() {}, end() {} };
   let day = 0;
@@ -156,4 +166,34 @@ test('frame timestamps earlier than the moment a tear started do not break the p
   } finally {
     skew = 0;
   }
+});
+
+test('hovering without tearing never keeps WebGL alive', () => {
+  // Codex review, 3 Nov 2026: pointerenter created the renderer and cancelled its release,
+  // and nothing scheduled another, so a hover alone kept WebGL up indefinitely.
+  const h = harness();
+  h.host.handlers.pointerenter();
+  assert.ok(h.view.alive, 'prewarmed on hover');
+  assert.ok(h.view.releaseIn > 0, 'release scheduled while hovering');
+  h.host.handlers.pointerleave();
+  assert.ok(h.view.releaseIn > 0 && h.view.releaseIn <= 5000, 'released soon after leaving');
+
+  // Hover after a completed tear: the post-tear release must survive another hover.
+  h.mark();
+  h.tearOff();
+  h.host.handlers.pointerup(h.ev(300, 900));
+  h.tick(60 * 5);
+  assert.equal(h.ctl.busy(), false);
+  h.host.handlers.pointerenter();
+  assert.ok(h.view.releaseIn > 0, 'a hover does not cancel the release for good');
+
+  // But hovering during a tear must not schedule a release under the moving sheet.
+  h.host.handlers.pointerdown(h.ev(W - 20, H - 20));
+  h.host.handlers.pointermove(h.ev(W - 30, H));
+  h.tick();
+  h.view.releaseIn = null;
+  h.host.handlers.pointerleave();
+  assert.equal(h.view.releaseIn, null, 'no release while a sheet is in hand');
+  h.host.handlers.pointerup(h.ev(W - 30, H));
+  h.tick(60 * 5);
 });

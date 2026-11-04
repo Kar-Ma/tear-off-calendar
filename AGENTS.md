@@ -26,7 +26,7 @@ Update the relevant doc in the same commit when behaviour changes (PRODUCT, TEAR
 ## Invariants (don't break these without the owner's say-so)
 
 - **Ritual:** you tear yesterday's sheet in the morning. Today's sheet can be lifted to peek but never torn. A fresh install starts on yesterday's sheet. See `src/state.js`.
-- **Zero idle cost:** no polling timers, no animation loop at rest, no WebGL at rest, and audio suspended when silent. Measure before and after any change that could affect this (docs/PERFORMANCE.md).
+- **Zero idle cost:** no polling timers, no animation loop at rest, WebGL released shortly after the last interaction (including a hover), and audio suspended when silent. The only standing timer is the one for midnight. Measure before and after any change that could affect this (docs/PERFORMANCE.md).
 - **Dense landscape sheet:** the owner chose this layout. Don't turn it into a minimal quote card or a portrait page.
 - **Secular content**, one language per sheet, and stable content ids. Riddle answers appear on the next date's sheet.
 

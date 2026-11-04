@@ -2,6 +2,15 @@
 
 Newest first. Each entry says what changed and why. The commit messages have the full detail and evidence.
 
+## Unreleased: Phase 0 after Codex's review (4 November 2026)
+
+- **Fixed: a reload restored old settings and progress** in the Mac app. The shell injected its launch-time copy of the state on every reload, including WebKit crash recovery. It now refreshes that copy on every save, and the page takes the newest copy by save count (`rev`).
+- **Fixed: hovering kept WebGL alive.** A hover prewarms the renderer and now always schedules its release (5 s after the pointer leaves).
+- **Fixed: switching on the 2027 pad during practice** left you in practice with no way out. There is now one mode at a time; switching the pad ends practice.
+- **The 2027 test pad is off by default.** The app opens on the real daily calendar.
+- **Readable headings:** 21 units at 80% (were 17 at 58%), still quieter than the content. The Kural is larger and centred in its box instead of leaving it half empty. The leap-day note no longer says "every four years".
+- **Docs:** PLAN.md (product plan and customisation); stale passages fixed in PRODUCT, REVIEW, ARCHITECTURE, PERFORMANCE, README and AGENTS.
+
 ## Unreleased: review and rework by Claude (2 November 2026, branch `feat/physical-tear-and-review-fixes`)
 
 ### After the owner's fourth hand test ("tear mechanics good; sound like wood breaking")

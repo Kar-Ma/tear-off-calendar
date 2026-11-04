@@ -13,8 +13,12 @@
 //
 // Test pad (owner's request, 2 Nov 2026, while the tear is being tuned): a 2027 pad that
 // starts on 1 January, where every sheet can be torn and Reset returns to 1 January.
-// It has its own day (`padDay`) and undo, so the daily calendar above is untouched, and it
-// is on by default in this development build. Turn it off in Settings.
+// It has its own day (`padDay`) and undo, so the daily calendar above is untouched. It is
+// off by default (4 Nov 2026, before testers); turn it on in Settings.
+//
+// `rev` counts saves. The Mac shell hands the page a copy of its saved state at document
+// start, and the page also has localStorage; `newestState` picks whichever copy is newer, so
+// a reload or crash recovery can never roll progress back (Codex review, 3 Nov 2026, P1).
 import { addDays, daysBetween, isDateKey } from './dates.js';
 
 export const STORAGE_KEY = 'dayleaf.v1'; // kept from the prototype so preferences survive
@@ -32,8 +36,9 @@ export function defaultState(today) {
     reduced: false,
     level: 'normal',
     saved: [],
-    pad: true,
+    pad: false,
     padDay: PAD_START,
+    rev: 0,
   };
 }
 
@@ -57,11 +62,34 @@ export function readState(raw, today) {
     saved: Array.isArray(s.saved) ? s.saved.filter(isDateKey).slice(-100) : [],
     pad: typeof s.pad === 'boolean' ? s.pad : base.pad,
     padDay: isDateKey(s.padDay) ? s.padDay : base.padDay,
+    rev: Number.isInteger(s.rev) && s.rev >= 0 ? s.rev : 0,
   };
   if (isDateKey(s.padUndo) && s.padUndo < state.padDay) state.padUndo = s.padUndo;
   // Undo survives a restart as long as it still points backwards from the current sheet.
   if (isDateKey(s.undoDay) && s.undoDay < state.day) state.undoDay = s.undoDay;
   return state;
+}
+
+// Of several persisted copies (raw JSON strings or objects, any of them missing or invalid),
+// the one with the highest `rev`. On a tie the earlier argument wins.
+export function newestState(today, ...copies) {
+  let best = null;
+  for (const raw of copies) {
+    if (raw == null) continue;
+    const s = readState(raw, today);
+    const valid = typeof raw === 'string' ? safeParse(raw)?.version === 1 : raw.version === 1;
+    if (!valid) continue;
+    if (!best || s.rev > best.rev) best = s;
+  }
+  return best || defaultState(today);
+}
+
+function safeParse(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 export function canTear(day, today, practice = false) {

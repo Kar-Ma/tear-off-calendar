@@ -2,7 +2,7 @@
 
 A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Former working names: Dayleaf and, in an external concept, Kizhi.
 
-**Status: working Mac development prototype, not a release-ready product.** It was built on 2 November 2026, then reviewed and reworked by Claude the same day over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The owner is happy with the tear mechanics, and what remains is details. The development build opens on a **2027 test pad**. It has English and Tamil sample editions and runs on Apple Silicon with macOS 13 or later. Content repeats from a small pack. There's no Windows build yet.
+**Status: working Mac development prototype, not a release-ready product.** It was built on 2 November 2026, then reviewed and reworked by Claude the same day over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The owner is happy with the tear mechanics, and what remains is details. The 2027 test pad used for tuning the tear is now off by default (Settings turns it on). It has English and Tamil sample editions and runs on Apple Silicon with macOS 13 or later. Content repeats from a small pack. There's no Windows build yet.
 
 ## Start here
 
@@ -37,7 +37,7 @@ To check the real app automatically (a review copy plus probe scripts, including
 
     tools/review/build-review.sh tools/review/stress.js
 
-The build produces an arm64 .app beside the repository. It is ad-hoc signed, not notarized. Do not treat it as a public-distribution package. GitHub Releases contains a convenience Mac preview archive.
+The build produces an arm64 .app beside the repository. It is ad-hoc signed, not notarized. Do not treat it as a public-distribution package. GitHub Releases has a `v0.1.0-preview` archive, but it predates the reworked tear and the morning ritual (it was built before commit `5a37995`), so it is **not** the current app; build from source until a new preview is published.
 
 ## Use
 

@@ -151,11 +151,27 @@ function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang) 
   return lines.length;
 }
 
+function countLines(g, text, width, font) {
+  g.font = font;
+  let lines = 0;
+  let line = '';
+  for (const word of text.split(/\s+/)) {
+    const test = line ? line + ' ' + word : word;
+    if (g.measureText(test).width > width && line) {
+      lines++;
+      line = word;
+    } else line = test;
+  }
+  return lines + (line ? 1 : 0);
+}
+
 function fit(g, text, x, y, width, size, font) {
   g.font = `${size}px ${font}`;
   while (g.measureText(text).width > width && size > 12) g.font = `${--size}px ${font}`;
   g.fillText(text, x, y);
 }
+
+const HEADING_ALPHA = 0.8;
 
 // --- The sheet ---------------------------------------------------------------------------
 
@@ -166,12 +182,15 @@ function typeset(g, k, lang) {
   const ink = [0, 6].includes(d.getDay()) ? '#ac3025' : '#24231f';
   const display = lang === 'ta' ? '"Tamil Sangam MN"' : 'DatePrint';
   // Section headings are quieter than the content under them (owner, 2 Nov): smaller,
-  // semibold, letter-spaced and in a muted tint of the day's ink.
+  // semibold, letter-spaced and in a muted tint of the day's ink. Codex's review (3 Nov)
+  // measured the first version (17 units at 58% alpha) at about 8.5 CSS px and 2.6:1
+  // contrast on weekends at the usual window size; 21 units at 80% stays quieter than the
+  // content but reads at a glance.
   const heading = (s, x, y) => {
     g.save();
     g.fillStyle = ink;
-    g.globalAlpha = 0.58;
-    g.font = `600 17px ${fontFor(lang)}`;
+    g.globalAlpha = HEADING_ALPHA;
+    g.font = `600 21px ${fontFor(lang)}`;
     if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
     g.fillText(s, x, y);
     g.restore();
@@ -224,13 +243,19 @@ function typeset(g, k, lang) {
   g.moveTo(26, 446);
   g.lineTo(1174, 446);
   g.stroke();
-  wrap(g, c.kural[lang].join(' '), 42, 493, 680, lang === 'ta' ? 30 : 34, 45, 3, '600', ink, lang);
+  // The verse is short (two lines of the Kural), so it is set larger and centred in its box
+  // rather than leaving the lower half empty (Codex review, 3 Nov).
+  const verse = c.kural[lang].join(' ');
+  const vSize = lang === 'ta' ? 34 : 40;
+  const vLines = countLines(g, verse, 680, `600 ${vSize}px ${fontFor(lang)}`);
+  const vTop = 460 + (150 - (Math.min(vLines, 3) - 1) * 54 - vSize) / 2 + vSize * 0.8;
+  wrap(g, verse, 42, vTop, 680, vSize, 54, 3, '600', ink, lang);
   g.font = `19px ${fontFor(lang)}`;
   g.fillStyle = ink;
   g.fillText(`${t.kural} ${c.kural.number}`, 42, 640);
   wrap(g, c.riddle, 768, 481, 386, 28, 33, 2, '700', ink, lang);
   heading(t.answer, 768, 588);
-  wrap(g, c.previousAnswer, 768, 619, 386, 21, 25, 2, '500', ink, lang);
+  wrap(g, c.previousAnswer, 768, 621, 386, 23, 27, 2, '500', ink, lang);
 
   // Embrace / Avoid | prediction.
   box(26, 668, 500, 122);
@@ -246,8 +271,8 @@ function typeset(g, k, lang) {
   box(26, 792, 1148, 42);
   g.save();
   g.fillStyle = ink;
-  g.globalAlpha = 0.58;
-  g.font = `600 16px ${fontFor(lang)}`;
+  g.globalAlpha = HEADING_ALPHA;
+  g.font = `600 19px ${fontFor(lang)}`;
   if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
   g.fillText(c.note.label, 42, 819);
   const lw = g.measureText(c.note.label).width;

@@ -1,5 +1,7 @@
 # Remaining work
 
+The current build plan, including customisation, is [PLAN.md](PLAN.md) (draft, 4 Nov 2026).
+
 ## Next iteration
 
 The owner has signed off the tear mechanics after five hand-test rounds (docs/HANDOFF.md). What's left is tinkering:

@@ -18,6 +18,8 @@ import { createPaper } from './physics.js';
 const SETTLE_SPEED = 4; // px/s
 const SETTLE_DEVIATION = 0.8; // px
 const FALL_TIMEOUT = 3.5; // s after detaching
+const PREWARM_MS = 20000; // a hovered but untouched renderer is freed after this
+const LEAVE_MS = 5000; // ... or this long after the pointer leaves
 
 export function createTearController({
   host, // element receiving pointer input (covers the sheet)
@@ -223,8 +225,17 @@ export function createTearController({
 
   // --- Pointer input -------------------------------------------------------------------
 
+  // Hovering prewarms the renderer so a grab starts without a hitch. ensure() cancels any
+  // pending release, so if nothing is moving, schedule one again: hovering alone must never
+  // keep WebGL alive (Codex review, 3 Nov 2026: it stayed up indefinitely). A tear started
+  // from here calls ensure() again and cancels this release.
+  const idle = () => !sim && !falling && !raf && !script && pointerId === null;
   host.addEventListener('pointerenter', () => {
-    if (!reducedMotion()) view.ensure();
+    if (reducedMotion() || !view.ensure()) return;
+    if (idle()) view.scheduleRelease(PREWARM_MS);
+  });
+  host.addEventListener('pointerleave', () => {
+    if (idle()) view.scheduleRelease(LEAVE_MS);
   });
 
   host.addEventListener('pointerdown', e => {
