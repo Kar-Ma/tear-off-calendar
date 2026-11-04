@@ -35,7 +35,7 @@ Rotation is continuous across years. The old scheme used day-of-year, which rest
 
 Generate or draft in advance, then edit and ship offline. Avoid runtime AI dependence. Give each piece a stable identifier, locale, editorial status, date/schedule, attribution/source where needed, and length budget.
 
-Keep humour light and broadly relatable; avoid predictions that claim actual astrology or certainty about consequential events. Embrace/Avoid should feel like a playful nudge, not a productivity score or moral judgement. Small Pleasures should not assume a specific diet, lifestyle, or ability.
+Keep humour light and broadly relatable; avoid predictions that claim actual astrology or certainty about consequential events. Embrace/Avoid should feel like a playful nudge, not a productivity score or moral judgement. Day notes should not assume a specific diet, lifestyle, or ability.
 
 Riddles must be checked for ambiguity and translated culturally, not word for word. Keep question/answer IDs paired so editing a pack cannot silently mismatch the next day's answer. Saved sheets will eventually need content versioning if readers expect archives to remain unchanged.
 

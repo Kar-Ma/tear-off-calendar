@@ -113,8 +113,8 @@ function dateFact(k, lang) {
   if (n === len) return en ? 'The last day of the year.' : 'ஆண்டின் கடைசி நாள்.';
   if (d.getMonth() === 1 && d.getDate() === 29)
     return en
-      ? 'Leap day: it comes round once every four years.'
-      : 'நான்கு ஆண்டுக்கு ஒருமுறை வரும் நாள்.';
+      ? 'Leap day: it comes round in most years divisible by four.'
+      : 'பெரும்பாலும் நான்கு ஆண்டுக்கு ஒருமுறை வரும் நாள்.';
   if (d.getDay() === 5 && d.getDate() === 13) return en ? 'Friday the 13th.' : null;
   if (n === 100) return en ? 'The 100th day of the year.' : 'ஆண்டின் நூறாவது நாள்.';
   if (n === 256 && en) return 'Day 256 of the year: Programmers’ Day.';

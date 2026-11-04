@@ -4,7 +4,7 @@ This is the single place to start if you are picking the project up (Codex, Clau
 
 ## State in one paragraph
 
-A working Mac development prototype: a menu-bar app (Swift/AppKit around a `file://` WKWebView) showing a dense, landscape, Tamil-style daily sheet on an illustrated board. The owner is **happy with the tear mechanics** after five rounds of hand testing ("this seems good for now; from here on out it's tinkering and details"). The tear is a real-time paper simulation (XPBD curvature-bending cloth with load-based fracture along the perforation) drawn in a WebGL overlay only while paper moves; at rest the app costs nothing (no timers, no WebGL, audio suspended). By default the app shows a **2027 test pad** that starts on 1 January, where every sheet tears and **Reset to 1 January** starts over. The daily ritual calendar is still there behind a Settings switch. Content is a small development pack. 30 automated tests pass. A stress probe of 25 mixed tears in the real WebKit view passes with no failures.
+A working Mac development prototype: a menu-bar app (Swift/AppKit around a `file://` WKWebView) showing a dense, landscape, Tamil-style daily sheet on an illustrated board. The owner is **happy with the tear mechanics** after five rounds of hand testing ("this seems good for now; from here on out it's tinkering and details"). The tear is a real-time paper simulation (XPBD curvature-bending cloth with load-based fracture along the perforation) drawn in a WebGL overlay only while paper moves; at rest the app costs nothing (no timers, no WebGL, audio suspended). The app opens on the daily ritual calendar; the **2027 test pad** (starts on 1 January, every sheet tears, **Reset to 1 January** starts over) is off by default since 4 November and can be turned on in Settings. Content is a small development pack. 30 automated tests pass. A stress probe of 25 mixed tears in the real WebKit view passes with no failures.
 
 ## How the work went (owner feedback → cause → change)
 
@@ -60,6 +60,10 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
   - `tools/review/build-review.sh <probe.js>` builds a Dock-visible review copy that runs a probe script in the page.
   - `tools/review/stress.js` runs the 25-tear stress test.
   - Set `window.DAYLEAF_DEBUG = {}` in a probe to read the live simulation, and `window.DAYLEAF_PAPER = {...}` to try parameters.
+
+## Since then (4 November 2026)
+
+Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state no longer rolls back on reload, a hover alone no longer keeps WebGL alive, and the pad and practice can no longer both be on. Headings are larger and darker, the Kural is set larger and centred, and the pad is off by default. **The product plan, including how customisation should work, is in [PLAN.md](PLAN.md)**; it lists decisions the owner still has to make.
 
 ## What is next (tinkering and details)
 

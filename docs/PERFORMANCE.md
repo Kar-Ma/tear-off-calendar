@@ -2,6 +2,8 @@
 
 People are expected to leave the calendar open all day, so **idle cost must be zero**: no timers firing every few seconds, no animation loops, no GPU work, no audio hardware held awake. Work happens only when the date changes or when someone touches the sheet.
 
+Precisely, at rest there is: no polling and no animation frame; **one** timer for the next midnight; and, for a short while after an interaction, a one-shot timer that releases the WebGL context (20 s after a tear or a hover, 5 s after the pointer leaves without tearing). Hovering prewarms WebGL so a grab starts without a hitch; until 4 Nov 2026 a hover without a tear kept the context alive indefinitely (Codex review, 3 Nov), and `tests/tear-controller.test.mjs` now checks that it is released.
+
 ## Rules the code follows
 
 | Area              | Rule                                                                                                                                                                                                        | Where                                    |

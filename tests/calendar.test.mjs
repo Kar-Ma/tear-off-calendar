@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, daysBetween, ordinal, daySerial, msUntilNextDay } from '../src/dates.js';
-import { readState, canTear, defaultState, sheetsBehind, PAD_START } from '../src/state.js';
+import {
+  readState,
+  newestState,
+  canTear,
+  defaultState,
+  sheetsBehind,
+  PAD_START,
+} from '../src/state.js';
 import { contentFor, entryFor, KURALS } from '../src/content.js';
 
 const TODAY = '2026-11-02';
@@ -92,7 +99,7 @@ test('the next sheet carries the previous riddle answer, across year boundaries'
 
 test('the 2027 test pad starts on 1 January, persists, and keeps its own undo', () => {
   const fresh = readState(null, TODAY);
-  assert.equal(fresh.pad, true, 'on by default in the development build');
+  assert.equal(fresh.pad, false, 'off by default since 4 Nov 2026 (testers expect a calendar)');
   assert.equal(fresh.padDay, PAD_START);
   assert.equal(PAD_START, '2027-01-01');
   const raw = JSON.stringify({
@@ -133,4 +140,27 @@ test('the day note names fixed observances and date facts, and otherwise rotates
     if (dayNote(a, 'en').label === 'DID YOU KNOW' && dayNote(b, 'en').label === 'DID YOU KNOW')
       assert.notEqual(dayNote(a, 'en').text, dayNote(b, 'en').text, `${a} -> ${b}`);
   }
+});
+
+test('after a reload the newest saved copy wins, wherever it came from', () => {
+  // Codex review, 3 Nov 2026: the Mac shell injected its launch-time copy on every reload
+  // and the page preferred it, so turning the board off and reloading turned it back on.
+  const launch = JSON.stringify({ version: 1, day: '2026-11-01', board: true, rev: 3 });
+  const later = JSON.stringify({ version: 1, day: '2026-11-02', board: false, rev: 5 });
+  for (const [a, b] of [
+    [launch, later],
+    [later, launch],
+  ]) {
+    const s = newestState(TODAY, a, b);
+    assert.equal(s.board, false);
+    assert.equal(s.day, '2026-11-02');
+    assert.equal(s.rev, 5);
+  }
+  // Older saves have no rev: the first copy (the native one) wins, as before.
+  const old = JSON.stringify({ version: 1, day: '2026-10-30' });
+  assert.equal(newestState(TODAY, old, null).day, '2026-10-30');
+  assert.equal(newestState(TODAY, undefined, old).day, '2026-10-30');
+  // Broken copies are ignored rather than resetting progress.
+  assert.equal(newestState(TODAY, 'oops', later).day, '2026-11-02');
+  assert.equal(newestState(TODAY, null, null).day, defaultState(TODAY).day);
 });

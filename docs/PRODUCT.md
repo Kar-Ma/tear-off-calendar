@@ -26,7 +26,7 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 3. Riddle answer appears on the **next date's front**. No turning over, rear content, or detached answer after a tear.
 4. Replace vocabulary/word-learning with **Embrace / Avoid**.
 5. Keep a whimsical, funny prediction. Avoid narrow assumptions such as everyone taking tea breaks.
-6. Small Pleasures stays for now.
+6. ~~Small Pleasures stays for now.~~ Superseded on 2 Nov 2026: the footer is now something fun about the day (see "Sheet wording" below).
 7. Keep content/layout editable as the concept evolves.
 
 ## Daily ritual (revised 2 November 2026)
@@ -43,7 +43,7 @@ The owner agreed with this change after Claude's review.
 
 ## 2027 test pad (owner's request, 2 November 2026; temporary)
 
-While the tear is being tuned, the owner wants a simple pad to test with: the **2027 calendar from 1 January**, every sheet tearable, and a **Reset to 1 January** button. It is on by default in the development build and can be switched off in Settings ("2027 test pad"), which returns to the daily calendar above. It keeps its own day and undo (`padDay`, `padUndo` in `src/state.js`), so the daily calendar is untouched. Practice mode is hidden while the pad is on. Remove or default it off before release.
+While the tear is being tuned, the owner wants a simple pad to test with: the **2027 calendar from 1 January**, every sheet tearable, and a **Reset to 1 January** button. It was on by default while the tear was tuned; since 4 November 2026 it is **off by default** (testers expect a real calendar) and can be switched on in Settings ("2027 test pad"). It keeps its own day and undo (`padDay`, `padUndo` in `src/state.js`), so the daily calendar is untouched. Practice mode is hidden while the pad is on, and switching the pad on or off ends practice, so only one mode is ever active. Remove it before release.
 
 ## The tear
 

@@ -36,15 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "dayleaf")
-        if let saved = UserDefaults.standard.string(forKey: "calendarState"),
-            let bytes = try? JSONSerialization.data(withJSONObject: [saved]),
-            let encoded = String(data: bytes, encoding: .utf8)
-        {
-            config.userContentController.addUserScript(
-                WKUserScript(
-                    source: "window.DAYLEAF_STATE = \(encoded)[0];",
-                    injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
+        installSavedState(UserDefaults.standard.string(forKey: "calendarState"), into: config.userContentController)
         web = WKWebView(frame: .zero, configuration: config)
         web.setValue(false, forKey: "drawsBackground")
         web.navigationDelegate = self
@@ -216,6 +208,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "save":
             if let value = body["value"] as? String {
                 UserDefaults.standard.set(value, forKey: "calendarState")
+                // Keep the document-start copy current, so a reload or crash recovery
+                // starts from this save rather than from launch (Codex review, 3 Nov).
+                installSavedState(value, into: userContentController)
             }
         case "hide": window.orderOut(nil)
         case "dragRegion":
@@ -237,6 +232,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "fit", "ready": fitContent()
         default: break
         }
+    }
+
+    /// Hands the saved state to the page at document start as `window.DAYLEAF_STATE`.
+    /// WebKit keeps user scripts for the life of the controller, so this replaces the old
+    /// copy on every save. The page also compares save counts (`rev`) with localStorage.
+    func installSavedState(_ saved: String?, into controller: WKUserContentController) {
+        controller.removeAllUserScripts()
+        guard let saved = saved,
+            let bytes = try? JSONSerialization.data(withJSONObject: [saved]),
+            let encoded = String(data: bytes, encoding: .utf8)
+        else { return }
+        controller.addUserScript(
+            WKUserScript(
+                source: "window.DAYLEAF_STATE = \(encoded)[0];",
+                injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 
     func fitContent() {

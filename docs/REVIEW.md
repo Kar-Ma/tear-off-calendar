@@ -11,7 +11,7 @@ README → PRODUCT → CONTENT → ARCHITECTURE → VERIFICATION → source. Rev
 1. Does it evoke the dense Tamil daily-sheet calendar, or still feel like a generic textured panel?
 2. Is the landscape pad/taller board proportion convincing at desktop scale?
 3. Does the tear feel attached to the pointer and paper binding? Inspect clipping, discontinuity at release, corner direction, cancellation, fatigue, and unnecessary friction.
-4. Is the date behaviour understandable? Today tears to tomorrow; should the end-of-day ritual differ? Evaluate rather than silently change it.
+4. Is the date behaviour understandable? (At the time, today tore to tomorrow. Resolved on 2 Nov 2026: you now tear yesterday in the morning to reveal today; see finding 1 below and docs/PRODUCT.md.)
 5. Is the riddle → next-date answer sequence coherent across dates/locales/pack revisions?
 6. Is the content hierarchy readable without losing density? Is the Kural box too empty? Are Embrace/Avoid and predictions funny rather than patronizing?
 7. Are textures tactile or merely noisy? Is board illustration too visually dominant?
