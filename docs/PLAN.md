@@ -1,6 +1,6 @@
 # Build plan: from prototype to a product people customise (draft, 4 November 2026)
 
-Status: **proposal, waiting on the owner's decisions** (section 2). Written after Codex's independent review of `5a37995` (3 Nov) and the owner's Twitter post, where people asked to make the calendar their own (stoic quotes, horoscopes, and so on).
+Status: **agreed in outline (4 Nov 2026)**. The owner's answers are recorded in section 2a, and the content strategy is in section 6. Written after Codex's independent review of `5a37995` (3 Nov) and the owner's Twitter post, where people asked to make the calendar their own (stoic quotes, horoscopes, and so on).
 
 ## 1. Where we are
 
@@ -42,6 +42,19 @@ In order: each one shapes the next.
    - English, plus Tamil for the signature edition
 
    That is roughly 2,500 reviewed items, the real schedule driver.
+
+## 2a. The owner's answers (4 November 2026)
+
+- **Customisation:** yes to editions, slot packs and personal touches. The blocks stay fixed and in place, and each block offers a choice of what appears in it:
+  - Wisdom
+  - Puzzle
+  - Forecast
+  - Embrace/Avoid
+  - The bottom line, which can be the fact of the day or your own content
+- **Horoscope:** no real horoscope. A clearly playful, sign-flavoured forecast is acceptable as an option.
+- **Interest page:** on the owner's portfolio, not a new website.
+- **Money:** unsure people will buy it. Lean towards pay what you want, or "buy me a filter coffee", rather than a fixed price.
+- **Still open:** who v1 is for (section 2, item 1), religious wisdom packs, and how many boards.
 
 ## 3. How to think about customisation
 
@@ -129,3 +142,83 @@ Each phase ends in something the owner can use daily.
 ## 5. What can start now
 
 **Phase 0** doesn't depend on any decision in section 2. **Setting up the waitlist** should happen while the Twitter interest is fresh. The owner owns this step: a simple form linked from the post.
+
+## 6. Content strategy
+
+### What each slot needs, and where it comes from
+
+The rule: **quotes are curated from real sources, never generated.** A made-up Marcus Aurelius line is worse than none, and people will check. Original, playful content (riddles, forecasts, nudges) can be drafted with an LLM, because it has no source to misrepresent. Everything is edited by a person before it ships.
+
+| Slot / pack             | Size needed                                                             | Source                                                                                                                                                                                                                                                        | Effort                                                                                                                |
+| ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Wisdom: Thirukkural     | 1,330 couplets exist: more than three and a half years without a repeat | Tamil text is public domain. English: G. U. Pope's 1886 translation is public domain; or our own plain adaptations, labelled as such and checked against the Tamil                                                                                            | Low: no curation, just order (in sequence 1 → 1330 is itself a nice ritual) and a check of fit                        |
+| Wisdom: Stoics          | 365 short excerpts                                                      | Public-domain translations: Marcus Aurelius (George Long, 1862), Seneca's letters (Gummere, 1917–25), Epictetus (Long / Oldfather; check each)                                                                                                                | Medium: an LLM proposes excerpts from the source text with chapter and verse, a person checks each against the source |
+| Wisdom: Tao Te Ching    | 81 chapters, so lines, not chapters                                     | Legge (1891) is public domain. About 365 lines and couplets exist                                                                                                                                                                                             | Medium, as above                                                                                                      |
+| Wisdom: Zen             | Risky                                                                   | The best-known English collections (_Zen Flesh, Zen Bones_ and others) are still in copyright. Public-domain sources are thinner                                                                                                                              | High. Defer, or use proverbs and koans from public-domain sources only                                                |
+| Puzzle: riddles         | 365                                                                     | Original or folk riddles. An LLM drafts about 1,000, and a person keeps the best 365. Check that each has one clear answer and no duplicates                                                                                                                  | Medium: the quality bar is high, and a bad riddle costs two days (today's and tomorrow's answer)                      |
+| Forecast: whimsical     | 365                                                                     | Original, LLM-drafted, edited for tone (light, broadly relatable, never a real prediction)                                                                                                                                                                    | Low                                                                                                                   |
+| Forecast: playful signs | 12 signs                                                                | Not 12 × 365. Each day, each sign gets a line from one shared pool of about 400 whimsical lines, offset by sign, so signs differ on the same day and nobody sees a repeat for about a year. Clearly framed as fun ("The stars, being balls of gas, suggest…") | Low to medium. Needs a sign picker in settings                                                                        |
+| Embrace / Avoid         | 365 pairs                                                               | Original, LLM-drafted, edited                                                                                                                                                                                                                                 | Low                                                                                                                   |
+| Bottom line             | Observances (about 150 fixed dates) + date facts + 365 facts            | Observances from official lists (un.org). Facts need a source each. **Your own content** replaces it                                                                                                                                                          | Facts are the costly part: each needs checking. Fewer, better facts beat many unchecked ones                          |
+
+**Launch set (proposal):**
+
+- Thirukkural, Stoics and one more wisdom pack (Tao, or whichever wins the interest-page poll)
+- Riddles
+- Whimsical forecast and playful signs
+- Embrace/Avoid
+- Bottom line: observances, date facts and the facts pool
+- Personal dates and personal lines
+
+That is about 2,000 items to review. At about 10 seconds per item in a fast review tool, it is roughly 6 hours of the owner's time, spread over weeks. That's feasible.
+
+### The pipeline
+
+1. **Packs are data in the repository.** One file per pack (`content/packs/stoics.en.json`). Each item has a stable id, its text, its source (work, chapter and verse, translator) where it quotes, and a `status` of `draft`, `approved` or `rejected`. The pack has an id, version, slot, locale and licence note.
+2. **Drafting script.** It calls the Claude API (batch, so it's cheap) to:
+
+   - propose excerpts from a public-domain source text kept in `content/sources/`, with their location;
+   - draft original riddles, forecasts and pairs, several times more than needed.
+
+   Drafts are written into the pack as `draft`.
+
+3. **Review page.** A local HTML page shows each draft on a real rendered sheet slot, and you press one key to approve, reject or edit it. This is what makes 2,000 items feasible.
+4. **Validator in `npm test`.** It fails the build if:
+   - any approved item overflows its slot (measured with the real fonts, in each language);
+   - a quote has no source;
+   - an item is a near-duplicate of another;
+   - a riddle has no answer;
+   - an id changes.
+5. **Ship** only `approved` items.
+
+### How content reaches people
+
+- **Everything ships inside the app.** Text is tiny: ten packs × 365 items × about 200 bytes is about 0.7 MB. There's no server, no account and no network at runtime, which keeps the zero-idle and privacy promises.
+- New packs and next year's content arrive with app updates (Sparkle). Board art is the only heavy part, at 1–3 MB per board, still fine to bundle 3–4.
+- Downloadable packs (signed JSON from a static URL) are worth building only if the catalogue outgrows the app.
+
+### Which item appears on which day
+
+- **By date, not by install day.** For a given pack, everyone sees the same item on the same date. That makes sheets shareable ("today's Stoic sheet"), keeps tomorrow's riddle answer deterministic, and is how printed calendars work.
+- A pack is either **sequential** (Thirukkural 1 → 1330, continuing across years) or **rotating** by day count, or a fixed **dated** schedule (observances, festivals). Hand-placed items override rotation, which `content.js` already supports.
+- A pack shorter than a year repeats, and the catalogue shows its length ("81-day cycle") so nobody is surprised.
+- **Switching packs** starts the new pack on today's date in its own sequence. The puzzle slot shows "New puzzles start today" instead of an answer the first day.
+
+### Personal content (the bottom line)
+
+- **Personal dates:** a birthday or anniversary with a short line. It takes over the bottom line on that date, every year.
+- **Your own lines:** paste a list, one line per day, and it rotates. The length is checked as you type. This is the simplest form of "bring your own pack". The JSON pack format for sharing comes later.
+- It is all stored locally with the rest of the state.
+
+## 7. Money and the interest page
+
+- **Pay what you want fits.** The app is a small, delightful object, not a tool people budget for, and you don't yet know who will pay.
+- **Recommendation:** a free download with an optional **"Buy me a filter coffee"** (one coffee, about ₹100–250 or US$3–5, as a pay-what-you-want with a $0 minimum). Gumroad or Lemon Squeezy do pay-what-you-want and handle the download, receipts, tax and an email list in one place. Buy Me a Coffee / Ko-fi only do the tip.
+- Expect a small share of people to pay. That's fine for validation. Revisit only if packs or editions turn into something people clearly want more of.
+- **Signing:** distribution needs an Apple Developer ID (US$99 a year) for notarisation. Without it, macOS warns people off the download.
+- **Interest page (on the portfolio):**
+  - A short looping video of a tear (the strongest asset)
+  - One line of pitch
+  - An email field
+  - **A two-question poll:** "Which wisdom would you want on your sheet?" (Thirukkural, Stoics, Tao, Zen, other) and "Mac or Windows?". This turns the waitlist into the content priority list.
+  - A form service (Tally, Buttondown, ConvertKit) stores sign-ups; no backend.
