@@ -1,0 +1,35 @@
+{
+  "id": "thirukkural.ta",
+  "family": "thirukkural",
+  "slot": "wisdom",
+  "lang": "ta",
+  "title": "திருக்குறள்",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "quoted",
+  "licence": "Public domain. Text checked against Project Madurai (docs/SOURCES.md).",
+  "items": [
+    {
+      "id": "kural-391",
+      "status": "approved",
+      "lines": ["கற்க கசடறக் கற்பவை கற்றபின்", "நிற்க அதற்குத் தக."],
+      "credit": "திருக்குறள் 391",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "391",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-423",
+      "status": "approved",
+      "lines": ["எப்பொருள் யார்யார்வாய்க் கேட்பினும் அப்பொருள்", "மெய்ப்பொருள் காண்ப தறிவு."],
+      "credit": "திருக்குறள் 423",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "423",
+        "translation": "original Tamil"
+      }
+    }
+  ]
+}

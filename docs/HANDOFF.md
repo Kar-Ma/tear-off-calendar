@@ -65,6 +65,8 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
 
 Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state no longer rolls back on reload, a hover alone no longer keeps WebGL alive, and the pad and practice can no longer both be on. Headings are larger and darker, the Kural is set larger and centred, and the pad is off by default. **The product plan, including how customisation should work, is in [PLAN.md](PLAN.md)**; it lists decisions the owner still has to make.
 
+**9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. The next step is drafting real packs. It needs Anthropic credentials, plus public-domain source texts for the quoted packs.
+
 ## What is next (tinkering and details)
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.

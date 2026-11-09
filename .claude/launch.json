@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--directory", "dist"],
       "port": 8765
+    },
+    {
+      "name": "content-review",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/content/review.mjs", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

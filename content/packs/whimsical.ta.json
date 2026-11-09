@@ -1,0 +1,22 @@
+{
+  "id": "whimsical.ta",
+  "family": "whimsical",
+  "slot": "forecast",
+  "lang": "ta",
+  "title": "வேடிக்கைக் கணிப்பு",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "ta-forecast-1",
+      "status": "approved",
+      "text": "தேடிய பொருள் ஏற்கெனவே பார்த்த இடத்திலேயே கிடைக்கலாம்!"
+    },
+    {
+      "id": "ta-forecast-2",
+      "status": "approved",
+      "text": "ஒரு சின்ன வேலை பெரிய கதையாகலாம். கதாநாயகன் நீங்கள்தான்!"
+    }
+  ]
+}

@@ -10,8 +10,17 @@
 //   tear.js       pointer/keyboard controller tying physics, view, sound and haptics
 //   audio.js      procedural tear sound
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
-import { STORAGE_KEY, PAD_START, readState, newestState, canTear, sheetsBehind } from './state.js';
-import { contentFor, LABELS, PACK_SIZE } from './content.js';
+import {
+  STORAGE_KEY,
+  PAD_START,
+  choosePack,
+  readState,
+  newestState,
+  canTear,
+  sheetsBehind,
+} from './state.js';
+import { contentFor, LABELS } from './content.js';
+import { SLOT_NAMES, catalogue, familyOn, activePack, approved } from './packs.js';
 import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
 import { createTearView } from './tear-view.js';
 import { createTearController } from './tear.js';
@@ -105,12 +114,12 @@ function render() {
   const key = `${k}|${lang()}|${scale}`;
   if (key === renderedKey) return;
   renderedKey = key;
-  blit(topCanvas, renderSheet(k, lang(), scale));
-  blit(underCanvas, renderSheet(addDays(k, 1), lang(), scale));
+  blit(topCanvas, renderSheet(k, lang(), scale, { choices: state.packs }));
+  blit(underCanvas, renderSheet(addDays(k, 1), lang(), scale, { choices: state.packs }));
   drawStubs(stubCanvas, k, scale);
   const a = $('#accessible');
   a.replaceChildren(
-    ...sheetText(k, lang()).map(t =>
+    ...sheetText(k, lang(), state.packs).map(t =>
       Object.assign(document.createElement('p'), { textContent: t }),
     ),
   );
@@ -178,6 +187,38 @@ function statusText() {
   );
 }
 
+// One picker per block, listing the packs with approved items in this language. A block
+// with a single pack shows no picker. Switching takes effect from the sheet on top.
+const SLOT_LABELS = {
+  wisdom: ['Wisdom', 'அறிவுரை'],
+  puzzle: ['Puzzle', 'புதிர்'],
+  forecast: ['Forecast', 'கணிப்பு'],
+  nudge: ['Embrace / Avoid', 'வரவேற்போம் / தவிர்ப்போம்'],
+};
+function packChoices() {
+  const host = $('#packChoices');
+  host.replaceChildren();
+  for (const slot of SLOT_NAMES) {
+    const options = catalogue(slot, lang());
+    if (options.length < 2) continue;
+    const label = document.createElement('label');
+    const name = document.createElement('span');
+    name.textContent = L(...SLOT_LABELS[slot]);
+    const select = document.createElement('select');
+    select.id = 'pack-' + slot;
+    for (const o of options) select.add(new Option(`${o.title} (${o.size})`, o.family));
+    select.value = familyOn(slot, current(), state.packs);
+    select.onchange = () => {
+      if (!tear.reset()) return ui();
+      state = choosePack(state, slot, select.value, current());
+      persist();
+      sync();
+    };
+    label.append(name, ' ', select);
+    host.append(label);
+  }
+}
+
 function ui() {
   const t = TEXT[lang()];
   document.documentElement.lang = lang();
@@ -220,10 +261,14 @@ function ui() {
   $('#readable summary').textContent = L('Read this sheet as text', 'தாளை உரையாகப் படி');
   $('#settings h2').textContent = L('Make it yours', 'உங்கள் விருப்பம்');
   $('#settings h3').textContent = L('Kept sheets', 'சேமித்த தாள்கள்');
-  $('#packNote').textContent = L(
-    `Development pack: ${PACK_SIZE.en} English / ${PACK_SIZE.ta} Tamil entries repeat; ${PACK_SIZE.kurals} verified Kurals. Tamil copy awaits fluent review. English Kural lines are original adaptations.`,
-    `சோதனைப் பதிப்பு: ${PACK_SIZE.ta} தமிழ் பதிவுகளும் ${PACK_SIZE.kurals} குறள்களும் மீண்டும் வரும். தமிழ் உள்ளடக்கத்திற்கு மொழிச் சரிபார்ப்பு தேவை.`,
+  const sizes = SLOT_NAMES.map(
+    slot => approved(activePack(slot, current(), lang(), state.packs)).length,
   );
+  $('#packNote').textContent = L(
+    `Development content: ${sizes.join(' / ')} approved items in the wisdom, puzzle, forecast and Embrace/Avoid packs, so sheets repeat. Tamil copy awaits fluent review. English Kural lines are original adaptations.`,
+    `சோதனைப் பதிப்பு: ${sizes.join(' / ')} பதிவுகள் மீண்டும் வரும். தமிழ் உள்ளடக்கத்திற்கு மொழிச் சரிபார்ப்பு தேவை.`,
+  );
+  packChoices();
   $('#languageNote').textContent = L(
     'Two-language development preview. Other language editions are not included yet.',
     'இருமொழிச் சோதனைப் பதிப்பு. பிற மொழிகள் இன்னும் சேர்க்கப்படவில்லை.',
@@ -258,12 +303,12 @@ function sync() {
 }
 
 function showKept(k) {
-  const c = contentFor(k, lang());
+  const c = contentFor(k, lang(), state.packs);
   const t = LABELS[lang()];
   $('#detached').hidden = false;
   $('#receiptDate').textContent = k;
-  $('#answerHeading').textContent = `${t.kural} ${c.kural.number}`;
-  $('#answer').textContent = c.kural[lang()].join(' ');
+  $('#answerHeading').textContent = c.wisdom.credit;
+  $('#answer').textContent = c.wisdom.lines.join(' ');
   $('#extra').textContent = `${c.riddle} · ${t.answer}: ${c.answer}`;
   bridge('fit');
 }
@@ -286,7 +331,7 @@ const tear = createTearController({
   view,
   audio,
   seedFor: () => daySerial(current()) * 31 + 7,
-  sheet: () => renderSheet(current(), lang(), sheetScale()),
+  sheet: () => renderSheet(current(), lang(), sheetScale(), { choices: state.packs }),
   locked: () => !canTear(current(), today(), free()),
   reducedMotion,
   haptic: kind => native && bridge('haptic', kind),

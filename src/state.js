@@ -20,11 +20,20 @@
 // start, and the page also has localStorage; `newestState` picks whichever copy is newer, so
 // a reload or crash recovery can never roll progress back (Codex review, 3 Nov 2026, P1).
 import { addDays, daysBetween, isDateKey } from './dates.js';
+import { isChoice } from './packs.js';
 
 export const STORAGE_KEY = 'dayleaf.v1'; // kept from the prototype so preferences survive
 export const LANGUAGES = ['en', 'ta'];
 export const LEVELS = ['normal', 'desktop', 'floating'];
 export const PAD_START = '2027-01-01';
+const MAX_CHOICES = 50;
+
+// Record a pack switch for `slot`, effective from the sheet `from` (the one on top when the
+// reader switched, so they see it at once). Earlier sheets keep the pack they had.
+export function choosePack(state, slot, family, from) {
+  const kept = state.packs.filter(c => !(c.slot === slot && c.from >= from));
+  return { ...state, packs: [...kept, { slot, family, from }].slice(-MAX_CHOICES) };
+}
 
 export function defaultState(today) {
   return {
@@ -39,6 +48,8 @@ export function defaultState(today) {
     pad: false,
     padDay: PAD_START,
     rev: 0,
+    // Pack switches, oldest first: [{ slot, family, from: 'YYYY-MM-DD' }] (src/packs.js).
+    packs: [],
   };
 }
 
@@ -63,6 +74,7 @@ export function readState(raw, today) {
     pad: typeof s.pad === 'boolean' ? s.pad : base.pad,
     padDay: isDateKey(s.padDay) ? s.padDay : base.padDay,
     rev: Number.isInteger(s.rev) && s.rev >= 0 ? s.rev : 0,
+    packs: Array.isArray(s.packs) ? s.packs.filter(isChoice).slice(-MAX_CHOICES) : [],
   };
   if (isDateKey(s.padUndo) && s.padUndo < state.padDay) state.padUndo = s.padUndo;
   // Undo survives a restart as long as it still points backwards from the current sheet.

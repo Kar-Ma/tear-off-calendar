@@ -13,29 +13,74 @@ The current sheet is 1200 × 850 logical pixels; the board is separate and talle
 | Bottom right                     | Today's prediction                               | One humorous, broadly relatable sentence                              |
 | Footer                           | Something fun about the day                      | Observance, date fact or "did you know"                               |
 
-## Actual pack
+## Content packs (`content/packs/`, `src/packs.js`)
 
-- Seven English entries and two Tamil entries, each with a stable id (`en-towel`, `ta-clock`, …), a riddle and its answer. (The small-pleasure lines were removed with "Small pleasures".)
-- Seven English Embrace/Avoid pairs and seven predictions; two Tamil pairs and two Tamil predictions.
-- Two Thirukkural verses, 391 and 423, checked against Project Madurai. The English lines are original adaptations, not quoted published translations.
-- No completed 365/366-day pack, festival dataset or translation corpus yet.
+The blocks of the sheet are fixed; the reader chooses which **pack** fills each one (owner, 4 Nov 2026). The slots are:
 
-## Scheduling (src/content.js)
+- **wisdom**: 1–3 lines and a credit.
+- **puzzle**: a question, and an answer that appears on the next sheet.
+- **forecast**: one line.
+- **nudge**: Embrace and Avoid.
 
-A date resolves to content in one of two ways:
+The bottom line still comes from `src/days.js`. Personal dates and personal lines are planned for it.
 
-1. **An explicit override** in `SCHEDULE[lang][date] = entryId`. This is empty in the development pack. Use it for festivals, anniversaries and hand-placed content.
-2. **Otherwise, rotation by `daySerial`** (days since 2000-01-01). Riddles, Kurals, pairs and predictions each rotate through their own list.
+A pack is one JSON file per family and language, for example `riddles.en.json`. Its metadata:
 
-Rotation is continuous across years. The old scheme used day-of-year, which restarted every 1 January, so 31 December and 1 January printed identical sheets, on the planned launch day.
+- `id` (`<family>.<lang>`), `family`, `slot`, `lang`, `title`, `version`
+- `start`: rotation starts here
+- `origin`: `quoted` or `original`; a quoted pack also needs `licence`
+- `schedule` (optional): date or month-day → item id
 
-"Yesterday's answer" is always taken from the entry scheduled for the previous date. Editing or reordering the pack therefore can't pair a riddle with the wrong answer. Tests check that consecutive days never repeat an entry over three years and that answers pair correctly across 31 Dec → 1 Jan and 28/29 Feb.
+Each item has:
+
+- a stable `id`;
+- a `status`: `draft`, `approved` or `rejected`;
+- the slot's fields;
+- for quotations, `source: { work, ref, translation }`.
+
+**Only approved items reach the sheet.** `content/index.js` lists the packs that ship.
+
+**Shipping today:** the development content, migrated unchanged:
+
+- Thirukkural, 2 verses in English and Tamil. The Tamil is checked against Project Madurai. The English lines are original adaptations.
+- Riddles: 7 English, 2 Tamil.
+- Whimsical forecasts: 7 English, 2 Tamil.
+- Embrace/Avoid: 7 English, 2 Tamil.
+
+There is no 365-day pack yet.
+
+### Which item, which pack (`src/packs.js`)
+
+- **Item on a date:** a `schedule` entry for that date (full date, or month-day every year) wins. Otherwise approved items rotate by the number of days since the pack's `start`. Everyone with the same pack sees the same item on the same date. Rotation is continuous across years, so 31 December and 1 January never share a sheet. (The very first scheme used day of year, which repeated them.)
+- **Pack on a date:** the reader's switches are kept as a history, `state.packs = [{ slot, family, from }]`. The last switch on or before the date wins; with none, the slot's default family applies. A switch takes effect from the sheet on top, and earlier sheets keep their pack. If the chosen family has no approved items in this language, the default is used.
+- **Yesterday's answer** comes from the puzzle pack that was active yesterday. On the first sheet after a switch of puzzle pack it is replaced by "New puzzles start today", so the reader never sees an answer to a riddle they didn't see.
+- **Caution:** approving or reordering items shifts which item later dates get. Saved sheets are re-derived, so they can change. An archive that never changes would need content snapshots; see section 6 of docs/PLAN.md.
+
+### The pipeline: draft, review, validate
+
+1. **Draft** with `npm run content:draft -- <family>.<lang> --count 60`. It asks `claude-opus-5-5` (needs `ANTHROPIC_API_KEY` or an `ant auth login` profile) and adds items as `draft`.
+   - **Original content** (riddles, forecasts, nudges) is written in the house tone. The prompt is in `tools/content/draft.mjs`.
+   - **Quoted packs** draft only from a public-domain source text you pass with `--source`. Every excerpt must appear word for word in that text, or it's dropped. Quotes are never generated.
+   - `--new --slot <slot> --title …` creates a pack and registers it in `content/index.js`.
+   - `--dry-run` prints the prompt. `--from-json` feeds canned output to test the checks offline.
+2. **Review** with `npm run content:review` and open http://localhost:4321.
+   - Each item is shown on the real sheet, with a fit report per field: fits, shrunk, too long, or cut off, measured with the real fonts.
+   - Keys: `A` approve, `R` reject, `D` back to draft, `E` edit, `J`/`K` move.
+   - Every save is validated, and refused if it would break the build.
+3. **Validate** with `npm test` (`tests/packs.test.mjs` and `content/validate.js`). Every approved item must:
+
+   - have the slot's fields, within a character budget per language (a rough proxy; the review fit report is the real measure);
+   - have a unique id;
+   - not be a near-duplicate of another item;
+   - have a source, if it is a quotation.
+
+   Schedules must point at approved items, every file in `content/packs/` must be listed in `content/index.js`, and every slot needs its default pack in every language. Drafts that break these rules are only warnings.
 
 ## Editorial direction for annual content
 
 Generate or draft in advance, then edit and ship offline. Avoid runtime AI dependence. Give each piece a stable identifier, locale, editorial status, date/schedule, attribution/source where needed, and length budget.
 
-Keep humour light and broadly relatable; avoid predictions that claim actual astrology or certainty about consequential events. Embrace/Avoid should feel like a playful nudge, not a productivity score or moral judgement. Day notes should not assume a specific diet, lifestyle, or ability.
+Keep humour light and broadly relatable; avoid predictions that claim actual astrology or certainty about consequential events. Embrace/Avoid should feel like a playful nudge, not a productivity score or moral judgement. The drafting prompt in `tools/content/draft.mjs` encodes these rules. Day notes should not assume a specific diet, lifestyle, or ability.
 
 Riddles must be checked for ambiguity and translated culturally, not word for word. Keep question/answer IDs paired so editing a pack cannot silently mismatch the next day's answer. Saved sheets will eventually need content versioning if readers expect archives to remain unchanged.
 

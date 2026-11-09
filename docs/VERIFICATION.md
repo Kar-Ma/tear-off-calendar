@@ -1,5 +1,27 @@
 # Verification record
 
+## 9 November 2026: content packs and the drafting pipeline
+
+- `npm test`: 39 pass. New tests in `tests/packs.test.mjs`:
+  - every shipped pack is valid and listed in `content/index.js`;
+  - defaults exist per block and language;
+  - the validator catches duplicate ids, missing sources, over-budget text and near-duplicates, while drafts and rejected items don't fail the build;
+  - a puzzle-pack switch shows no stray answer and earlier sheets keep their pack;
+  - a re-switch replaces later choices;
+  - unknown packs fall back to the default, and invalid choices are dropped on load;
+  - schedule and rotation pick the right items.
+- Existing tests still pass after moving the content into packs, including consecutive-day uniqueness and answer pairing across year ends.
+- **Browser preview:** the sheet and the readable text show the same content as before, with no console errors.
+- **Mac app:** rebuilt; a review-copy probe read the sheet text from real WebKit.
+- **Drafting script:**
+  - `--dry-run` printed the prompt.
+  - `--from-json` in a scratch copy: an invented quote was dropped as "not found in source", a quote spanning a line break in the source was accepted, a duplicate riddle was dropped, and a new pack was created and registered in `content/index.js`.
+- **Review page** (against the scratch copy): drafts render on the sheet; `A` approved and moved on, and the file was updated; editing re-rendered live and autosaved; an overlong passage showed as shrunk 40→17. That is now flagged "too long".
+- **Not verified:**
+  - **a live call to the Claude API:** there are no Anthropic credentials on this machine, so the request shape (structured output, adaptive thinking, the default refusal fallback) is unexercised;
+  - the Settings pack picker, because no block has two shipped packs yet (switching logic is covered by the tests);
+  - Tamil fit in the review page.
+
 ## 4 November 2026: Phase 0 fixes after Codex's review
 
 - `npm test`: 32 tests pass, including new ones for newest-copy hydration and for releasing WebGL after a hover.

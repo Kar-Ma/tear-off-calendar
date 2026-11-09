@@ -1,0 +1,24 @@
+{
+  "id": "embrace-avoid.ta",
+  "family": "embrace-avoid",
+  "slot": "nudge",
+  "lang": "ta",
+  "title": "வரவேற்போம் / தவிர்ப்போம்",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "ta-nudge-1",
+      "status": "approved",
+      "embrace": "புதிய முயற்சிகள்",
+      "avoid": "அவசரம்"
+    },
+    {
+      "id": "ta-nudge-2",
+      "status": "approved",
+      "embrace": "சிறிய தொடக்கங்கள்",
+      "avoid": "அளவுக்கு மீறிய யோசனை"
+    }
+  ]
+}
