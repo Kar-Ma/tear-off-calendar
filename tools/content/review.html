@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content review</title>
+    <style>
+      @font-face {
+        font-family: DatePrint;
+        src: url(date.ttf);
+      }
+      :root {
+        --bg: #eceae4;
+        --panel: #fbfaf7;
+        --ink: #24231f;
+        --muted: #6d6a62;
+        --line: #d9d5cb;
+        --ok: #2f6b3a;
+        --warn: #9a6400;
+        --bad: #ac3025;
+        --focus: #1f5fa8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.4 -apple-system,
+          system-ui,
+          sans-serif;
+        height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 15px;
+        margin: 0;
+      }
+      .counts {
+        color: var(--muted);
+      }
+      .keys {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      kbd {
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 4px;
+        background: #fff;
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(280px, 420px) 1fr;
+        min-height: 0;
+      }
+      #list {
+        overflow: auto;
+        border-right: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .row {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+        display: grid;
+        gap: 2px;
+      }
+      .row.current {
+        outline: 2px solid var(--focus);
+        outline-offset: -2px;
+        background: #fff;
+      }
+      .row .meta {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        gap: 8px;
+      }
+      .status-approved {
+        color: var(--ok);
+        font-weight: 600;
+      }
+      .status-rejected {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      .status-draft {
+        color: var(--warn);
+        font-weight: 600;
+      }
+      .row.rejected .text {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      #detail {
+        overflow: auto;
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+      canvas {
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        background: #f4efe2;
+      }
+      .fit span {
+        margin-right: 12px;
+      }
+      .fit .ok {
+        color: var(--ok);
+      }
+      .fit .warn {
+        color: var(--warn);
+      }
+      .fit .bad {
+        color: var(--bad);
+        font-weight: 600;
+      }
+      form {
+        display: grid;
+        gap: 8px;
+        max-width: 900px;
+      }
+      form label {
+        display: grid;
+        gap: 2px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      form textarea,
+      form input {
+        font:
+          15px/1.4 -apple-system,
+          system-ui,
+          sans-serif;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        width: 100%;
+      }
+      .source {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #message {
+        min-height: 1.4em;
+      }
+      #message.bad {
+        color: var(--bad);
+      }
+      select {
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Content review</h1>
+      <select id="pack" aria-label="Pack"></select>
+      <select id="filter" aria-label="Show">
+        <option value="draft">Drafts</option>
+        <option value="approved">Approved</option>
+        <option value="rejected">Rejected</option>
+        <option value="all">All</option>
+      </select>
+      <span class="counts" id="counts"></span>
+      <span class="keys"
+        ><kbd>J</kbd>/<kbd>K</kbd> next/previous · <kbd>A</kbd> approve · <kbd>R</kbd> reject ·
+        <kbd>D</kbd> back to draft · <kbd>E</kbd> edit · <kbd>Esc</kbd> stop editing</span
+      >
+    </header>
+    <main>
+      <div id="list" role="listbox" aria-label="Items"></div>
+      <section id="detail">
+        <div id="message" role="status"></div>
+        <canvas id="sheet" width="1200" height="850"></canvas>
+        <div class="fit" id="fit"></div>
+        <div class="source" id="source"></div>
+        <form id="edit"></form>
+      </section>
+    </main>
+    <script src="review.js"></script>
+  </body>
+</html>

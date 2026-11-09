@@ -106,6 +106,18 @@ Each phase ends in something the owner can use daily.
 
 ### Phase 1: slots and packs (about 2 weeks)
 
+**Started 9 Nov 2026.** These are done:
+
+- the pack format, loader, switch history, pack-switch rule and validator;
+- the drafting script and the review page;
+- a minimal per-block picker in Settings, which appears once a block has two packs.
+
+Still to do:
+
+- a declarative layout engine (blocks still use coordinates in `sheet.js`; the review page measures fit against them);
+- the message catalogue;
+- the bottom line as a pack slot, with personal dates and lines.
+
 - A declarative layout engine with per-slot budgets and overflow tests (every item in every pack fits its slot in every language).
 - A pack schema and loader. The current content is migrated into packs, so there is no visible change.
 - One message catalogue for UI strings.

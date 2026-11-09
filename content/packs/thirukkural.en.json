@@ -1,0 +1,35 @@
+{
+  "id": "thirukkural.en",
+  "family": "thirukkural",
+  "slot": "wisdom",
+  "lang": "en",
+  "title": "Thirukkural",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "quoted",
+  "licence": "Tamil text public domain; English lines are original adaptations checked against the Tamil.",
+  "items": [
+    {
+      "id": "kural-391",
+      "status": "approved",
+      "lines": ["Learn thoroughly what is worth learning;", "then live by what you have learned."],
+      "credit": "Thirukkural 391",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "391",
+        "translation": "original adaptation"
+      }
+    },
+    {
+      "id": "kural-423",
+      "status": "approved",
+      "lines": ["Whatever you hear, whoever says it,", "wisdom seeks the truth within it."],
+      "credit": "Thirukkural 423",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "423",
+        "translation": "original adaptation"
+      }
+    }
+  ]
+}

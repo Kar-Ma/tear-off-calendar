@@ -1,0 +1,54 @@
+{
+  "id": "embrace-avoid.en",
+  "family": "embrace-avoid",
+  "slot": "nudge",
+  "lang": "en",
+  "title": "Embrace / Avoid",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "en-nudge-1",
+      "status": "approved",
+      "embrace": "Spontaneity",
+      "avoid": "Rushing"
+    },
+    {
+      "id": "en-nudge-2",
+      "status": "approved",
+      "embrace": "Small beginnings",
+      "avoid": "Overthinking"
+    },
+    {
+      "id": "en-nudge-3",
+      "status": "approved",
+      "embrace": "A change of plan",
+      "avoid": "Keeping score"
+    },
+    {
+      "id": "en-nudge-4",
+      "status": "approved",
+      "embrace": "Curiosity",
+      "avoid": "Jumping to conclusions"
+    },
+    {
+      "id": "en-nudge-5",
+      "status": "approved",
+      "embrace": "Your odd little ideas",
+      "avoid": "Perfect timing"
+    },
+    {
+      "id": "en-nudge-6",
+      "status": "approved",
+      "embrace": "A second attempt",
+      "avoid": "Unnecessary apologies"
+    },
+    {
+      "id": "en-nudge-7",
+      "status": "approved",
+      "embrace": "Doing it your way",
+      "avoid": "Comparing yourself"
+    }
+  ]
+}

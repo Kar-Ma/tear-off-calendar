@@ -1,0 +1,24 @@
+{
+  "id": "riddles.ta",
+  "family": "riddles",
+  "slot": "puzzle",
+  "lang": "ta",
+  "title": "விடுகதைகள்",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "ta-towel",
+      "status": "approved",
+      "question": "பிறரை உலர்த்தும்போது தானே ஈரமாகுவது எது?",
+      "answer": "துண்டு. நீரை உறிஞ்சி மற்றவற்றை உலர்த்துகிறது."
+    },
+    {
+      "id": "ta-clock",
+      "status": "approved",
+      "question": "கைகள் உண்டு; கைதட்ட முடியாது. அது என்ன?",
+      "answer": "கடிகாரம். அதன் முட்கள் நேரத்தைக் காட்டுகின்றன."
+    }
+  ]
+}

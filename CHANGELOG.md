@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what changed and why. The commit messages have the full detail and evidence.
 
+## Unreleased: content packs and the drafting pipeline (9 November 2026)
+
+- **Content packs:** each block of the sheet (wisdom, puzzle, forecast, Embrace/Avoid) now takes its items from a pack: a JSON file in `content/packs/` with stable ids and an editorial status. Only approved items appear. The development content moved into packs unchanged, so today's sheets look the same.
+- **Choosing packs:** readers can switch a block's pack (a picker appears in Settings once a block has more than one). A switch applies from the sheet on top, and earlier sheets keep theirs. After a switch of puzzle pack, the first sheet says "New puzzles start today" instead of answering a riddle you never saw.
+- **Drafting:** `npm run content:draft` drafts items with Claude. Quotations come only from a public-domain text you supply, and each is checked word for word against it.
+- **Review:** `npm run content:review` shows each item on the real sheet, says whether it fits, and approves or rejects it with one key.
+- **Validation:** `npm test` fails if an approved item is missing fields, over budget, duplicated or unsourced.
+
 ## Unreleased: Phase 0 after Codex's review (4 November 2026)
 
 - **Fixed: a reload restored old settings and progress** in the Mac app. The shell injected its launch-time copy of the state on every reload, including WebKit crash recovery. It now refreshes that copy on every save, and the page takes the newest copy by save count (`rev`).

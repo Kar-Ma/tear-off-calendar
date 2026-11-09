@@ -128,7 +128,13 @@ function fibreEdge(g, ys, seed, side) {
 
 // --- Text helpers ------------------------------------------------------------------------
 
-function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang) {
+// How the last typeset sheet fitted: for each block, whether its text had to shrink below
+// the design size or was cut off. The review tool (tools/content/review.mjs) reads this to
+// measure drafts with the real fonts.
+export const fitReport = {};
+
+function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang, slot, base) {
+  base ??= size;
   g.font = `${weight} ${size}px ${fontFor(lang)}`;
   g.fillStyle = color;
   const lines = [];
@@ -142,11 +148,27 @@ function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang) 
   }
   if (line) lines.push(line);
   if (lines.length > max && size > 16)
-    return wrap(g, text, x, y, width, size - 1, lineHeight - 1, max, weight, color, lang);
-  if (lines.length > max) {
+    return wrap(
+      g,
+      text,
+      x,
+      y,
+      width,
+      size - 1,
+      lineHeight - 1,
+      max,
+      weight,
+      color,
+      lang,
+      slot,
+      base,
+    );
+  const truncated = lines.length > max;
+  if (truncated) {
     lines.length = max;
     lines[max - 1] = lines[max - 1].replace(/\s*\S*$/, '…');
   }
+  if (slot) fitReport[slot] = { size, base, shrunk: size < base, truncated, lines: lines.length };
   lines.forEach((l, i) => g.fillText(l, x, y + i * lineHeight));
   return lines.length;
 }
@@ -165,19 +187,24 @@ function countLines(g, text, width, font) {
   return lines + (line ? 1 : 0);
 }
 
-function fit(g, text, x, y, width, size, font) {
+function fit(g, text, x, y, width, size, font, slot) {
+  const base = size;
   g.font = `${size}px ${font}`;
   while (g.measureText(text).width > width && size > 12) g.font = `${--size}px ${font}`;
   g.fillText(text, x, y);
+  if (slot) {
+    const truncated = g.measureText(text).width > width;
+    fitReport[slot] = { size, base, shrunk: size < base, truncated, lines: 1 };
+  }
 }
 
 const HEADING_ALPHA = 0.8;
 
 // --- The sheet ---------------------------------------------------------------------------
 
-function typeset(g, k, lang) {
+function typeset(g, k, lang, c) {
   const d = parseDay(k);
-  const c = contentFor(k, lang);
+  for (const key of Object.keys(fitReport)) delete fitReport[key];
   const t = LABELS[lang];
   const ink = [0, 6].includes(d.getDay()) ? '#ac3025' : '#24231f';
   const display = lang === 'ta' ? '"Tamil Sangam MN"' : 'DatePrint';
@@ -245,27 +272,27 @@ function typeset(g, k, lang) {
   g.stroke();
   // The verse is short (two lines of the Kural), so it is set larger and centred in its box
   // rather than leaving the lower half empty (Codex review, 3 Nov).
-  const verse = c.kural[lang].join(' ');
+  const verse = c.wisdom.lines.join(' ');
   const vSize = lang === 'ta' ? 34 : 40;
   const vLines = countLines(g, verse, 680, `600 ${vSize}px ${fontFor(lang)}`);
   const vTop = 460 + (150 - (Math.min(vLines, 3) - 1) * 54 - vSize) / 2 + vSize * 0.8;
-  wrap(g, verse, 42, vTop, 680, vSize, 54, 3, '600', ink, lang);
-  g.font = `19px ${fontFor(lang)}`;
+  wrap(g, verse, 42, vTop, 680, vSize, 54, 3, '600', ink, lang, 'wisdom');
   g.fillStyle = ink;
-  g.fillText(`${t.kural} ${c.kural.number}`, 42, 640);
-  wrap(g, c.riddle, 768, 481, 386, 28, 33, 2, '700', ink, lang);
+  fit(g, c.wisdom.credit, 42, 640, 680, 19, fontFor(lang), 'credit');
+  wrap(g, c.riddle, 768, 481, 386, 28, 33, 2, '700', ink, lang, 'question');
   heading(t.answer, 768, 588);
-  wrap(g, c.previousAnswer, 768, 621, 386, 23, 27, 2, '500', ink, lang);
+  // After a switch of puzzle pack there is no answer to show (src/content.js).
+  wrap(g, c.previousAnswer ?? t.newPuzzles, 768, 621, 386, 23, 27, 2, '500', ink, lang, 'answer');
 
   // Embrace / Avoid | prediction.
   box(26, 668, 500, 122);
   box(526, 668, 648, 122);
   heading(t.embrace, 42, 696);
   heading(t.avoid, 290, 696);
-  wrap(g, c.embrace, 42, 735, 230, 27, 32, 2, '600', ink, lang);
-  wrap(g, c.avoid, 290, 735, 218, 27, 32, 2, '600', ink, lang);
+  wrap(g, c.embrace, 42, 735, 230, 27, 32, 2, '600', ink, lang, 'embrace');
+  wrap(g, c.avoid, 290, 735, 218, 27, 32, 2, '600', ink, lang, 'avoid');
   heading(t.prediction, 542, 696);
-  wrap(g, c.forecast, 542, 731, 610, 26, 31, 2, '600', ink, lang);
+  wrap(g, c.forecast, 542, 731, 610, 26, 31, 2, '600', ink, lang, 'forecast');
 
   // Something fun about the day (src/days.js): a quiet label, then the note.
   box(26, 792, 1148, 42);
@@ -278,15 +305,17 @@ function typeset(g, k, lang) {
   const lw = g.measureText(c.note.label).width;
   g.restore();
   g.fillStyle = ink;
-  fit(g, c.note.text, 42 + lw + 14, 820, 1110 - lw - 14, 22, fontFor(lang));
+  fit(g, c.note.text, 42 + lw + 14, 820, 1110 - lw - 14, 22, fontFor(lang), 'note');
 }
 
 const sheetCache = new Map();
 
 // A canvas for the sheet of date k, cut along its tear line. `scale` = device px per unit.
-export function renderSheet(k, lang, scale) {
-  const key = `${k}|${lang}|${scale.toFixed(3)}`;
-  if (sheetCache.has(key)) return sheetCache.get(key);
+// `choices` are the reader's pack switches (src/packs.js). `content` overrides the sheet's
+// content entirely (the review tool uses it to preview a draft); such sheets aren't cached.
+export function renderSheet(k, lang, scale, { choices = [], content = null } = {}) {
+  const key = `${k}|${lang}|${scale.toFixed(3)}|${JSON.stringify(choices)}`;
+  if (!content && sheetCache.has(key)) return sheetCache.get(key);
   const c = document.createElement('canvas');
   c.width = Math.round(SHEET_W * scale);
   c.height = Math.round(SHEET_H * scale);
@@ -300,7 +329,7 @@ export function renderSheet(k, lang, scale) {
   shade.addColorStop(1, 'rgba(124,95,45,.12)');
   g.fillStyle = shade;
   g.fillRect(0, 0, SHEET_W, SHEET_H);
-  typeset(g, k, lang);
+  typeset(g, k, lang, content || contentFor(k, lang, choices));
   // Cut away the binding band and give the edge torn fibres.
   const ys = tearLine(k);
   g.save();
@@ -309,6 +338,7 @@ export function renderSheet(k, lang, scale) {
   g.fill();
   g.restore();
   fibreEdge(g, ys, daySerial(k) + 3, -1); // fibres stand up from the sheet's top edge
+  if (content) return c;
   if (sheetCache.size > 6) sheetCache.delete(sheetCache.keys().next().value);
   sheetCache.set(key, c);
   return c;
@@ -347,15 +377,15 @@ export function drawStubs(canvas, k, scale, maxLayers = 8) {
 }
 
 // Plain-text reading of a sheet, for the accessible text view.
-export function sheetText(k, lang) {
-  const c = contentFor(k, lang);
+export function sheetText(k, lang, choices = []) {
+  const c = contentFor(k, lang, choices);
   const t = LABELS[lang];
   const d = parseDay(k);
   return [
     d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
-    `${t.kural} ${c.kural.number}: ${c.kural[lang].join(' ')}`,
+    `${c.wisdom.credit}: ${c.wisdom.lines.join(' ')}`,
     `${t.riddle}: ${c.riddle}`,
-    `${t.answer}: ${c.previousAnswer}`,
+    `${t.answer}: ${c.previousAnswer ?? t.newPuzzles}`,
     `${t.embrace}: ${c.embrace}. ${t.avoid}: ${c.avoid}.`,
     `${t.prediction}: ${c.forecast}`,
     `${c.note.label}: ${c.note.text}`,

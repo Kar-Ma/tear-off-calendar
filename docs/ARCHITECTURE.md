@@ -16,7 +16,10 @@ Tauri was considered in planning. The development Mac had no Rust toolchain, so 
 | `src/main.js`                     | Entry point. UI text and controls, persistence, native bridge, time handling (midnight timer, wake), and the render cache. Wires the modules together.                            |
 | `src/dates.js`                    | Local calendar-day arithmetic: `dateKey`, `addDays`, `daysBetween`, `daySerial`, `ordinal`, `msUntilNextDay`.                                                                     |
 | `src/state.js`                    | Persisted state shape, validation and migration (`readState`), and the tear ritual (`canTear`, `sheetsBehind`).                                                                   |
-| `src/content.js`                  | Development content pack with stable ids, the date → content schedule, and sheet labels in English and Tamil.                                                                     |
+| `src/content.js`                  | What goes on a sheet: the active pack's item for each block (`contentFor(date, lang, choices)`), yesterday's answer, and sheet labels in English and Tamil.                       |
+| `src/packs.js`                    | Content packs: slot definitions and budgets, which pack is active on a date (the reader's switch history), and which item a pack shows on a date.                                 |
+| `content/`                        | The packs themselves (`packs/*.json`), the list that ships (`index.js`) and the validator (`validate.js`). See docs/CONTENT.md.                                                   |
+| `tools/content/`                  | `draft.mjs` (draft items with Claude; quotations only from a supplied source text, checked word for word) and `review.mjs` (local review page on the real sheet renderer).        |
 | `src/sheet.js`                    | 2D typesetting of a sheet at device resolution, paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain-text reading. Cached.                          |
 | `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                                         |
 | `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.                                   |
@@ -51,7 +54,8 @@ State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In th
 ```
 { version: 1, day: 'YYYY-MM-DD', language: 'en'|'ta', board, sound, reduced,
   level: 'normal'|'desktop'|'floating', saved: ['YYYY-MM-DD', …≤100], undoDay?,
-  pad: boolean, padDay: 'YYYY-MM-DD', padUndo?, rev: number }
+  pad: boolean, padDay: 'YYYY-MM-DD', padUndo?, rev: number,
+  packs: [{ slot, family, from: 'YYYY-MM-DD' }, …≤50] }
 ```
 
 - `day` is the date on the top sheet. A fresh install starts at yesterday. A stored day later than today is clamped back to today.
@@ -60,6 +64,7 @@ State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In th
 - Practice mode keeps its own in-memory day and undo, and never writes state.
 - Exactly one mode is active, `mode()` in `src/main.js`: `pad` if `state.pad`, else `practice` for the session, else `daily`. Switching the pad ends practice.
 - `rev` increments on every save; see above.
+- `packs` is the reader's history of pack switches (src/packs.js). For each block it stays ordered by `from`: a new switch replaces any later or same-day ones. Invalid entries are dropped on load.
 - Kept sheets are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
 
 Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler, the bundle id `local.dayleaf.prototype` and the executable `Dayleaf`, so prototype preferences survive. A shipping bundle id and a migration remain release work.

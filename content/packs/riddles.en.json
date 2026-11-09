@@ -1,0 +1,54 @@
+{
+  "id": "riddles.en",
+  "family": "riddles",
+  "slot": "puzzle",
+  "lang": "en",
+  "title": "Riddles",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "en-towel",
+      "status": "approved",
+      "question": "What gets wetter as it dries?",
+      "answer": "A towel. It takes up water while drying something else."
+    },
+    {
+      "id": "en-piano",
+      "status": "approved",
+      "question": "What has many keys but opens no locks?",
+      "answer": "A piano. Its keys make notes rather than open doors."
+    },
+    {
+      "id": "en-bottle",
+      "status": "approved",
+      "question": "What has a neck but no head?",
+      "answer": "A bottle. Its narrow upper part is called a neck."
+    },
+    {
+      "id": "en-name",
+      "status": "approved",
+      "question": "What belongs to you, but other people use more?",
+      "answer": "Your name. Other people say it to address you."
+    },
+    {
+      "id": "en-clock",
+      "status": "approved",
+      "question": "What has hands but cannot clap?",
+      "answer": "A clock. Its hands point to the time."
+    },
+    {
+      "id": "en-stamp",
+      "status": "approved",
+      "question": "What can travel around the world while staying in a corner?",
+      "answer": "A postage stamp, in the corner of an envelope."
+    },
+    {
+      "id": "en-needle",
+      "status": "approved",
+      "question": "What has an eye but cannot see?",
+      "answer": "A needle. Its eye is the hole the thread passes through."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {
   sheetsBehind,
   PAD_START,
 } from '../src/state.js';
-import { contentFor, entryFor, KURALS } from '../src/content.js';
+import { contentFor, puzzleFor } from '../src/content.js';
 
 const TODAY = '2026-11-02';
 
@@ -76,8 +76,8 @@ test('every date in two languages has a riddle, previous answer and a two-line v
       assert.ok(c.riddle && c.answer && c.previousAnswer && c.forecast);
       assert.ok(c.note.label && c.note.text, `${l} ${addDays('2026-01-01', i)} has a day note`);
       assert.ok(c.embrace && c.avoid);
-      assert.equal(c.kural[l].length, 2);
-      assert.ok(KURALS.includes(c.kural));
+      assert.equal(c.wisdom.lines.length, 2);
+      assert.ok(c.wisdom.credit);
     }
 });
 
@@ -86,8 +86,8 @@ test('consecutive days never repeat a sheet, including 31 Dec -> 1 Jan', () => {
     for (let i = 0; i < 3 * 366; i++) {
       const a = addDays('2026-01-01', i);
       const b = addDays(a, 1);
-      assert.notEqual(entryFor(a, l).id, entryFor(b, l).id, `${l} ${a} -> ${b}`);
-      assert.notEqual(contentFor(a, l).kural.id, contentFor(b, l).kural.id);
+      assert.notEqual(puzzleFor(a, l).id, puzzleFor(b, l).id, `${l} ${a} -> ${b}`);
+      assert.notEqual(contentFor(a, l).wisdom.id, contentFor(b, l).wisdom.id);
     }
 });
 

@@ -1,0 +1,47 @@
+{
+  "id": "whimsical.en",
+  "family": "whimsical",
+  "slot": "forecast",
+  "lang": "en",
+  "title": "Whimsical forecast",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "original",
+  "items": [
+    {
+      "id": "en-forecast-1",
+      "status": "approved",
+      "text": "A brilliant idea may arrive just after you close the notebook."
+    },
+    {
+      "id": "en-forecast-2",
+      "status": "approved",
+      "text": "A missing object will reappear somewhere you already looked. Twice."
+    },
+    {
+      "id": "en-forecast-3",
+      "status": "approved",
+      "text": "Your timing will be excellent. The lift may disagree."
+    },
+    {
+      "id": "en-forecast-4",
+      "status": "approved",
+      "text": "Expect a small victory. Finding your glasses on your own head counts."
+    },
+    {
+      "id": "en-forecast-5",
+      "status": "approved",
+      "text": "A simple task may develop a subplot. You are still the main character."
+    },
+    {
+      "id": "en-forecast-6",
+      "status": "approved",
+      "text": "Your next great idea may arrive disguised as a very silly one."
+    },
+    {
+      "id": "en-forecast-7",
+      "status": "approved",
+      "text": "The universe has no appointments today. Feel free to improvise."
+    }
+  ]
+}
