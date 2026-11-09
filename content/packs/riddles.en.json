@@ -49,6 +49,366 @@
       "status": "approved",
       "question": "What has an eye but cannot see?",
       "answer": "A needle. Its eye is the hole the thread passes through."
+    },
+    {
+      "id": "riddles-1",
+      "status": "approved",
+      "question": "What has teeth that only ever bite each other?",
+      "answer": "A zip. Its two rows of teeth lock together as you pull it."
+    },
+    {
+      "id": "riddles-2",
+      "status": "approved",
+      "question": "What fills a whole room yet fits through a keyhole?",
+      "answer": "Light. It pours in through the smallest gap."
+    },
+    {
+      "id": "riddles-3",
+      "status": "approved",
+      "question": "What is full of holes but still holds water?",
+      "answer": "A sponge. The holes are where the water hides."
+    },
+    {
+      "id": "riddles-4",
+      "status": "approved",
+      "question": "What has leaves but is not a tree?",
+      "answer": "A book. Its pages are also called leaves."
+    },
+    {
+      "id": "riddles-5",
+      "status": "approved",
+      "question": "What has rings but no fingers?",
+      "answer": "A tree. Each ring inside the trunk marks a year."
+    },
+    {
+      "id": "riddles-6",
+      "status": "approved",
+      "question": "What has a bank but keeps no money?",
+      "answer": "A river. Its banks are the land along each side."
+    },
+    {
+      "id": "riddles-7",
+      "status": "approved",
+      "question": "What breaks as soon as you say its name?",
+      "answer": "Silence. Speak and it is gone."
+    },
+    {
+      "id": "riddles-8",
+      "status": "approved",
+      "question": "What has a thumb and four fingers but no bones?",
+      "answer": "A glove. The fingers stay empty until you fill them."
+    },
+    {
+      "id": "riddles-9",
+      "status": "approved",
+      "question": "What has a head and a tail but no body?",
+      "answer": "A coin. Heads on one side, tails on the other."
+    },
+    {
+      "id": "riddles-10",
+      "status": "approved",
+      "question": "What kind of room has no doors or windows?",
+      "answer": "A mushroom. The only room that grows."
+    },
+    {
+      "id": "riddles-11",
+      "status": "approved",
+      "question": "What can be cracked, made, told and played?",
+      "answer": "A joke. You can do all four to one."
+    },
+    {
+      "id": "riddles-12",
+      "status": "approved",
+      "question": "What has cities but no houses, rivers but no water?",
+      "answer": "A map. Everything is there except the real thing."
+    },
+    {
+      "id": "riddles-13",
+      "status": "approved",
+      "question": "What has one foot but never hops?",
+      "answer": "A snail. It glides along on a single muscular foot."
+    },
+    {
+      "id": "riddles-14",
+      "status": "approved",
+      "question": "What can fly without wings and cry without eyes?",
+      "answer": "A cloud. It drifts across the sky and rains."
+    },
+    {
+      "id": "riddles-15",
+      "status": "approved",
+      "question": "What has a heart that never beats?",
+      "answer": "An artichoke. Its tender centre is called the heart."
+    },
+    {
+      "id": "riddles-16",
+      "status": "approved",
+      "question": "What has ears but cannot hear a thing?",
+      "answer": "Corn. Each cob on the stalk is called an ear."
+    },
+    {
+      "id": "riddles-17",
+      "status": "approved",
+      "question": "What has a tongue but cannot taste?",
+      "answer": "A shoe. Its tongue sits under the laces."
+    },
+    {
+      "id": "riddles-18",
+      "status": "approved",
+      "question": "What has eyes but lives in the dark underground?",
+      "answer": "A potato. Its eyes are the buds that sprout."
+    },
+    {
+      "id": "riddles-19",
+      "status": "approved",
+      "question": "What has its bottom at the top?",
+      "answer": "Your legs. Your bottom sits right on top of them."
+    },
+    {
+      "id": "riddles-20",
+      "status": "approved",
+      "question": "What goes up when the rain comes down?",
+      "answer": "An umbrella. It opens just as the rain starts."
+    },
+    {
+      "id": "riddles-21",
+      "status": "approved",
+      "question": "What starts with T, ends with T, and has T in it?",
+      "answer": "A teapot. T-e-a-p-o-t, with tea inside."
+    },
+    {
+      "id": "riddles-22",
+      "status": "approved",
+      "question": "Which word is spelled wrong in every dictionary?",
+      "answer": "Wrong. It is always spelled W-R-O-N-G."
+    },
+    {
+      "id": "riddles-23",
+      "status": "approved",
+      "question": "What has thirteen hearts but no other organs?",
+      "answer": "A deck of cards. The hearts suit has thirteen cards."
+    },
+    {
+      "id": "riddles-24",
+      "status": "approved",
+      "question": "What runs all the way round a garden without moving?",
+      "answer": "A fence. It stays put while it runs round."
+    },
+    {
+      "id": "riddles-25",
+      "status": "approved",
+      "question": "What can you serve but never eat?",
+      "answer": "A tennis ball. You serve it to start each point."
+    },
+    {
+      "id": "riddles-26",
+      "status": "approved",
+      "question": "What has a point but never makes an argument?",
+      "answer": "A pencil. Its point makes marks, not cases."
+    },
+    {
+      "id": "riddles-27",
+      "status": "approved",
+      "question": "What is always coming but never arrives?",
+      "answer": "Tomorrow. When it gets here, it's called today."
+    },
+    {
+      "id": "riddles-28",
+      "status": "approved",
+      "question": "What has twelve months and gets thinner every morning?",
+      "answer": "This calendar. It loses a sheet every day."
+    },
+    {
+      "id": "riddles-29",
+      "status": "approved",
+      "question": "What do you throw out just when you want to use it?",
+      "answer": "An anchor. You drop it overboard to hold the boat."
+    },
+    {
+      "id": "riddles-30",
+      "status": "approved",
+      "question": "What has four wheels and flies?",
+      "answer": "A garbage truck. Flies follow it everywhere."
+    },
+    {
+      "id": "riddles-31",
+      "status": "approved",
+      "question": "What gets answered without ever asking a question?",
+      "answer": "A phone. It rings, and you answer it."
+    },
+    {
+      "id": "riddles-32",
+      "status": "approved",
+      "question": "What is light as a feather, yet no one can hold it long?",
+      "answer": "Your breath. Sooner or later, everyone lets it go."
+    },
+    {
+      "id": "riddles-33",
+      "status": "approved",
+      "question": "What has an eye but sees only wind and rain?",
+      "answer": "A hurricane. Its calm centre is called the eye."
+    },
+    {
+      "id": "riddles-34",
+      "status": "approved",
+      "question": "What kind of tree fits in your hand?",
+      "answer": "A palm. The one on your hand, not the beach."
+    },
+    {
+      "id": "riddles-35",
+      "status": "approved",
+      "question": "Forward I'm heavy, backward I'm not. What am I?",
+      "answer": "A ton. Spell it backwards and you get 'not'."
+    },
+    {
+      "id": "riddles-36",
+      "status": "approved",
+      "question": "What word gets shorter when you add two letters?",
+      "answer": "Short. Add 'er' and it becomes shorter."
+    },
+    {
+      "id": "riddles-37",
+      "status": "approved",
+      "question": "What comes once in a minute and twice in a moment?",
+      "answer": "The letter M. It never comes in a year."
+    },
+    {
+      "id": "riddles-38",
+      "status": "approved",
+      "question": "If you share me, I'm gone. What am I?",
+      "answer": "A secret. Once shared, it isn't one any more."
+    },
+    {
+      "id": "riddles-39",
+      "status": "approved",
+      "question": "What is black when clean and white when dirty?",
+      "answer": "A blackboard. Chalk turns it white."
+    },
+    {
+      "id": "riddles-40",
+      "status": "approved",
+      "question": "What speaks only when spoken to, and never first?",
+      "answer": "An echo. It repeats whatever you say."
+    },
+    {
+      "id": "riddles-41",
+      "status": "approved",
+      "question": "Some months have 31 days. How many have 28?",
+      "answer": "All twelve. Every month has at least 28 days."
+    },
+    {
+      "id": "riddles-42",
+      "status": "approved",
+      "question": "What can jump higher than a house?",
+      "answer": "Almost anything. Houses can't jump."
+    },
+    {
+      "id": "riddles-43",
+      "status": "approved",
+      "question": "What goes up and down without moving?",
+      "answer": "A staircase. You move; it stays put."
+    },
+    {
+      "id": "riddles-44",
+      "status": "approved",
+      "question": "What has a neck but no head, and arms but no hands?",
+      "answer": "A shirt. Its neck and sleeves wait for you."
+    },
+    {
+      "id": "riddles-45",
+      "status": "approved",
+      "question": "Which two things can you never have for breakfast?",
+      "answer": "Lunch and dinner. They come later in the day."
+    },
+    {
+      "id": "riddles-46",
+      "status": "approved",
+      "question": "What tastes better than it smells?",
+      "answer": "Your tongue. It does all the tasting."
+    },
+    {
+      "id": "riddles-47",
+      "status": "approved",
+      "question": "What has one head, one foot and four legs?",
+      "answer": "A bed. Head and foot at either end, legs below."
+    },
+    {
+      "id": "riddles-48",
+      "status": "approved",
+      "question": "What kind of coat goes on wet?",
+      "answer": "A coat of paint. It dries once it's on."
+    },
+    {
+      "id": "riddles-49",
+      "status": "approved",
+      "question": "Where does tomorrow come before yesterday?",
+      "answer": "In a dictionary. T comes before Y."
+    },
+    {
+      "id": "riddles-50",
+      "status": "approved",
+      "question": "What has a head on it every night but none by day?",
+      "answer": "A pillow. Your head rests on it while you sleep."
+    },
+    {
+      "id": "riddles-51",
+      "status": "approved",
+      "question": "What can you add to a bucket to make it lighter?",
+      "answer": "A hole. The water runs out."
+    },
+    {
+      "id": "riddles-52",
+      "status": "approved",
+      "question": "What is at the end of a rainbow?",
+      "answer": "The letter W. R-A-I-N-B-O-W."
+    },
+    {
+      "id": "riddles-53",
+      "status": "approved",
+      "question": "What has to be broken before you can use it?",
+      "answer": "An egg. Crack it first, then cook."
+    },
+    {
+      "id": "riddles-54",
+      "status": "approved",
+      "question": "What has eight letters but holds all twenty-six?",
+      "answer": "The alphabet. Spelled with eight, it holds all 26."
+    },
+    {
+      "id": "riddles-55",
+      "status": "approved",
+      "question": "What can you keep after giving it away?",
+      "answer": "A promise. You give your word, then keep it."
+    },
+    {
+      "id": "riddles-56",
+      "status": "approved",
+      "question": "What starts and ends with E but holds only one letter?",
+      "answer": "An envelope. It carries a single letter."
+    },
+    {
+      "id": "riddles-57",
+      "status": "approved",
+      "question": "What has a head but no brain, and gets hit every day?",
+      "answer": "A nail. The hammer hits it on the head."
+    },
+    {
+      "id": "riddles-58",
+      "status": "approved",
+      "question": "What kind of band never plays any music?",
+      "answer": "A rubber band. It only stretches."
+    },
+    {
+      "id": "riddles-59",
+      "status": "approved",
+      "question": "What goes up but never comes down?",
+      "answer": "Your age. It only ever counts up."
+    },
+    {
+      "id": "riddles-60",
+      "status": "approved",
+      "question": "The more you take, the more you leave behind.",
+      "answer": "Footsteps. Every step leaves one behind."
     }
   ]
 }

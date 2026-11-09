@@ -76,6 +76,15 @@ There is no 365-day pack yet.
 
    Schedules must point at approved items, every file in `content/packs/` must be listed in `content/index.js`, and every slot needs its default pack in every language. Drafts that break these rules are only warnings.
 
+### Drafting in a Claude session (the default)
+
+The owner has a Claude Max plan, so drafting happens in a Claude Code session instead of through the API: no key and no extra cost. Steps 1 and 2 above become:
+
+1. **Claude writes a batch** (about 60 items) to a JSON file `{ "items": [...] }` in its scratchpad, then runs `node tools/content/draft.mjs <pack> --from-json <file>`. The same checks apply as for an API run: duplicates dropped, quotes checked word for word against `--source`, validation.
+2. **Claude checks fit with the real fonts.** Open the local review page (`npm run content:review`) and run `window.fitAll()` in it. Reword anything that is too long or shrinks noticeably before the owner sees it.
+3. **The owner reviews on the phone-friendly review page** (a private claude.ai artifact, "Tear-off Draft Review": https://claude.ai/artifact/Hqd5QeHYiNXwiRELxTPCZh). One item at a time, tap **Keep**, **Tweak** (with a note) or **Drop**. On a keyboard: K, T, D and the arrow keys. Claude sends a batch there with `node tools/content/review-batch.mjs export <pack> --batch N --out <dir>`, which writes one file per item, then makes an ArtifactData batch write into the `items` collection, at most 50 per call.
+4. **Claude applies the decisions.** It reads the `decisions` collection with ArtifactData `list` and `out_dir`, then runs `node tools/content/review-batch.mjs apply <pack> --decisions <dir>/decisions`. Keep becomes approved. Drop becomes rejected; the item stays in the file so the same idea isn't drafted again. Tweak stays a draft with `reviewNote`, which Claude rewords and sends back in the next batch. Then `npm test` runs and the result is committed.
+
 ## Editorial direction for annual content
 
 Generate or draft in advance, then edit and ship offline. Avoid runtime AI dependence. Give each piece a stable identifier, locale, editorial status, date/schedule, attribution/source where needed, and length budget.

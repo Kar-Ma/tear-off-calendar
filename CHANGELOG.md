@@ -8,6 +8,7 @@ Newest first. Each entry says what changed and why. The commit messages have the
 - **Choosing packs:** readers can switch a block's pack (a picker appears in Settings once a block has more than one). A switch applies from the sheet on top, and earlier sheets keep theirs. After a switch of puzzle pack, the first sheet says "New puzzles start today" instead of answering a riddle you never saw.
 - **Drafting:** `npm run content:draft` drafts items with Claude. Quotations come only from a public-domain text you supply, and each is checked word for word against it.
 - **Review:** `npm run content:review` shows each item on the real sheet, says whether it fits, and approves or rejects it with one key.
+- **Drafting in a Claude session:** drafts are written in a Claude Code session (the owner's Max plan, so no API key or extra cost) and reviewed on a phone-friendly page, one tap each for Keep, Tweak or Drop. `tools/content/review-batch.mjs` sends batches to that page and applies the decisions. `window.fitAll()` on the local review page checks every item's fit with the real fonts first. The first batch, 60 English riddles, was reviewed and all 60 approved: the English riddle cycle grows from 7 to 67 days.
 - **Validation:** `npm test` fails if an approved item is missing fields, over budget, duplicated or unsourced.
 
 ## Unreleased: Phase 0 after Codex's review (4 November 2026)

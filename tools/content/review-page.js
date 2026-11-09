@@ -195,6 +195,23 @@ async function load(id) {
   renderDetail();
 }
 
+// Measure every item of the open pack at once with the real fonts, for a pre-check before
+// review: `await window.fitAll()` in the console lists the ones that don't fit cleanly.
+window.fitAll = () =>
+  pack.items.map(item => {
+    const fits = preview(item);
+    const bad = fits.filter(({ r }) => r.truncated || r.size < r.base * 0.75);
+    const shrunk = fits.filter(({ r }) => r.shrunk);
+    return {
+      id: item.id,
+      status: item.status,
+      fit: bad.length ? 'too-long' : shrunk.length ? 'shrunk' : 'fits',
+      detail: fits.map(
+        ({ field, r }) => `${field} ${r.base}→${r.size}${r.truncated ? ' cut' : ''}`,
+      ),
+    };
+  });
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     document.activeElement?.blur();
