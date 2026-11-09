@@ -65,13 +65,13 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
 
 Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state no longer rolls back on reload, a hover alone no longer keeps WebGL alive, and the pad and practice can no longer both be on. Headings are larger and darker, the Kural is set larger and centred, and the pad is off by default. **The product plan, including how customisation should work, is in [PLAN.md](PLAN.md)**; it lists decisions the owner still has to make.
 
-**9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. The next step is drafting real packs. It needs Anthropic credentials, plus public-domain source texts for the quoted packs.
+**9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. Drafting happens in Claude Code sessions (the owner's Max plan, no API key; docs/CONTENT.md, "Drafting in a Claude session"). After the owner kept all of the first 60 riddles, they asked Claude to write the rest and approve it on its own judgement. Riddles, forecasts and Embrace/Avoid now have 365 approved items each in English and Tamil. **Wisdom is the gap:** Thirukkural still has 2 Kurals, and the quoted packs need public-domain source texts, which need the owner's OK to download.
 
 ## What is next (tinkering and details)
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
 2. **Feel details** from the owner's next sessions. The tuning table in docs/TEAR.md maps a complaint to a parameter. Re-run `npm test` and the stress probe after any change.
-3. **Content:** an annual pack, more verified Kurals, an editorial check of the day notes (docs/CONTENT.md), and fluent Tamil review, including இன்றைய அறிவுரை.
+3. **Content:** the full Thirukkural (1,330 Kurals, Tamil plus a public-domain English translation) and the other wisdom packs from downloaded public-domain texts; a fluent-Tamil skim of the new Tamil packs; an editorial check of the day notes (docs/CONTENT.md), and fluent Tamil review, including இன்றைய அறிவுரை.
 4. **Before release:**
    - turn the 2027 test pad off by default, or remove it;
    - get a stable bundle id, Developer ID signing and notarization;

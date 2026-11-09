@@ -409,6 +409,1794 @@
       "status": "approved",
       "question": "The more you take, the more you leave behind.",
       "answer": "Footsteps. Every step leaves one behind."
+    },
+    {
+      "id": "riddles-61",
+      "status": "approved",
+      "question": "I grow shorter the longer I work, and I light the room as I go.",
+      "answer": "A candle. It burns down as it gives light."
+    },
+    {
+      "id": "riddles-62",
+      "status": "approved",
+      "question": "What is as big as an elephant but weighs nothing at all?",
+      "answer": "An elephant's shadow. It's only the shape of blocked light."
+    },
+    {
+      "id": "riddles-63",
+      "status": "approved",
+      "question": "The more of me there is, the less you can see.",
+      "answer": "Darkness. It grows as the light fades."
+    },
+    {
+      "id": "riddles-64",
+      "status": "approved",
+      "question": "I have no face of my own, but I show you yours.",
+      "answer": "A mirror. It reflects whoever stands in front of it."
+    },
+    {
+      "id": "riddles-65",
+      "status": "approved",
+      "question": "Feed me and I grow. Give me a drink and I'm gone.",
+      "answer": "Fire. Fuel makes it bigger; water puts it out."
+    },
+    {
+      "id": "riddles-66",
+      "status": "approved",
+      "question": "What's twice in a week, once in a year, never in a day?",
+      "answer": "The letter E. Check the spellings."
+    },
+    {
+      "id": "riddles-67",
+      "status": "approved",
+      "question": "What seven-letter word holds hundreds of letters?",
+      "answer": "Mailbox. M-A-I-L-B-O-X, and the post goes in it."
+    },
+    {
+      "id": "riddles-68",
+      "status": "approved",
+      "question": "Which word has three double letters in a row?",
+      "answer": "Bookkeeper. Double O, double K, double E."
+    },
+    {
+      "id": "riddles-69",
+      "status": "approved",
+      "question": "What is always in front of you but can never be seen?",
+      "answer": "The future. It's always just ahead."
+    },
+    {
+      "id": "riddles-70",
+      "status": "approved",
+      "question": "The poor have me, the rich need me, and an empty box holds me.",
+      "answer": "Nothing. It's what's left when everything else is gone."
+    },
+    {
+      "id": "riddles-71",
+      "status": "approved",
+      "question": "Everyone spends me, but no one can earn me back.",
+      "answer": "Time. Once it's spent, it's gone."
+    },
+    {
+      "id": "riddles-72",
+      "status": "approved",
+      "question": "I fly without wings, but only while someone holds my string.",
+      "answer": "A kite. The wind lifts it; the string keeps it near."
+    },
+    {
+      "id": "riddles-73",
+      "status": "approved",
+      "question": "I can take you back years without moving an inch.",
+      "answer": "A memory. It carries you back in an instant."
+    },
+    {
+      "id": "riddles-74",
+      "status": "approved",
+      "question": "I spread from face to face without a single word.",
+      "answer": "A yawn. Seeing one often starts another."
+    },
+    {
+      "id": "riddles-75",
+      "status": "approved",
+      "question": "I curl like a hook and stand on a dot.",
+      "answer": "A question mark. Like the one at the end of most riddles."
+    },
+    {
+      "id": "riddles-76",
+      "status": "approved",
+      "question": "When is a door not a door?",
+      "answer": "When it's ajar. A jar is not a door."
+    },
+    {
+      "id": "riddles-77",
+      "status": "approved",
+      "question": "I'm a staircase that does all the climbing for you.",
+      "answer": "An escalator. You stand still while the steps rise."
+    },
+    {
+      "id": "riddles-78",
+      "status": "approved",
+      "question": "What lets you cross a river without getting wet?",
+      "answer": "A bridge. It carries you over the water."
+    },
+    {
+      "id": "riddles-79",
+      "status": "approved",
+      "question": "What runs through towns and over hills but never moves?",
+      "answer": "A road. It stays put while everyone travels on it."
+    },
+    {
+      "id": "riddles-80",
+      "status": "approved",
+      "question": "What comes out each night uncalled, and hides by day?",
+      "answer": "The stars. They're there all day, hidden by sunlight."
+    },
+    {
+      "id": "riddles-81",
+      "status": "approved",
+      "question": "I change shape every night, yet I'm always round.",
+      "answer": "The moon. Only the lit part changes."
+    },
+    {
+      "id": "riddles-82",
+      "status": "approved",
+      "question": "Which star can you only see in the daytime?",
+      "answer": "The Sun. It's the star our planet circles."
+    },
+    {
+      "id": "riddles-83",
+      "status": "approved",
+      "question": "I grow smaller every time I fix a mistake.",
+      "answer": "An eraser. Each correction rubs a little of it away."
+    },
+    {
+      "id": "riddles-84",
+      "status": "approved",
+      "question": "Fill me with breath and I grow; prick me and I'm gone.",
+      "answer": "A balloon. One pin is all it takes."
+    },
+    {
+      "id": "riddles-85",
+      "status": "approved",
+      "question": "I'm full of sand but never at the beach. Flip me to start again.",
+      "answer": "An hourglass. The falling sand marks the time."
+    },
+    {
+      "id": "riddles-86",
+      "status": "approved",
+      "question": "I keep your place but never read a word.",
+      "answer": "A bookmark. It waits between the pages for you."
+    },
+    {
+      "id": "riddles-87",
+      "status": "approved",
+      "question": "I'm made of links, but you won't find me online.",
+      "answer": "A chain. Its links are metal, not web addresses."
+    },
+    {
+      "id": "riddles-88",
+      "status": "approved",
+      "question": "I have a space but no room, and you can enter but not go in.",
+      "answer": "A keyboard. Space and Enter are two of its keys."
+    },
+    {
+      "id": "riddles-89",
+      "status": "approved",
+      "question": "Dark room: a candle, a lamp and a stove. What do you light first?",
+      "answer": "The match. Nothing else lights without it."
+    },
+    {
+      "id": "riddles-90",
+      "status": "approved",
+      "question": "What's black and white and read all over?",
+      "answer": "A newspaper. Read, as in what you do with it."
+    },
+    {
+      "id": "riddles-91",
+      "status": "approved",
+      "question": "I have six faces and 21 spots, but not a single eye.",
+      "answer": "A die. One to six spots add up to 21."
+    },
+    {
+      "id": "riddles-92",
+      "status": "approved",
+      "question": "I'm in pieces until you're finished with me.",
+      "answer": "A jigsaw puzzle. It's whole only when it's done."
+    },
+    {
+      "id": "riddles-93",
+      "status": "approved",
+      "question": "I'm sweet on toast, and traffic gets stuck in me.",
+      "answer": "Jam. One you spread, the other you sit in."
+    },
+    {
+      "id": "riddles-94",
+      "status": "approved",
+      "question": "Peel off my skin and I won't cry, but you will.",
+      "answer": "An onion. Cutting it makes eyes water."
+    },
+    {
+      "id": "riddles-95",
+      "status": "approved",
+      "question": "I wear a crown but rule nothing, and I'm prickly outside.",
+      "answer": "A pineapple. Its leafy top is called a crown."
+    },
+    {
+      "id": "riddles-96",
+      "status": "approved",
+      "question": "I rise without waking, and get toasted without a speech.",
+      "answer": "Bread. Dough rises, and slices go in the toaster."
+    },
+    {
+      "id": "riddles-97",
+      "status": "approved",
+      "question": "I spin without a wheel and weave without a loom.",
+      "answer": "A spider. It spins silk and weaves a web."
+    },
+    {
+      "id": "riddles-98",
+      "status": "approved",
+      "question": "I go to sleep crawling and wake up flying.",
+      "answer": "A caterpillar. It wakes as a butterfly or a moth."
+    },
+    {
+      "id": "riddles-99",
+      "status": "approved",
+      "question": "I knock on wood all day, but I'm nobody's visitor.",
+      "answer": "A woodpecker. It drums on trees to find food."
+    },
+    {
+      "id": "riddles-100",
+      "status": "approved",
+      "question": "I come in a pair, yet one of us always goes missing.",
+      "answer": "A sock. Where the other one goes is still a mystery."
+    },
+    {
+      "id": "riddles-101",
+      "status": "approved",
+      "question": "What goes off without ever leaving?",
+      "answer": "An alarm. It goes off and stays right where it is."
+    },
+    {
+      "id": "riddles-102",
+      "status": "approved",
+      "question": "I always point the same way, whichever way you face.",
+      "answer": "A compass. Its needle keeps pointing north."
+    },
+    {
+      "id": "riddles-103",
+      "status": "approved",
+      "question": "I whistle when I'm hot, though I have no lips.",
+      "answer": "A kettle. Steam whistles out through its spout."
+    },
+    {
+      "id": "riddles-104",
+      "status": "approved",
+      "question": "I'm always running, but I never leave the kitchen.",
+      "answer": "A fridge. Its motor runs to keep things cold."
+    },
+    {
+      "id": "riddles-105",
+      "status": "approved",
+      "question": "I rise without legs, and where you see me, there's fire.",
+      "answer": "Smoke. It drifts up from anything burning."
+    },
+    {
+      "id": "riddles-106",
+      "status": "approved",
+      "question": "The harder you pull, the tighter I get.",
+      "answer": "A knot. Pulling only makes it hold tighter."
+    },
+    {
+      "id": "riddles-107",
+      "status": "approved",
+      "question": "I'm asked one day and answered the next.",
+      "answer": "A riddle. Like the one on yesterday's sheet."
+    },
+    {
+      "id": "riddles-108",
+      "status": "approved",
+      "question": "I hold the whole world, yet I fit on a shelf.",
+      "answer": "A globe. A map of the Earth, made round."
+    },
+    {
+      "id": "riddles-109",
+      "status": "approved",
+      "question": "I tell the time only when the sun is out.",
+      "answer": "A sundial. Its shadow moves with the sun."
+    },
+    {
+      "id": "riddles-110",
+      "status": "approved",
+      "question": "Which is heavier: a kilo of feathers or a kilo of bricks?",
+      "answer": "Neither. A kilo is a kilo."
+    },
+    {
+      "id": "riddles-111",
+      "status": "approved",
+      "question": "Which way does a rooster's egg roll off a pointed roof?",
+      "answer": "Neither way. Roosters don't lay eggs."
+    },
+    {
+      "id": "riddles-112",
+      "status": "approved",
+      "question": "What breaks but never falls, and what falls but never breaks?",
+      "answer": "Day and night. Day breaks; night falls."
+    },
+    {
+      "id": "riddles-113",
+      "status": "approved",
+      "question": "Which five-letter action word reads the same upside down?",
+      "answer": "SWIMS. Turn it over and it still says SWIMS."
+    },
+    {
+      "id": "riddles-114",
+      "status": "approved",
+      "question": "Which fast vehicle is spelled the same backwards?",
+      "answer": "A racecar. R-A-C-E-C-A-R either way."
+    },
+    {
+      "id": "riddles-115",
+      "status": "approved",
+      "question": "What time of day reads the same backwards and upside down?",
+      "answer": "Noon. N-O-O-N works every way."
+    },
+    {
+      "id": "riddles-116",
+      "status": "approved",
+      "question": "Which letter of the alphabet holds the most water?",
+      "answer": "C. Say it out loud: the sea."
+    },
+    {
+      "id": "riddles-117",
+      "status": "approved",
+      "question": "Which letter of the alphabet buzzes?",
+      "answer": "B. It sounds just like 'bee'."
+    },
+    {
+      "id": "riddles-118",
+      "status": "approved",
+      "question": "Which letter is always asking questions?",
+      "answer": "Y. Say it out loud: 'why?'"
+    },
+    {
+      "id": "riddles-119",
+      "status": "approved",
+      "question": "What lies at the end of everything?",
+      "answer": "The letter G. Every-thin-G."
+    },
+    {
+      "id": "riddles-120",
+      "status": "approved",
+      "question": "What's in seconds and minutes, but not in days or years?",
+      "answer": "The letter N. Check each word."
+    },
+    {
+      "id": "riddles-121",
+      "status": "approved",
+      "question": "What comes next: O, T, T, F, F, S, S, E...?",
+      "answer": "N, for nine. They're the first letters of one to eight."
+    },
+    {
+      "id": "riddles-122",
+      "status": "approved",
+      "question": "I'm an odd number. Take away one letter and I become even.",
+      "answer": "Seven. Remove the S and you get 'even'."
+    },
+    {
+      "id": "riddles-123",
+      "status": "approved",
+      "question": "Which number has its letters in alphabetical order?",
+      "answer": "Forty. F, O, R, T, Y."
+    },
+    {
+      "id": "riddles-124",
+      "status": "approved",
+      "question": "If two's company and three's a crowd, what are four and five?",
+      "answer": "Nine. Four and five make nine."
+    },
+    {
+      "id": "riddles-125",
+      "status": "approved",
+      "question": "How many times can you take 5 from 25?",
+      "answer": "Once. After that, you're taking it from 20."
+    },
+    {
+      "id": "riddles-126",
+      "status": "approved",
+      "question": "You have three apples and take away two. How many do you have?",
+      "answer": "Two. The ones you took."
+    },
+    {
+      "id": "riddles-127",
+      "status": "approved",
+      "question": "A farmer has 17 sheep. All but 9 wander off. How many are left?",
+      "answer": "Nine. 'All but nine' means nine stay."
+    },
+    {
+      "id": "riddles-128",
+      "status": "approved",
+      "question": "Divide 30 by a half, then add 10. What do you get?",
+      "answer": "70. Dividing by a half doubles 30 to 60."
+    },
+    {
+      "id": "riddles-129",
+      "status": "approved",
+      "question": "When does 11 plus 2 equal 1?",
+      "answer": "On a clock. Two hours after 11 is 1 o'clock."
+    },
+    {
+      "id": "riddles-130",
+      "status": "approved",
+      "question": "Which three numbers give the same answer added or multiplied?",
+      "answer": "1, 2 and 3. Both ways, you get 6."
+    },
+    {
+      "id": "riddles-131",
+      "status": "approved",
+      "question": "How many sides does a circle have?",
+      "answer": "Two. An inside and an outside."
+    },
+    {
+      "id": "riddles-132",
+      "status": "approved",
+      "question": "Multiply every number on a phone keypad. What do you get?",
+      "answer": "Zero. The 0 key wipes out all the rest."
+    },
+    {
+      "id": "riddles-133",
+      "status": "approved",
+      "question": "A clock chimes six in 5 seconds. How long to chime twelve?",
+      "answer": "11 seconds. Six chimes have 5 gaps; twelve have 11."
+    },
+    {
+      "id": "riddles-134",
+      "status": "approved",
+      "question": "Five cooks make five pies in five minutes. 100 cooks, 100 pies?",
+      "answer": "Five minutes. Each cook makes one pie in five minutes."
+    },
+    {
+      "id": "riddles-135",
+      "status": "approved",
+      "question": "A brick weighs a kilo plus half a brick. What does it weigh?",
+      "answer": "Two kilos. So half a brick must weigh one kilo."
+    },
+    {
+      "id": "riddles-136",
+      "status": "approved",
+      "question": "Lilies double daily and fill a pond on day 30. When is it half full?",
+      "answer": "Day 29. One more doubling fills it."
+    },
+    {
+      "id": "riddles-137",
+      "status": "approved",
+      "question": "You overtake the runner in second place. Where are you now?",
+      "answer": "Second. You took their place, not first."
+    },
+    {
+      "id": "riddles-138",
+      "status": "approved",
+      "question": "Kim's mum has four children: North, East, South and...?",
+      "answer": "Kim. The question named the fourth child first."
+    },
+    {
+      "id": "riddles-139",
+      "status": "approved",
+      "question": "Which side of a mug is the handle on?",
+      "answer": "The outside. Anywhere else would be hard to hold."
+    },
+    {
+      "id": "riddles-140",
+      "status": "approved",
+      "question": "Which two keys can't open a single door?",
+      "answer": "A monkey and a donkey. They're keys in name only."
+    },
+    {
+      "id": "riddles-141",
+      "status": "approved",
+      "question": "What kind of ship never sinks?",
+      "answer": "Friendship. It floats on kindness, not water."
+    },
+    {
+      "id": "riddles-142",
+      "status": "approved",
+      "question": "What kind of cup can't hold a drop of water?",
+      "answer": "A cupcake. It holds icing instead."
+    },
+    {
+      "id": "riddles-143",
+      "status": "approved",
+      "question": "What kind of nut has no shell?",
+      "answer": "A doughnut. It's a nut in name only."
+    },
+    {
+      "id": "riddles-144",
+      "status": "approved",
+      "question": "It has a cat's ears, a cat's tail and a cat's paws, but isn't a cat.",
+      "answer": "A kitten. It isn't a cat yet."
+    },
+    {
+      "id": "riddles-145",
+      "status": "approved",
+      "question": "How many letters are in 'the alphabet'?",
+      "answer": "Eleven. T-H-E, then A-L-P-H-A-B-E-T."
+    },
+    {
+      "id": "riddles-146",
+      "status": "approved",
+      "question": "Which English word is a mile long?",
+      "answer": "Smiles. There's a mile between its two S's."
+    },
+    {
+      "id": "riddles-147",
+      "status": "approved",
+      "question": "Which word starts with IS, ends with AND, and has L in between?",
+      "answer": "Island. IS-L-AND."
+    },
+    {
+      "id": "riddles-148",
+      "status": "approved",
+      "question": "Drop four of my five letters and I still sound the same.",
+      "answer": "Queue. Q on its own sounds just like it."
+    },
+    {
+      "id": "riddles-149",
+      "status": "approved",
+      "question": "Which common English word ends in the letters MT?",
+      "answer": "Dreamt. It's the only everyday word that does."
+    },
+    {
+      "id": "riddles-150",
+      "status": "approved",
+      "question": "How can you spell 'cow' in thirteen letters?",
+      "answer": "SEE O DOUBLE YOU. Count them."
+    },
+    {
+      "id": "riddles-151",
+      "status": "approved",
+      "question": "Spell 'hard water' using just three letters.",
+      "answer": "ICE. Water at its hardest."
+    },
+    {
+      "id": "riddles-152",
+      "status": "approved",
+      "question": "What's the capital in Paris?",
+      "answer": "P. It's the only capital letter in the word."
+    },
+    {
+      "id": "riddles-153",
+      "status": "approved",
+      "question": "Why is the letter A like a flower?",
+      "answer": "A B comes after it. Say it out loud: a bee."
+    },
+    {
+      "id": "riddles-154",
+      "status": "approved",
+      "question": "Why is the letter T like an island?",
+      "answer": "It's in the middle of water. W-A-T-E-R."
+    },
+    {
+      "id": "riddles-155",
+      "status": "approved",
+      "question": "What's the difference between here and there?",
+      "answer": "The letter T. Add it to 'here' and you get 'there'."
+    },
+    {
+      "id": "riddles-156",
+      "status": "approved",
+      "question": "What is always in the middle of nowhere?",
+      "answer": "The letter H. N-O-W-H-E-R-E."
+    },
+    {
+      "id": "riddles-157",
+      "status": "approved",
+      "question": "Add one letter to 'one' and it disappears.",
+      "answer": "G. Put it in front and 'one' is gone."
+    },
+    {
+      "id": "riddles-158",
+      "status": "approved",
+      "question": "Spell me backwards and I spell 'stressed'.",
+      "answer": "Desserts. Sweet relief, in reverse."
+    },
+    {
+      "id": "riddles-159",
+      "status": "approved",
+      "question": "Say me one way and I'm sixty seconds; another way, I'm tiny.",
+      "answer": "Minute. A minute passes; something minute is very small."
+    },
+    {
+      "id": "riddles-160",
+      "status": "approved",
+      "question": "Said one way, I'm a drop from an eye; said another, a rip.",
+      "answer": "Tear. Like the one you make in this calendar."
+    },
+    {
+      "id": "riddles-161",
+      "status": "approved",
+      "question": "I'm a way of looking and a way of telling the time.",
+      "answer": "A watch. You watch things, and a watch tells time."
+    },
+    {
+      "id": "riddles-162",
+      "status": "approved",
+      "question": "I can cool you down or cheer you on.",
+      "answer": "A fan. One spins; the other shouts."
+    },
+    {
+      "id": "riddles-163",
+      "status": "approved",
+      "question": "I'm the opposite of dark, and also of heavy.",
+      "answer": "Light. One word, two opposites."
+    },
+    {
+      "id": "riddles-164",
+      "status": "approved",
+      "question": "I'm the opposite of left, and also of wrong.",
+      "answer": "Right. It works both ways."
+    },
+    {
+      "id": "riddles-165",
+      "status": "approved",
+      "question": "I'm an elephant's nose, a tree's body and a box for travel.",
+      "answer": "A trunk. Three things, one word."
+    },
+    {
+      "id": "riddles-166",
+      "status": "approved",
+      "question": "What has a bill but never pays it?",
+      "answer": "A duck. Its bill is its beak."
+    },
+    {
+      "id": "riddles-167",
+      "status": "approved",
+      "question": "I'm a bird, and a machine that lifts heavy loads.",
+      "answer": "A crane. Long neck, long reach."
+    },
+    {
+      "id": "riddles-168",
+      "status": "approved",
+      "question": "I shine in the night sky and on the big screen.",
+      "answer": "A star. One burns gas; the other signs autographs."
+    },
+    {
+      "id": "riddles-169",
+      "status": "approved",
+      "question": "I flow in a river, and I'm happening right now.",
+      "answer": "Current. A current flows; current means now."
+    },
+    {
+      "id": "riddles-170",
+      "status": "approved",
+      "question": "I'm a hello with a hand and a rise in the sea.",
+      "answer": "A wave. You make one; the sea makes millions."
+    },
+    {
+      "id": "riddles-171",
+      "status": "approved",
+      "question": "I hang from a collar, or end a match with no winner.",
+      "answer": "A tie. One is worn; the other is a draw."
+    },
+    {
+      "id": "riddles-172",
+      "status": "approved",
+      "question": "I'm a vegetable, a racquet sport and a tight squeeze.",
+      "answer": "Squash. All three, one word."
+    },
+    {
+      "id": "riddles-173",
+      "status": "approved",
+      "question": "I'm a flower, and also what the sun did this morning.",
+      "answer": "A rose. The sun rose; the rose bloomed."
+    },
+    {
+      "id": "riddles-174",
+      "status": "approved",
+      "question": "I was tomorrow yesterday, and I'll be yesterday tomorrow.",
+      "answer": "Today. It's always the day in between."
+    },
+    {
+      "id": "riddles-175",
+      "status": "approved",
+      "question": "I'm a gift and a moment at the same time.",
+      "answer": "The present. Both are here right now."
+    },
+    {
+      "id": "riddles-176",
+      "status": "approved",
+      "question": "Drop my first letter and a bit is left. Drop another: it.",
+      "answer": "Habit. Habit, abit, bit, it: hard to get rid of."
+    },
+    {
+      "id": "riddles-177",
+      "status": "approved",
+      "question": "Everyone gives me away freely, but few people take me.",
+      "answer": "Advice. Easy to give, harder to follow."
+    },
+    {
+      "id": "riddles-178",
+      "status": "approved",
+      "question": "I travel fast with no legs and change each time I'm passed on.",
+      "answer": "A rumour. It grows with every telling."
+    },
+    {
+      "id": "riddles-179",
+      "status": "approved",
+      "question": "What can't stand up by itself because it's two-tired?",
+      "answer": "A bicycle. Two tyres, and too tired."
+    },
+    {
+      "id": "riddles-180",
+      "status": "approved",
+      "question": "Throw me away and I come straight back to you.",
+      "answer": "A boomerang. It's shaped to curve home."
+    },
+    {
+      "id": "riddles-181",
+      "status": "approved",
+      "question": "I go back and forth all day without leaving the park.",
+      "answer": "A swing. It never gets anywhere, happily."
+    },
+    {
+      "id": "riddles-182",
+      "status": "approved",
+      "question": "I go up and down, but only when someone else does too.",
+      "answer": "A seesaw. It needs someone at each end."
+    },
+    {
+      "id": "riddles-183",
+      "status": "approved",
+      "question": "I only speak when someone's hand is inside me.",
+      "answer": "A puppet. The hand does all the talking."
+    },
+    {
+      "id": "riddles-184",
+      "status": "approved",
+      "question": "I stand in a field all day and scare birds without a sound.",
+      "answer": "A scarecrow. Its shape does the scaring."
+    },
+    {
+      "id": "riddles-185",
+      "status": "approved",
+      "question": "I stand by the sea and wink at ships all night.",
+      "answer": "A lighthouse. Its beam sweeps round to guide them."
+    },
+    {
+      "id": "riddles-186",
+      "status": "approved",
+      "question": "I go through mountains without climbing a single one.",
+      "answer": "A tunnel. It takes the short way."
+    },
+    {
+      "id": "riddles-187",
+      "status": "approved",
+      "question": "I bring the stars closer without moving them an inch.",
+      "answer": "A telescope. It makes faraway things look near."
+    },
+    {
+      "id": "riddles-188",
+      "status": "approved",
+      "question": "I'm filled in across and down, one square at a time.",
+      "answer": "A crossword. Clues across, clues down."
+    },
+    {
+      "id": "riddles-189",
+      "status": "approved",
+      "question": "Push the first of us and the rest all fall down.",
+      "answer": "Dominoes. Each one knocks over the next."
+    },
+    {
+      "id": "riddles-190",
+      "status": "approved",
+      "question": "I dance on one point until I get dizzy and fall over.",
+      "answer": "A spinning top. It slows, wobbles and tips."
+    },
+    {
+      "id": "riddles-191",
+      "status": "approved",
+      "question": "I'm a mountain with a hot temper.",
+      "answer": "A volcano. Every so often it blows its top."
+    },
+    {
+      "id": "riddles-192",
+      "status": "approved",
+      "question": "Most of me hides underwater. You only ever see my tip.",
+      "answer": "An iceberg. About nine tenths of it lies below."
+    },
+    {
+      "id": "riddles-193",
+      "status": "approved",
+      "question": "I come in and go out twice a day, but never use a door.",
+      "answer": "The tide. The sea rises and falls."
+    },
+    {
+      "id": "riddles-194",
+      "status": "approved",
+      "question": "I'm a nut in a little cap, and one day I could be a mighty tree.",
+      "answer": "An acorn. It can grow into an oak."
+    },
+    {
+      "id": "riddles-195",
+      "status": "approved",
+      "question": "I make something sweet without ever using a kitchen.",
+      "answer": "A bee. It turns nectar into honey."
+    },
+    {
+      "id": "riddles-196",
+      "status": "approved",
+      "question": "I carry my own lamp and switch it on after dark.",
+      "answer": "A firefly. Its glow comes from its own body."
+    },
+    {
+      "id": "riddles-197",
+      "status": "approved",
+      "question": "I sleep upside down and find my way with my ears.",
+      "answer": "A bat. It listens for echoes to get around."
+    },
+    {
+      "id": "riddles-198",
+      "status": "approved",
+      "question": "I carry my baby in a pocket wherever I hop.",
+      "answer": "A kangaroo. Its joey rides in a pouch."
+    },
+    {
+      "id": "riddles-199",
+      "status": "approved",
+      "question": "I'm a bird in a tuxedo who swims but never flies.",
+      "answer": "A penguin. Its wings work as flippers."
+    },
+    {
+      "id": "riddles-200",
+      "status": "approved",
+      "question": "I have eight arms but I've never given a hug.",
+      "answer": "An octopus. Its arms are for grabbing and exploring."
+    },
+    {
+      "id": "riddles-201",
+      "status": "approved",
+      "question": "I wear my seeds on the outside.",
+      "answer": "A strawberry. Around 200 seeds dot its skin."
+    },
+    {
+      "id": "riddles-202",
+      "status": "approved",
+      "question": "I'm a nut that isn't a nut, and a pea that isn't a pea.",
+      "answer": "A peanut. It's a legume that grows underground."
+    },
+    {
+      "id": "riddles-203",
+      "status": "approved",
+      "question": "I'm round, cut into triangles and delivered in a square.",
+      "answer": "A pizza. Round pie, pointed slices, square box."
+    },
+    {
+      "id": "riddles-204",
+      "status": "approved",
+      "question": "I turn inside out and white when things heat up.",
+      "answer": "Popcorn. Each kernel bursts open in the heat."
+    },
+    {
+      "id": "riddles-205",
+      "status": "approved",
+      "question": "I say 'welcome' and everyone wipes their feet on me.",
+      "answer": "A doormat. Gracious, and walked all over."
+    },
+    {
+      "id": "riddles-206",
+      "status": "approved",
+      "question": "I'm drawn but never sketched, and I hang by a window.",
+      "answer": "A curtain. You draw it open or shut."
+    },
+    {
+      "id": "riddles-207",
+      "status": "approved",
+      "question": "I'm a symbol of a bright idea, and I hang from the ceiling.",
+      "answer": "A light bulb. Cartoon ideas appear as one."
+    },
+    {
+      "id": "riddles-208",
+      "status": "approved",
+      "question": "I write every word you give me, but I can't read one.",
+      "answer": "A pen. It writes; only you can read."
+    },
+    {
+      "id": "riddles-209",
+      "status": "approved",
+      "question": "Squeeze me out and you can never put me back in.",
+      "answer": "Toothpaste. Getting it back in the tube is hopeless."
+    },
+    {
+      "id": "riddles-210",
+      "status": "approved",
+      "question": "We're a pair of sticks that never play the drums.",
+      "answer": "Chopsticks. They pick up food, not rhythms."
+    },
+    {
+      "id": "riddles-211",
+      "status": "approved",
+      "question": "I'm small and round, and if you dry me in the sun I wrinkle.",
+      "answer": "A grape. Dried, it becomes a raisin."
+    },
+    {
+      "id": "riddles-212",
+      "status": "approved",
+      "question": "I have a tail but no fur, and I live beside a keyboard.",
+      "answer": "A computer mouse. Its cable is the tail."
+    },
+    {
+      "id": "riddles-213",
+      "status": "approved",
+      "question": "I'm a castle built in an afternoon, and the tide is my enemy.",
+      "answer": "A sandcastle. The sea always wins in the end."
+    },
+    {
+      "id": "riddles-214",
+      "status": "approved",
+      "question": "I stand in the square all day and never get tired.",
+      "answer": "A statue. Pigeons are its only visitors."
+    },
+    {
+      "id": "riddles-215",
+      "status": "approved",
+      "question": "I rain on plants but I've never been near a cloud.",
+      "answer": "A watering can. Its spout sprinkles like rain."
+    },
+    {
+      "id": "riddles-216",
+      "status": "approved",
+      "question": "I bite the washing all day but never eat a thing.",
+      "answer": "A clothes peg. Its grip keeps clothes on the line."
+    },
+    {
+      "id": "riddles-217",
+      "status": "approved",
+      "question": "I swallow dust all day and never complain of the taste.",
+      "answer": "A vacuum cleaner. It eats crumbs for a living."
+    },
+    {
+      "id": "riddles-218",
+      "status": "approved",
+      "question": "Two friends play five games of chess. Each wins three. How?",
+      "answer": "Different opponents. They weren't playing each other."
+    },
+    {
+      "id": "riddles-219",
+      "status": "approved",
+      "question": "A taxi driver goes the wrong way up a one-way street. Legal?",
+      "answer": "Yes. The driver was on foot."
+    },
+    {
+      "id": "riddles-220",
+      "status": "approved",
+      "question": "Before Everest was measured, what was the tallest mountain?",
+      "answer": "Everest. It was tallest before anyone measured it."
+    },
+    {
+      "id": "riddles-221",
+      "status": "approved",
+      "question": "How far can you walk into a forest?",
+      "answer": "Halfway. After that you're walking out."
+    },
+    {
+      "id": "riddles-222",
+      "status": "approved",
+      "question": "A ladder hangs off a ship. The tide rises. How many rungs go under?",
+      "answer": "None. The ship rises with the tide."
+    },
+    {
+      "id": "riddles-223",
+      "status": "approved",
+      "question": "A red house has red bricks. What's a greenhouse made of?",
+      "answer": "Glass. Greenhouses aren't built from green bricks."
+    },
+    {
+      "id": "riddles-224",
+      "status": "approved",
+      "question": "Which way does the smoke from an electric train blow?",
+      "answer": "Nowhere. Electric trains don't make smoke."
+    },
+    {
+      "id": "riddles-225",
+      "status": "approved",
+      "question": "Is it 'the yolk is white' or 'the yolk are white'?",
+      "answer": "Neither. Egg yolks are yellow."
+    },
+    {
+      "id": "riddles-226",
+      "status": "approved",
+      "question": "How can someone go eight days without sleep?",
+      "answer": "Easily. They sleep at night."
+    },
+    {
+      "id": "riddles-227",
+      "status": "approved",
+      "question": "Someone falls off a ten-metre ladder without a scratch. How?",
+      "answer": "From the bottom rung. It was a very short fall."
+    },
+    {
+      "id": "riddles-228",
+      "status": "approved",
+      "question": "How can a thrown ball come back without hitting anything?",
+      "answer": "Straight up. Gravity sends it back."
+    },
+    {
+      "id": "riddles-229",
+      "status": "approved",
+      "question": "What disappears the moment you stand up?",
+      "answer": "Your lap. It's only there while you sit."
+    },
+    {
+      "id": "riddles-230",
+      "status": "approved",
+      "question": "Which word goes before fly, cup and milk?",
+      "answer": "Butter. Butterfly, buttercup, buttermilk."
+    },
+    {
+      "id": "riddles-231",
+      "status": "approved",
+      "question": "Which word goes before light, flower and glasses?",
+      "answer": "Sun. Sunlight, sunflower, sunglasses."
+    },
+    {
+      "id": "riddles-232",
+      "status": "approved",
+      "question": "Which word goes after fire, foot and basket?",
+      "answer": "Ball. Fireball, football, basketball."
+    },
+    {
+      "id": "riddles-233",
+      "status": "approved",
+      "question": "Which word goes after tooth, hair and paint?",
+      "answer": "Brush. Toothbrush, hairbrush, paintbrush."
+    },
+    {
+      "id": "riddles-234",
+      "status": "approved",
+      "question": "How can you take one from nineteen and get twenty?",
+      "answer": "In Roman numerals. Take the I from XIX and get XX."
+    },
+    {
+      "id": "riddles-235",
+      "status": "approved",
+      "question": "Add one letter to the Roman nine to make six.",
+      "answer": "S. Put it before IX and you get SIX."
+    },
+    {
+      "id": "riddles-236",
+      "status": "approved",
+      "question": "On my side I'm endless; cut me in half and I'm nothing.",
+      "answer": "The number 8. Lying down it's infinity; halved, it's 0."
+    },
+    {
+      "id": "riddles-237",
+      "status": "approved",
+      "question": "What goes between 7 and 8 to make more than 7 but less than 8?",
+      "answer": "A decimal point. 7.8 sits between them."
+    },
+    {
+      "id": "riddles-238",
+      "status": "approved",
+      "question": "Two mothers and two daughters buy one hat each. Three hats?",
+      "answer": "There are three of them: grandmother, mother and daughter."
+    },
+    {
+      "id": "riddles-239",
+      "status": "approved",
+      "question": "A frog climbs 3 m a day, slips 2 m a night. Days to climb 10 m?",
+      "answer": "Eight days. On day eight it reaches the top."
+    },
+    {
+      "id": "riddles-240",
+      "status": "approved",
+      "question": "How many eggs can you put in an empty basket?",
+      "answer": "One. After that, it isn't empty."
+    },
+    {
+      "id": "riddles-241",
+      "status": "approved",
+      "question": "How many 9s do you write counting from 1 to 100?",
+      "answer": "Twenty. Don't forget there are two in 99."
+    },
+    {
+      "id": "riddles-242",
+      "status": "approved",
+      "question": "My shoulders hold your coat, but I have no arms.",
+      "answer": "A coat hanger. Its shoulders are wire or wood."
+    },
+    {
+      "id": "riddles-243",
+      "status": "approved",
+      "question": "I have plenty of rungs, but I've never been rung.",
+      "answer": "A ladder. Its rungs are for climbing, not ringing."
+    },
+    {
+      "id": "riddles-244",
+      "status": "approved",
+      "question": "I'm small enough for a pocket, but I let you into a whole house.",
+      "answer": "A key. It's tiny, but it opens the door."
+    },
+    {
+      "id": "riddles-245",
+      "status": "approved",
+      "question": "The more I work, the thinner I get, and I leave you cleaner.",
+      "answer": "A bar of soap. It wears away as it washes."
+    },
+    {
+      "id": "riddles-246",
+      "status": "approved",
+      "question": "I'm small, but without me the bath won't stay full.",
+      "answer": "A plug. It keeps the water from running away."
+    },
+    {
+      "id": "riddles-247",
+      "status": "approved",
+      "question": "I run but have no legs, and I stop when you turn me.",
+      "answer": "A tap. Turn it one way to run, the other to stop."
+    },
+    {
+      "id": "riddles-248",
+      "status": "approved",
+      "question": "I follow the needle wherever it goes.",
+      "answer": "Thread. It trails behind every stitch."
+    },
+    {
+      "id": "riddles-249",
+      "status": "approved",
+      "question": "I'm always in a hole but never in trouble.",
+      "answer": "A button. It lives in a buttonhole."
+    },
+    {
+      "id": "riddles-250",
+      "status": "approved",
+      "question": "The closer you get to me, the further away I move.",
+      "answer": "The horizon. It always stays just out of reach."
+    },
+    {
+      "id": "riddles-251",
+      "status": "approved",
+      "question": "I spin all day and night, yet I never get dizzy.",
+      "answer": "The Earth. One full turn makes a day."
+    },
+    {
+      "id": "riddles-252",
+      "status": "approved",
+      "question": "I keep your feet on the ground without holding them.",
+      "answer": "Gravity. It pulls everything down."
+    },
+    {
+      "id": "riddles-253",
+      "status": "approved",
+      "question": "A grain of sand gets into a shell, and I'm the result.",
+      "answer": "A pearl. The oyster coats the grain in layers."
+    },
+    {
+      "id": "riddles-254",
+      "status": "approved",
+      "question": "I'm a star you'll find at the bottom of the sea.",
+      "answer": "A starfish. It has arms, not points of light."
+    },
+    {
+      "id": "riddles-255",
+      "status": "approved",
+      "question": "I'm a horse that lives underwater and has never galloped.",
+      "answer": "A seahorse. It's a fish that swims upright."
+    },
+    {
+      "id": "riddles-256",
+      "status": "approved",
+      "question": "I'm neither jelly nor a fish, but I'm named after both.",
+      "answer": "A jellyfish. It's mostly water, and no fish at all."
+    },
+    {
+      "id": "riddles-257",
+      "status": "approved",
+      "question": "I ask 'who?' all night, but I never wait for the answer.",
+      "answer": "An owl. Its hoot sounds like 'who, who'."
+    },
+    {
+      "id": "riddles-258",
+      "status": "approved",
+      "question": "I can talk, but I've no idea what I'm saying.",
+      "answer": "A parrot. It copies sounds without the meaning."
+    },
+    {
+      "id": "riddles-259",
+      "status": "approved",
+      "question": "I eat from the tops of trees without ever climbing.",
+      "answer": "A giraffe. Its long neck does the reaching."
+    },
+    {
+      "id": "riddles-260",
+      "status": "approved",
+      "question": "I change colour without a single drop of paint.",
+      "answer": "A chameleon. Its skin shifts shade on its own."
+    },
+    {
+      "id": "riddles-261",
+      "status": "approved",
+      "question": "I have no legs, and now and then I step out of my own skin.",
+      "answer": "A snake. It sheds its old skin whole."
+    },
+    {
+      "id": "riddles-262",
+      "status": "approved",
+      "question": "What kind of lion never roars?",
+      "answer": "A dandelion. Its name means 'lion's tooth'."
+    },
+    {
+      "id": "riddles-263",
+      "status": "approved",
+      "question": "I live in the desert and keep my water to myself.",
+      "answer": "A cactus. It stores water in its thick stem."
+    },
+    {
+      "id": "riddles-264",
+      "status": "approved",
+      "question": "I'm a river that suddenly stepped off a cliff.",
+      "answer": "A waterfall. The river keeps flowing, just downwards."
+    },
+    {
+      "id": "riddles-265",
+      "status": "approved",
+      "question": "I'm catching, but nobody minds if you pass me on.",
+      "answer": "Laughter. One laugh tends to start another."
+    },
+    {
+      "id": "riddles-266",
+      "status": "approved",
+      "question": "I'm a curve that can set a lot of things straight.",
+      "answer": "A smile. It fixes more than you'd think."
+    },
+    {
+      "id": "riddles-267",
+      "status": "approved",
+      "question": "Many hands make me, but none of them can hold me.",
+      "answer": "Applause. It's made by clapping hands."
+    },
+    {
+      "id": "riddles-268",
+      "status": "approved",
+      "question": "The quieter you make me, the closer people lean in.",
+      "answer": "A whisper. It's meant for one ear at a time."
+    },
+    {
+      "id": "riddles-269",
+      "status": "approved",
+      "question": "I'm loudest when the person making me can't hear me.",
+      "answer": "A snore. The snorer sleeps right through it."
+    },
+    {
+      "id": "riddles-270",
+      "status": "approved",
+      "question": "I'm made of North, East, West and South.",
+      "answer": "News. N, E, W, S: it comes from every direction."
+    },
+    {
+      "id": "riddles-271",
+      "status": "approved",
+      "question": "Which six-letter word has no A, E, I, O or U?",
+      "answer": "Rhythm. The Y does the vowel's job."
+    },
+    {
+      "id": "riddles-272",
+      "status": "approved",
+      "question": "Which ten-letter word can you type using only the top letter row?",
+      "answer": "Typewriter. Every letter sits on the QWERTY row."
+    },
+    {
+      "id": "riddles-273",
+      "status": "approved",
+      "question": "Which nine-letter word has only one vowel?",
+      "answer": "Strengths. Just one E among eight consonants."
+    },
+    {
+      "id": "riddles-274",
+      "status": "approved",
+      "question": "Which word for 'quiet' uses the same letters as 'listen'?",
+      "answer": "Silent. Rearrange listen and you get it."
+    },
+    {
+      "id": "riddles-275",
+      "status": "approved",
+      "question": "Move my first letter to the end and I become our planet.",
+      "answer": "Heart. Move the H and it spells Earth."
+    },
+    {
+      "id": "riddles-276",
+      "status": "approved",
+      "question": "Which word for a shared bedroom is an anagram of 'dirty room'?",
+      "answer": "Dormitory. Same letters, fitting meaning."
+    },
+    {
+      "id": "riddles-277",
+      "status": "approved",
+      "question": "Forwards I'm for cooking; backwards I'm a spinning toy.",
+      "answer": "Pot. Backwards, it spells top."
+    },
+    {
+      "id": "riddles-278",
+      "status": "approved",
+      "question": "Put your fingers in my eyes and I'll open my jaws wide.",
+      "answer": "Scissors. Fingers in the loops, and the blades open."
+    },
+    {
+      "id": "riddles-279",
+      "status": "approved",
+      "question": "Thirty-two white horses stand on a red hill.",
+      "answer": "Teeth. They stand in a row along the gums."
+    },
+    {
+      "id": "riddles-280",
+      "status": "approved",
+      "question": "How can eight 8s add up to 1,000?",
+      "answer": "888 + 88 + 8 + 8 + 8. That's eight 8s."
+    },
+    {
+      "id": "riddles-281",
+      "status": "approved",
+      "question": "Seven sisters each have one brother. How many children in all?",
+      "answer": "Eight. They all share the same brother."
+    },
+    {
+      "id": "riddles-282",
+      "status": "approved",
+      "question": "What comes next: 1, 1, 2, 3, 5, 8...?",
+      "answer": "13. Each number is the sum of the two before."
+    },
+    {
+      "id": "riddles-283",
+      "status": "approved",
+      "question": "Two in a corner, one in a room, none in a house.",
+      "answer": "The letter R. Count them in each word."
+    },
+    {
+      "id": "riddles-284",
+      "status": "approved",
+      "question": "How many letters are in the answer to this riddle?",
+      "answer": "Four. F-O-U-R."
+    },
+    {
+      "id": "riddles-285",
+      "status": "approved",
+      "question": "What kind of stones are never found in the sea?",
+      "answer": "Dry ones. Any stone in the sea gets wet."
+    },
+    {
+      "id": "riddles-286",
+      "status": "approved",
+      "question": "What kind of table has no legs at all?",
+      "answer": "A times table. It's for learning multiplication."
+    },
+    {
+      "id": "riddles-287",
+      "status": "approved",
+      "question": "What bed grows roses but never gets slept in?",
+      "answer": "A flower bed. It's made of soil, not sheets."
+    },
+    {
+      "id": "riddles-288",
+      "status": "approved",
+      "question": "What kind of cat helps you find a book?",
+      "answer": "A catalogue. It lists what's on the shelves."
+    },
+    {
+      "id": "riddles-289",
+      "status": "approved",
+      "question": "Which fruit always comes in twos?",
+      "answer": "A pear. It sounds just like a pair."
+    },
+    {
+      "id": "riddles-290",
+      "status": "approved",
+      "question": "What does a fish have in common with a piano?",
+      "answer": "Scales. One wears them; the other plays them."
+    },
+    {
+      "id": "riddles-291",
+      "status": "approved",
+      "question": "I'm a pin that flattens pastry instead of pricking it.",
+      "answer": "A rolling pin. It rolls dough flat."
+    },
+    {
+      "id": "riddles-292",
+      "status": "approved",
+      "question": "You'll find me beside your plate and where a road splits in two.",
+      "answer": "A fork. One for eating, one for choosing a way."
+    },
+    {
+      "id": "riddles-293",
+      "status": "approved",
+      "question": "I hold a moment still for years, though I'm only paper.",
+      "answer": "A photograph. It keeps a single moment."
+    },
+    {
+      "id": "riddles-294",
+      "status": "approved",
+      "question": "I'm packed for every trip but never see the sights.",
+      "answer": "A suitcase. It goes on every trip and stays zipped."
+    },
+    {
+      "id": "riddles-295",
+      "status": "approved",
+      "question": "I'm a house you can fold up and carry in a bag.",
+      "answer": "A tent. Pitch it, sleep, pack it away."
+    },
+    {
+      "id": "riddles-296",
+      "status": "approved",
+      "question": "I'm a bed with no legs that hangs between two trees.",
+      "answer": "A hammock. It swings instead of standing."
+    },
+    {
+      "id": "riddles-297",
+      "status": "approved",
+      "question": "I sing into your ears, and nobody else hears a note.",
+      "answer": "Headphones. A private concert for one."
+    },
+    {
+      "id": "riddles-298",
+      "status": "approved",
+      "question": "I make your voice bigger without growing myself.",
+      "answer": "A microphone. It turns your voice up."
+    },
+    {
+      "id": "riddles-299",
+      "status": "approved",
+      "question": "I tick but tell no time, and I keep musicians in step.",
+      "answer": "A metronome. It beats out a steady tempo."
+    },
+    {
+      "id": "riddles-300",
+      "status": "approved",
+      "question": "Everyone who comes and goes gives me a turn.",
+      "answer": "A doorknob. You turn it to open the door."
+    },
+    {
+      "id": "riddles-301",
+      "status": "approved",
+      "question": "I'm a ship that would rather be underwater.",
+      "answer": "A submarine. It dives on purpose."
+    },
+    {
+      "id": "riddles-302",
+      "status": "approved",
+      "question": "I only work when I'm open.",
+      "answer": "A parachute. Closed, it's no help at all."
+    },
+    {
+      "id": "riddles-303",
+      "status": "approved",
+      "question": "I tell you when to stop and when to go, but never move.",
+      "answer": "A traffic light. Red, amber, green."
+    },
+    {
+      "id": "riddles-304",
+      "status": "approved",
+      "question": "I point the way, but I never go there myself.",
+      "answer": "A signpost. It stays put while you travel."
+    },
+    {
+      "id": "riddles-305",
+      "status": "approved",
+      "question": "I throw water up all day and catch it again.",
+      "answer": "A fountain. The same water goes round and round."
+    },
+    {
+      "id": "riddles-306",
+      "status": "approved",
+      "question": "I vanish into water, then come back when it dries.",
+      "answer": "Salt. It dissolves, then crystals form again."
+    },
+    {
+      "id": "riddles-307",
+      "status": "approved",
+      "question": "Chew me, blow me, but please don't swallow me.",
+      "answer": "Bubble gum. It's for chewing and bubbles."
+    },
+    {
+      "id": "riddles-308",
+      "status": "approved",
+      "question": "I'm the number you could never finish counting to.",
+      "answer": "Infinity. There's always one more."
+    },
+    {
+      "id": "riddles-309",
+      "status": "approved",
+      "question": "Where can you build a house whose four walls all face south?",
+      "answer": "At the North Pole. Every direction from there is south."
+    },
+    {
+      "id": "riddles-310",
+      "status": "approved",
+      "question": "How can a leopard change its spots?",
+      "answer": "By moving. It goes from one spot to another."
+    },
+    {
+      "id": "riddles-311",
+      "status": "approved",
+      "question": "How do you make a band stand?",
+      "answer": "Take away their chairs. Then they'll stand."
+    },
+    {
+      "id": "riddles-312",
+      "status": "approved",
+      "question": "How many birthdays does the average person have?",
+      "answer": "One. The rest are anniversaries of it."
+    },
+    {
+      "id": "riddles-313",
+      "status": "approved",
+      "question": "I travel without an envelope and show off where I've been.",
+      "answer": "A postcard. Its message rides on the back."
+    },
+    {
+      "id": "riddles-314",
+      "status": "approved",
+      "question": "I take ages to put on and seconds to tear off.",
+      "answer": "Wrapping paper. All that care, gone in a rip."
+    },
+    {
+      "id": "riddles-315",
+      "status": "approved",
+      "question": "Everyone loves to pop me, though I was made to protect.",
+      "answer": "Bubble wrap. It cushions parcels, then gets popped."
+    },
+    {
+      "id": "riddles-316",
+      "status": "approved",
+      "question": "I pull metal close without ever touching it.",
+      "answer": "A magnet. Its pull works through the air."
+    },
+    {
+      "id": "riddles-317",
+      "status": "approved",
+      "question": "What has laps but nobody sits on them?",
+      "answer": "A running track. Its laps go round, not down."
+    },
+    {
+      "id": "riddles-318",
+      "status": "approved",
+      "question": "I go up when everyone counts down.",
+      "answer": "A rocket. Ten, nine, eight... lift-off."
+    },
+    {
+      "id": "riddles-319",
+      "status": "approved",
+      "question": "What do you call a fish with no eyes?",
+      "answer": "A fsh. Take away the i's."
+    },
+    {
+      "id": "riddles-320",
+      "status": "approved",
+      "question": "Which two letters spell a feeling of jealousy?",
+      "answer": "NV. Say them out loud: envy."
+    },
+    {
+      "id": "riddles-321",
+      "status": "approved",
+      "question": "I eat pencils for a living, but I'm never full.",
+      "answer": "A pencil sharpener. It shaves wood into curls."
+    },
+    {
+      "id": "riddles-322",
+      "status": "approved",
+      "question": "I do sums faster than you, but I've never been to school.",
+      "answer": "A calculator. Press the keys and it answers."
+    },
+    {
+      "id": "riddles-323",
+      "status": "approved",
+      "question": "I smooth out wrinkles, and I'm also a metal.",
+      "answer": "An iron. It presses clothes flat."
+    },
+    {
+      "id": "riddles-324",
+      "status": "approved",
+      "question": "I go round and round, and you jump every time I pass.",
+      "answer": "A skipping rope. Jump too late and it stops you."
+    },
+    {
+      "id": "riddles-325",
+      "status": "approved",
+      "question": "The harder you land on me, the higher you go.",
+      "answer": "A trampoline. It throws back what you give it."
+    },
+    {
+      "id": "riddles-326",
+      "status": "approved",
+      "question": "You climb my steps just to come straight back down.",
+      "answer": "A slide. The way down is the whole point."
+    },
+    {
+      "id": "riddles-327",
+      "status": "approved",
+      "question": "The better you play me, the less anyone sees of you.",
+      "answer": "Hide-and-seek. The best players stay out of sight."
+    },
+    {
+      "id": "riddles-328",
+      "status": "approved",
+      "question": "Turn me and I make a brand new picture every time.",
+      "answer": "A kaleidoscope. Mirrors rearrange the coloured bits."
+    },
+    {
+      "id": "riddles-329",
+      "status": "approved",
+      "question": "I make small things big without feeding them a crumb.",
+      "answer": "A magnifying glass. Its lens makes things look larger."
+    },
+    {
+      "id": "riddles-330",
+      "status": "approved",
+      "question": "I'm a bear who has never once growled.",
+      "answer": "A teddy bear. Soft, stuffed and silent."
+    },
+    {
+      "id": "riddles-331",
+      "status": "approved",
+      "question": "If 1=5, 2=10, 3=15 and 4=20, what does 5 equal?",
+      "answer": "1. The puzzle already said that 1 equals 5."
+    },
+    {
+      "id": "riddles-332",
+      "status": "approved",
+      "question": "What comes next: 1, 3, 6, 10, 15...?",
+      "answer": "21. Each step adds one more than the last."
+    },
+    {
+      "id": "riddles-333",
+      "status": "approved",
+      "question": "You drive a bus. Three get on, two get off. What's the driver's name?",
+      "answer": "Yours. You're the one driving the bus."
+    },
+    {
+      "id": "riddles-334",
+      "status": "approved",
+      "question": "Turn me upside down and I'm worth three less.",
+      "answer": "9. Flip it over and it becomes 6."
+    },
+    {
+      "id": "riddles-335",
+      "status": "approved",
+      "question": "How can half of twelve be seven?",
+      "answer": "Cut XII across the middle. The top half reads VII."
+    },
+    {
+      "id": "riddles-336",
+      "status": "approved",
+      "question": "Which bird is always out of breath?",
+      "answer": "A puffin. It's forever puffing."
+    },
+    {
+      "id": "riddles-337",
+      "status": "approved",
+      "question": "Which vegetable might need a plumber?",
+      "answer": "A leek. It sounds just like a leak."
+    },
+    {
+      "id": "riddles-338",
+      "status": "approved",
+      "question": "Which flowers grow between your nose and your chin?",
+      "answer": "Tulips. Say it slowly: two lips."
+    },
+    {
+      "id": "riddles-339",
+      "status": "approved",
+      "question": "Black when you buy it, red while you use it, grey when you toss it.",
+      "answer": "Charcoal. It glows red, then turns to ash."
+    },
+    {
+      "id": "riddles-340",
+      "status": "approved",
+      "question": "Round as a plate and deep as a cup, and no horse can pull it up.",
+      "answer": "A well. It's a shaft dug down to water."
+    },
+    {
+      "id": "riddles-341",
+      "status": "approved",
+      "question": "Someone shaves twenty times a day yet still has a beard. How?",
+      "answer": "They're a barber. They shave other people."
+    },
+    {
+      "id": "riddles-342",
+      "status": "approved",
+      "question": "Why can't you go hungry in the desert?",
+      "answer": "The sand which is there. Say it fast: sandwiches."
+    },
+    {
+      "id": "riddles-343",
+      "status": "approved",
+      "question": "What do you call a can opener that doesn't work?",
+      "answer": "A can't opener. It can't open anything."
+    },
+    {
+      "id": "riddles-344",
+      "status": "approved",
+      "question": "I hold on with a thousand tiny hooks and let go with a rip.",
+      "answer": "Velcro. Hooks on one side, loops on the other."
+    },
+    {
+      "id": "riddles-345",
+      "status": "approved",
+      "question": "I bite paper together with a single metal tooth.",
+      "answer": "A stapler. Each staple bends to hold the pages."
+    },
+    {
+      "id": "riddles-346",
+      "status": "approved",
+      "question": "I make holes for a living and leave confetti behind.",
+      "answer": "A hole punch. The dots collect inside it."
+    },
+    {
+      "id": "riddles-347",
+      "status": "approved",
+      "question": "I make you taller, but only while you stand on me.",
+      "answer": "Stilts. Step off and you're back to normal."
+    },
+    {
+      "id": "riddles-348",
+      "status": "approved",
+      "question": "I'm a door that goes round and round but never gets anywhere.",
+      "answer": "A revolving door. In and out in one turn."
+    },
+    {
+      "id": "riddles-349",
+      "status": "approved",
+      "question": "I swing left and right, and that's how I keep the time.",
+      "answer": "A pendulum. Each swing takes the same time."
+    },
+    {
+      "id": "riddles-350",
+      "status": "approved",
+      "question": "I keep hot drinks hot and cold drinks cold. How do I know which?",
+      "answer": "A flask. It doesn't know; it just keeps heat in or out."
+    },
+    {
+      "id": "riddles-351",
+      "status": "approved",
+      "question": "Two people share a birthday and parents but aren't twins. How?",
+      "answer": "They're two of a set of triplets."
+    },
+    {
+      "id": "riddles-352",
+      "status": "approved",
+      "question": "You make me with your eyes shut, and telling spoils me.",
+      "answer": "A wish. Say it out loud and it might not come true."
+    },
+    {
+      "id": "riddles-353",
+      "status": "approved",
+      "question": "Everyone races towards me, and I never move.",
+      "answer": "The finish line. It waits at the end of every race."
+    },
+    {
+      "id": "riddles-354",
+      "status": "approved",
+      "question": "I'm what an audience calls for when it wants more.",
+      "answer": "An encore. One more song, by popular demand."
+    },
+    {
+      "id": "riddles-355",
+      "status": "approved",
+      "question": "I'm your name, but written in a way only you can.",
+      "answer": "A signature. Nobody writes it quite like you."
+    },
+    {
+      "id": "riddles-356",
+      "status": "approved",
+      "question": "Which word changes meaning when you give it a capital letter?",
+      "answer": "Polish. Something to shine with, or from Poland."
+    },
+    {
+      "id": "riddles-357",
+      "status": "approved",
+      "question": "I have one wheel, two handles and a garden to tidy.",
+      "answer": "A wheelbarrow. Push it and it carries the load."
+    },
+    {
+      "id": "riddles-358",
+      "status": "approved",
+      "question": "I have a lock but no key, and I grow on your head.",
+      "answer": "A lock of hair. One curl is enough."
     }
   ]
 }
