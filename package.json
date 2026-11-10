@@ -9,7 +9,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "content:draft": "node tools/content/draft.mjs",
-    "content:review": "node tools/content/review.mjs"
+    "content:review": "node tools/content/review.mjs",
+    "fit": "node tools/layout/fit.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

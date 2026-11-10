@@ -1,5 +1,15 @@
 # Verification record
 
+## 10 November 2026: the sheet layout as data
+
+- **Pixels unchanged:** before the change, 160 sheets (every 9th day from 1 Nov 2026, English and Tamil, scales 1 and 2, with a pack switch in the history) were rendered in headless WebKit and their pixels hashed. The hashes were identical twice in a row before the change, and identical after it.
+- `npm test`: 43 pass, including the four new layout tests.
+- **The checks catch problems:** narrowing the Embrace block to 120 units made the test report a stale fit report, and `npm run fit` then listed 4 items that no longer fit (one cut off). Moving the forecast down 30 units failed the geometry test ("forecast (en) crosses the line 526,790,1174,790"). Both were reverted.
+- **Fit check today:** 11,348 texts measured, none fails; 1,648 shrink a little (English wisdom, riddles and long dates), none below 0.75.
+- **Review page:** `fitAll()` gives the same results as before (English Kurals: 311 fit, 279 shrunk); fit labels show per field.
+- `npm run build` and `./build-mac.sh` succeed.
+- **Not verified:** the Mac app was rebuilt but not opened by hand; the pixel comparison ran in the same WebKit engine, not inside the app's window.
+
 ## 9 November 2026: content packs and the drafting pipeline
 
 - `npm test`: 39 pass. New tests in `tests/packs.test.mjs`:

@@ -11,7 +11,6 @@ The owner has signed off the tear mechanics after five hand-test rounds (docs/HA
 - **Haptics** checked by hand on a Force Touch trackpad.
 - **Before release:** turn off or remove the 2027 test pad.
 - **Window dragging** checked with a real cursor (synchronous drag region), plus the desktop and floating levels, Spaces, multiple monitors, and sleep/wake across midnight.
-- **Declarative sheet layout** with per-field budgets and overflow tests, replacing the coordinates hardcoded in `sheet.js`.
 - **One message catalogue** for UI and sheet strings, before adding any language.
 - **Accessibility:** VoiceOver reading order, keyboard-only tearing, and a reduced-motion pass.
 - **Partial tears and creases:** persist partial tears; optionally add crease memory after hard folds.

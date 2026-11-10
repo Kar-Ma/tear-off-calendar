@@ -36,7 +36,7 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
   - `src/tear.js`: input and lifecycle.
   - `src/tear-view.js`: WebGL.
   - `src/audio.js`: sound.
-  - `src/sheet.js`: 2D sheet.
+  - `src/layout.js` and `src/sheet.js`: the sheet's layout as data, and the 2D sheet drawn from it.
   - `src/content.js` and `src/days.js`: content.
   - `src/state.js`: ritual and test pad.
   - `src/main.js`: UI.
@@ -65,7 +65,7 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
 
 Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state no longer rolls back on reload, a hover alone no longer keeps WebGL alive, and the pad and practice can no longer both be on. Headings are larger and darker, the Kural is set larger and centred, and the pad is off by default. **The product plan, including how customisation should work, is in [PLAN.md](PLAN.md)**; it lists decisions the owner still has to make.
 
-**9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. Drafting happens in Claude Code sessions (the owner's Max plan, no API key; docs/CONTENT.md, "Drafting in a Claude session"). After the owner kept all of the first 60 riddles, they asked Claude to write the rest and approve it on its own judgement. Riddles, forecasts and Embrace/Avoid now have 365 approved items each in English and Tamil. **10 November:** with the owner's OK to download public-domain texts, wisdom filled in too. The Thirukkural has 590 Kurals (Tamil, plus the 1886 Pope/Drew/Lazarus English), The Stoics has 369 passages (Marcus Aurelius and Seneca) and the Tao Te Ching has 104. All are verbatim and checked against `content/sources/`. Every block now has at least a year of content in English; in Tamil, wisdom is the Thirukkural only.
+**9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. Drafting happens in Claude Code sessions (the owner's Max plan, no API key; docs/CONTENT.md, "Drafting in a Claude session"). After the owner kept all of the first 60 riddles, they asked Claude to write the rest and approve it on its own judgement. Riddles, forecasts and Embrace/Avoid now have 365 approved items each in English and Tamil. **10 November:** with the owner's OK to download public-domain texts, wisdom filled in too. The Thirukkural has 590 Kurals (Tamil, plus the 1886 Pope/Drew/Lazarus English), The Stoics has 369 passages (Marcus Aurelius and Seneca) and the Tao Te Ching has 104. All are verbatim and checked against `content/sources/`. Every block now has at least a year of content in English; in Tamil, wisdom is the Thirukkural only. Later that day the sheet layout became data (`src/layout.js`), drawn pixel-for-pixel as before, with geometry tests and a fit check that measures every text the sheet can show in headless WebKit (`npm run fit`; docs/ARCHITECTURE.md, "Layout").
 
 ## What is next (tinkering and details)
 
@@ -76,7 +76,7 @@ Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state 
    - turn the 2027 test pad off by default, or remove it;
    - get a stable bundle id, Developer ID signing and notarization;
    - QA window levels, Spaces, multiple monitors, VoiceOver, Retina and Intel.
-5. **Engineering:** a declarative sheet layout instead of hardcoded coordinates; one message catalogue (docs/ROADMAP.md).
+5. **Engineering:** one message catalogue (docs/ROADMAP.md). The declarative layout is done; run `npm run fit` after content or layout changes.
 
 ## Things that bit us (read before changing the tear)
 

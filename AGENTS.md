@@ -8,6 +8,7 @@ Read [docs/HANDOFF.md](docs/HANDOFF.md) first (state, decisions, every hand-test
 npm run format        # Prettier: printWidth 100, single quotes
 npm test              # node:test — calendar logic + physics
 npm run build         # bundles to dist/
+npm run fit           # after changing content, labels or the layout (macOS): fit report
 ./build-mac.sh        # when native/ or anything shipped in the app changed
 ```
 

@@ -73,7 +73,7 @@ export function contentFor(k, lang = 'en', choices = []) {
 // Quotations are stored exactly as the source prints them, and an excerpt can begin
 // mid-sentence ("to want little, and to work with my own hands"). On the sheet it stands
 // alone, so its first letter is capitalised, as when quoting.
-function opening(lines) {
+export function opening(lines) {
   const [first = '', ...rest] = lines;
   return [first.charAt(0).toUpperCase() + first.slice(1), ...rest];
 }

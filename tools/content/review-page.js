@@ -4,19 +4,9 @@ import { renderSheet, fitReport } from '../../src/sheet.js';
 import { contentFor } from '../../src/content.js';
 import { SLOTS } from '../../src/packs.js';
 import { dateKey } from '../../src/dates.js';
+import { BLOCK_OF_FIELD, MIN_SCALE, fitsWell } from '../../src/layout.js';
 
 const $ = s => document.querySelector(s);
-
-// Which fitReport block each item field is measured in (src/sheet.js).
-const FIT_BLOCK = {
-  lines: 'wisdom',
-  credit: 'credit',
-  question: 'question',
-  answer: 'answer',
-  text: 'forecast',
-  embrace: 'embrace',
-  avoid: 'avoid',
-};
 
 let pack = null;
 let index = 0;
@@ -61,7 +51,7 @@ function preview(item) {
 
 function fitOf() {
   return Object.keys(SLOTS[pack.slot].fields)
-    .map(field => ({ field, r: fitReport[FIT_BLOCK[field]] }))
+    .map(field => ({ field, r: fitReport[BLOCK_OF_FIELD[field]] }))
     .filter(f => f.r);
 }
 
@@ -69,8 +59,8 @@ function fitHtml(fits) {
   return fits
     .map(({ field, r }) => {
       if (r.truncated) return `<span class="bad">${field}: cut off ✕</span>`;
-      // Below three quarters of the design size it no longer reads like the rest of the sheet.
-      if (r.size < r.base * 0.75)
+      // Below MIN_SCALE of the design size it no longer reads like the rest of the sheet.
+      if (r.size < r.base * MIN_SCALE)
         return `<span class="bad">${field}: too long, shrunk ${r.base}→${r.size} ✕</span>`;
       if (r.shrunk) return `<span class="warn">${field}: shrunk ${r.base}→${r.size}</span>`;
       return `<span class="ok">${field}: fits ✓</span>`;
@@ -200,7 +190,7 @@ async function load(id) {
 window.fitAll = () =>
   pack.items.map(item => {
     const fits = preview(item);
-    const bad = fits.filter(({ r }) => r.truncated || r.size < r.base * 0.75);
+    const bad = fits.filter(({ r }) => !fitsWell(r));
     const shrunk = fits.filter(({ r }) => r.shrunk);
     return {
       id: item.id,

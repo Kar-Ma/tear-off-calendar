@@ -110,11 +110,11 @@ Each phase ends in something the owner can use daily.
 
 - the pack format, loader, switch history, pack-switch rule and validator;
 - the drafting script and the review page;
-- a minimal per-block picker in Settings, which appears once a block has two packs.
+- a minimal per-block picker in Settings, which appears once a block has two packs;
+- a declarative layout (`src/layout.js`) with geometry tests and a fit check of every text with the real fonts (10 Nov).
 
 Still to do:
 
-- a declarative layout engine (blocks still use coordinates in `sheet.js`; the review page measures fit against them);
 - the message catalogue;
 - the bottom line as a pack slot, with personal dates and lines.
 

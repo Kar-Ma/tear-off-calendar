@@ -69,10 +69,12 @@ The source texts are in `content/sources/` (see its README). Every quotation pas
    - Every save is validated, and refused if it would break the build.
 3. **Validate** with `npm test` (`tests/packs.test.mjs` and `content/validate.js`). Every approved item must:
 
-   - have the slot's fields, within a character budget per language (wisdom: 140 characters in English, which is three lines shrunk to no less than 0.75 of the design size) (a rough proxy; the review fit report is the real measure);
+   - have the slot's fields, within a character budget per language (wisdom: 140 characters in English, which is three lines shrunk to no less than 0.75 of the design size) (a rough proxy; the fit check below is the real measure);
    - have a unique id;
    - not be a near-duplicate of another item;
    - have a source, if it is a quotation.
+
+   - fit its block with the real fonts: `npm run fit` (macOS) measures every approved item in headless WebKit and writes `content/fit-report.json`, and `npm test` fails if that report is stale or lists anything cut off or shrunk below 0.75 of the design size (docs/ARCHITECTURE.md, "Layout").
 
    Schedules must point at approved items, every file in `content/packs/` must be listed in `content/index.js`, and every slot needs its default pack in every language. Drafts that break these rules are only warnings.
 
@@ -81,7 +83,7 @@ The source texts are in `content/sources/` (see its README). Every quotation pas
 The owner has a Claude Max plan, so drafting happens in a Claude Code session instead of through the API: no key and no extra cost. Steps 1 and 2 above become:
 
 1. **Claude writes a batch** (about 60 items) to a JSON file `{ "items": [...] }` in its scratchpad, then runs `node tools/content/draft.mjs <pack> --from-json <file>`. The same checks apply as for an API run: duplicates dropped, quotes checked word for word against `--source`, validation.
-2. **Claude checks fit with the real fonts.** Open the local review page (`npm run content:review`) and run `window.fitAll()` in it. Reword anything that is too long or shrinks noticeably before the owner sees it.
+2. **Claude checks fit with the real fonts.** Open the local review page (`npm run content:review`) and run `window.fitAll()` in it. Reword anything that is too long or shrinks noticeably before the owner sees it. After approving, run `npm run fit` so the fit report covers the new items.
 3. **The owner reviews on the phone-friendly review page** (a private claude.ai artifact, "Tear-off Draft Review": https://claude.ai/artifact/Hqd5QeHYiNXwiRELxTPCZh). One item at a time, tap **Keep**, **Tweak** (with a note) or **Drop**. On a keyboard: K, T, D and the arrow keys. Claude sends a batch there with `node tools/content/review-batch.mjs export <pack> --batch N --out <dir>`, which writes one file per item, then makes an ArtifactData batch write into the `items` collection, at most 50 per call.
 4. **Claude applies the decisions.** It reads the `decisions` collection with ArtifactData `list` and `out_dir`, then runs `node tools/content/review-batch.mjs apply <pack> --decisions <dir>/decisions`. Keep becomes approved. Drop becomes rejected; the item stays in the file so the same idea isn't drafted again. Tweak stays a draft with `reviewNote`, which Claude rewords and sends back in the next batch. Then `npm test` runs and the result is committed.
 

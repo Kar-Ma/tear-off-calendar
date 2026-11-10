@@ -2,6 +2,11 @@
 
 Newest first. Each entry says what changed and why. The commit messages have the full detail and evidence.
 
+## Unreleased: the sheet layout as data (10 November 2026)
+
+- **Declarative layout:** every box, rule, heading and text block of the sheet is now described in `src/layout.js`, and `src/sheet.js` draws from that list instead of hardcoded calls. Sheets look exactly as before: 160 sheets (40 dates, English and Tamil, two scales) are pixel-identical in WebKit.
+- **Fit check:** `npm run fit` measures every text the sheet can show (about 11,000: all approved pack items, labels, four years of dates and every day note) with the real fonts in headless WebKit, and writes `content/fit-report.json`. None is cut off or below 0.75 of its design size today. `npm test` fails if the report is stale or lists a failure, and checks that no block runs over a ruled line or another block.
+
 ## Unreleased: content packs and the drafting pipeline (9 November 2026)
 
 - **Content packs:** each block of the sheet (wisdom, puzzle, forecast, Embrace/Avoid) now takes its items from a pack: a JSON file in `content/packs/` with stable ids and an editorial status. Only approved items appear. The development content moved into packs unchanged, so today's sheets look the same.
