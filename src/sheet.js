@@ -10,6 +10,7 @@
 // of the current sheet and of the sheets already torn this year.
 import { parseDay, ordinal, daysInYear, addDays, daySerial } from './dates.js';
 import { contentFor, LABELS } from './content.js';
+import { LAYOUT, HEADING, sizeFor } from './layout.js';
 
 export const SHEET_W = 1200;
 export const SHEET_H = 850;
@@ -126,17 +127,26 @@ function fibreEdge(g, ys, seed, side) {
   g.restore();
 }
 
-// --- Text helpers ------------------------------------------------------------------------
+// --- Text ----------------------------------------------------------------------------------
 
-// How the last typeset sheet fitted: for each block, whether its text had to shrink below
-// the design size or was cut off. The review tool (tools/content/review.mjs) reads this to
-// measure drafts with the real fonts.
+// How the last typeset sheet fitted: for each block of the layout (src/layout.js), its design
+// size, the size it was set at, how many lines it took and whether it was cut off. The
+// review page and the fit check (tools/layout/fit.mjs) read it.
 export const fitReport = {};
 
-function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang, slot, base) {
-  base ??= size;
-  g.font = `${weight} ${size}px ${fontFor(lang)}`;
-  g.fillStyle = color;
+const families = {
+  body: lang => fontFor(lang),
+  display: lang => (lang === 'ta' ? '"Tamil Sangam MN"' : 'DatePrint'),
+  date: () => 'DatePrint',
+};
+
+function setFont(g, el, size, lang) {
+  const weight = el.heading ? HEADING.weight : el.weight;
+  g.font = `${weight ? weight + ' ' : ''}${size}px ${families[el.font](lang)}`;
+  if (el.heading && 'letterSpacing' in g) g.letterSpacing = HEADING.tracking[lang] ?? '0px';
+}
+
+function breakLines(g, text, width) {
   const lines = [];
   let line = '';
   for (const word of text.split(/\s+/)) {
@@ -147,165 +157,129 @@ function wrap(g, text, x, y, width, size, lineHeight, max, weight, color, lang, 
     } else line = test;
   }
   if (line) lines.push(line);
-  if (lines.length > max && size > 16)
-    return wrap(
-      g,
-      text,
-      x,
-      y,
-      width,
-      size - 1,
-      lineHeight - 1,
-      max,
-      weight,
-      color,
-      lang,
-      slot,
-      base,
-    );
-  const truncated = lines.length > max;
-  if (truncated) {
-    lines.length = max;
-    lines[max - 1] = lines[max - 1].replace(/\s*\S*$/, '…');
-  }
-  if (slot) fitReport[slot] = { size, base, shrunk: size < base, truncated, lines: lines.length };
-  lines.forEach((l, i) => g.fillText(l, x, y + i * lineHeight));
-  return lines.length;
+  return lines;
 }
 
-function countLines(g, text, width, font) {
-  g.font = font;
-  let lines = 0;
-  let line = '';
-  for (const word of text.split(/\s+/)) {
-    const test = line ? line + ' ' + word : word;
-    if (g.measureText(test).width > width && line) {
-      lines++;
-      line = word;
-    } else line = test;
+// Lay out one text element without drawing it: the lines, the size they are set at and the
+// line height. A `line` shrinks until it fits its width; a `wrap` shrinks (with its line
+// height) until it fits in `max` lines, then is cut off with an ellipsis. Leaves the
+// context's font set for drawing.
+export function layoutText(g, el, text, lang) {
+  const base = sizeFor(el, lang);
+  let size = base;
+  if (el.type === 'wrap') {
+    const min = el.minSize ?? 16;
+    let lineHeight = el.lineHeight;
+    setFont(g, el, size, lang);
+    let lines = breakLines(g, text, el.w);
+    const baseLines = lines.length;
+    while (lines.length > el.max && size > min) {
+      size--;
+      lineHeight--;
+      setFont(g, el, size, lang);
+      lines = breakLines(g, text, el.w);
+    }
+    const truncated = lines.length > el.max;
+    if (truncated) {
+      lines.length = el.max;
+      lines[el.max - 1] = lines[el.max - 1].replace(/\s*\S*$/, '…');
+    }
+    return { lines, size, base, lineHeight, baseLines, truncated };
   }
-  return lines + (line ? 1 : 0);
+  const min = el.minSize ?? 12;
+  setFont(g, el, size, lang);
+  while (g.measureText(text).width > el.w && size > min) setFont(g, el, --size, lang);
+  const truncated = g.measureText(text).width > el.w;
+  return { lines: [text], size, base, lineHeight: 0, baseLines: 1, truncated };
 }
 
-function fit(g, text, x, y, width, size, font, slot) {
-  const base = size;
-  g.font = `${size}px ${font}`;
-  while (g.measureText(text).width > width && size > 12) g.font = `${--size}px ${font}`;
-  g.fillText(text, x, y);
-  if (slot) {
-    const truncated = g.measureText(text).width > width;
-    fitReport[slot] = { size, base, shrunk: size < base, truncated, lines: 1 };
-  }
+// Measure one text element of the layout as it would be drawn: `text` is its text and
+// `label` the label in front of it (for a `labelled` element). Returns layoutText's result
+// plus `x`, where the text starts.
+export function measureElement(g, el, text, lang, label = '') {
+  if (el.type !== 'labelled') return { ...layoutText(g, el, text, lang), x: el.x };
+  g.save();
+  setFont(g, { ...el, heading: true }, el.labelSize, lang);
+  const lw = g.measureText(label).width;
+  g.restore();
+  const rest = { ...el, type: 'line', x: el.x + lw + el.gap, w: el.w - lw - el.gap };
+  return { ...layoutText(g, rest, text, lang), x: rest.x };
 }
 
-const HEADING_ALPHA = 0.8;
+// Draw one element of the layout. `v` holds the sheet's values (sheetValues), `t` its labels.
+function drawElement(g, el, v, t, lang, ink) {
+  if (el.type === 'box') return g.strokeRect(el.x, el.y, el.w, el.h);
+  if (el.type === 'fill') return g.fillRect(el.x, el.y, el.w, el.h);
+  if (el.type === 'rule') {
+    g.beginPath();
+    g.moveTo(el.x1, el.y1);
+    g.lineTo(el.x2, el.y2);
+    return g.stroke();
+  }
+  g.save();
+  g.fillStyle = el.color === 'paper' ? PAPER : ink;
+  g.textAlign = el.align || 'left';
+  if (el.type === 'labelled') {
+    // A quiet label, then the text fitted into the rest of the line.
+    g.save();
+    g.globalAlpha = HEADING.alpha;
+    setFont(g, { ...el, heading: true }, el.labelSize, lang);
+    g.fillText(v[el.labelValue], el.x, el.labelY);
+    g.restore();
+  }
+  if (el.heading) g.globalAlpha = HEADING.alpha;
+  const text = el.label ? t[el.label] : v[el.value];
+  const r = measureElement(g, el, text, lang, v[el.labelValue]);
+  let y = el.y;
+  // Centre vertically on the line count at the design size, so a verse doesn't jump when it
+  // shrinks.
+  if (el.centre) {
+    const n = Math.min(r.baseLines, el.max);
+    y = el.centre.top + (el.centre.height - (n - 1) * el.lineHeight - r.base) / 2 + r.base * 0.8;
+  }
+  r.lines.forEach((l, i) => g.fillText(l, r.x, y + i * r.lineHeight));
+  fitReport[el.block] = {
+    size: r.size,
+    base: r.base,
+    shrunk: r.size < r.base,
+    truncated: r.truncated,
+    lines: r.lines.length,
+  };
+  g.restore();
+}
+
+// Everything a sheet shows, by the names the layout uses (src/layout.js).
+export function sheetValues(k, lang, c) {
+  const d = parseDay(k);
+  const t = LABELS[lang];
+  return {
+    date: `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`,
+    month: d.toLocaleDateString(lang, { month: 'long' }).toUpperCase(),
+    weekday: d.toLocaleDateString(lang, { weekday: 'long' }).toUpperCase(),
+    day: `${t.day} ${ordinal(k)}`,
+    left: `${daysInYear(k) - ordinal(k)} ${t.left}`,
+    wisdom: c.wisdom.lines.join(' '),
+    credit: c.wisdom.credit,
+    question: c.riddle,
+    answer: c.previousAnswer ?? t.newPuzzles,
+    embrace: c.embrace,
+    avoid: c.avoid,
+    forecast: c.forecast,
+    noteLabel: c.note.label,
+    note: c.note.text,
+  };
+}
 
 // --- The sheet ---------------------------------------------------------------------------
 
 function typeset(g, k, lang, c) {
-  const d = parseDay(k);
   for (const key of Object.keys(fitReport)) delete fitReport[key];
-  const t = LABELS[lang];
-  const ink = [0, 6].includes(d.getDay()) ? '#ac3025' : '#24231f';
-  const display = lang === 'ta' ? '"Tamil Sangam MN"' : 'DatePrint';
-  // Section headings are quieter than the content under them (owner, 2 Nov): smaller,
-  // semibold, letter-spaced and in a muted tint of the day's ink. Codex's review (3 Nov)
-  // measured the first version (17 units at 58% alpha) at about 8.5 CSS px and 2.6:1
-  // contrast on weekends at the usual window size; 21 units at 80% stays quieter than the
-  // content but reads at a glance.
-  const heading = (s, x, y) => {
-    g.save();
-    g.fillStyle = ink;
-    g.globalAlpha = HEADING_ALPHA;
-    g.font = `600 21px ${fontFor(lang)}`;
-    if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
-    g.fillText(s, x, y);
-    g.restore();
-  };
-  const box = (x, y, w, h) => g.strokeRect(x, y, w, h);
-
+  const ink = [0, 6].includes(parseDay(k).getDay()) ? '#ac3025' : '#24231f';
+  const v = sheetValues(k, lang, c);
   g.strokeStyle = ink;
   g.fillStyle = ink;
   g.lineWidth = 3;
-
-  // Date.
-  g.textAlign = 'center';
-  fit(
-    g,
-    `${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()}`,
-    SHEET_W / 2,
-    286,
-    1140,
-    300,
-    'DatePrint',
-  );
-
-  // Month · weekday · day count band.
-  box(26, 310, 1148, 88);
-  g.beginPath();
-  g.moveTo(320, 310);
-  g.lineTo(320, 398);
-  g.moveTo(842, 310);
-  g.lineTo(842, 398);
-  g.stroke();
-  // Month name only: the year is already in the date above (owner, 2 Nov).
-  fit(g, d.toLocaleDateString(lang, { month: 'long' }).toUpperCase(), 173, 370, 270, 50, display);
-  g.fillRect(320, 310, 522, 88);
-  g.fillStyle = PAPER;
-  fit(g, d.toLocaleDateString(lang, { weekday: 'long' }).toUpperCase(), 581, 371, 490, 55, display);
-  g.fillStyle = ink;
-  g.font = `bold 23px ${fontFor(lang)}`;
-  g.fillText(`${t.day} ${ordinal(k)}`, 1008, 348);
-  g.font = `20px ${fontFor(lang)}`;
-  g.fillText(`${daysInYear(k) - ordinal(k)} ${t.left}`, 1008, 380);
-  g.textAlign = 'left';
-
-  // Kural | riddle + yesterday's answer.
-  box(26, 400, 725, 266);
-  box(751, 400, 423, 160);
-  box(751, 560, 423, 106);
-  heading(t.kuralOfDay, 42, 432);
-  heading(t.riddle, 768, 432);
-  g.beginPath();
-  g.moveTo(26, 446);
-  g.lineTo(1174, 446);
-  g.stroke();
-  // The verse is short (two lines of the Kural), so it is set larger and centred in its box
-  // rather than leaving the lower half empty (Codex review, 3 Nov).
-  const verse = c.wisdom.lines.join(' ');
-  const vSize = lang === 'ta' ? 34 : 40;
-  const vLines = countLines(g, verse, 680, `600 ${vSize}px ${fontFor(lang)}`);
-  const vTop = 460 + (150 - (Math.min(vLines, 3) - 1) * 54 - vSize) / 2 + vSize * 0.8;
-  wrap(g, verse, 42, vTop, 680, vSize, 54, 3, '600', ink, lang, 'wisdom');
-  g.fillStyle = ink;
-  fit(g, c.wisdom.credit, 42, 640, 680, 19, fontFor(lang), 'credit');
-  wrap(g, c.riddle, 768, 481, 386, 28, 33, 2, '700', ink, lang, 'question');
-  heading(t.answer, 768, 588);
-  // After a switch of puzzle pack there is no answer to show (src/content.js).
-  wrap(g, c.previousAnswer ?? t.newPuzzles, 768, 621, 386, 23, 27, 2, '500', ink, lang, 'answer');
-
-  // Embrace / Avoid | prediction.
-  box(26, 668, 500, 122);
-  box(526, 668, 648, 122);
-  heading(t.embrace, 42, 696);
-  heading(t.avoid, 290, 696);
-  wrap(g, c.embrace, 42, 735, 230, 27, 32, 2, '600', ink, lang, 'embrace');
-  wrap(g, c.avoid, 290, 735, 218, 27, 32, 2, '600', ink, lang, 'avoid');
-  heading(t.prediction, 542, 696);
-  wrap(g, c.forecast, 542, 731, 610, 26, 31, 2, '600', ink, lang, 'forecast');
-
-  // Something fun about the day (src/days.js): a quiet label, then the note.
-  box(26, 792, 1148, 42);
-  g.save();
-  g.fillStyle = ink;
-  g.globalAlpha = HEADING_ALPHA;
-  g.font = `600 19px ${fontFor(lang)}`;
-  if ('letterSpacing' in g) g.letterSpacing = lang === 'ta' ? '0px' : '1.2px';
-  g.fillText(c.note.label, 42, 819);
-  const lw = g.measureText(c.note.label).width;
-  g.restore();
-  g.fillStyle = ink;
-  fit(g, c.note.text, 42 + lw + 14, 820, 1110 - lw - 14, 22, fontFor(lang), 'note');
+  for (const el of LAYOUT) drawElement(g, el, v, LABELS[lang], lang, ink);
 }
 
 const sheetCache = new Map();

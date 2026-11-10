@@ -1,0 +1,199 @@
+{
+  "note": "Written by `npm run fit` (tools/layout/fit.mjs). Do not edit by hand.",
+  "digest": "2f614cae2274c8a2",
+  "engine": "WebKit, headless",
+  "cases": 11348,
+  "failures": [],
+  "blocks": {
+    "wisdom.en": {
+      "cases": 1063,
+      "shrunk": 416,
+      "smallest": 0.75
+    },
+    "credit.en": {
+      "cases": 934,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "wisdom.ta": {
+      "cases": 590,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "credit.ta": {
+      "cases": 590,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "question.en": {
+      "cases": 365,
+      "shrunk": 86,
+      "smallest": 0.82
+    },
+    "answer.en": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "question.ta": {
+      "cases": 365,
+      "shrunk": 60,
+      "smallest": 0.86
+    },
+    "answer.ta": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "forecast.en": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "forecast.ta": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "embrace.en": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "avoid.en": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "embrace.ta": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "avoid.ta": {
+      "cases": 365,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.kuralOfDay.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.riddle.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.answer.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.embrace.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.avoid.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.prediction.en": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "date.en": {
+      "cases": 1461,
+      "shrunk": 570,
+      "smallest": 0.9
+    },
+    "month.en": {
+      "cases": 12,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "weekday.en": {
+      "cases": 7,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "day.en": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "left.en": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "note.en": {
+      "cases": 63,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.kuralOfDay.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.riddle.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.answer.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.embrace.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.avoid.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "heading.prediction.ta": {
+      "cases": 1,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "date.ta": {
+      "cases": 1461,
+      "shrunk": 516,
+      "smallest": 0.9
+    },
+    "month.ta": {
+      "cases": 12,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "weekday.ta": {
+      "cases": 7,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "day.ta": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "left.ta": {
+      "cases": 366,
+      "shrunk": 0,
+      "smallest": 1
+    },
+    "note.ta": {
+      "cases": 20,
+      "shrunk": 0,
+      "smallest": 1
+    }
+  }
+}

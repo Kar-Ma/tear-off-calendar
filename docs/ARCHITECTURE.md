@@ -20,7 +20,9 @@ Tauri was considered in planning. The development Mac had no Rust toolchain, so 
 | `src/packs.js`                    | Content packs: slot definitions and budgets, which pack is active on a date (the reader's switch history), and which item a pack shows on a date.                                 |
 | `content/`                        | The packs themselves (`packs/*.json`), the list that ships (`index.js`) and the validator (`validate.js`). See docs/CONTENT.md.                                                   |
 | `tools/content/`                  | `draft.mjs` (draft items with Claude; quotations only from a supplied source text, checked word for word) and `review.mjs` (local review page on the real sheet renderer).        |
-| `src/sheet.js`                    | 2D typesetting of a sheet at device resolution, paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain-text reading. Cached.                          |
+| `src/layout.js`                   | The sheet layout as data: every box, rule, heading and text block, with its position, width, design size and line limits (see "Layout" below).                                    |
+| `src/sheet.js`                    | Draws the layout at device resolution (text measured and fitted per block, `fitReport`), paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain text. |
+| `tools/layout/`                   | The fit check: `npm run fit` measures every text the sheet can show in headless WebKit and writes `content/fit-report.json`.                                                      |
 | `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                                         |
 | `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.                                   |
 | `src/tear-view.js`                | Full-window WebGL overlay used only while a sheet moves, with custom sheet and shadow shaders; two mesh slots (the sheet in hand and the one falling); lazy creation and release. |
@@ -28,9 +30,21 @@ Tauri was considered in planning. The development Mac had no Rust toolchain, so 
 | `src/index.html`, `src/style.css` | Board, stack edges, canvases (`#under`, `#top`, `#stubs`), the input layer (`#canvasHost`), controls, settings, and the readable-text alternative.                                |
 | `native/Dayleaf.swift`            | Menu bar, window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                                                       |
 | `build.mjs` / `build-mac.sh`      | Clean `dist/`, bundle and copy assets, then build, sign (hardened runtime, ad hoc) and assemble the arm64 `.app` beside the repository.                                           |
-| `tests/*.test.mjs`                | `node:test` suites for calendar logic and physics.                                                                                                                                |
+| `tests/*.test.mjs`                | `node:test` suites for calendar logic, packs, the layout and physics.                                                                                                             |
 
 `docs/TEAR.md` covers the tear in depth, and `docs/PERFORMANCE.md` the resource rules and measurements.
+
+## Layout
+
+The sheet's layout is data in `src/layout.js`: a list of elements in draw order (boxes, rules, a fill and text blocks), in sheet units (1200 × 850). `sheet.js` walks the list and draws it. Each text block has a name, the value it shows, an anchor and width, a design size (one per language where they differ) and, for wrapping text, a line height and a line limit. Text that doesn't fit shrinks one unit at a time; wrapping text that still doesn't fit in its lines is cut off with "…". Below `MIN_SCALE` (0.75) of its design size, text counts as not fitting.
+
+Three checks keep the layout honest:
+
+- **Geometry** (`tests/layout.test.mjs`): boxes stay on the sheet and don't overlap; no text block, at its design size and line limit, runs over a ruled line or another block, in any language; every pack field has a block.
+- **Fit** (`npm run fit`, macOS): every text the sheet can show is measured in its block with the real fonts in headless WebKit, the engine the app uses (`tools/layout/webkit.swift`). That is each approved item of each shipped pack, the headings and labels, the date band for every day of 2026–2029 and every day note: about 11,000 texts in a few seconds. The result is `content/fit-report.json`.
+- **Freshness** (`tests/layout.test.mjs`): the report carries a fingerprint of the texts, `layout.js`, `sheet.js` and the date font. `npm test` fails if the report is stale or lists anything that doesn't fit, so run `npm run fit` after changing content, labels or the layout. The fit check needs macOS and Swift; elsewhere the test still tells you the report is stale.
+
+The review page (`tools/content/review.mjs`) uses the same layout and the same fit rule for drafts.
 
 ## Layers of the sheet area
 
@@ -104,7 +118,6 @@ The sheet itself doesn't change at midnight. The ritual is that yesterday's shee
 
 ## Technical debt and limits
 
-- Sheet layout coordinates are still hardcoded in `sheet.js` `typeset()`. The roadmap calls for a declarative layout with per-field budgets and overflow tests.
 - Labels and UI strings live in two places (`content.js` LABELS for the sheet, `main.js` TEXT and inline `L()` calls for the UI). A proper message catalogue is needed before adding languages.
 - The build is arm64 only. It's ad-hoc signed with hardened runtime, not notarized, and has no updater or installer.
 - No CI yet. Run `npm run format:check && npm test && npm run build` before committing.
