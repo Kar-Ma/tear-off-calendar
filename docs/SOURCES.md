@@ -8,7 +8,7 @@ The complete supplied Claude document is retained in references/claude-research-
 
 ## Source verification used in implementation
 
-Thirukkural 391 and 423 were checked against [Project Madurai](https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html). Only the two relevant verses are in the application. English lines are original adaptations.
+The quoted wisdom packs are drawn from public-domain texts kept in `content/sources/` (its README lists each file, where it came from and the known flaws). The Thirukkural is from [Project Madurai](https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html) in Tamil and from its [English edition](https://projectmadurai.org/pm_etexts/utf8/pmuni0153.html) of Pope, Drew and Lazarus (1886). Marcus Aurelius (Long, 1862) and the Tao Te Ching (Legge, 1891) are from Project Gutenberg, and Seneca (Gummere, 1917–25) is from English Wikisource. Every quotation is checked word for word against its source file.
 
 Technical sources consulted during planning included:
 

@@ -40,14 +40,14 @@ Each item has:
 
 **Only approved items reach the sheet.** `content/index.js` lists the packs that ship.
 
-**Shipping today:** the development content, migrated unchanged:
+**Shipping today** (approved items; a pack's cycle is that many days):
 
-- Thirukkural, 2 verses in English and Tamil. The Tamil is checked against Project Madurai. The English lines are original adaptations.
-- Riddles: 7 English, 2 Tamil.
-- Whimsical forecasts: 7 English, 2 Tamil.
-- Embrace/Avoid: 7 English, 2 Tamil.
+- **Riddles, whimsical forecasts, Embrace/Avoid:** 365 each, in English and Tamil, written in Claude sessions.
+- **Thirukkural** (the default wisdom pack): 590 Kurals, the same verses in both languages. The Tamil is Project Madurai's text. The English is quoted verbatim from the 1886 edition: the prose rendering by Drew and Lazarus where it is clear and short, otherwise G. U. Pope's rhymed couplet. Chapter 1 (praise of God) and the Book of Love (1081–1330) are left out. So are verses that are religious, demeaning to women or about birth status, about war, spies or forts, or only meaningful to a king. `content/sources/thirukkural-selection.json` records the decision and reason for every verse.
+- **The Stoics** (English only): 369 passages, 217 from Marcus Aurelius (_Meditations_, tr. George Long, 1862) and 152 from Seneca (_Letters to Lucilius_, tr. Richard M. Gummere), mixed in a fixed shuffled order.
+- **Tao Te Ching** (English only): 104 passages from James Legge's translation (1891).
 
-There is no 365-day pack yet.
+The source texts are in `content/sources/` (see its README). Every quotation passed the word-for-word check in `draft.mjs`. A quotation can start mid-sentence; the sheet capitalises its first letter (`src/content.js`) but the stored text stays verbatim. Packs with no Tamil items fall back to the default pack on Tamil sheets.
 
 ### Which item, which pack (`src/packs.js`)
 
@@ -69,12 +69,21 @@ There is no 365-day pack yet.
    - Every save is validated, and refused if it would break the build.
 3. **Validate** with `npm test` (`tests/packs.test.mjs` and `content/validate.js`). Every approved item must:
 
-   - have the slot's fields, within a character budget per language (a rough proxy; the review fit report is the real measure);
+   - have the slot's fields, within a character budget per language (wisdom: 140 characters in English, which is three lines shrunk to no less than 0.75 of the design size) (a rough proxy; the review fit report is the real measure);
    - have a unique id;
    - not be a near-duplicate of another item;
    - have a source, if it is a quotation.
 
    Schedules must point at approved items, every file in `content/packs/` must be listed in `content/index.js`, and every slot needs its default pack in every language. Drafts that break these rules are only warnings.
+
+### Drafting in a Claude session (the default)
+
+The owner has a Claude Max plan, so drafting happens in a Claude Code session instead of through the API: no key and no extra cost. Steps 1 and 2 above become:
+
+1. **Claude writes a batch** (about 60 items) to a JSON file `{ "items": [...] }` in its scratchpad, then runs `node tools/content/draft.mjs <pack> --from-json <file>`. The same checks apply as for an API run: duplicates dropped, quotes checked word for word against `--source`, validation.
+2. **Claude checks fit with the real fonts.** Open the local review page (`npm run content:review`) and run `window.fitAll()` in it. Reword anything that is too long or shrinks noticeably before the owner sees it.
+3. **The owner reviews on the phone-friendly review page** (a private claude.ai artifact, "Tear-off Draft Review": https://claude.ai/artifact/Hqd5QeHYiNXwiRELxTPCZh). One item at a time, tap **Keep**, **Tweak** (with a note) or **Drop**. On a keyboard: K, T, D and the arrow keys. Claude sends a batch there with `node tools/content/review-batch.mjs export <pack> --batch N --out <dir>`, which writes one file per item, then makes an ArtifactData batch write into the `items` collection, at most 50 per call.
+4. **Claude applies the decisions.** It reads the `decisions` collection with ArtifactData `list` and `out_dir`, then runs `node tools/content/review-batch.mjs apply <pack> --decisions <dir>/decisions`. Keep becomes approved. Drop becomes rejected; the item stays in the file so the same idea isn't drafted again. Tweak stays a draft with `reviewNote`, which Claude rewords and sends back in the next batch. Then `npm test` runs and the result is committed.
 
 ## Editorial direction for annual content
 

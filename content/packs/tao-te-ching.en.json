@@ -1,0 +1,1579 @@
+{
+  "id": "tao-te-ching.en",
+  "family": "tao-te-ching",
+  "slot": "wisdom",
+  "lang": "en",
+  "title": "Tao Te Ching",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "quoted",
+  "licence": "Public domain. James Legge's translation (1891), from Project Gutenberg (content/sources/tao-te-ching-legge-1891.txt). Quoted verbatim.",
+  "items": [
+    {
+      "id": "tao-te-ching-1",
+      "status": "approved",
+      "lines": ["The Tao that can be trodden is not the enduring and unchanging Tao."],
+      "credit": "Tao Te Ching 1",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "1",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-2",
+      "status": "rejected",
+      "lines": ["Always without desire we must be found, If its deep mystery we would sound;"],
+      "credit": "Tao Te Ching 1",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "1",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-3",
+      "status": "approved",
+      "lines": [
+        "Where the Mystery is the deepest is the gate of all that is subtle and wonderful."
+      ],
+      "credit": "Tao Te Ching 1",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "1",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-4",
+      "status": "approved",
+      "lines": [
+        "The work is done, but how no one can see; 'Tis this that makes the power not cease to be."
+      ],
+      "credit": "Tao Te Ching 2",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "2",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-5",
+      "status": "rejected",
+      "lines": ["The work is accomplished, and there is no resting in it (as an achievement)."],
+      "credit": "Tao Te Ching 2",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "2",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-6",
+      "status": "rejected",
+      "lines": ["When there is this abstinence from action, good order is universal."],
+      "credit": "Tao Te Ching 3",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "3",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-7",
+      "status": "approved",
+      "lines": ["We should blunt our sharp points, and unravel the complications of things"],
+      "credit": "Tao Te Ching 4",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "4",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-8",
+      "status": "approved",
+      "lines": ["How pure and still the Tao is, as if it would ever so continue!"],
+      "credit": "Tao Te Ching 4",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "4",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-9",
+      "status": "approved",
+      "lines": [
+        "Much speech to swift exhaustion lead we see; Your inner being guard, and keep it free."
+      ],
+      "credit": "Tao Te Ching 5",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "5",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-10",
+      "status": "rejected",
+      "lines": [
+        "'Tis emptied, yet it loses not its power; 'Tis moved again, and sends forth air the more."
+      ],
+      "credit": "Tao Te Ching 5",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "5",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-11",
+      "status": "rejected",
+      "lines": [
+        "Long and unbroken does its power remain, Used gently, and without the touch of pain."
+      ],
+      "credit": "Tao Te Ching 6",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "6",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-12",
+      "status": "rejected",
+      "lines": ["Heaven is long-enduring and earth continues long."],
+      "credit": "Tao Te Ching 7",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "7",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-13",
+      "status": "approved",
+      "lines": ["The highest excellence is like (that of) water."],
+      "credit": "Tao Te Ching 8",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "8",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-14",
+      "status": "approved",
+      "lines": [
+        "The excellence of a residence is in (the suitability of) the place; that of the mind is in abysmal stillness"
+      ],
+      "credit": "Tao Te Ching 8",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "8",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-15",
+      "status": "approved",
+      "lines": [
+        "It is better to leave a vessel unfilled, than to attempt to carry it when it is full."
+      ],
+      "credit": "Tao Te Ching 9",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "9",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-16",
+      "status": "approved",
+      "lines": ["When wealth and honours lead to arrogancy, this brings its evil on itself."],
+      "credit": "Tao Te Ching 9",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "9",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-17",
+      "status": "approved",
+      "lines": [
+        "When the work is done, and one's name is becoming distinguished, to withdraw into obscurity is the way of Heaven."
+      ],
+      "credit": "Tao Te Ching 9",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "9",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-18",
+      "status": "rejected",
+      "lines": [
+        "In loving the people and ruling the state, cannot he proceed without any (purpose of) action?"
+      ],
+      "credit": "Tao Te Ching 10",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "10",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-19",
+      "status": "approved",
+      "lines": [
+        "Clay is fashioned into vessels; but it is on their empty hollowness, that their use depends."
+      ],
+      "credit": "Tao Te Ching 11",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "11",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-20",
+      "status": "approved",
+      "lines": [
+        "The thirty spokes unite in the one nave; but it is on the empty space (for the axle), that the use of the wheel depends."
+      ],
+      "credit": "Tao Te Ching 11",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "11",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-21",
+      "status": "approved",
+      "lines": [
+        "Colour's five hues from th' eyes their sight will take; Music's five notes the ears as deaf can make;"
+      ],
+      "credit": "Tao Te Ching 12",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "12",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-22",
+      "status": "approved",
+      "lines": ["Favour and disgrace would seem equally to be feared"],
+      "credit": "Tao Te Ching 13",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "13",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-23",
+      "status": "rejected",
+      "lines": ["We meet it and do not see its Front; we follow it, and do not see its Back."],
+      "credit": "Tao Te Ching 14",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "14",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-24",
+      "status": "approved",
+      "lines": [
+        "Who can (make) the muddy water (clear)? Let it be still, and it will gradually become clear."
+      ],
+      "credit": "Tao Te Ching 15",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "15",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-25",
+      "status": "approved",
+      "lines": [
+        "Who can secure the condition of rest? Let movement go on, and the condition of rest will gradually arise."
+      ],
+      "credit": "Tao Te Ching 15",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "15",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-26",
+      "status": "rejected",
+      "lines": ["They who preserve this method of the Tao do not wish to be full (of themselves)."],
+      "credit": "Tao Te Ching 15",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "15",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-27",
+      "status": "approved",
+      "lines": [
+        "When things (in the vegetable world) have displayed their luxuriant growth, we see each of them return to its root."
+      ],
+      "credit": "Tao Te Ching 16",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "16",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-28",
+      "status": "approved",
+      "lines": [
+        "Their work was done and their undertakings were successful, while the people all said, 'We are as we are, of ourselves!'"
+      ],
+      "credit": "Tao Te Ching 17",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "17",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-29",
+      "status": "approved",
+      "lines": [
+        "When the Great Tao (Way or Method) ceased to be observed, benevolence and righteousness came into vogue."
+      ],
+      "credit": "Tao Te Ching 18",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "18",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-30",
+      "status": "approved",
+      "lines": [
+        "If we could renounce our artful contrivances and discard our (scheming for) gain, there would be no thieves nor robbers."
+      ],
+      "credit": "Tao Te Ching 19",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "19",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-31",
+      "status": "approved",
+      "lines": ["When we renounce learning we have no troubles."],
+      "credit": "Tao Te Ching 20",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "20",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-32",
+      "status": "rejected",
+      "lines": [
+        "The multitude of men look satisfied and pleased; as if enjoying a full banquet, as if mounted on a tower in spring."
+      ],
+      "credit": "Tao Te Ching 20",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "20",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-33",
+      "status": "rejected",
+      "lines": ["I am like an infant which has not yet smiled."],
+      "credit": "Tao Te Ching 20",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "20",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-34",
+      "status": "approved",
+      "lines": ["I seem to be carried about as on the sea, drifting as if I had nowhere to rest."],
+      "credit": "Tao Te Ching 20",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "20",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-35",
+      "status": "rejected",
+      "lines": ["Profound it is, dark and obscure; Things' essences all there endure."],
+      "credit": "Tao Te Ching 21",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "21",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-36",
+      "status": "approved",
+      "lines": [
+        "The partial becomes complete; the crooked, straight; the empty, full; the worn out, new."
+      ],
+      "credit": "Tao Te Ching 22",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "22",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-37",
+      "status": "approved",
+      "lines": ["He whose (desires) are few gets them; he whose (desires) are many goes astray."],
+      "credit": "Tao Te Ching 22",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "22",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-38",
+      "status": "approved",
+      "lines": ["He is free from self-display, and therefore he shines"],
+      "credit": "Tao Te Ching 22",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "22",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-39",
+      "status": "approved",
+      "lines": [
+        "A violent wind does not last for a whole morning; a sudden rain does not last for the whole day."
+      ],
+      "credit": "Tao Te Ching 23",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "23",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-40",
+      "status": "approved",
+      "lines": [
+        "If Heaven and Earth cannot make such (spasmodic) actings last long, how much less can man!"
+      ],
+      "credit": "Tao Te Ching 23",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "23",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-41",
+      "status": "approved",
+      "lines": [
+        "He who stands on his tiptoes does not stand firm; he who stretches his legs does not walk (easily)."
+      ],
+      "credit": "Tao Te Ching 24",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "24",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-42",
+      "status": "approved",
+      "lines": [
+        "Man takes his law from the Earth; the Earth takes its law from Heaven; Heaven takes its law from the Tao."
+      ],
+      "credit": "Tao Te Ching 25",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "25",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-43",
+      "status": "approved",
+      "lines": ["The law of the Tao is its being what it is."],
+      "credit": "Tao Te Ching 25",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "25",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-44",
+      "status": "approved",
+      "lines": ["Gravity is the root of lightness; stillness, the ruler of movement."],
+      "credit": "Tao Te Ching 26",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "26",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-45",
+      "status": "approved",
+      "lines": ["The skilful traveller leaves no traces of his wheels or footsteps"],
+      "credit": "Tao Te Ching 27",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "27",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-46",
+      "status": "rejected",
+      "lines": [
+        "In the same way the sage is always skilful at saving men, and so he does not cast away any man"
+      ],
+      "credit": "Tao Te Ching 27",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "27",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-47",
+      "status": "rejected",
+      "lines": ["The unwrought material, when divided and distributed, forms vessels."],
+      "credit": "Tao Te Ching 28",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "28",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-48",
+      "status": "rejected",
+      "lines": ["He who would so win it destroys it; he who would hold it in his grasp loses it."],
+      "credit": "Tao Te Ching 29",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "29",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-49",
+      "status": "approved",
+      "lines": ["What was in front is now behind; What warmed anon we freezing find."],
+      "credit": "Tao Te Ching 29",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "29",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-50",
+      "status": "approved",
+      "lines": ["Strength is of weakness oft the spoil; The store in ruins mocks our toil."],
+      "credit": "Tao Te Ching 29",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "29",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-51",
+      "status": "approved",
+      "lines": ["Hence the sage puts away excessive effort, extravagance, and easy indulgence."],
+      "credit": "Tao Te Ching 29",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "29",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-52",
+      "status": "approved",
+      "lines": ["Wherever a host is stationed, briars and thorns spring up."],
+      "credit": "Tao Te Ching 30",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "30",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-53",
+      "status": "approved",
+      "lines": ["When things have attained their strong maturity they become old."],
+      "credit": "Tao Te Ching 30",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "30",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-54",
+      "status": "rejected",
+      "lines": [
+        "Calm and repose are what he prizes; victory (by force of arms) is to him undesirable."
+      ],
+      "credit": "Tao Te Ching 31",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "31",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-55",
+      "status": "rejected",
+      "lines": [
+        "The relation of the Tao to all the world is like that of the great rivers and seas to the streams from the valleys."
+      ],
+      "credit": "Tao Te Ching 32",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "32",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-56",
+      "status": "approved",
+      "lines": ["He who knows other men is discerning; he who knows himself is intelligent."],
+      "credit": "Tao Te Ching 33",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "33",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-57",
+      "status": "approved",
+      "lines": ["He who overcomes others is strong; he who overcomes himself is mighty."],
+      "credit": "Tao Te Ching 33",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "33",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-58",
+      "status": "approved",
+      "lines": [
+        "He who is satisfied with his lot is rich; he who goes on acting with energy has a (firm) will."
+      ],
+      "credit": "Tao Te Ching 33",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "33",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-59",
+      "status": "approved",
+      "lines": [
+        "He who does not fail in the requirements of his position, continues long; he who dies and yet does not perish, has longevity."
+      ],
+      "credit": "Tao Te Ching 33",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "33",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-60",
+      "status": "approved",
+      "lines": [
+        "All-pervading is the Great Tao! It may be found on the left hand and on the right."
+      ],
+      "credit": "Tao Te Ching 34",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "34",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-61",
+      "status": "approved",
+      "lines": ["When its work is accomplished, it does not claim the name of having done it."],
+      "credit": "Tao Te Ching 34",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "34",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-62",
+      "status": "approved",
+      "lines": ["Music and dainties will make the passing guest stop (for a time)."],
+      "credit": "Tao Te Ching 35",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "35",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-63",
+      "status": "approved",
+      "lines": ["The soft overcomes the hard; and the weak the strong."],
+      "credit": "Tao Te Ching 36",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "36",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-64",
+      "status": "approved",
+      "lines": [
+        "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
+      ],
+      "credit": "Tao Te Ching 37",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "37",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-65",
+      "status": "approved",
+      "lines": ["With no desire, at rest and still, All things go right as of their will."],
+      "credit": "Tao Te Ching 37",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "37",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-66",
+      "status": "approved",
+      "lines": [
+        "Thus it is that the Great man abides by what is solid, and eschews what is flimsy; dwells with the fruit and not with the flower."
+      ],
+      "credit": "Tao Te Ching 38",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "38",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-67",
+      "status": "rejected",
+      "lines": [
+        "They do not wish to show themselves elegant-looking as jade, but (prefer) to be coarse-looking as an (ordinary) stone."
+      ],
+      "credit": "Tao Te Ching 39",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "39",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-68",
+      "status": "approved",
+      "lines": [
+        "The movement of the Tao By contraries proceeds; And weakness marks the course Of Tao's mighty deeds."
+      ],
+      "credit": "Tao Te Ching 40",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "40",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-69",
+      "status": "approved",
+      "lines": ["If it were not (thus) laughed at, it would not be fit to be the Tao."],
+      "credit": "Tao Te Ching 41",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "41",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-70",
+      "status": "approved",
+      "lines": [
+        "Who progress in it makes, seems drawing back; Its even way is like a rugged track."
+      ],
+      "credit": "Tao Te Ching 41",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "41",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-71",
+      "status": "approved",
+      "lines": [
+        "So it is that some things are increased by being diminished, and others are diminished by being increased."
+      ],
+      "credit": "Tao Te Ching 42",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "42",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-72",
+      "status": "approved",
+      "lines": ["The softest thing in the world dashes against and overcomes the hardest"],
+      "credit": "Tao Te Ching 43",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "43",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-73",
+      "status": "approved",
+      "lines": [
+        "There are few in the world who attain to the teaching without words, and the advantage arising from non-action."
+      ],
+      "credit": "Tao Te Ching 43",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "43",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-74",
+      "status": "approved",
+      "lines": ["Or fame or life, Which do you hold more dear?"],
+      "credit": "Tao Te Ching 44",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "44",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-75",
+      "status": "approved",
+      "lines": [
+        "Who cleaves to fame Rejects what is more great; Who loves large stores Gives up the richer state."
+      ],
+      "credit": "Tao Te Ching 44",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "44",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-76",
+      "status": "approved",
+      "lines": ["Who is content Needs fear no shame. Who knows to stop Incurs no blame."],
+      "credit": "Tao Te Ching 44",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "44",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-77",
+      "status": "approved",
+      "lines": ["Who thinks his great achievements poor Shall find his vigour long endure."],
+      "credit": "Tao Te Ching 45",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "45",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-78",
+      "status": "approved",
+      "lines": [
+        "Do thou what's straight still crooked deem; Thy greatest art still stupid seem, And eloquence a stammering scream."
+      ],
+      "credit": "Tao Te Ching 45",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "45",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-79",
+      "status": "approved",
+      "lines": ["Constant action overcomes cold; being still overcomes heat."],
+      "credit": "Tao Te Ching 45",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "45",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-80",
+      "status": "approved",
+      "lines": [
+        "There is no guilt greater than to sanction ambition; no calamity greater than to be discontented with one's lot"
+      ],
+      "credit": "Tao Te Ching 46",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "46",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-81",
+      "status": "approved",
+      "lines": [
+        "Without going outside his door, one understands (all that takes place) under the sky"
+      ],
+      "credit": "Tao Te Ching 47",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "47",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-82",
+      "status": "approved",
+      "lines": ["The farther that one goes out (from himself), the less he knows."],
+      "credit": "Tao Te Ching 47",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "47",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-83",
+      "status": "rejected",
+      "lines": [
+        "Having arrived at this point of non-action, there is nothing which he does not do."
+      ],
+      "credit": "Tao Te Ching 48",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "48",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-84",
+      "status": "approved",
+      "lines": [
+        "The sage has no invariable mind of his own; he makes the mind of the people his mind."
+      ],
+      "credit": "Tao Te Ching 49",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "49",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-85",
+      "status": "approved",
+      "lines": [
+        "To those who are good (to me), I am good; and to those who are not good (to me), I am also good"
+      ],
+      "credit": "Tao Te Ching 49",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "49",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-86",
+      "status": "rejected",
+      "lines": ["Men come forth and live; they enter (again) and die."],
+      "credit": "Tao Te Ching 50",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "50",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-87",
+      "status": "rejected",
+      "lines": ["It produces them and makes no claim to the possession of them"],
+      "credit": "Tao Te Ching 51",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "51",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-88",
+      "status": "approved",
+      "lines": [
+        "The perception of what is small is (the secret of) clear-sightedness; the guarding of what is soft and tender is (the secret of) strength."
+      ],
+      "credit": "Tao Te Ching 52",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "52",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-89",
+      "status": "approved",
+      "lines": ["The great Tao (or way) is very level and easy; but people love the by-ways."],
+      "credit": "Tao Te Ching 53",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "53",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-90",
+      "status": "approved",
+      "lines": ["What (Tao's) skilful planter plants Can never be uptorn;"],
+      "credit": "Tao Te Ching 54",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "54",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-91",
+      "status": "approved",
+      "lines": ["He who has in himself abundantly the attributes (of the Tao) is like an infant."],
+      "credit": "Tao Te Ching 55",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "55",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-92",
+      "status": "approved",
+      "lines": ["Whatever is contrary to the Tao soon ends."],
+      "credit": "Tao Te Ching 55",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "55",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-93",
+      "status": "approved",
+      "lines": [
+        "He who knows (the Tao) does not (care to) speak (about it); he who is (ever ready to) speak about it does not know it."
+      ],
+      "credit": "Tao Te Ching 56",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "56",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-94",
+      "status": "approved",
+      "lines": [
+        "I will be fond of keeping still, and the people will of themselves become correct."
+      ],
+      "credit": "Tao Te Ching 57",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "57",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-95",
+      "status": "approved",
+      "lines": [
+        "Misery!--happiness is to be found by its side! Happiness!--misery lurks beneath it! Who knows what either will come to in the end?"
+      ],
+      "credit": "Tao Te Ching 58",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "58",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-96",
+      "status": "approved",
+      "lines": [
+        "He is straightforward, but allows himself no license; he is bright, but does not dazzle."
+      ],
+      "credit": "Tao Te Ching 58",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "58",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-97",
+      "status": "rejected",
+      "lines": [
+        "For regulating the human (in our constitution) and rendering the (proper) service to the heavenly, there is nothing like moderation."
+      ],
+      "credit": "Tao Te Ching 59",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "59",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-98",
+      "status": "approved",
+      "lines": ["Governing a great state is like cooking small fish."],
+      "credit": "Tao Te Ching 60",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "60",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-99",
+      "status": "rejected",
+      "lines": ["Each gets what it desires, but the great state must learn to abase itself."],
+      "credit": "Tao Te Ching 61",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "61",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-100",
+      "status": "rejected",
+      "lines": ["Even men who are not good are not abandoned by it."],
+      "credit": "Tao Te Ching 62",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "62",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-101",
+      "status": "approved",
+      "lines": [
+        "He who lightly promises is sure to keep but little faith; he who is continually thinking things easy is sure to find them difficult."
+      ],
+      "credit": "Tao Te Ching 63",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "63",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-102",
+      "status": "approved",
+      "lines": [
+        "All difficult things in the world are sure to arise from a previous state in which they were easy"
+      ],
+      "credit": "Tao Te Ching 63",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "63",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-103",
+      "status": "approved",
+      "lines": [
+        "The tree which fills the arms grew from the tiniest sprout; the tower of nine storeys rose from a (small) heap of earth"
+      ],
+      "credit": "Tao Te Ching 64",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "64",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-104",
+      "status": "approved",
+      "lines": [
+        "Action should be taken before a thing has made its appearance; order should be secured before disorder has begun."
+      ],
+      "credit": "Tao Te Ching 64",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "64",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-105",
+      "status": "approved",
+      "lines": ["That which is at rest is easily kept hold of"],
+      "credit": "Tao Te Ching 64",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "64",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-106",
+      "status": "approved",
+      "lines": ["Because he does not strive, no one finds it possible to strive with him."],
+      "credit": "Tao Te Ching 66",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "66",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-107",
+      "status": "approved",
+      "lines": [
+        "The first is gentleness; the second is economy; and the third is shrinking from taking precedence of others."
+      ],
+      "credit": "Tao Te Ching 67",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "67",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-108",
+      "status": "approved",
+      "lines": ["With that gentleness I can be bold; with that economy I can be liberal"],
+      "credit": "Tao Te Ching 67",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "67",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-109",
+      "status": "approved",
+      "lines": [
+        "Gentleness is sure to be victorious even in battle, and firmly to maintain its ground."
+      ],
+      "credit": "Tao Te Ching 67",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "67",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-110",
+      "status": "approved",
+      "lines": ["He who fights with most good will To rage makes no resort."],
+      "credit": "Tao Te Ching 68",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "68",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-111",
+      "status": "approved",
+      "lines": ["Thus we say, 'He ne'er contends, And therein is his might.'"],
+      "credit": "Tao Te Ching 68",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "68",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-112",
+      "status": "approved",
+      "lines": ["I do not dare to advance an inch; I prefer to retire a foot."],
+      "credit": "Tao Te Ching 69",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "69",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-113",
+      "status": "approved",
+      "lines": ["There is no calamity greater than lightly engaging in war."],
+      "credit": "Tao Te Ching 69",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "69",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-114",
+      "status": "approved",
+      "lines": [
+        "My words are very easy to know, and very easy to practise; but there is no one in the world who is able to know and able to practise them."
+      ],
+      "credit": "Tao Te Ching 70",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "70",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-115",
+      "status": "approved",
+      "lines": ["They who know me are few, and I am on that account (the more) to be prized."],
+      "credit": "Tao Te Ching 70",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "70",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-116",
+      "status": "approved",
+      "lines": [
+        "To know and yet (think) we do not know is the highest (attainment); not to know (and yet think) we do know is a disease."
+      ],
+      "credit": "Tao Te Ching 71",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "71",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-117",
+      "status": "rejected",
+      "lines": [
+        "When the people do not fear what they ought to fear, that which is their great dread will come on them."
+      ],
+      "credit": "Tao Te Ching 72",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "72",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-118",
+      "status": "approved",
+      "lines": [
+        "The meshes of the net of Heaven are large; far apart, but letting nothing escape."
+      ],
+      "credit": "Tao Te Ching 73",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "73",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-119",
+      "status": "approved",
+      "lines": ["It is the way of Heaven not to strive, and yet it skilfully overcomes"],
+      "credit": "Tao Te Ching 73",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "73",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-120",
+      "status": "rejected",
+      "lines": [
+        "Seldom is it that he who undertakes the hewing, instead of the great carpenter, does not cut his own hands!"
+      ],
+      "credit": "Tao Te Ching 74",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "74",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-121",
+      "status": "approved",
+      "lines": [
+        "Thus it is that firmness and strength are the concomitants of death; softness and weakness, the concomitants of life."
+      ],
+      "credit": "Tao Te Ching 76",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "76",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-122",
+      "status": "approved",
+      "lines": [
+        "It is the Way of Heaven to diminish superabundance, and to supplement deficiency."
+      ],
+      "credit": "Tao Te Ching 77",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "77",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-123",
+      "status": "approved",
+      "lines": ["Who can take his own superabundance and therewith serve all under heaven?"],
+      "credit": "Tao Te Ching 77",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "77",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-124",
+      "status": "approved",
+      "lines": [
+        "Every one in the world knows that the soft overcomes the hard, and the weak the strong, but no one is able to carry it out in practice."
+      ],
+      "credit": "Tao Te Ching 78",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "78",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-125",
+      "status": "approved",
+      "lines": ["Words that are strictly true seem to be paradoxical."],
+      "credit": "Tao Te Ching 78",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "78",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-126",
+      "status": "approved",
+      "lines": [
+        "When a reconciliation is effected (between two parties) after a great animosity, there is sure to be a grudge remaining"
+      ],
+      "credit": "Tao Te Ching 79",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "79",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-127",
+      "status": "approved",
+      "lines": [
+        "They should think their (coarse) food sweet; their (plain) clothes beautiful; their (poor) dwellings places of rest"
+      ],
+      "credit": "Tao Te Ching 80",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "80",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-128",
+      "status": "approved",
+      "lines": ["Sincere words are not fine; fine words are not sincere."],
+      "credit": "Tao Te Ching 81",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "81",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-129",
+      "status": "approved",
+      "lines": [
+        "The more that he expends for others, the more does he possess of his own; the more that he gives to others, the more does he have himself."
+      ],
+      "credit": "Tao Te Ching 81",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "81",
+        "translation": "James Legge (1891)"
+      }
+    },
+    {
+      "id": "tao-te-ching-130",
+      "status": "approved",
+      "lines": [
+        "Those who know (the Tao) are not extensively learned; the extensively learned do not know it."
+      ],
+      "credit": "Tao Te Ching 81",
+      "source": {
+        "work": "Tao Te Ching",
+        "ref": "81",
+        "translation": "James Legge (1891)"
+      }
+    }
+  ]
+}

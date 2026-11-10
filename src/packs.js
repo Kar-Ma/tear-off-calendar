@@ -25,7 +25,7 @@ export const SLOTS = {
   wisdom: {
     default: 'thirukkural',
     fields: { lines: 'lines', credit: 'string' },
-    budget: { en: { lines: 110, credit: 48 }, ta: { lines: 90, credit: 40 } },
+    budget: { en: { lines: 140, credit: 48 }, ta: { lines: 90, credit: 40 } },
   },
   puzzle: {
     default: 'riddles',

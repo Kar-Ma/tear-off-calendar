@@ -59,7 +59,7 @@ export function contentFor(k, lang = 'en', choices = []) {
     embrace: nudge.item.embrace,
     avoid: nudge.item.avoid,
     forecast: forecast.item.text,
-    wisdom: { id: wisdom.item.id, lines: wisdom.item.lines, credit: wisdom.item.credit },
+    wisdom: { id: wisdom.item.id, lines: opening(wisdom.item.lines), credit: wisdom.item.credit },
     packs: {
       wisdom: wisdom.pack.id,
       puzzle: puzzle.pack.id,
@@ -68,4 +68,12 @@ export function contentFor(k, lang = 'en', choices = []) {
     },
     note: dayNote(k, lang), // the bottom line: src/days.js
   };
+}
+
+// Quotations are stored exactly as the source prints them, and an excerpt can begin
+// mid-sentence ("to want little, and to work with my own hands"). On the sheet it stands
+// alone, so its first letter is capitalised, as when quoting.
+function opening(lines) {
+  const [first = '', ...rest] = lines;
+  return [first.charAt(0).toUpperCase() + first.slice(1), ...rest];
 }

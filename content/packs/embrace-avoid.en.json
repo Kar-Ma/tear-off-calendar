@@ -49,6 +49,2154 @@
       "status": "approved",
       "embrace": "Doing it your way",
       "avoid": "Comparing yourself"
+    },
+    {
+      "id": "embrace-avoid-8",
+      "status": "approved",
+      "embrace": "Long walks",
+      "avoid": "Shortcuts"
+    },
+    {
+      "id": "embrace-avoid-9",
+      "status": "approved",
+      "embrace": "Slow mornings",
+      "avoid": "Snooze-button bargains"
+    },
+    {
+      "id": "embrace-avoid-10",
+      "status": "approved",
+      "embrace": "Asking twice",
+      "avoid": "Guessing"
+    },
+    {
+      "id": "embrace-avoid-11",
+      "status": "approved",
+      "embrace": "Window seats",
+      "avoid": "Aisle debates"
+    },
+    {
+      "id": "embrace-avoid-12",
+      "status": "approved",
+      "embrace": "Loud laughter",
+      "avoid": "Polite chuckles"
+    },
+    {
+      "id": "embrace-avoid-13",
+      "status": "approved",
+      "embrace": "Clearing one shelf",
+      "avoid": "Grand overhauls"
+    },
+    {
+      "id": "embrace-avoid-14",
+      "status": "approved",
+      "embrace": "Handwritten lists",
+      "avoid": "Mental lists"
+    },
+    {
+      "id": "embrace-avoid-15",
+      "status": "approved",
+      "embrace": "Humming",
+      "avoid": "Sighing"
+    },
+    {
+      "id": "embrace-avoid-16",
+      "status": "approved",
+      "embrace": "Second drafts",
+      "avoid": "First impressions"
+    },
+    {
+      "id": "embrace-avoid-17",
+      "status": "approved",
+      "embrace": "Good questions",
+      "avoid": "Easy answers"
+    },
+    {
+      "id": "embrace-avoid-18",
+      "status": "approved",
+      "embrace": "Clean slates",
+      "avoid": "Old grudges"
+    },
+    {
+      "id": "embrace-avoid-19",
+      "status": "approved",
+      "embrace": "Open windows",
+      "avoid": "Stuffy rooms"
+    },
+    {
+      "id": "embrace-avoid-20",
+      "status": "approved",
+      "embrace": "Kind replies",
+      "avoid": "Hasty sends"
+    },
+    {
+      "id": "embrace-avoid-21",
+      "status": "approved",
+      "embrace": "Tiny victories",
+      "avoid": "Big speeches"
+    },
+    {
+      "id": "embrace-avoid-22",
+      "status": "approved",
+      "embrace": "Daydreams",
+      "avoid": "Deadline dread"
+    },
+    {
+      "id": "embrace-avoid-23",
+      "status": "approved",
+      "embrace": "Cloud-watching",
+      "avoid": "Clock-watching"
+    },
+    {
+      "id": "embrace-avoid-24",
+      "status": "approved",
+      "embrace": "Odd socks",
+      "avoid": "Matching everything"
+    },
+    {
+      "id": "embrace-avoid-25",
+      "status": "approved",
+      "embrace": "A new route",
+      "avoid": "The usual rut"
+    },
+    {
+      "id": "embrace-avoid-26",
+      "status": "approved",
+      "embrace": "Sharp pencils",
+      "avoid": "Blunt remarks"
+    },
+    {
+      "id": "embrace-avoid-27",
+      "status": "approved",
+      "embrace": "Warm-ups",
+      "avoid": "Cold starts"
+    },
+    {
+      "id": "embrace-avoid-28",
+      "status": "approved",
+      "embrace": "Bold colours",
+      "avoid": "Beige decisions"
+    },
+    {
+      "id": "embrace-avoid-29",
+      "status": "approved",
+      "embrace": "Listening fully",
+      "avoid": "Half-listening"
+    },
+    {
+      "id": "embrace-avoid-30",
+      "status": "approved",
+      "embrace": "Your own pace",
+      "avoid": "Racing ghosts"
+    },
+    {
+      "id": "embrace-avoid-31",
+      "status": "approved",
+      "embrace": "A clear surface",
+      "avoid": "Clutter creep"
+    },
+    {
+      "id": "embrace-avoid-32",
+      "status": "approved",
+      "embrace": "Patience",
+      "avoid": "Refreshing the page"
+    },
+    {
+      "id": "embrace-avoid-33",
+      "status": "approved",
+      "embrace": "Early nights",
+      "avoid": "One more episode"
+    },
+    {
+      "id": "embrace-avoid-34",
+      "status": "approved",
+      "embrace": "Quiet confidence",
+      "avoid": "Loud doubts"
+    },
+    {
+      "id": "embrace-avoid-35",
+      "status": "approved",
+      "embrace": "Sticky notes",
+      "avoid": "Sticky situations"
+    },
+    {
+      "id": "embrace-avoid-36",
+      "status": "approved",
+      "embrace": "Small talk",
+      "avoid": "Tall tales"
+    },
+    {
+      "id": "embrace-avoid-37",
+      "status": "approved",
+      "embrace": "Wonder",
+      "avoid": "Worry"
+    },
+    {
+      "id": "embrace-avoid-38",
+      "status": "approved",
+      "embrace": "Letting someone in",
+      "avoid": "Queue jumping"
+    },
+    {
+      "id": "embrace-avoid-39",
+      "status": "approved",
+      "embrace": "Closing old tabs",
+      "avoid": "Opening new ones"
+    },
+    {
+      "id": "embrace-avoid-40",
+      "status": "approved",
+      "embrace": "A deep breath",
+      "avoid": "A quick reply"
+    },
+    {
+      "id": "embrace-avoid-41",
+      "status": "approved",
+      "embrace": "Fixing one thing",
+      "avoid": "Fixing everything"
+    },
+    {
+      "id": "embrace-avoid-42",
+      "status": "approved",
+      "embrace": "Learning a word",
+      "avoid": "Using it wrongly"
+    },
+    {
+      "id": "embrace-avoid-43",
+      "status": "approved",
+      "embrace": "Silly hats",
+      "avoid": "Serious frowns"
+    },
+    {
+      "id": "embrace-avoid-44",
+      "status": "approved",
+      "embrace": "Thank-you notes",
+      "avoid": "Grudge ledgers"
+    },
+    {
+      "id": "embrace-avoid-45",
+      "status": "approved",
+      "embrace": "Wide margins",
+      "avoid": "Cramped plans"
+    },
+    {
+      "id": "embrace-avoid-46",
+      "status": "approved",
+      "embrace": "Pauses",
+      "avoid": "Filler words"
+    },
+    {
+      "id": "embrace-avoid-47",
+      "status": "approved",
+      "embrace": "Puzzles",
+      "avoid": "Peeking at answers"
+    },
+    {
+      "id": "embrace-avoid-48",
+      "status": "approved",
+      "embrace": "Clear instructions",
+      "avoid": "Vague hints"
+    },
+    {
+      "id": "embrace-avoid-49",
+      "status": "approved",
+      "embrace": "Mild adventure",
+      "avoid": "Total chaos"
+    },
+    {
+      "id": "embrace-avoid-50",
+      "status": "approved",
+      "embrace": "Unplanned detours",
+      "avoid": "Strict itineraries"
+    },
+    {
+      "id": "embrace-avoid-51",
+      "status": "approved",
+      "embrace": "Easy wins",
+      "avoid": "Uphill battles"
+    },
+    {
+      "id": "embrace-avoid-52",
+      "status": "approved",
+      "embrace": "The scenic route",
+      "avoid": "The fast lane"
+    },
+    {
+      "id": "embrace-avoid-53",
+      "status": "approved",
+      "embrace": "Tying loose ends",
+      "avoid": "Fraying nerves"
+    },
+    {
+      "id": "embrace-avoid-54",
+      "status": "approved",
+      "embrace": "Proper goodbyes",
+      "avoid": "Vanishing acts"
+    },
+    {
+      "id": "embrace-avoid-55",
+      "status": "approved",
+      "embrace": "Helping out",
+      "avoid": "Hovering"
+    },
+    {
+      "id": "embrace-avoid-56",
+      "status": "approved",
+      "embrace": "Reading aloud",
+      "avoid": "Mumbling"
+    },
+    {
+      "id": "embrace-avoid-57",
+      "status": "approved",
+      "embrace": "Whistling",
+      "avoid": "Grumbling"
+    },
+    {
+      "id": "embrace-avoid-58",
+      "status": "approved",
+      "embrace": "Small favours",
+      "avoid": "Big asks"
+    },
+    {
+      "id": "embrace-avoid-59",
+      "status": "approved",
+      "embrace": "Laughing first",
+      "avoid": "Taking offence"
+    },
+    {
+      "id": "embrace-avoid-60",
+      "status": "approved",
+      "embrace": "Gentle feedback",
+      "avoid": "Red ink everywhere"
+    },
+    {
+      "id": "embrace-avoid-61",
+      "status": "approved",
+      "embrace": "Finishing touches",
+      "avoid": "Last-minute panic"
+    },
+    {
+      "id": "embrace-avoid-62",
+      "status": "approved",
+      "embrace": "Asking for help",
+      "avoid": "Going it alone"
+    },
+    {
+      "id": "embrace-avoid-63",
+      "status": "approved",
+      "embrace": "Inbox zero",
+      "avoid": "Inbox guilt"
+    },
+    {
+      "id": "embrace-avoid-64",
+      "status": "approved",
+      "embrace": "Gentle honesty",
+      "avoid": "White lies"
+    },
+    {
+      "id": "embrace-avoid-65",
+      "status": "approved",
+      "embrace": "Lucky guesses",
+      "avoid": "Overplanning"
+    },
+    {
+      "id": "embrace-avoid-66",
+      "status": "approved",
+      "embrace": "Doodles",
+      "avoid": "Doom-scrolling"
+    },
+    {
+      "id": "embrace-avoid-67",
+      "status": "approved",
+      "embrace": "Bad puns",
+      "avoid": "Groaning"
+    },
+    {
+      "id": "embrace-avoid-68",
+      "status": "approved",
+      "embrace": "Finishing books",
+      "avoid": "Starting five"
+    },
+    {
+      "id": "embrace-avoid-69",
+      "status": "approved",
+      "embrace": "Room to think",
+      "avoid": "Background noise"
+    },
+    {
+      "id": "embrace-avoid-70",
+      "status": "approved",
+      "embrace": "Light packing",
+      "avoid": "Overpacking"
+    },
+    {
+      "id": "embrace-avoid-71",
+      "status": "approved",
+      "embrace": "Patient queues",
+      "avoid": "Elbows out"
+    },
+    {
+      "id": "embrace-avoid-72",
+      "status": "approved",
+      "embrace": "Reading the manual",
+      "avoid": "Forcing it"
+    },
+    {
+      "id": "embrace-avoid-73",
+      "status": "approved",
+      "embrace": "Unexpected chats",
+      "avoid": "Rehearsed lines"
+    },
+    {
+      "id": "embrace-avoid-74",
+      "status": "approved",
+      "embrace": "Surprise compliments",
+      "avoid": "Fishing for them"
+    },
+    {
+      "id": "embrace-avoid-75",
+      "status": "approved",
+      "embrace": "Rough drafts",
+      "avoid": "Polishing forever"
+    },
+    {
+      "id": "embrace-avoid-76",
+      "status": "approved",
+      "embrace": "Brave questions",
+      "avoid": "Nodding along"
+    },
+    {
+      "id": "embrace-avoid-77",
+      "status": "approved",
+      "embrace": "Mischief",
+      "avoid": "Mayhem"
+    },
+    {
+      "id": "embrace-avoid-78",
+      "status": "approved",
+      "embrace": "A tidy bag",
+      "avoid": "Bottomless pockets"
+    },
+    {
+      "id": "embrace-avoid-79",
+      "status": "approved",
+      "embrace": "Plot twists",
+      "avoid": "Spoilers"
+    },
+    {
+      "id": "embrace-avoid-80",
+      "status": "approved",
+      "embrace": "Board games",
+      "avoid": "Sore losing"
+    },
+    {
+      "id": "embrace-avoid-81",
+      "status": "approved",
+      "embrace": "Elbow grease",
+      "avoid": "Cutting corners"
+    },
+    {
+      "id": "embrace-avoid-82",
+      "status": "approved",
+      "embrace": "Second opinions",
+      "avoid": "Third guesses"
+    },
+    {
+      "id": "embrace-avoid-83",
+      "status": "approved",
+      "embrace": "Taking a bow",
+      "avoid": "Hiding backstage"
+    },
+    {
+      "id": "embrace-avoid-84",
+      "status": "approved",
+      "embrace": "Tiny steps",
+      "avoid": "Giant leaps"
+    },
+    {
+      "id": "embrace-avoid-85",
+      "status": "approved",
+      "embrace": "Honest mistakes",
+      "avoid": "Cover stories"
+    },
+    {
+      "id": "embrace-avoid-86",
+      "status": "approved",
+      "embrace": "Being curious",
+      "avoid": "Being nosy"
+    },
+    {
+      "id": "embrace-avoid-87",
+      "status": "approved",
+      "embrace": "Paper planes",
+      "avoid": "Paperwork"
+    },
+    {
+      "id": "embrace-avoid-88",
+      "status": "approved",
+      "embrace": "Happy accidents",
+      "avoid": "Careful plans"
+    },
+    {
+      "id": "embrace-avoid-89",
+      "status": "approved",
+      "embrace": "Birdsong",
+      "avoid": "Rumours"
+    },
+    {
+      "id": "embrace-avoid-90",
+      "status": "approved",
+      "embrace": "Hidden talents",
+      "avoid": "Hidden agendas"
+    },
+    {
+      "id": "embrace-avoid-91",
+      "status": "approved",
+      "embrace": "Light touches",
+      "avoid": "Heavy hands"
+    },
+    {
+      "id": "embrace-avoid-92",
+      "status": "approved",
+      "embrace": "Thinking aloud",
+      "avoid": "Thinking in circles"
+    },
+    {
+      "id": "embrace-avoid-93",
+      "status": "approved",
+      "embrace": "Crossword clues",
+      "avoid": "Cross words"
+    },
+    {
+      "id": "embrace-avoid-94",
+      "status": "approved",
+      "embrace": "Spare buttons",
+      "avoid": "Loose threads"
+    },
+    {
+      "id": "embrace-avoid-95",
+      "status": "approved",
+      "embrace": "Clear goals",
+      "avoid": "Moving goalposts"
+    },
+    {
+      "id": "embrace-avoid-96",
+      "status": "approved",
+      "embrace": "Rest stops",
+      "avoid": "Marathon sessions"
+    },
+    {
+      "id": "embrace-avoid-97",
+      "status": "approved",
+      "embrace": "Playlists",
+      "avoid": "Earworms"
+    },
+    {
+      "id": "embrace-avoid-98",
+      "status": "approved",
+      "embrace": "Loose opinions",
+      "avoid": "Firm grudges"
+    },
+    {
+      "id": "embrace-avoid-99",
+      "status": "approved",
+      "embrace": "Moving furniture",
+      "avoid": "Shifting blame"
+    },
+    {
+      "id": "embrace-avoid-100",
+      "status": "approved",
+      "embrace": "Pocket notebooks",
+      "avoid": "Forgotten ideas"
+    },
+    {
+      "id": "embrace-avoid-101",
+      "status": "approved",
+      "embrace": "Napkin sketches",
+      "avoid": "Formal proposals"
+    },
+    {
+      "id": "embrace-avoid-102",
+      "status": "approved",
+      "embrace": "Cheerful hellos",
+      "avoid": "Awkward lurking"
+    },
+    {
+      "id": "embrace-avoid-103",
+      "status": "approved",
+      "embrace": "Winging it",
+      "avoid": "Overrehearsing"
+    },
+    {
+      "id": "embrace-avoid-104",
+      "status": "approved",
+      "embrace": "Unsent drafts",
+      "avoid": "Angry sends"
+    },
+    {
+      "id": "embrace-avoid-105",
+      "status": "approved",
+      "embrace": "Cosy corners",
+      "avoid": "Cold shoulders"
+    },
+    {
+      "id": "embrace-avoid-106",
+      "status": "approved",
+      "embrace": "Wild ideas",
+      "avoid": "Tame excuses"
+    },
+    {
+      "id": "embrace-avoid-107",
+      "status": "approved",
+      "embrace": "Fresh eyes",
+      "avoid": "Tired squints"
+    },
+    {
+      "id": "embrace-avoid-108",
+      "status": "approved",
+      "embrace": "Short lists",
+      "avoid": "Long faces"
+    },
+    {
+      "id": "embrace-avoid-109",
+      "status": "approved",
+      "embrace": "Waving first",
+      "avoid": "Waiting to be noticed"
+    },
+    {
+      "id": "embrace-avoid-110",
+      "status": "approved",
+      "embrace": "Shared jokes",
+      "avoid": "Inside grudges"
+    },
+    {
+      "id": "embrace-avoid-111",
+      "status": "approved",
+      "embrace": "Simple tools",
+      "avoid": "Gadget overload"
+    },
+    {
+      "id": "embrace-avoid-112",
+      "status": "approved",
+      "embrace": "Finishing a chapter",
+      "avoid": "Skipping to the end"
+    },
+    {
+      "id": "embrace-avoid-113",
+      "status": "approved",
+      "embrace": "Following a hunch",
+      "avoid": "Following the crowd"
+    },
+    {
+      "id": "embrace-avoid-114",
+      "status": "approved",
+      "embrace": "Calm waters",
+      "avoid": "Stirring pots"
+    },
+    {
+      "id": "embrace-avoid-115",
+      "status": "approved",
+      "embrace": "Kind reminders",
+      "avoid": "Nagging"
+    },
+    {
+      "id": "embrace-avoid-116",
+      "status": "approved",
+      "embrace": "Polished shoes",
+      "avoid": "Polished excuses"
+    },
+    {
+      "id": "embrace-avoid-117",
+      "status": "approved",
+      "embrace": "Dancing badly",
+      "avoid": "Not dancing"
+    },
+    {
+      "id": "embrace-avoid-118",
+      "status": "approved",
+      "embrace": "Silly voices",
+      "avoid": "Serious tones"
+    },
+    {
+      "id": "embrace-avoid-119",
+      "status": "approved",
+      "embrace": "Pockets of quiet",
+      "avoid": "Wall-to-wall noise"
+    },
+    {
+      "id": "embrace-avoid-120",
+      "status": "approved",
+      "embrace": "Being a beginner",
+      "avoid": "Being an expert"
+    },
+    {
+      "id": "embrace-avoid-121",
+      "status": "approved",
+      "embrace": "Practising scales",
+      "avoid": "Skipping practice"
+    },
+    {
+      "id": "embrace-avoid-122",
+      "status": "approved",
+      "embrace": "The good scissors",
+      "avoid": "The wrong drawer"
+    },
+    {
+      "id": "embrace-avoid-123",
+      "status": "approved",
+      "embrace": "Owning up",
+      "avoid": "Clamming up"
+    },
+    {
+      "id": "embrace-avoid-124",
+      "status": "approved",
+      "embrace": "Wiggle room",
+      "avoid": "Tight squeezes"
+    },
+    {
+      "id": "embrace-avoid-125",
+      "status": "approved",
+      "embrace": "Hopscotch",
+      "avoid": "Hurdles"
+    },
+    {
+      "id": "embrace-avoid-126",
+      "status": "approved",
+      "embrace": "A cheerful tune",
+      "avoid": "A grim mutter"
+    },
+    {
+      "id": "embrace-avoid-127",
+      "status": "approved",
+      "embrace": "Labelled jars",
+      "avoid": "Mystery boxes"
+    },
+    {
+      "id": "embrace-avoid-128",
+      "status": "approved",
+      "embrace": "Postcards",
+      "avoid": "Read receipts"
+    },
+    {
+      "id": "embrace-avoid-129",
+      "status": "approved",
+      "embrace": "Pen pals",
+      "avoid": "Left on read"
+    },
+    {
+      "id": "embrace-avoid-130",
+      "status": "approved",
+      "embrace": "Good company",
+      "avoid": "Bad timing"
+    },
+    {
+      "id": "embrace-avoid-131",
+      "status": "approved",
+      "embrace": "Fair turns",
+      "avoid": "Hogging the remote"
+    },
+    {
+      "id": "embrace-avoid-132",
+      "status": "approved",
+      "embrace": "Sharing the armrest",
+      "avoid": "Armrest wars"
+    },
+    {
+      "id": "embrace-avoid-133",
+      "status": "approved",
+      "embrace": "Thoughtful gifts",
+      "avoid": "Regifting"
+    },
+    {
+      "id": "embrace-avoid-134",
+      "status": "approved",
+      "embrace": "Origami",
+      "avoid": "Folding under pressure"
+    },
+    {
+      "id": "embrace-avoid-135",
+      "status": "approved",
+      "embrace": "Warm socks",
+      "avoid": "Cold feet"
+    },
+    {
+      "id": "embrace-avoid-136",
+      "status": "approved",
+      "embrace": "Tidying as you go",
+      "avoid": "Washing-up mountains"
+    },
+    {
+      "id": "embrace-avoid-137",
+      "status": "approved",
+      "embrace": "Shelf space",
+      "avoid": "Mental clutter"
+    },
+    {
+      "id": "embrace-avoid-138",
+      "status": "approved",
+      "embrace": "Calm replies",
+      "avoid": "Caps lock"
+    },
+    {
+      "id": "embrace-avoid-139",
+      "status": "approved",
+      "embrace": "Generous commas",
+      "avoid": "Abrupt full stops"
+    },
+    {
+      "id": "embrace-avoid-140",
+      "status": "approved",
+      "embrace": "Footnotes",
+      "avoid": "Fine print"
+    },
+    {
+      "id": "embrace-avoid-141",
+      "status": "approved",
+      "embrace": "Learning names",
+      "avoid": "Faking it"
+    },
+    {
+      "id": "embrace-avoid-142",
+      "status": "approved",
+      "embrace": "A sense of humour",
+      "avoid": "A sense of doom"
+    },
+    {
+      "id": "embrace-avoid-143",
+      "status": "approved",
+      "embrace": "Paper cranes",
+      "avoid": "Paper cuts"
+    },
+    {
+      "id": "embrace-avoid-144",
+      "status": "approved",
+      "embrace": "Bookmarks",
+      "avoid": "Dog-eared regrets"
+    },
+    {
+      "id": "embrace-avoid-145",
+      "status": "approved",
+      "embrace": "Hand-me-downs",
+      "avoid": "Throwaways"
+    },
+    {
+      "id": "embrace-avoid-146",
+      "status": "approved",
+      "embrace": "Candid photos",
+      "avoid": "Posed smiles"
+    },
+    {
+      "id": "embrace-avoid-147",
+      "status": "approved",
+      "embrace": "Holding doors",
+      "avoid": "Slamming them"
+    },
+    {
+      "id": "embrace-avoid-148",
+      "status": "approved",
+      "embrace": "Fresh paint",
+      "avoid": "Touching wet paint"
+    },
+    {
+      "id": "embrace-avoid-149",
+      "status": "approved",
+      "embrace": "Building blocks",
+      "avoid": "Stumbling blocks"
+    },
+    {
+      "id": "embrace-avoid-150",
+      "status": "approved",
+      "embrace": "Blanket forts",
+      "avoid": "Defensive walls"
+    },
+    {
+      "id": "embrace-avoid-151",
+      "status": "approved",
+      "embrace": "Turning pages",
+      "avoid": "Turning tables"
+    },
+    {
+      "id": "embrace-avoid-152",
+      "status": "approved",
+      "embrace": "Asking why",
+      "avoid": "Assuming why"
+    },
+    {
+      "id": "embrace-avoid-153",
+      "status": "approved",
+      "embrace": "Leaving early",
+      "avoid": "Arriving flustered"
+    },
+    {
+      "id": "embrace-avoid-154",
+      "status": "approved",
+      "embrace": "Shared tables",
+      "avoid": "Saved seats"
+    },
+    {
+      "id": "embrace-avoid-155",
+      "status": "approved",
+      "embrace": "Unhurried hellos",
+      "avoid": "Hurried goodbyes"
+    },
+    {
+      "id": "embrace-avoid-156",
+      "status": "approved",
+      "embrace": "Patchwork plans",
+      "avoid": "Perfect blueprints"
+    },
+    {
+      "id": "embrace-avoid-157",
+      "status": "approved",
+      "embrace": "Quilts",
+      "avoid": "Quibbles"
+    },
+    {
+      "id": "embrace-avoid-158",
+      "status": "approved",
+      "embrace": "Banter",
+      "avoid": "Bickering"
+    },
+    {
+      "id": "embrace-avoid-159",
+      "status": "approved",
+      "embrace": "Saying nice things",
+      "avoid": "Whispered gossip"
+    },
+    {
+      "id": "embrace-avoid-160",
+      "status": "approved",
+      "embrace": "Applause",
+      "avoid": "Heckling"
+    },
+    {
+      "id": "embrace-avoid-161",
+      "status": "approved",
+      "embrace": "Front-row seats",
+      "avoid": "Back-row sulking"
+    },
+    {
+      "id": "embrace-avoid-162",
+      "status": "approved",
+      "embrace": "Off-key singing",
+      "avoid": "Lip-syncing"
+    },
+    {
+      "id": "embrace-avoid-163",
+      "status": "approved",
+      "embrace": "Thumbs up",
+      "avoid": "Side-eye"
+    },
+    {
+      "id": "embrace-avoid-164",
+      "status": "approved",
+      "embrace": "High fives",
+      "avoid": "Low blows"
+    },
+    {
+      "id": "embrace-avoid-165",
+      "status": "approved",
+      "embrace": "Corny jokes",
+      "avoid": "Stony faces"
+    },
+    {
+      "id": "embrace-avoid-166",
+      "status": "approved",
+      "embrace": "Easy chairs",
+      "avoid": "Hard feelings"
+    },
+    {
+      "id": "embrace-avoid-167",
+      "status": "approved",
+      "embrace": "Soft landings",
+      "avoid": "Hard lines"
+    },
+    {
+      "id": "embrace-avoid-168",
+      "status": "approved",
+      "embrace": "Simple pleasures",
+      "avoid": "Fancy problems"
+    },
+    {
+      "id": "embrace-avoid-169",
+      "status": "approved",
+      "embrace": "Unplugging",
+      "avoid": "Always online"
+    },
+    {
+      "id": "embrace-avoid-170",
+      "status": "approved",
+      "embrace": "Airplane mode",
+      "avoid": "Notification storms"
+    },
+    {
+      "id": "embrace-avoid-171",
+      "status": "approved",
+      "embrace": "Quiet hours",
+      "avoid": "Ping fatigue"
+    },
+    {
+      "id": "embrace-avoid-172",
+      "status": "approved",
+      "embrace": "Idle doodling",
+      "avoid": "Busywork"
+    },
+    {
+      "id": "embrace-avoid-173",
+      "status": "approved",
+      "embrace": "Busy hands",
+      "avoid": "Idle worries"
+    },
+    {
+      "id": "embrace-avoid-174",
+      "status": "approved",
+      "embrace": "Turning it off and on",
+      "avoid": "Hitting it harder"
+    },
+    {
+      "id": "embrace-avoid-175",
+      "status": "approved",
+      "embrace": "Proper backups",
+      "avoid": "Lost files"
+    },
+    {
+      "id": "embrace-avoid-176",
+      "status": "approved",
+      "embrace": "Saving often",
+      "avoid": "Hoping for the best"
+    },
+    {
+      "id": "embrace-avoid-177",
+      "status": "approved",
+      "embrace": "Sorted cables",
+      "avoid": "Cable spaghetti"
+    },
+    {
+      "id": "embrace-avoid-178",
+      "status": "approved",
+      "embrace": "Writing it down",
+      "avoid": "Trusting memory"
+    },
+    {
+      "id": "embrace-avoid-179",
+      "status": "approved",
+      "embrace": "Thanking past you",
+      "avoid": "Blaming future you"
+    },
+    {
+      "id": "embrace-avoid-180",
+      "status": "approved",
+      "embrace": "Hopeful guesses",
+      "avoid": "Gloomy forecasts"
+    },
+    {
+      "id": "embrace-avoid-181",
+      "status": "approved",
+      "embrace": "Silver linings",
+      "avoid": "Grey areas"
+    },
+    {
+      "id": "embrace-avoid-182",
+      "status": "approved",
+      "embrace": "Glass half full",
+      "avoid": "Spilt milk"
+    },
+    {
+      "id": "embrace-avoid-183",
+      "status": "approved",
+      "embrace": "Neat stacks",
+      "avoid": "Leaning towers"
+    },
+    {
+      "id": "embrace-avoid-184",
+      "status": "approved",
+      "embrace": "Two moves ahead",
+      "avoid": "One move behind"
+    },
+    {
+      "id": "embrace-avoid-185",
+      "status": "approved",
+      "embrace": "Fair play",
+      "avoid": "Sore winning"
+    },
+    {
+      "id": "embrace-avoid-186",
+      "status": "approved",
+      "embrace": "Rematches",
+      "avoid": "Rage-quitting"
+    },
+    {
+      "id": "embrace-avoid-187",
+      "status": "approved",
+      "embrace": "Team spirit",
+      "avoid": "Lone heroics"
+    },
+    {
+      "id": "embrace-avoid-188",
+      "status": "approved",
+      "embrace": "Passing the ball",
+      "avoid": "Hogging it"
+    },
+    {
+      "id": "embrace-avoid-189",
+      "status": "approved",
+      "embrace": "Skipping stones",
+      "avoid": "Skipping steps"
+    },
+    {
+      "id": "embrace-avoid-190",
+      "status": "approved",
+      "embrace": "Pebble collecting",
+      "avoid": "Collecting grievances"
+    },
+    {
+      "id": "embrace-avoid-191",
+      "status": "approved",
+      "embrace": "Curated shelves",
+      "avoid": "Hoarded clutter"
+    },
+    {
+      "id": "embrace-avoid-192",
+      "status": "approved",
+      "embrace": "Letting go",
+      "avoid": "Just-in-case piles"
+    },
+    {
+      "id": "embrace-avoid-193",
+      "status": "approved",
+      "embrace": "Lightening the load",
+      "avoid": "Carrying it all"
+    },
+    {
+      "id": "embrace-avoid-194",
+      "status": "approved",
+      "embrace": "Round the block",
+      "avoid": "Round in circles"
+    },
+    {
+      "id": "embrace-avoid-195",
+      "status": "approved",
+      "embrace": "Benches",
+      "avoid": "Bottlenecks"
+    },
+    {
+      "id": "embrace-avoid-196",
+      "status": "approved",
+      "embrace": "People-watching",
+      "avoid": "People-pleasing"
+    },
+    {
+      "id": "embrace-avoid-197",
+      "status": "approved",
+      "embrace": "The right tool",
+      "avoid": "A butter knife"
+    },
+    {
+      "id": "embrace-avoid-198",
+      "status": "approved",
+      "embrace": "Spirit levels",
+      "avoid": "Wonky shelves"
+    },
+    {
+      "id": "embrace-avoid-199",
+      "status": "approved",
+      "embrace": "Charming wonkiness",
+      "avoid": "Spotless perfection"
+    },
+    {
+      "id": "embrace-avoid-200",
+      "status": "approved",
+      "embrace": "Messy art",
+      "avoid": "Tidy fear"
+    },
+    {
+      "id": "embrace-avoid-201",
+      "status": "approved",
+      "embrace": "Finger painting",
+      "avoid": "Fussy brushwork"
+    },
+    {
+      "id": "embrace-avoid-202",
+      "status": "approved",
+      "embrace": "Crayons",
+      "avoid": "Committees"
+    },
+    {
+      "id": "embrace-avoid-203",
+      "status": "approved",
+      "embrace": "Collages",
+      "avoid": "Carbon copies"
+    },
+    {
+      "id": "embrace-avoid-204",
+      "status": "approved",
+      "embrace": "Mixtapes",
+      "avoid": "Shuffle regret"
+    },
+    {
+      "id": "embrace-avoid-205",
+      "status": "approved",
+      "embrace": "Air guitar",
+      "avoid": "Air quotes"
+    },
+    {
+      "id": "embrace-avoid-206",
+      "status": "approved",
+      "embrace": "Karaoke",
+      "avoid": "Mic hogging"
+    },
+    {
+      "id": "embrace-avoid-207",
+      "status": "approved",
+      "embrace": "Pop quizzes",
+      "avoid": "Pop-up ads"
+    },
+    {
+      "id": "embrace-avoid-208",
+      "status": "approved",
+      "embrace": "Trivia",
+      "avoid": "Know-it-alls"
+    },
+    {
+      "id": "embrace-avoid-209",
+      "status": "approved",
+      "embrace": "Fun facts",
+      "avoid": "Hot takes"
+    },
+    {
+      "id": "embrace-avoid-210",
+      "status": "approved",
+      "embrace": "Dictionary dives",
+      "avoid": "Spellcheck fights"
+    },
+    {
+      "id": "embrace-avoid-211",
+      "status": "approved",
+      "embrace": "Plain words",
+      "avoid": "Jargon"
+    },
+    {
+      "id": "embrace-avoid-212",
+      "status": "approved",
+      "embrace": "Question marks",
+      "avoid": "Exclamation rants"
+    },
+    {
+      "id": "embrace-avoid-213",
+      "status": "approved",
+      "embrace": "Strolls",
+      "avoid": "Sprints"
+    },
+    {
+      "id": "embrace-avoid-214",
+      "status": "approved",
+      "embrace": "Unexpected guests",
+      "avoid": "Spotless pretence"
+    },
+    {
+      "id": "embrace-avoid-215",
+      "status": "approved",
+      "embrace": "Open invitations",
+      "avoid": "Strict guest lists"
+    },
+    {
+      "id": "embrace-avoid-216",
+      "status": "approved",
+      "embrace": "Planting seeds",
+      "avoid": "Digging in heels"
+    },
+    {
+      "id": "embrace-avoid-217",
+      "status": "approved",
+      "embrace": "Late bloomers",
+      "avoid": "Early judgements"
+    },
+    {
+      "id": "embrace-avoid-218",
+      "status": "approved",
+      "embrace": "Roots",
+      "avoid": "Ruts"
+    },
+    {
+      "id": "embrace-avoid-219",
+      "status": "approved",
+      "embrace": "Branches",
+      "avoid": "Brambles"
+    },
+    {
+      "id": "embrace-avoid-220",
+      "status": "approved",
+      "embrace": "Acorns",
+      "avoid": "Overnight oaks"
+    },
+    {
+      "id": "embrace-avoid-221",
+      "status": "approved",
+      "embrace": "Low-hanging fruit",
+      "avoid": "High horses"
+    },
+    {
+      "id": "embrace-avoid-222",
+      "status": "approved",
+      "embrace": "Moving on",
+      "avoid": "Dwelling"
+    },
+    {
+      "id": "embrace-avoid-223",
+      "status": "approved",
+      "embrace": "Letting it slide",
+      "avoid": "Holding court"
+    },
+    {
+      "id": "embrace-avoid-224",
+      "status": "approved",
+      "embrace": "Clean breaks",
+      "avoid": "Lingering sulks"
+    },
+    {
+      "id": "embrace-avoid-225",
+      "status": "approved",
+      "embrace": "Holding your tongue",
+      "avoid": "Having the last word"
+    },
+    {
+      "id": "embrace-avoid-226",
+      "status": "approved",
+      "embrace": "Making peace",
+      "avoid": "Making points"
+    },
+    {
+      "id": "embrace-avoid-227",
+      "status": "approved",
+      "embrace": "Gentle nudges",
+      "avoid": "Shoves"
+    },
+    {
+      "id": "embrace-avoid-228",
+      "status": "approved",
+      "embrace": "Light steps",
+      "avoid": "Heavy sighs"
+    },
+    {
+      "id": "embrace-avoid-229",
+      "status": "approved",
+      "embrace": "Shrugging",
+      "avoid": "Stewing"
+    },
+    {
+      "id": "embrace-avoid-230",
+      "status": "approved",
+      "embrace": "Folding laundry",
+      "avoid": "The chair pile"
+    },
+    {
+      "id": "embrace-avoid-231",
+      "status": "approved",
+      "embrace": "Clean counters",
+      "avoid": "Counterarguments"
+    },
+    {
+      "id": "embrace-avoid-232",
+      "status": "approved",
+      "embrace": "Fresh towels",
+      "avoid": "Throwing in the towel"
+    },
+    {
+      "id": "embrace-avoid-233",
+      "status": "approved",
+      "embrace": "Making the bed",
+      "avoid": "Lying in it"
+    },
+    {
+      "id": "embrace-avoid-234",
+      "status": "approved",
+      "embrace": "Fountain pens",
+      "avoid": "Chewed biros"
+    },
+    {
+      "id": "embrace-avoid-235",
+      "status": "approved",
+      "embrace": "Pencilling it in",
+      "avoid": "Permanent markers"
+    },
+    {
+      "id": "embrace-avoid-236",
+      "status": "approved",
+      "embrace": "Undo buttons",
+      "avoid": "Overdoing it"
+    },
+    {
+      "id": "embrace-avoid-237",
+      "status": "approved",
+      "embrace": "Reboots",
+      "avoid": "Reruns"
+    },
+    {
+      "id": "embrace-avoid-238",
+      "status": "approved",
+      "embrace": "Happy endings",
+      "avoid": "Unneeded sequels"
+    },
+    {
+      "id": "embrace-avoid-239",
+      "status": "approved",
+      "embrace": "Proper naps",
+      "avoid": "Power struggles"
+    },
+    {
+      "id": "embrace-avoid-240",
+      "status": "approved",
+      "embrace": "Catnaps",
+      "avoid": "Cat-and-mouse games"
+    },
+    {
+      "id": "embrace-avoid-241",
+      "status": "approved",
+      "embrace": "Hammock thinking",
+      "avoid": "Treadmill thinking"
+    },
+    {
+      "id": "embrace-avoid-242",
+      "status": "approved",
+      "embrace": "Lazy rivers",
+      "avoid": "Rat races"
+    },
+    {
+      "id": "embrace-avoid-243",
+      "status": "approved",
+      "embrace": "Candlelight",
+      "avoid": "Screen glare"
+    },
+    {
+      "id": "embrace-avoid-244",
+      "status": "approved",
+      "embrace": "Night lights",
+      "avoid": "Monster worries"
+    },
+    {
+      "id": "embrace-avoid-245",
+      "status": "approved",
+      "embrace": "Stargazing",
+      "avoid": "Navel-gazing"
+    },
+    {
+      "id": "embrace-avoid-246",
+      "status": "approved",
+      "embrace": "Bird names",
+      "avoid": "Name-calling"
+    },
+    {
+      "id": "embrace-avoid-247",
+      "status": "approved",
+      "embrace": "Wildflowers",
+      "avoid": "Manicured lawns"
+    },
+    {
+      "id": "embrace-avoid-248",
+      "status": "approved",
+      "embrace": "Smooth stones",
+      "avoid": "Rough edges"
+    },
+    {
+      "id": "embrace-avoid-249",
+      "status": "approved",
+      "embrace": "Ladders",
+      "avoid": "Snakes"
+    },
+    {
+      "id": "embrace-avoid-250",
+      "status": "approved",
+      "embrace": "Wild cards",
+      "avoid": "Predictable moves"
+    },
+    {
+      "id": "embrace-avoid-251",
+      "status": "approved",
+      "embrace": "Open books",
+      "avoid": "Closed doors"
+    },
+    {
+      "id": "embrace-avoid-252",
+      "status": "approved",
+      "embrace": "Jokers",
+      "avoid": "Party poopers"
+    },
+    {
+      "id": "embrace-avoid-253",
+      "status": "approved",
+      "embrace": "Party tricks",
+      "avoid": "Cheap tricks"
+    },
+    {
+      "id": "embrace-avoid-254",
+      "status": "approved",
+      "embrace": "Magic tricks",
+      "avoid": "Mind games"
+    },
+    {
+      "id": "embrace-avoid-255",
+      "status": "approved",
+      "embrace": "Charades",
+      "avoid": "Pretences"
+    },
+    {
+      "id": "embrace-avoid-256",
+      "status": "approved",
+      "embrace": "Hide-and-seek",
+      "avoid": "Hiding from chores"
+    },
+    {
+      "id": "embrace-avoid-257",
+      "status": "approved",
+      "embrace": "Treasure hunts",
+      "avoid": "Lost causes"
+    },
+    {
+      "id": "embrace-avoid-258",
+      "status": "approved",
+      "embrace": "Chores with music",
+      "avoid": "Chores with sighs"
+    },
+    {
+      "id": "embrace-avoid-259",
+      "status": "approved",
+      "embrace": "Dusting",
+      "avoid": "Brooding"
+    },
+    {
+      "id": "embrace-avoid-260",
+      "status": "approved",
+      "embrace": "Breathing room",
+      "avoid": "Breathless hurry"
+    },
+    {
+      "id": "embrace-avoid-261",
+      "status": "approved",
+      "embrace": "Ticking boxes",
+      "avoid": "Boxing yourself in"
+    },
+    {
+      "id": "embrace-avoid-262",
+      "status": "approved",
+      "embrace": "Wrapping up",
+      "avoid": "Unravelling"
+    },
+    {
+      "id": "embrace-avoid-263",
+      "status": "approved",
+      "embrace": "Knitting threads",
+      "avoid": "Splitting hairs"
+    },
+    {
+      "id": "embrace-avoid-264",
+      "status": "approved",
+      "embrace": "Spinning yarns",
+      "avoid": "Twisting facts"
+    },
+    {
+      "id": "embrace-avoid-265",
+      "status": "approved",
+      "embrace": "Bedtime stories",
+      "avoid": "Morning dramas"
+    },
+    {
+      "id": "embrace-avoid-266",
+      "status": "approved",
+      "embrace": "Storytime",
+      "avoid": "Screen time"
+    },
+    {
+      "id": "embrace-avoid-267",
+      "status": "approved",
+      "embrace": "Comic strips",
+      "avoid": "Comment sections"
+    },
+    {
+      "id": "embrace-avoid-268",
+      "status": "approved",
+      "embrace": "Handshakes",
+      "avoid": "Hand-wringing"
+    },
+    {
+      "id": "embrace-avoid-269",
+      "status": "approved",
+      "embrace": "Group hugs",
+      "avoid": "Group chats"
+    },
+    {
+      "id": "embrace-avoid-270",
+      "status": "approved",
+      "embrace": "Teamwork",
+      "avoid": "Turf wars"
+    },
+    {
+      "id": "embrace-avoid-271",
+      "status": "approved",
+      "embrace": "Keeping promises",
+      "avoid": "Keeping tabs"
+    },
+    {
+      "id": "embrace-avoid-272",
+      "status": "approved",
+      "embrace": "Lending a hand",
+      "avoid": "Pointing fingers"
+    },
+    {
+      "id": "embrace-avoid-273",
+      "status": "approved",
+      "embrace": "Bright ideas",
+      "avoid": "Dim views"
+    },
+    {
+      "id": "embrace-avoid-274",
+      "status": "approved",
+      "embrace": "Snail mail",
+      "avoid": "Instant regret"
+    },
+    {
+      "id": "embrace-avoid-275",
+      "status": "approved",
+      "embrace": "Long answers",
+      "avoid": "Short tempers"
+    },
+    {
+      "id": "embrace-avoid-276",
+      "status": "approved",
+      "embrace": "Sketchbooks",
+      "avoid": "Scorecards"
+    },
+    {
+      "id": "embrace-avoid-277",
+      "status": "approved",
+      "embrace": "Rolling with it",
+      "avoid": "Rolling eyes"
+    },
+    {
+      "id": "embrace-avoid-278",
+      "status": "approved",
+      "embrace": "Volunteering",
+      "avoid": "Voluntelling"
+    },
+    {
+      "id": "embrace-avoid-279",
+      "status": "approved",
+      "embrace": "Giving credit",
+      "avoid": "Taking credit"
+    },
+    {
+      "id": "embrace-avoid-280",
+      "status": "approved",
+      "embrace": "Supporting roles",
+      "avoid": "Leading questions"
+    },
+    {
+      "id": "embrace-avoid-281",
+      "status": "approved",
+      "embrace": "Harmonies",
+      "avoid": "Echo chambers"
+    },
+    {
+      "id": "embrace-avoid-282",
+      "status": "approved",
+      "embrace": "Duets",
+      "avoid": "Monologues"
+    },
+    {
+      "id": "embrace-avoid-283",
+      "status": "approved",
+      "embrace": "Dress rehearsals",
+      "avoid": "Opening-night nerves"
+    },
+    {
+      "id": "embrace-avoid-284",
+      "status": "approved",
+      "embrace": "Stage whispers",
+      "avoid": "Shouting matches"
+    },
+    {
+      "id": "embrace-avoid-285",
+      "status": "approved",
+      "embrace": "Mismatched mugs",
+      "avoid": "Matching sets"
+    },
+    {
+      "id": "embrace-avoid-286",
+      "status": "approved",
+      "embrace": "Lumpy pottery",
+      "avoid": "Flawless shop-bought"
+    },
+    {
+      "id": "embrace-avoid-287",
+      "status": "approved",
+      "embrace": "Handmade cards",
+      "avoid": "Bulk messages"
+    },
+    {
+      "id": "embrace-avoid-288",
+      "status": "approved",
+      "embrace": "Scrapbooks",
+      "avoid": "Scrap heaps"
+    },
+    {
+      "id": "embrace-avoid-289",
+      "status": "approved",
+      "embrace": "Darning",
+      "avoid": "Discarding"
+    },
+    {
+      "id": "embrace-avoid-290",
+      "status": "approved",
+      "embrace": "Oiling hinges",
+      "avoid": "Creaky excuses"
+    },
+    {
+      "id": "embrace-avoid-291",
+      "status": "approved",
+      "embrace": "Duct tape",
+      "avoid": "Red tape"
+    },
+    {
+      "id": "embrace-avoid-292",
+      "status": "approved",
+      "embrace": "Glue sticks",
+      "avoid": "Sticking points"
+    },
+    {
+      "id": "embrace-avoid-293",
+      "status": "approved",
+      "embrace": "Bubble wrap",
+      "avoid": "Popping off"
+    },
+    {
+      "id": "embrace-avoid-294",
+      "status": "approved",
+      "embrace": "Balloons",
+      "avoid": "Deflating remarks"
+    },
+    {
+      "id": "embrace-avoid-295",
+      "status": "approved",
+      "embrace": "Kites",
+      "avoid": "Strings attached"
+    },
+    {
+      "id": "embrace-avoid-296",
+      "status": "approved",
+      "embrace": "Yo-yos",
+      "avoid": "Mood swings"
+    },
+    {
+      "id": "embrace-avoid-297",
+      "status": "approved",
+      "embrace": "Seesaws",
+      "avoid": "Tipping points"
+    },
+    {
+      "id": "embrace-avoid-298",
+      "status": "approved",
+      "embrace": "Slides",
+      "avoid": "Slippery slopes"
+    },
+    {
+      "id": "embrace-avoid-299",
+      "status": "approved",
+      "embrace": "Marbles",
+      "avoid": "Losing them all"
+    },
+    {
+      "id": "embrace-avoid-300",
+      "status": "approved",
+      "embrace": "Lining up dominoes",
+      "avoid": "Knock-on effects"
+    },
+    {
+      "id": "embrace-avoid-301",
+      "status": "approved",
+      "embrace": "Fuzzy jumpers",
+      "avoid": "Prickly moods"
+    },
+    {
+      "id": "embrace-avoid-302",
+      "status": "approved",
+      "embrace": "Slippers",
+      "avoid": "Slip-ups"
+    },
+    {
+      "id": "embrace-avoid-303",
+      "status": "approved",
+      "embrace": "Lending pens",
+      "avoid": "Pen-hoarding"
+    },
+    {
+      "id": "embrace-avoid-304",
+      "status": "approved",
+      "embrace": "Proofreading",
+      "avoid": "Hasty typos"
+    },
+    {
+      "id": "embrace-avoid-305",
+      "status": "approved",
+      "embrace": "Calligraphy",
+      "avoid": "Scribbled apologies"
+    },
+    {
+      "id": "embrace-avoid-306",
+      "status": "approved",
+      "embrace": "Short voice notes",
+      "avoid": "Podcast-length ones"
+    },
+    {
+      "id": "embrace-avoid-307",
+      "status": "approved",
+      "embrace": "Phone calls",
+      "avoid": "Phone tag"
+    },
+    {
+      "id": "embrace-avoid-308",
+      "status": "approved",
+      "embrace": "Horizons",
+      "avoid": "Blinkers"
+    },
+    {
+      "id": "embrace-avoid-309",
+      "status": "approved",
+      "embrace": "Binoculars",
+      "avoid": "Tunnel vision"
+    },
+    {
+      "id": "embrace-avoid-310",
+      "status": "approved",
+      "embrace": "Molehills",
+      "avoid": "Mountains"
+    },
+    {
+      "id": "embrace-avoid-311",
+      "status": "approved",
+      "embrace": "Compasses",
+      "avoid": "Weathervanes"
+    },
+    {
+      "id": "embrace-avoid-312",
+      "status": "approved",
+      "embrace": "Harbours",
+      "avoid": "Choppy seas"
+    },
+    {
+      "id": "embrace-avoid-313",
+      "status": "approved",
+      "embrace": "Rowing together",
+      "avoid": "Rocking the boat"
+    },
+    {
+      "id": "embrace-avoid-314",
+      "status": "approved",
+      "embrace": "Paddling",
+      "avoid": "Drifting"
+    },
+    {
+      "id": "embrace-avoid-315",
+      "status": "approved",
+      "embrace": "Floating",
+      "avoid": "Sinking feelings"
+    },
+    {
+      "id": "embrace-avoid-316",
+      "status": "approved",
+      "embrace": "Building bridges",
+      "avoid": "Burning them"
+    },
+    {
+      "id": "embrace-avoid-317",
+      "status": "approved",
+      "embrace": "Signposts",
+      "avoid": "Mixed signals"
+    },
+    {
+      "id": "embrace-avoid-318",
+      "status": "approved",
+      "embrace": "Green lights",
+      "avoid": "Red flags"
+    },
+    {
+      "id": "embrace-avoid-319",
+      "status": "approved",
+      "embrace": "Treasure maps",
+      "avoid": "Fool's errands"
+    },
+    {
+      "id": "embrace-avoid-320",
+      "status": "approved",
+      "embrace": "Ducks in a row",
+      "avoid": "Sitting ducks"
+    },
+    {
+      "id": "embrace-avoid-321",
+      "status": "approved",
+      "embrace": "Tortoise pace",
+      "avoid": "Hare-brained schemes"
+    },
+    {
+      "id": "embrace-avoid-322",
+      "status": "approved",
+      "embrace": "Busy bees",
+      "avoid": "Hornets' nests"
+    },
+    {
+      "id": "embrace-avoid-323",
+      "status": "approved",
+      "embrace": "Naming the elephant",
+      "avoid": "Tiptoeing around"
+    },
+    {
+      "id": "embrace-avoid-324",
+      "status": "approved",
+      "embrace": "Brave asks",
+      "avoid": "Paper tigers"
+    },
+    {
+      "id": "embrace-avoid-325",
+      "status": "approved",
+      "embrace": "Cat-like curiosity",
+      "avoid": "Herding cats"
+    },
+    {
+      "id": "embrace-avoid-326",
+      "status": "approved",
+      "embrace": "Puppy enthusiasm",
+      "avoid": "Hangdog moods"
+    },
+    {
+      "id": "embrace-avoid-327",
+      "status": "approved",
+      "embrace": "Social butterflies",
+      "avoid": "Wallflower worries"
+    },
+    {
+      "id": "embrace-avoid-328",
+      "status": "approved",
+      "embrace": "Mind maps",
+      "avoid": "Mind reading"
+    },
+    {
+      "id": "embrace-avoid-329",
+      "status": "approved",
+      "embrace": "Brainstorms",
+      "avoid": "Brain fog"
+    },
+    {
+      "id": "embrace-avoid-330",
+      "status": "approved",
+      "embrace": "Trains of thought",
+      "avoid": "Derailments"
+    },
+    {
+      "id": "embrace-avoid-331",
+      "status": "approved",
+      "embrace": "Old photos",
+      "avoid": "Old arguments"
+    },
+    {
+      "id": "embrace-avoid-332",
+      "status": "approved",
+      "embrace": "Throwbacks",
+      "avoid": "Setbacks"
+    },
+    {
+      "id": "embrace-avoid-333",
+      "status": "approved",
+      "embrace": "Upbeat tunes",
+      "avoid": "Downbeat news"
+    },
+    {
+      "id": "embrace-avoid-334",
+      "status": "approved",
+      "embrace": "Outings",
+      "avoid": "Outbursts"
+    },
+    {
+      "id": "embrace-avoid-335",
+      "status": "approved",
+      "embrace": "Insights",
+      "avoid": "Infighting"
+    },
+    {
+      "id": "embrace-avoid-336",
+      "status": "approved",
+      "embrace": "Overtures",
+      "avoid": "Overreactions"
+    },
+    {
+      "id": "embrace-avoid-337",
+      "status": "approved",
+      "embrace": "Understatement",
+      "avoid": "Overstatement"
+    },
+    {
+      "id": "embrace-avoid-338",
+      "status": "approved",
+      "embrace": "Musical chairs",
+      "avoid": "Musical differences"
+    },
+    {
+      "id": "embrace-avoid-339",
+      "status": "approved",
+      "embrace": "Pass the parcel",
+      "avoid": "Passing the buck"
+    },
+    {
+      "id": "embrace-avoid-340",
+      "status": "approved",
+      "embrace": "Hopping on board",
+      "avoid": "Jumping ship"
+    },
+    {
+      "id": "embrace-avoid-341",
+      "status": "approved",
+      "embrace": "Jam sessions",
+      "avoid": "Traffic jams"
+    },
+    {
+      "id": "embrace-avoid-342",
+      "status": "approved",
+      "embrace": "Drumming fingers",
+      "avoid": "Drumming up drama"
+    },
+    {
+      "id": "embrace-avoid-343",
+      "status": "approved",
+      "embrace": "Tuning in",
+      "avoid": "Tuning out"
+    },
+    {
+      "id": "embrace-avoid-344",
+      "status": "approved",
+      "embrace": "Volume down",
+      "avoid": "Voices raised"
+    },
+    {
+      "id": "embrace-avoid-345",
+      "status": "approved",
+      "embrace": "Encores",
+      "avoid": "Exit strategies"
+    },
+    {
+      "id": "embrace-avoid-346",
+      "status": "approved",
+      "embrace": "Stepping stones",
+      "avoid": "Stepping on toes"
+    },
+    {
+      "id": "embrace-avoid-347",
+      "status": "approved",
+      "embrace": "Toe-tapping",
+      "avoid": "Toeing the line"
+    },
+    {
+      "id": "embrace-avoid-348",
+      "status": "approved",
+      "embrace": "Foot in the door",
+      "avoid": "Foot in mouth"
+    },
+    {
+      "id": "embrace-avoid-349",
+      "status": "approved",
+      "embrace": "Hands-on help",
+      "avoid": "Armchair advice"
+    },
+    {
+      "id": "embrace-avoid-350",
+      "status": "approved",
+      "embrace": "Heads-up",
+      "avoid": "Heads down"
+    },
+    {
+      "id": "embrace-avoid-351",
+      "status": "approved",
+      "embrace": "Rainbows of pens",
+      "avoid": "Black-and-white rules"
+    },
+    {
+      "id": "embrace-avoid-352",
+      "status": "approved",
+      "embrace": "Spare blankets",
+      "avoid": "Blanket statements"
+    },
+    {
+      "id": "embrace-avoid-353",
+      "status": "approved",
+      "embrace": "Fair shares",
+      "avoid": "Lion's shares"
+    },
+    {
+      "id": "embrace-avoid-354",
+      "status": "approved",
+      "embrace": "Freshly sharpened",
+      "avoid": "Freshly sulking"
+    },
+    {
+      "id": "embrace-avoid-355",
+      "status": "approved",
+      "embrace": "Sly smiles",
+      "avoid": "Smug grins"
+    },
+    {
+      "id": "embrace-avoid-356",
+      "status": "approved",
+      "embrace": "Kind winks",
+      "avoid": "Raised eyebrows"
+    },
+    {
+      "id": "embrace-avoid-357",
+      "status": "approved",
+      "embrace": "Tiny hellos",
+      "avoid": "Grand entrances"
+    },
+    {
+      "id": "embrace-avoid-358",
+      "status": "approved",
+      "embrace": "Library hush",
+      "avoid": "Megaphone opinions"
+    },
+    {
+      "id": "embrace-avoid-359",
+      "status": "approved",
+      "embrace": "Tinkering",
+      "avoid": "Tampering"
+    },
+    {
+      "id": "embrace-avoid-360",
+      "status": "approved",
+      "embrace": "Whimsy",
+      "avoid": "Worst cases"
+    },
+    {
+      "id": "embrace-avoid-361",
+      "status": "approved",
+      "embrace": "Double knots",
+      "avoid": "Tripping over details"
+    },
+    {
+      "id": "embrace-avoid-362",
+      "status": "approved",
+      "embrace": "Lingering goodbyes",
+      "avoid": "Hasty exits"
+    },
+    {
+      "id": "embrace-avoid-363",
+      "status": "approved",
+      "embrace": "Plain facts",
+      "avoid": "Hot air"
+    },
+    {
+      "id": "embrace-avoid-364",
+      "status": "approved",
+      "embrace": "Paper maps",
+      "avoid": "Blind faith in GPS"
+    },
+    {
+      "id": "embrace-avoid-365",
+      "status": "approved",
+      "embrace": "Spare keys",
+      "avoid": "Locked-out panic"
     }
   ]
 }

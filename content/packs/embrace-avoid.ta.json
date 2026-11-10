@@ -19,6 +19,2184 @@
       "status": "approved",
       "embrace": "சிறிய தொடக்கங்கள்",
       "avoid": "அளவுக்கு மீறிய யோசனை"
+    },
+    {
+      "id": "embrace-avoid-3",
+      "status": "approved",
+      "embrace": "நல்ல கேள்விகள்",
+      "avoid": "அரைகுறை முடிவுகள்"
+    },
+    {
+      "id": "embrace-avoid-4",
+      "status": "approved",
+      "embrace": "பழைய பாடல்கள்",
+      "avoid": "புதிய புலம்பல்கள்"
+    },
+    {
+      "id": "embrace-avoid-5",
+      "status": "approved",
+      "embrace": "சின்ன நடை",
+      "avoid": "நீண்ட வாக்குவாதம்"
+    },
+    {
+      "id": "embrace-avoid-6",
+      "status": "approved",
+      "embrace": "சிரிப்பு",
+      "avoid": "சிடுசிடுப்பு"
+    },
+    {
+      "id": "embrace-avoid-7",
+      "status": "approved",
+      "embrace": "கைப்பட எழுத்து",
+      "avoid": "அவசரக் குறுஞ்செய்தி"
+    },
+    {
+      "id": "embrace-avoid-8",
+      "status": "approved",
+      "embrace": "ஜன்னல் வெளிச்சம்",
+      "avoid": "திரை வெளிச்சம்"
+    },
+    {
+      "id": "embrace-avoid-9",
+      "status": "approved",
+      "embrace": "பொறுமை",
+      "avoid": "பொருமல்"
+    },
+    {
+      "id": "embrace-avoid-10",
+      "status": "approved",
+      "embrace": "நன்றி சொல்லுதல்",
+      "avoid": "குறை சொல்லுதல்"
+    },
+    {
+      "id": "embrace-avoid-11",
+      "status": "approved",
+      "embrace": "வேடிக்கை பார்த்தல்",
+      "avoid": "வம்பு பேசுதல்"
+    },
+    {
+      "id": "embrace-avoid-12",
+      "status": "approved",
+      "embrace": "செடிக்குத் தண்ணீர்",
+      "avoid": "பழைய கோபம்"
+    },
+    {
+      "id": "embrace-avoid-13",
+      "status": "approved",
+      "embrace": "ஒழுங்கான மேசை",
+      "avoid": "குவிந்த குப்பை"
+    },
+    {
+      "id": "embrace-avoid-14",
+      "status": "approved",
+      "embrace": "சுவையான உரையாடல்",
+      "avoid": "சுவையற்ற வதந்தி"
+    },
+    {
+      "id": "embrace-avoid-15",
+      "status": "approved",
+      "embrace": "இசை",
+      "avoid": "இரைச்சல்"
+    },
+    {
+      "id": "embrace-avoid-16",
+      "status": "approved",
+      "embrace": "கவனம்",
+      "avoid": "கவனச்சிதறல்"
+    },
+    {
+      "id": "embrace-avoid-17",
+      "status": "approved",
+      "embrace": "சிறு வெற்றிகள்",
+      "avoid": "பெரும் கவலைகள்"
+    },
+    {
+      "id": "embrace-avoid-18",
+      "status": "approved",
+      "embrace": "நிதானம்",
+      "avoid": "நெருக்கடி"
+    },
+    {
+      "id": "embrace-avoid-19",
+      "status": "approved",
+      "embrace": "பகல் கனவு",
+      "avoid": "இரவுக் கவலை"
+    },
+    {
+      "id": "embrace-avoid-20",
+      "status": "approved",
+      "embrace": "நல்ல புத்தகம்",
+      "avoid": "முடிவில்லா உருட்டல்"
+    },
+    {
+      "id": "embrace-avoid-21",
+      "status": "approved",
+      "embrace": "தெளிவு",
+      "avoid": "குழப்பம்"
+    },
+    {
+      "id": "embrace-avoid-22",
+      "status": "approved",
+      "embrace": "கைகொடுத்தல்",
+      "avoid": "கைவிரித்தல்"
+    },
+    {
+      "id": "embrace-avoid-23",
+      "status": "approved",
+      "embrace": "சின்னச் சந்தோஷம்",
+      "avoid": "பெரிய எதிர்பார்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-24",
+      "status": "approved",
+      "embrace": "ஆர்வம்",
+      "avoid": "அலட்சியம்"
+    },
+    {
+      "id": "embrace-avoid-25",
+      "status": "approved",
+      "embrace": "நேர்மை",
+      "avoid": "நடிப்பு"
+    },
+    {
+      "id": "embrace-avoid-26",
+      "status": "approved",
+      "embrace": "மென்மையான வார்த்தை",
+      "avoid": "கூர்மையான பதில்"
+    },
+    {
+      "id": "embrace-avoid-27",
+      "status": "approved",
+      "embrace": "வானம் பார்த்தல்",
+      "avoid": "வம்பு வளர்த்தல்"
+    },
+    {
+      "id": "embrace-avoid-28",
+      "status": "approved",
+      "embrace": "புன்னகை",
+      "avoid": "முகச்சுளிப்பு"
+    },
+    {
+      "id": "embrace-avoid-29",
+      "status": "approved",
+      "embrace": "முதல் அடி",
+      "avoid": "கடைசி நிமிடம்"
+    },
+    {
+      "id": "embrace-avoid-30",
+      "status": "approved",
+      "embrace": "ஒரு பட்டியல்",
+      "avoid": "ஓராயிரம் பதற்றம்"
+    },
+    {
+      "id": "embrace-avoid-31",
+      "status": "approved",
+      "embrace": "இடைவேளை",
+      "avoid": "இடைவிடாத ஓட்டம்"
+    },
+    {
+      "id": "embrace-avoid-32",
+      "status": "approved",
+      "embrace": "நேரத்துக்கு வருதல்",
+      "avoid": "நேரம் கடத்துதல்"
+    },
+    {
+      "id": "embrace-avoid-33",
+      "status": "approved",
+      "embrace": "காகிதப் பட்டம்",
+      "avoid": "காரணமற்ற கோபம்"
+    },
+    {
+      "id": "embrace-avoid-34",
+      "status": "approved",
+      "embrace": "சுத்தமான மேசை",
+      "avoid": "சிதறிய எண்ணங்கள்"
+    },
+    {
+      "id": "embrace-avoid-35",
+      "status": "approved",
+      "embrace": "நகைச்சுவை",
+      "avoid": "நக்கல்"
+    },
+    {
+      "id": "embrace-avoid-36",
+      "status": "approved",
+      "embrace": "மன்னிப்பு",
+      "avoid": "மனக்கசப்பு"
+    },
+    {
+      "id": "embrace-avoid-37",
+      "status": "approved",
+      "embrace": "உண்மையான பாராட்டு",
+      "avoid": "போலிப் புகழ்ச்சி"
+    },
+    {
+      "id": "embrace-avoid-38",
+      "status": "approved",
+      "embrace": "சின்ன ஓய்வு",
+      "avoid": "பெரிய சுமை"
+    },
+    {
+      "id": "embrace-avoid-39",
+      "status": "approved",
+      "embrace": "விசில் அடித்தல்",
+      "avoid": "பெருமூச்சு"
+    },
+    {
+      "id": "embrace-avoid-40",
+      "status": "approved",
+      "embrace": "கிறுக்கல் ஓவியம்",
+      "avoid": "கடுமையான விமர்சனம்"
+    },
+    {
+      "id": "embrace-avoid-41",
+      "status": "approved",
+      "embrace": "எளிமை",
+      "avoid": "ஆடம்பரம்"
+    },
+    {
+      "id": "embrace-avoid-42",
+      "status": "approved",
+      "embrace": "நிதானமான பதில்",
+      "avoid": "உடனடி எதிர்வினை"
+    },
+    {
+      "id": "embrace-avoid-43",
+      "status": "approved",
+      "embrace": "கதை சொல்லுதல்",
+      "avoid": "கதை கட்டுதல்"
+    },
+    {
+      "id": "embrace-avoid-44",
+      "status": "approved",
+      "embrace": "சின்ன உதவி",
+      "avoid": "பெரிய அறிவுரை"
+    },
+    {
+      "id": "embrace-avoid-45",
+      "status": "approved",
+      "embrace": "உற்சாகம்",
+      "avoid": "சோம்பல்"
+    },
+    {
+      "id": "embrace-avoid-46",
+      "status": "approved",
+      "embrace": "தன்னம்பிக்கை",
+      "avoid": "தற்பெருமை"
+    },
+    {
+      "id": "embrace-avoid-47",
+      "status": "approved",
+      "embrace": "கற்றல்",
+      "avoid": "கடுகடுப்பு"
+    },
+    {
+      "id": "embrace-avoid-48",
+      "status": "approved",
+      "embrace": "தீர்மானம்",
+      "avoid": "தள்ளிப்போடுதல்"
+    },
+    {
+      "id": "embrace-avoid-49",
+      "status": "approved",
+      "embrace": "மென்மையான இசை",
+      "avoid": "உரத்த வாதம்"
+    },
+    {
+      "id": "embrace-avoid-50",
+      "status": "approved",
+      "embrace": "பகிர்தல்",
+      "avoid": "பதுக்குதல்"
+    },
+    {
+      "id": "embrace-avoid-51",
+      "status": "approved",
+      "embrace": "கவிதை",
+      "avoid": "கணக்கு"
+    },
+    {
+      "id": "embrace-avoid-52",
+      "status": "approved",
+      "embrace": "ஆச்சரியம்",
+      "avoid": "அலுப்பு"
+    },
+    {
+      "id": "embrace-avoid-53",
+      "status": "approved",
+      "embrace": "கேட்டல்",
+      "avoid": "குறுக்கிடுதல்"
+    },
+    {
+      "id": "embrace-avoid-54",
+      "status": "approved",
+      "embrace": "சொந்த வேகம்",
+      "avoid": "ஒப்பீடு"
+    },
+    {
+      "id": "embrace-avoid-55",
+      "status": "approved",
+      "embrace": "நீண்ட நடை",
+      "avoid": "நீண்ட முகம்"
+    },
+    {
+      "id": "embrace-avoid-56",
+      "status": "approved",
+      "embrace": "செடி வளர்ப்பு",
+      "avoid": "சண்டை வளர்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-57",
+      "status": "approved",
+      "embrace": "சுறுசுறுப்பு",
+      "avoid": "சுணக்கம்"
+    },
+    {
+      "id": "embrace-avoid-58",
+      "status": "approved",
+      "embrace": "கனிவு",
+      "avoid": "கண்டிப்பு"
+    },
+    {
+      "id": "embrace-avoid-59",
+      "status": "approved",
+      "embrace": "புதிய பாதை",
+      "avoid": "அதே சுற்று"
+    },
+    {
+      "id": "embrace-avoid-60",
+      "status": "approved",
+      "embrace": "மௌனம்",
+      "avoid": "முணுமுணுப்பு"
+    },
+    {
+      "id": "embrace-avoid-61",
+      "status": "approved",
+      "embrace": "விளையாட்டு",
+      "avoid": "வீம்பு"
+    },
+    {
+      "id": "embrace-avoid-62",
+      "status": "approved",
+      "embrace": "நிறைவு",
+      "avoid": "நிறைவேறாத பட்டியல்"
+    },
+    {
+      "id": "embrace-avoid-63",
+      "status": "approved",
+      "embrace": "எழுதுகோல்",
+      "avoid": "அழிப்பான்"
+    },
+    {
+      "id": "embrace-avoid-64",
+      "status": "approved",
+      "embrace": "சுய கேலி",
+      "avoid": "பிறர் கேலி"
+    },
+    {
+      "id": "embrace-avoid-65",
+      "status": "approved",
+      "embrace": "வண்ணங்கள்",
+      "avoid": "வறட்டுப் பிடிவாதம்"
+    },
+    {
+      "id": "embrace-avoid-66",
+      "status": "approved",
+      "embrace": "நல்ல செய்தி",
+      "avoid": "வதந்தி"
+    },
+    {
+      "id": "embrace-avoid-67",
+      "status": "approved",
+      "embrace": "இரண்டாவது வாய்ப்பு",
+      "avoid": "முதல் தீர்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-68",
+      "status": "approved",
+      "embrace": "உள்ளுணர்வு",
+      "avoid": "ஊர்ப்பேச்சு"
+    },
+    {
+      "id": "embrace-avoid-69",
+      "status": "approved",
+      "embrace": "புதிர்கள்",
+      "avoid": "புகார்கள்"
+    },
+    {
+      "id": "embrace-avoid-70",
+      "status": "approved",
+      "embrace": "எளிய திட்டம்",
+      "avoid": "சிக்கலான சாக்கு"
+    },
+    {
+      "id": "embrace-avoid-71",
+      "status": "approved",
+      "embrace": "நட்பு",
+      "avoid": "நச்சரிப்பு"
+    },
+    {
+      "id": "embrace-avoid-72",
+      "status": "approved",
+      "embrace": "மெதுவான வாசிப்பு",
+      "avoid": "வேகமான தீர்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-73",
+      "status": "approved",
+      "embrace": "ஓவியம்",
+      "avoid": "ஒப்பாரி"
+    },
+    {
+      "id": "embrace-avoid-74",
+      "status": "approved",
+      "embrace": "பாராட்டு",
+      "avoid": "பொறாமை"
+    },
+    {
+      "id": "embrace-avoid-75",
+      "status": "approved",
+      "embrace": "அன்பான சொல்",
+      "avoid": "அம்புச் சொல்"
+    },
+    {
+      "id": "embrace-avoid-76",
+      "status": "approved",
+      "embrace": "திட்டமிடல்",
+      "avoid": "திணறல்"
+    },
+    {
+      "id": "embrace-avoid-77",
+      "status": "approved",
+      "embrace": "சிரித்த முகம்",
+      "avoid": "சிடுமூஞ்சி"
+    },
+    {
+      "id": "embrace-avoid-78",
+      "status": "approved",
+      "embrace": "தன்னார்வம்",
+      "avoid": "தயக்கம்"
+    },
+    {
+      "id": "embrace-avoid-79",
+      "status": "approved",
+      "embrace": "வியப்பு",
+      "avoid": "வெறுப்பு"
+    },
+    {
+      "id": "embrace-avoid-80",
+      "status": "approved",
+      "embrace": "ஒப்புக்கொள்ளுதல்",
+      "avoid": "ஒளிந்துகொள்ளுதல்"
+    },
+    {
+      "id": "embrace-avoid-81",
+      "status": "approved",
+      "embrace": "கவனமாகக் கேட்டல்",
+      "avoid": "காதில் வாங்காமை"
+    },
+    {
+      "id": "embrace-avoid-82",
+      "status": "approved",
+      "embrace": "மனதார ஒரு வணக்கம்",
+      "avoid": "மனதுக்குள் முணுமுணுப்பு"
+    },
+    {
+      "id": "embrace-avoid-83",
+      "status": "approved",
+      "embrace": "துணிச்சல்",
+      "avoid": "பின்வாங்கல்"
+    },
+    {
+      "id": "embrace-avoid-84",
+      "status": "approved",
+      "embrace": "காகித விமானம்",
+      "avoid": "கனமான எண்ணம்"
+    },
+    {
+      "id": "embrace-avoid-85",
+      "status": "approved",
+      "embrace": "இனிய நினைவுகள்",
+      "avoid": "கசப்பான ஒப்பீடுகள்"
+    },
+    {
+      "id": "embrace-avoid-86",
+      "status": "approved",
+      "embrace": "நேரடிப் பேச்சு",
+      "avoid": "சுற்றிவளைப்பு"
+    },
+    {
+      "id": "embrace-avoid-87",
+      "status": "approved",
+      "embrace": "கைவேலை",
+      "avoid": "கைபேசி மோகம்"
+    },
+    {
+      "id": "embrace-avoid-88",
+      "status": "approved",
+      "embrace": "மென்மை",
+      "avoid": "முரட்டுத்தனம்"
+    },
+    {
+      "id": "embrace-avoid-89",
+      "status": "approved",
+      "embrace": "நம்பிக்கை",
+      "avoid": "நச்சு எண்ணம்"
+    },
+    {
+      "id": "embrace-avoid-90",
+      "status": "approved",
+      "embrace": "மன்னித்தல்",
+      "avoid": "மறக்காத குறை"
+    },
+    {
+      "id": "embrace-avoid-91",
+      "status": "approved",
+      "embrace": "நேர்த்தியான கையெழுத்து",
+      "avoid": "அவசரக் கிறுக்கல்"
+    },
+    {
+      "id": "embrace-avoid-92",
+      "status": "approved",
+      "embrace": "விடுகதை",
+      "avoid": "வீண்கதை"
+    },
+    {
+      "id": "embrace-avoid-93",
+      "status": "approved",
+      "embrace": "ஆர்வக் கேள்வி",
+      "avoid": "அவசர முடிவு"
+    },
+    {
+      "id": "embrace-avoid-94",
+      "status": "approved",
+      "embrace": "தெளிவான இலக்கு",
+      "avoid": "தெளிவற்ற பயம்"
+    },
+    {
+      "id": "embrace-avoid-95",
+      "status": "approved",
+      "embrace": "தாராள மனம்",
+      "avoid": "கஞ்சத்தனம்"
+    },
+    {
+      "id": "embrace-avoid-96",
+      "status": "approved",
+      "embrace": "உதவிக்கரம்",
+      "avoid": "உபதேசம்"
+    },
+    {
+      "id": "embrace-avoid-97",
+      "status": "approved",
+      "embrace": "அடக்கம்",
+      "avoid": "ஆணவம்"
+    },
+    {
+      "id": "embrace-avoid-98",
+      "status": "approved",
+      "embrace": "முயற்சி",
+      "avoid": "முன்முடிவு"
+    },
+    {
+      "id": "embrace-avoid-99",
+      "status": "approved",
+      "embrace": "இசைக்கு ஆட்டம்",
+      "avoid": "இடைவிடா யோசனை"
+    },
+    {
+      "id": "embrace-avoid-100",
+      "status": "approved",
+      "embrace": "சுத்தமான அலமாரி",
+      "avoid": "சுமையான நினைவு"
+    },
+    {
+      "id": "embrace-avoid-101",
+      "status": "approved",
+      "embrace": "வெளிச்சமான அறை",
+      "avoid": "இருட்டான யோசனை"
+    },
+    {
+      "id": "embrace-avoid-102",
+      "status": "approved",
+      "embrace": "சோம்பல் முறிப்பு",
+      "avoid": "சோர்வான புலம்பல்"
+    },
+    {
+      "id": "embrace-avoid-103",
+      "status": "approved",
+      "embrace": "இயல்பு",
+      "avoid": "பாசாங்கு"
+    },
+    {
+      "id": "embrace-avoid-104",
+      "status": "approved",
+      "embrace": "நேர்மையான பதில்",
+      "avoid": "நழுவல்"
+    },
+    {
+      "id": "embrace-avoid-105",
+      "status": "approved",
+      "embrace": "வாசிப்பு",
+      "avoid": "வதந்தி பரப்பல்"
+    },
+    {
+      "id": "embrace-avoid-106",
+      "status": "approved",
+      "embrace": "நம்பிக்கையான தொடக்கம்",
+      "avoid": "நடுவழி விலகல்"
+    },
+    {
+      "id": "embrace-avoid-107",
+      "status": "approved",
+      "embrace": "உறுதி",
+      "avoid": "ஊசலாட்டம்"
+    },
+    {
+      "id": "embrace-avoid-108",
+      "status": "approved",
+      "embrace": "இன்முகம்",
+      "avoid": "இறுக்கம்"
+    },
+    {
+      "id": "embrace-avoid-109",
+      "status": "approved",
+      "embrace": "விட்டுக்கொடுத்தல்",
+      "avoid": "வீண் பிடிவாதம்"
+    },
+    {
+      "id": "embrace-avoid-110",
+      "status": "approved",
+      "embrace": "மென்குரல்",
+      "avoid": "கூச்சல்"
+    },
+    {
+      "id": "embrace-avoid-111",
+      "status": "approved",
+      "embrace": "முழு கவனம்",
+      "avoid": "பல வேலைச் சிதறல்"
+    },
+    {
+      "id": "embrace-avoid-112",
+      "status": "approved",
+      "embrace": "சொல்லாமல் செய்தல்",
+      "avoid": "செய்யாமல் சொல்லுதல்"
+    },
+    {
+      "id": "embrace-avoid-113",
+      "status": "approved",
+      "embrace": "பெருந்தன்மை",
+      "avoid": "சிறுமை"
+    },
+    {
+      "id": "embrace-avoid-114",
+      "status": "approved",
+      "embrace": "நன்றிக் குறிப்பு",
+      "avoid": "நினைவூட்டல் தொல்லை"
+    },
+    {
+      "id": "embrace-avoid-115",
+      "status": "approved",
+      "embrace": "கைத்தட்டல்",
+      "avoid": "கண்டனம்"
+    },
+    {
+      "id": "embrace-avoid-116",
+      "status": "approved",
+      "embrace": "விடாமுயற்சி",
+      "avoid": "வீண் அவசரம்"
+    },
+    {
+      "id": "embrace-avoid-117",
+      "status": "approved",
+      "embrace": "காற்றோட்டமான அறை",
+      "avoid": "கனத்த மௌனம்"
+    },
+    {
+      "id": "embrace-avoid-118",
+      "status": "approved",
+      "embrace": "சுயமரியாதை",
+      "avoid": "சுயபரிதாபம்"
+    },
+    {
+      "id": "embrace-avoid-119",
+      "status": "approved",
+      "embrace": "அமைதி",
+      "avoid": "ஆரவாரம்"
+    },
+    {
+      "id": "embrace-avoid-120",
+      "status": "approved",
+      "embrace": "தேடல்",
+      "avoid": "தேக்கம்"
+    },
+    {
+      "id": "embrace-avoid-121",
+      "status": "approved",
+      "embrace": "மாற்றுக் கோணம்",
+      "avoid": "மாறாத பிடிவாதம்"
+    },
+    {
+      "id": "embrace-avoid-122",
+      "status": "approved",
+      "embrace": "கேள்விக்குறி",
+      "avoid": "முற்றுப்புள்ளி"
+    },
+    {
+      "id": "embrace-avoid-123",
+      "status": "approved",
+      "embrace": "ஆச்சரியக்குறி",
+      "avoid": "அடைப்புக்குறி"
+    },
+    {
+      "id": "embrace-avoid-124",
+      "status": "approved",
+      "embrace": "மெல்லிய இசை",
+      "avoid": "மனதின் இரைச்சல்"
+    },
+    {
+      "id": "embrace-avoid-125",
+      "status": "approved",
+      "embrace": "சிறு குறிப்பேடு",
+      "avoid": "பெரும் மறதி"
+    },
+    {
+      "id": "embrace-avoid-126",
+      "status": "approved",
+      "embrace": "ஞாபகக் குறிப்பு",
+      "avoid": "நாளைக்குத் தள்ளுதல்"
+    },
+    {
+      "id": "embrace-avoid-127",
+      "status": "approved",
+      "embrace": "தேடிப் படித்தல்",
+      "avoid": "தெரியாமல் பேசுதல்"
+    },
+    {
+      "id": "embrace-avoid-128",
+      "status": "approved",
+      "embrace": "வண்ணப் பென்சில்",
+      "avoid": "வறண்ட மனநிலை"
+    },
+    {
+      "id": "embrace-avoid-129",
+      "status": "approved",
+      "embrace": "குறும்பு",
+      "avoid": "குறைகூறல்"
+    },
+    {
+      "id": "embrace-avoid-130",
+      "status": "approved",
+      "embrace": "காத்திருத்தல்",
+      "avoid": "கடிந்துகொள்ளுதல்"
+    },
+    {
+      "id": "embrace-avoid-131",
+      "status": "approved",
+      "embrace": "விருந்தோம்பல்",
+      "avoid": "வீண் விமர்சனம்"
+    },
+    {
+      "id": "embrace-avoid-132",
+      "status": "approved",
+      "embrace": "கைகோர்த்தல்",
+      "avoid": "கைகழுவுதல்"
+    },
+    {
+      "id": "embrace-avoid-133",
+      "status": "approved",
+      "embrace": "எதிர்பாராத உதவி",
+      "avoid": "எதிர்பார்ப்புச் சுமை"
+    },
+    {
+      "id": "embrace-avoid-134",
+      "status": "approved",
+      "embrace": "சிரிப்பொலி",
+      "avoid": "சிணுங்கல்"
+    },
+    {
+      "id": "embrace-avoid-135",
+      "status": "approved",
+      "embrace": "தெளிவான குரல்",
+      "avoid": "தெளிவற்ற முணுமுணுப்பு"
+    },
+    {
+      "id": "embrace-avoid-136",
+      "status": "approved",
+      "embrace": "கனவுப் பட்டியல்",
+      "avoid": "கவலைப் பட்டியல்"
+    },
+    {
+      "id": "embrace-avoid-137",
+      "status": "approved",
+      "embrace": "சமாதானம்",
+      "avoid": "சண்டை"
+    },
+    {
+      "id": "embrace-avoid-138",
+      "status": "approved",
+      "embrace": "வழிகாட்டல்",
+      "avoid": "வழிமறித்தல்"
+    },
+    {
+      "id": "embrace-avoid-139",
+      "status": "approved",
+      "embrace": "புத்துணர்வு",
+      "avoid": "பழைய சலிப்பு"
+    },
+    {
+      "id": "embrace-avoid-140",
+      "status": "approved",
+      "embrace": "சின்னச் சவால்",
+      "avoid": "சின்னத்தனம்"
+    },
+    {
+      "id": "embrace-avoid-141",
+      "status": "approved",
+      "embrace": "நேர்மையான மன்னிப்பு",
+      "avoid": "நீண்ட விளக்கம்"
+    },
+    {
+      "id": "embrace-avoid-142",
+      "status": "approved",
+      "embrace": "மனதின் குரல்",
+      "avoid": "மந்தையின் குரல்"
+    },
+    {
+      "id": "embrace-avoid-143",
+      "status": "approved",
+      "embrace": "கதவைத் தட்டுதல்",
+      "avoid": "கதவை அடைத்தல்"
+    },
+    {
+      "id": "embrace-avoid-144",
+      "status": "approved",
+      "embrace": "ஓவியக் கண்",
+      "avoid": "ஒப்பீட்டுக் கண்"
+    },
+    {
+      "id": "embrace-avoid-145",
+      "status": "approved",
+      "embrace": "மலர்ந்த முகம்",
+      "avoid": "சுளித்த புருவம்"
+    },
+    {
+      "id": "embrace-avoid-146",
+      "status": "approved",
+      "embrace": "சாவகாசம்",
+      "avoid": "சலசலப்பு"
+    },
+    {
+      "id": "embrace-avoid-147",
+      "status": "approved",
+      "embrace": "கொஞ்சம் கிறுக்குத்தனம்",
+      "avoid": "நிறைய கணக்கு"
+    },
+    {
+      "id": "embrace-avoid-148",
+      "status": "approved",
+      "embrace": "புத்தக வாசனை",
+      "avoid": "புகைச்சல்"
+    },
+    {
+      "id": "embrace-avoid-149",
+      "status": "approved",
+      "embrace": "நம்பிக்கைத் துளி",
+      "avoid": "சந்தேக மேகம்"
+    },
+    {
+      "id": "embrace-avoid-150",
+      "status": "approved",
+      "embrace": "தன்னடக்கம்",
+      "avoid": "தம்பட்டம்"
+    },
+    {
+      "id": "embrace-avoid-151",
+      "status": "approved",
+      "embrace": "கனிவான பார்வை",
+      "avoid": "கடும் பார்வை"
+    },
+    {
+      "id": "embrace-avoid-152",
+      "status": "approved",
+      "embrace": "ஒழுங்கு",
+      "avoid": "ஒழுங்கீனம்"
+    },
+    {
+      "id": "embrace-avoid-153",
+      "status": "approved",
+      "embrace": "உற்சாகக் குரல்",
+      "avoid": "உறுமல்"
+    },
+    {
+      "id": "embrace-avoid-154",
+      "status": "approved",
+      "embrace": "எளிய ஆசை",
+      "avoid": "பேராசை"
+    },
+    {
+      "id": "embrace-avoid-155",
+      "status": "approved",
+      "embrace": "அன்பின் மொழி",
+      "avoid": "அதிகாரத் தொனி"
+    },
+    {
+      "id": "embrace-avoid-156",
+      "status": "approved",
+      "embrace": "மனப்பூர்வ வாழ்த்து",
+      "avoid": "மனமில்லா வாழ்த்து"
+    },
+    {
+      "id": "embrace-avoid-157",
+      "status": "approved",
+      "embrace": "சுட்டித்தனம்",
+      "avoid": "சுடுசொல்"
+    },
+    {
+      "id": "embrace-avoid-158",
+      "status": "approved",
+      "embrace": "பாட்டுப் பாடுதல்",
+      "avoid": "புலம்பித் தீர்த்தல்"
+    },
+    {
+      "id": "embrace-avoid-159",
+      "status": "approved",
+      "embrace": "விரிந்த கைகள்",
+      "avoid": "குறுகிய பார்வை"
+    },
+    {
+      "id": "embrace-avoid-160",
+      "status": "approved",
+      "embrace": "இலக்கு",
+      "avoid": "இழுபறி"
+    },
+    {
+      "id": "embrace-avoid-161",
+      "status": "approved",
+      "embrace": "ரசனை",
+      "avoid": "ரகளை"
+    },
+    {
+      "id": "embrace-avoid-162",
+      "status": "approved",
+      "embrace": "கருணை",
+      "avoid": "கர்வம்"
+    },
+    {
+      "id": "embrace-avoid-163",
+      "status": "approved",
+      "embrace": "மலர்கள்",
+      "avoid": "முட்கள்"
+    },
+    {
+      "id": "embrace-avoid-164",
+      "status": "approved",
+      "embrace": "குருவியின் சுறுசுறுப்பு",
+      "avoid": "ஆமையின் தள்ளிப்போடல்"
+    },
+    {
+      "id": "embrace-avoid-165",
+      "status": "approved",
+      "embrace": "மெய்யான உணர்வு",
+      "avoid": "பொய்யான பணிவு"
+    },
+    {
+      "id": "embrace-avoid-166",
+      "status": "approved",
+      "embrace": "கவனமான வார்த்தை",
+      "avoid": "கவனக்குறைவான வாக்கு"
+    },
+    {
+      "id": "embrace-avoid-167",
+      "status": "approved",
+      "embrace": "செய்து முடித்தல்",
+      "avoid": "சொல்லிக்கொண்டிருத்தல்"
+    },
+    {
+      "id": "embrace-avoid-168",
+      "status": "approved",
+      "embrace": "ஒரு பூ",
+      "avoid": "ஒரு புகார்"
+    },
+    {
+      "id": "embrace-avoid-169",
+      "status": "approved",
+      "embrace": "ஆழமான உரையாடல்",
+      "avoid": "ஆழமற்ற அரட்டை"
+    },
+    {
+      "id": "embrace-avoid-170",
+      "status": "approved",
+      "embrace": "கைவினை",
+      "avoid": "கைபேசி"
+    },
+    {
+      "id": "embrace-avoid-171",
+      "status": "approved",
+      "embrace": "ஊக்கம்",
+      "avoid": "ஊமைக் கோபம்"
+    },
+    {
+      "id": "embrace-avoid-172",
+      "status": "approved",
+      "embrace": "சுயசிந்தனை",
+      "avoid": "சுயசந்தேகம்"
+    },
+    {
+      "id": "embrace-avoid-173",
+      "status": "approved",
+      "embrace": "நேர்த்தியான முடிவு",
+      "avoid": "நெளிந்த சாக்குகள்"
+    },
+    {
+      "id": "embrace-avoid-174",
+      "status": "approved",
+      "embrace": "பயிற்சி",
+      "avoid": "பயம்"
+    },
+    {
+      "id": "embrace-avoid-175",
+      "status": "approved",
+      "embrace": "இனிமையான நினைவு",
+      "avoid": "இழந்ததின் ஏக்கம்"
+    },
+    {
+      "id": "embrace-avoid-176",
+      "status": "approved",
+      "embrace": "நண்பரின் கதை",
+      "avoid": "நம் குறுக்கீடு"
+    },
+    {
+      "id": "embrace-avoid-177",
+      "status": "approved",
+      "embrace": "நேசம்",
+      "avoid": "நெருடல்"
+    },
+    {
+      "id": "embrace-avoid-178",
+      "status": "approved",
+      "embrace": "சுதந்திர யோசனை",
+      "avoid": "சுருங்கிய எல்லை"
+    },
+    {
+      "id": "embrace-avoid-179",
+      "status": "approved",
+      "embrace": "மிதமான வேகம்",
+      "avoid": "மிதமிஞ்சிய வேகம்"
+    },
+    {
+      "id": "embrace-avoid-180",
+      "status": "approved",
+      "embrace": "நம்பகத்தன்மை",
+      "avoid": "நழுவும் பதில்கள்"
+    },
+    {
+      "id": "embrace-avoid-181",
+      "status": "approved",
+      "embrace": "அன்றாட அதிசயம்",
+      "avoid": "அன்றாடப் புலம்பல்"
+    },
+    {
+      "id": "embrace-avoid-182",
+      "status": "approved",
+      "embrace": "சுயப் பாராட்டு",
+      "avoid": "சுய நிந்தனை"
+    },
+    {
+      "id": "embrace-avoid-183",
+      "status": "approved",
+      "embrace": "ஆட்டம் பாட்டம்",
+      "avoid": "அடம்பிடித்தல்"
+    },
+    {
+      "id": "embrace-avoid-184",
+      "status": "approved",
+      "embrace": "மென்மையான மறுப்பு",
+      "avoid": "கடுமையான மறுப்பு"
+    },
+    {
+      "id": "embrace-avoid-185",
+      "status": "approved",
+      "embrace": "பழமொழி",
+      "avoid": "பழிச்சொல்"
+    },
+    {
+      "id": "embrace-avoid-186",
+      "status": "approved",
+      "embrace": "பொன்மொழி",
+      "avoid": "புறம்பேசுதல்"
+    },
+    {
+      "id": "embrace-avoid-187",
+      "status": "approved",
+      "embrace": "கண்டுபிடிப்பு",
+      "avoid": "கண்மூடித்தனம்"
+    },
+    {
+      "id": "embrace-avoid-188",
+      "status": "approved",
+      "embrace": "வழக்கமான இனிமை",
+      "avoid": "வழக்கமான சலிப்பு"
+    },
+    {
+      "id": "embrace-avoid-189",
+      "status": "approved",
+      "embrace": "தீர்வு",
+      "avoid": "தீராத விவாதம்"
+    },
+    {
+      "id": "embrace-avoid-190",
+      "status": "approved",
+      "embrace": "சுருக்கம்",
+      "avoid": "சுற்றல்"
+    },
+    {
+      "id": "embrace-avoid-191",
+      "status": "approved",
+      "embrace": "துணிவு",
+      "avoid": "துவளல்"
+    },
+    {
+      "id": "embrace-avoid-192",
+      "status": "approved",
+      "embrace": "மனநிறைவு",
+      "avoid": "மனக்குறை"
+    },
+    {
+      "id": "embrace-avoid-193",
+      "status": "approved",
+      "embrace": "நண்பருக்கு வாழ்த்து",
+      "avoid": "நினைவில் வைத்த பகை"
+    },
+    {
+      "id": "embrace-avoid-194",
+      "status": "approved",
+      "embrace": "கைதட்டி உற்சாகம்",
+      "avoid": "கைகட்டி வேடிக்கை"
+    },
+    {
+      "id": "embrace-avoid-195",
+      "status": "approved",
+      "embrace": "மனதுக்கு இடைவேளை",
+      "avoid": "மனதுக்குள் சண்டை"
+    },
+    {
+      "id": "embrace-avoid-196",
+      "status": "approved",
+      "embrace": "காகித மடிப்பு",
+      "avoid": "கவலை மடிப்பு"
+    },
+    {
+      "id": "embrace-avoid-197",
+      "status": "approved",
+      "embrace": "நம்பிக்கை விதை",
+      "avoid": "சந்தேகக் களை"
+    },
+    {
+      "id": "embrace-avoid-198",
+      "status": "approved",
+      "embrace": "உதவும் மனம்",
+      "avoid": "உதாசீனம்"
+    },
+    {
+      "id": "embrace-avoid-199",
+      "status": "approved",
+      "embrace": "சின்னக் கனவு",
+      "avoid": "சின்னச் சிணுங்கல்"
+    },
+    {
+      "id": "embrace-avoid-200",
+      "status": "approved",
+      "embrace": "நம் வேகம்",
+      "avoid": "பிறர் வேகம்"
+    },
+    {
+      "id": "embrace-avoid-201",
+      "status": "approved",
+      "embrace": "எளிய விளக்கம்",
+      "avoid": "கடினச் சொற்கள்"
+    },
+    {
+      "id": "embrace-avoid-202",
+      "status": "approved",
+      "embrace": "ஆழ்ந்த சிந்தனை",
+      "avoid": "அவசரத் தீர்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-203",
+      "status": "approved",
+      "embrace": "ரசித்துச் செய்தல்",
+      "avoid": "சலித்துச் செய்தல்"
+    },
+    {
+      "id": "embrace-avoid-204",
+      "status": "approved",
+      "embrace": "உடன் சிரித்தல்",
+      "avoid": "உடன் புலம்புதல்"
+    },
+    {
+      "id": "embrace-avoid-205",
+      "status": "approved",
+      "embrace": "நிஜமான ஓய்வு",
+      "avoid": "நினைவூட்டல் அலறல்"
+    },
+    {
+      "id": "embrace-avoid-206",
+      "status": "approved",
+      "embrace": "சுவாரசியக் கேள்வி",
+      "avoid": "சுவாரசியமற்ற விளக்கம்"
+    },
+    {
+      "id": "embrace-avoid-207",
+      "status": "approved",
+      "embrace": "மனதின் வரைபடம்",
+      "avoid": "மனதின் குப்பைத்தொட்டி"
+    },
+    {
+      "id": "embrace-avoid-208",
+      "status": "approved",
+      "embrace": "கனவுகள்",
+      "avoid": "கணக்கீடுகள்"
+    },
+    {
+      "id": "embrace-avoid-209",
+      "status": "approved",
+      "embrace": "நறுமணம்",
+      "avoid": "நச்சுச் சொல்"
+    },
+    {
+      "id": "embrace-avoid-210",
+      "status": "approved",
+      "embrace": "ஒத்துழைப்பு",
+      "avoid": "ஒதுங்குதல்"
+    },
+    {
+      "id": "embrace-avoid-211",
+      "status": "approved",
+      "embrace": "பணிவு",
+      "avoid": "பகட்டு"
+    },
+    {
+      "id": "embrace-avoid-212",
+      "status": "approved",
+      "embrace": "நம்பிக்கைப் பாடல்",
+      "avoid": "நாடகத்தனம்"
+    },
+    {
+      "id": "embrace-avoid-213",
+      "status": "approved",
+      "embrace": "இடைவேளைச் சிரிப்பு",
+      "avoid": "இடைவிடாத திரை"
+    },
+    {
+      "id": "embrace-avoid-214",
+      "status": "approved",
+      "embrace": "பறவைச் சத்தம்",
+      "avoid": "பரபரப்புச் சத்தம்"
+    },
+    {
+      "id": "embrace-avoid-215",
+      "status": "approved",
+      "embrace": "கதை கேட்டல்",
+      "avoid": "கட்டளையிடுதல்"
+    },
+    {
+      "id": "embrace-avoid-216",
+      "status": "approved",
+      "embrace": "உள் அமைதி",
+      "avoid": "உள் குமுறல்"
+    },
+    {
+      "id": "embrace-avoid-217",
+      "status": "approved",
+      "embrace": "அரவணைப்பு",
+      "avoid": "அலட்சியப் பார்வை"
+    },
+    {
+      "id": "embrace-avoid-218",
+      "status": "approved",
+      "embrace": "மலர்ந்த சிந்தனை",
+      "avoid": "மங்கிய உற்சாகம்"
+    },
+    {
+      "id": "embrace-avoid-219",
+      "status": "approved",
+      "embrace": "நிலையான அடி",
+      "avoid": "நிலையற்ற தாவல்"
+    },
+    {
+      "id": "embrace-avoid-220",
+      "status": "approved",
+      "embrace": "கற்பனை",
+      "avoid": "கவலைக் கணக்கு"
+    },
+    {
+      "id": "embrace-avoid-221",
+      "status": "approved",
+      "embrace": "ஓய்வுக்கு அனுமதி",
+      "avoid": "ஓயாத குற்றவுணர்வு"
+    },
+    {
+      "id": "embrace-avoid-222",
+      "status": "approved",
+      "embrace": "மனதார மன்னிப்பு",
+      "avoid": "மனதில் பகை"
+    },
+    {
+      "id": "embrace-avoid-223",
+      "status": "approved",
+      "embrace": "கற்றுக்கொண்ட பாடம்",
+      "avoid": "மாறாத பழக்கம்"
+    },
+    {
+      "id": "embrace-avoid-224",
+      "status": "approved",
+      "embrace": "நாட்குறிப்பு",
+      "avoid": "நள்ளிரவுக் கவலை"
+    },
+    {
+      "id": "embrace-avoid-225",
+      "status": "approved",
+      "embrace": "சிரித்துப் பேசுதல்",
+      "avoid": "சீறிப் பேசுதல்"
+    },
+    {
+      "id": "embrace-avoid-226",
+      "status": "approved",
+      "embrace": "அன்பான அழைப்பு",
+      "avoid": "அவசர அழைப்பு"
+    },
+    {
+      "id": "embrace-avoid-227",
+      "status": "approved",
+      "embrace": "சின்னத் திருத்தம்",
+      "avoid": "முழுக் குற்றச்சாட்டு"
+    },
+    {
+      "id": "embrace-avoid-228",
+      "status": "approved",
+      "embrace": "மனம்விட்டுச் சிரித்தல்",
+      "avoid": "மனதுக்குள் புழுங்கல்"
+    },
+    {
+      "id": "embrace-avoid-229",
+      "status": "approved",
+      "embrace": "தோழமை",
+      "avoid": "தோல்வி பயம்"
+    },
+    {
+      "id": "embrace-avoid-230",
+      "status": "approved",
+      "embrace": "அறிவுக் கூர்மை",
+      "avoid": "நாக்குக் கூர்மை"
+    },
+    {
+      "id": "embrace-avoid-231",
+      "status": "approved",
+      "embrace": "பூந்தொட்டி",
+      "avoid": "புகார்ப் பெட்டி"
+    },
+    {
+      "id": "embrace-avoid-232",
+      "status": "approved",
+      "embrace": "வரைபடம்",
+      "avoid": "வழிதவறல்"
+    },
+    {
+      "id": "embrace-avoid-233",
+      "status": "approved",
+      "embrace": "ஆசுவாசம்",
+      "avoid": "அங்கலாய்ப்பு"
+    },
+    {
+      "id": "embrace-avoid-234",
+      "status": "approved",
+      "embrace": "குதூகலம்",
+      "avoid": "குமுறல்"
+    },
+    {
+      "id": "embrace-avoid-235",
+      "status": "approved",
+      "embrace": "வெளிப்படைத்தன்மை",
+      "avoid": "வெற்றுப் பேச்சு"
+    },
+    {
+      "id": "embrace-avoid-236",
+      "status": "approved",
+      "embrace": "இதமான வார்த்தைகள்",
+      "avoid": "இடித்துரைத்தல்"
+    },
+    {
+      "id": "embrace-avoid-237",
+      "status": "approved",
+      "embrace": "மகிழ்ச்சிப் பகிர்வு",
+      "avoid": "மனக்குறைப் பகிர்வு"
+    },
+    {
+      "id": "embrace-avoid-238",
+      "status": "approved",
+      "embrace": "விட்டுக்கொடுக்கும் மனம்",
+      "avoid": "விடாப்பிடி"
+    },
+    {
+      "id": "embrace-avoid-239",
+      "status": "approved",
+      "embrace": "முழுமையான கவனிப்பு",
+      "avoid": "அரைக் கவனம்"
+    },
+    {
+      "id": "embrace-avoid-240",
+      "status": "approved",
+      "embrace": "சின்னக் குறும்பு",
+      "avoid": "சிக்கலான சூழ்ச்சி"
+    },
+    {
+      "id": "embrace-avoid-241",
+      "status": "approved",
+      "embrace": "கனிவான கேள்வி",
+      "avoid": "குத்தலான கேள்வி"
+    },
+    {
+      "id": "embrace-avoid-242",
+      "status": "approved",
+      "embrace": "கைக்கெட்டும் இலக்கு",
+      "avoid": "கற்பனைச் சுமை"
+    },
+    {
+      "id": "embrace-avoid-243",
+      "status": "approved",
+      "embrace": "அன்பான வணக்கம்",
+      "avoid": "அலட்சியத் தலையசைப்பு"
+    },
+    {
+      "id": "embrace-avoid-244",
+      "status": "approved",
+      "embrace": "பிடித்த பாடல்",
+      "avoid": "பிடிக்காத செய்தி"
+    },
+    {
+      "id": "embrace-avoid-245",
+      "status": "approved",
+      "embrace": "நண்பருடன் அரட்டை",
+      "avoid": "நாள்முழுக்க அலைபேசி"
+    },
+    {
+      "id": "embrace-avoid-246",
+      "status": "approved",
+      "embrace": "இன்பச் சுற்றல்",
+      "avoid": "இடைவிடா ஓட்டம்"
+    },
+    {
+      "id": "embrace-avoid-247",
+      "status": "approved",
+      "embrace": "தவறை ஒப்புக்கொள்ளுதல்",
+      "avoid": "தவறை மறைத்தல்"
+    },
+    {
+      "id": "embrace-avoid-248",
+      "status": "approved",
+      "embrace": "தூரிகை",
+      "avoid": "துருப்பிடித்த எண்ணம்"
+    },
+    {
+      "id": "embrace-avoid-249",
+      "status": "approved",
+      "embrace": "மகிழ்வான நினைவு",
+      "avoid": "மங்கிய ஏக்கம்"
+    },
+    {
+      "id": "embrace-avoid-250",
+      "status": "approved",
+      "embrace": "சுவாரசியப் பயணம்",
+      "avoid": "சுருங்கிய உலகம்"
+    },
+    {
+      "id": "embrace-avoid-251",
+      "status": "approved",
+      "embrace": "நம்பிக்கை வார்த்தை",
+      "avoid": "நடுக்கம்"
+    },
+    {
+      "id": "embrace-avoid-252",
+      "status": "approved",
+      "embrace": "நெஞ்சார்ந்த நன்றி",
+      "avoid": "தாமதமான நன்றி"
+    },
+    {
+      "id": "embrace-avoid-253",
+      "status": "approved",
+      "embrace": "கவனமான திட்டம்",
+      "avoid": "கடைசி நேரப் பரபரப்பு"
+    },
+    {
+      "id": "embrace-avoid-254",
+      "status": "approved",
+      "embrace": "சிரித்த கண்கள்",
+      "avoid": "சினந்த கண்கள்"
+    },
+    {
+      "id": "embrace-avoid-255",
+      "status": "approved",
+      "embrace": "பிறர் மகிழ்ச்சி",
+      "avoid": "பொறாமைத் தீ"
+    },
+    {
+      "id": "embrace-avoid-256",
+      "status": "approved",
+      "embrace": "இரண்டு நிமிட ஒழுங்கு",
+      "avoid": "இருபது நிமிடத் தேடல்"
+    },
+    {
+      "id": "embrace-avoid-257",
+      "status": "approved",
+      "embrace": "நுணுக்கம்",
+      "avoid": "நுனிப்புல் மேய்தல்"
+    },
+    {
+      "id": "embrace-avoid-258",
+      "status": "approved",
+      "embrace": "பல்லாங்குழி",
+      "avoid": "பழிவாங்கல்"
+    },
+    {
+      "id": "embrace-avoid-259",
+      "status": "approved",
+      "embrace": "பட்டம் விடுதல்",
+      "avoid": "பகைமை வளர்த்தல்"
+    },
+    {
+      "id": "embrace-avoid-260",
+      "status": "approved",
+      "embrace": "கண்ணாமூச்சி",
+      "avoid": "கண்டுகொள்ளாமை"
+    },
+    {
+      "id": "embrace-avoid-261",
+      "status": "approved",
+      "embrace": "தாயம்",
+      "avoid": "தாமதம்"
+    },
+    {
+      "id": "embrace-avoid-262",
+      "status": "approved",
+      "embrace": "வியப்பான தகவல்",
+      "avoid": "வீணான தகவல்"
+    },
+    {
+      "id": "embrace-avoid-263",
+      "status": "approved",
+      "embrace": "நல்லிணக்கம்",
+      "avoid": "நையாண்டிப் பேச்சு"
+    },
+    {
+      "id": "embrace-avoid-264",
+      "status": "approved",
+      "embrace": "சாந்தம்",
+      "avoid": "சலிப்பு"
+    },
+    {
+      "id": "embrace-avoid-265",
+      "status": "approved",
+      "embrace": "குழப்பத்தில் சிரிப்பு",
+      "avoid": "குழப்பத்தில் கூச்சல்"
+    },
+    {
+      "id": "embrace-avoid-266",
+      "status": "approved",
+      "embrace": "உதவும் கை",
+      "avoid": "உதறும் கை"
+    },
+    {
+      "id": "embrace-avoid-267",
+      "status": "approved",
+      "embrace": "நிறைவான நாள்",
+      "avoid": "நிறைவில்லா ஆசை"
+    },
+    {
+      "id": "embrace-avoid-268",
+      "status": "approved",
+      "embrace": "அளவான ஆசை",
+      "avoid": "அளவில்லா ஒப்பீடு"
+    },
+    {
+      "id": "embrace-avoid-269",
+      "status": "approved",
+      "embrace": "குழந்தைத்தனம்",
+      "avoid": "பெரியமனுஷத்தனம்"
+    },
+    {
+      "id": "embrace-avoid-270",
+      "status": "approved",
+      "embrace": "கலகலப்பு",
+      "avoid": "முறைப்பு"
+    },
+    {
+      "id": "embrace-avoid-271",
+      "status": "approved",
+      "embrace": "நன்றியுணர்வு",
+      "avoid": "குற்றப்பத்திரிகை"
+    },
+    {
+      "id": "embrace-avoid-272",
+      "status": "approved",
+      "embrace": "திறந்த இதயம்",
+      "avoid": "அடைத்த கதவுகள்"
+    },
+    {
+      "id": "embrace-avoid-273",
+      "status": "approved",
+      "embrace": "கற்ற சொல்",
+      "avoid": "சொன்ன சாக்கு"
+    },
+    {
+      "id": "embrace-avoid-274",
+      "status": "approved",
+      "embrace": "தோழர் கூட்டம்",
+      "avoid": "நச்சு வார்த்தைகள்"
+    },
+    {
+      "id": "embrace-avoid-275",
+      "status": "approved",
+      "embrace": "மாற்றுப் பாதை",
+      "avoid": "மாறாத வழக்கம்"
+    },
+    {
+      "id": "embrace-avoid-276",
+      "status": "approved",
+      "embrace": "மெல்லிய புன்முறுவல்",
+      "avoid": "வெறித்த முறைப்பு"
+    },
+    {
+      "id": "embrace-avoid-277",
+      "status": "approved",
+      "embrace": "ஓய்வான மதியம்",
+      "avoid": "பதறும் நெஞ்சம்"
+    },
+    {
+      "id": "embrace-avoid-278",
+      "status": "approved",
+      "embrace": "நினைவுப் புகைப்படங்கள்",
+      "avoid": "நெடுநாள் பகை"
+    },
+    {
+      "id": "embrace-avoid-279",
+      "status": "approved",
+      "embrace": "தெளிந்த நீரோடை",
+      "avoid": "கலங்கிய குட்டை"
+    },
+    {
+      "id": "embrace-avoid-280",
+      "status": "approved",
+      "embrace": "குட்டிச் சாகசம்",
+      "avoid": "கற்பனை அச்சம்"
+    },
+    {
+      "id": "embrace-avoid-281",
+      "status": "approved",
+      "embrace": "புதுப் பொழுதுபோக்கு",
+      "avoid": "புலம்பல் பாட்டு"
+    },
+    {
+      "id": "embrace-avoid-282",
+      "status": "approved",
+      "embrace": "நிதானமான நடை",
+      "avoid": "நெரிசல் எண்ணங்கள்"
+    },
+    {
+      "id": "embrace-avoid-283",
+      "status": "approved",
+      "embrace": "தன்னிச்சையான நகைப்பு",
+      "avoid": "திட்டமிட்ட சீற்றம்"
+    },
+    {
+      "id": "embrace-avoid-284",
+      "status": "approved",
+      "embrace": "சுருக்கமான தலைப்பு",
+      "avoid": "நெடிய முன்னுரை"
+    },
+    {
+      "id": "embrace-avoid-285",
+      "status": "approved",
+      "embrace": "உள்ளன்பு",
+      "avoid": "உதட்டளவு உபசாரம்"
+    },
+    {
+      "id": "embrace-avoid-286",
+      "status": "approved",
+      "embrace": "மனசாட்சி",
+      "avoid": "ஊர் என்ன சொல்லும்"
+    },
+    {
+      "id": "embrace-avoid-287",
+      "status": "approved",
+      "embrace": "குட்டி நடனம்",
+      "avoid": "கூச்சம்"
+    },
+    {
+      "id": "embrace-avoid-288",
+      "status": "approved",
+      "embrace": "கையெழுத்துக் கடிதங்கள்",
+      "avoid": "கணக்கற்ற புகார்கள்"
+    },
+    {
+      "id": "embrace-avoid-289",
+      "status": "approved",
+      "embrace": "கூட்டு முயற்சி",
+      "avoid": "தனி ஆவர்த்தனம்"
+    },
+    {
+      "id": "embrace-avoid-290",
+      "status": "approved",
+      "embrace": "இலகுவான நெஞ்சு",
+      "avoid": "இறுகிய தோள்கள்"
+    },
+    {
+      "id": "embrace-avoid-291",
+      "status": "approved",
+      "embrace": "தனிமையின் இனிமை",
+      "avoid": "ஓயாத கூட்டம்"
+    },
+    {
+      "id": "embrace-avoid-292",
+      "status": "approved",
+      "embrace": "விண்மீன் எண்ணுதல்",
+      "avoid": "குறை எண்ணுதல்"
+    },
+    {
+      "id": "embrace-avoid-293",
+      "status": "approved",
+      "embrace": "நேசமான மனிதர்கள்",
+      "avoid": "நச்சு வட்டம்"
+    },
+    {
+      "id": "embrace-avoid-294",
+      "status": "approved",
+      "embrace": "இனிய ரகசியம்",
+      "avoid": "காதுவழிச் செய்தி"
+    },
+    {
+      "id": "embrace-avoid-295",
+      "status": "approved",
+      "embrace": "அர்த்தமுள்ள மௌனம்",
+      "avoid": "அர்த்தமற்ற அலட்டல்"
+    },
+    {
+      "id": "embrace-avoid-296",
+      "status": "approved",
+      "embrace": "பகிர்ந்த மகிழ்ச்சி",
+      "avoid": "பதுக்கிய ஆத்திரம்"
+    },
+    {
+      "id": "embrace-avoid-297",
+      "status": "approved",
+      "embrace": "எளிமையான நாள்",
+      "avoid": "எல்லையற்ற வேலைகள்"
+    },
+    {
+      "id": "embrace-avoid-298",
+      "status": "approved",
+      "embrace": "உதவி நாடுதல்",
+      "avoid": "உள்ளுக்குள் புழுங்குதல்"
+    },
+    {
+      "id": "embrace-avoid-299",
+      "status": "approved",
+      "embrace": "கூச்சமில்லா ஆட்டம்",
+      "avoid": "தேவையில்லா வெட்கம்"
+    },
+    {
+      "id": "embrace-avoid-300",
+      "status": "approved",
+      "embrace": "குறுக்கெழுத்துப் புதிர்",
+      "avoid": "குறுக்குப் புத்தி"
+    },
+    {
+      "id": "embrace-avoid-301",
+      "status": "approved",
+      "embrace": "பொறுமையான செவி",
+      "avoid": "இடைமறிக்கும் நாக்கு"
+    },
+    {
+      "id": "embrace-avoid-302",
+      "status": "approved",
+      "embrace": "முழுமனச் சம்மதம்",
+      "avoid": "அரைமன ஒப்புதல்"
+    },
+    {
+      "id": "embrace-avoid-303",
+      "status": "approved",
+      "embrace": "சிறு மாற்றம்",
+      "avoid": "பெருஞ்சபதம்"
+    },
+    {
+      "id": "embrace-avoid-304",
+      "status": "approved",
+      "embrace": "நெகிழ்வு",
+      "avoid": "நிர்ப்பந்தம்"
+    },
+    {
+      "id": "embrace-avoid-305",
+      "status": "approved",
+      "embrace": "அளவான சொற்கள்",
+      "avoid": "இலவச அறிவுரை"
+    },
+    {
+      "id": "embrace-avoid-306",
+      "status": "approved",
+      "embrace": "வெள்ளைப் பக்கம்",
+      "avoid": "சுருண்ட சிந்தனை"
+    },
+    {
+      "id": "embrace-avoid-307",
+      "status": "approved",
+      "embrace": "இன்சொல்",
+      "avoid": "இடக்கு"
+    },
+    {
+      "id": "embrace-avoid-308",
+      "status": "approved",
+      "embrace": "விளையாட்டுத்தனம்",
+      "avoid": "வீராப்பு"
+    },
+    {
+      "id": "embrace-avoid-309",
+      "status": "approved",
+      "embrace": "விசாலமான கண்ணோட்டம்",
+      "avoid": "குறுகிய வட்டம்"
+    },
+    {
+      "id": "embrace-avoid-310",
+      "status": "approved",
+      "embrace": "சிறிய அன்பளிப்பு",
+      "avoid": "பகட்டான அலட்டல்"
+    },
+    {
+      "id": "embrace-avoid-311",
+      "status": "approved",
+      "embrace": "சந்தோஷம்",
+      "avoid": "சந்தேகம்"
+    },
+    {
+      "id": "embrace-avoid-312",
+      "status": "approved",
+      "embrace": "உற்று நோக்குதல்",
+      "avoid": "கண்டும் காணாமை"
+    },
+    {
+      "id": "embrace-avoid-313",
+      "status": "approved",
+      "embrace": "திறந்த ஜன்னல்",
+      "avoid": "அடைத்த அறை"
+    },
+    {
+      "id": "embrace-avoid-314",
+      "status": "approved",
+      "embrace": "மெதுவான மாலை",
+      "avoid": "ஓட்டப்பந்தய மனநிலை"
+    },
+    {
+      "id": "embrace-avoid-315",
+      "status": "approved",
+      "embrace": "வெற்றுக் காகிதம்",
+      "avoid": "எழுதத் தயக்கம்"
+    },
+    {
+      "id": "embrace-avoid-316",
+      "status": "approved",
+      "embrace": "மிருதுவான தொனி",
+      "avoid": "முரட்டுத் தொனி"
+    },
+    {
+      "id": "embrace-avoid-317",
+      "status": "approved",
+      "embrace": "நிதானமாக நகர்தல்",
+      "avoid": "தலைதெறிக்க ஓடுதல்"
+    },
+    {
+      "id": "embrace-avoid-318",
+      "status": "approved",
+      "embrace": "தேடலின் சுகம்",
+      "avoid": "தேக்க நிலை"
+    },
+    {
+      "id": "embrace-avoid-319",
+      "status": "approved",
+      "embrace": "வேடிக்கைச் சம்பவம்",
+      "avoid": "வேதனைப் புராணம்"
+    },
+    {
+      "id": "embrace-avoid-320",
+      "status": "approved",
+      "embrace": "சொந்தக் கருத்து",
+      "avoid": "இரவல் கருத்து"
+    },
+    {
+      "id": "embrace-avoid-321",
+      "status": "approved",
+      "embrace": "குயிலின் பாட்டு",
+      "avoid": "காக்கைக் கரைச்சல்"
+    },
+    {
+      "id": "embrace-avoid-322",
+      "status": "approved",
+      "embrace": "ஆழ்கடல் நிதானம்",
+      "avoid": "அலைபாயும் சிந்தை"
+    },
+    {
+      "id": "embrace-avoid-323",
+      "status": "approved",
+      "embrace": "உண்மையான நகைப்பு",
+      "avoid": "ஒப்புக்குப் புன்னகை"
+    },
+    {
+      "id": "embrace-avoid-324",
+      "status": "approved",
+      "embrace": "சுதந்திரக் கிறுக்கல்",
+      "avoid": "உள் தணிக்கை"
+    },
+    {
+      "id": "embrace-avoid-325",
+      "status": "approved",
+      "embrace": "இன்றைய வேலை",
+      "avoid": "நாளைய அச்சம்"
+    },
+    {
+      "id": "embrace-avoid-326",
+      "status": "approved",
+      "embrace": "நேருக்கு நேர்",
+      "avoid": "மறைமுகக் குத்தல்"
+    },
+    {
+      "id": "embrace-avoid-327",
+      "status": "approved",
+      "embrace": "மறந்த நண்பருக்கு அழைப்பு",
+      "avoid": "அழைக்கத் தயக்கம்"
+    },
+    {
+      "id": "embrace-avoid-328",
+      "status": "approved",
+      "embrace": "கைகுலுக்கல்",
+      "avoid": "விரல் நீட்டல்"
+    },
+    {
+      "id": "embrace-avoid-329",
+      "status": "approved",
+      "embrace": "அறியாத இசைக்கலைஞர்",
+      "avoid": "அலுத்த பாடல் வரிசை"
+    },
+    {
+      "id": "embrace-avoid-330",
+      "status": "approved",
+      "embrace": "வாய்விட்டு நகைத்தல்",
+      "avoid": "மறைத்த எரிச்சல்"
+    },
+    {
+      "id": "embrace-avoid-331",
+      "status": "approved",
+      "embrace": "அடுத்த அத்தியாயம்",
+      "avoid": "அதே பக்கம்"
+    },
+    {
+      "id": "embrace-avoid-332",
+      "status": "approved",
+      "embrace": "முதல் முயற்சி",
+      "avoid": "முன்கூட்டிய தோல்வி"
+    },
+    {
+      "id": "embrace-avoid-333",
+      "status": "approved",
+      "embrace": "படிப்படியாக",
+      "avoid": "பாய்ச்சல்"
+    },
+    {
+      "id": "embrace-avoid-334",
+      "status": "approved",
+      "embrace": "திறந்த செவி",
+      "avoid": "கடுகடுக்கும் நாக்கு"
+    },
+    {
+      "id": "embrace-avoid-335",
+      "status": "approved",
+      "embrace": "கண்ணோடு கண்",
+      "avoid": "திரையோடு கண்"
+    },
+    {
+      "id": "embrace-avoid-336",
+      "status": "approved",
+      "embrace": "அகராதிப் புரட்டல்",
+      "avoid": "அரட்டை அலைச்சல்"
+    },
+    {
+      "id": "embrace-avoid-337",
+      "status": "approved",
+      "embrace": "அன்பு மடல்",
+      "avoid": "அவசர ஆத்திரம்"
+    },
+    {
+      "id": "embrace-avoid-338",
+      "status": "approved",
+      "embrace": "கோப்பை நிறையக் கனவு",
+      "avoid": "வாளி நிறைய ஐயம்"
+    },
+    {
+      "id": "embrace-avoid-339",
+      "status": "approved",
+      "embrace": "மேசையில் துளிர்",
+      "avoid": "நெஞ்சில் முள்"
+    },
+    {
+      "id": "embrace-avoid-340",
+      "status": "approved",
+      "embrace": "ஒருவரிக் கவிதை",
+      "avoid": "பக்கம்பக்கமாகப் புகார்"
+    },
+    {
+      "id": "embrace-avoid-341",
+      "status": "approved",
+      "embrace": "கையில் புத்தகம்",
+      "avoid": "கண்முன் திரை"
+    },
+    {
+      "id": "embrace-avoid-342",
+      "status": "approved",
+      "embrace": "மூலை ஒழுங்கு",
+      "avoid": "மூலைக்கு மூலை குப்பை"
+    },
+    {
+      "id": "embrace-avoid-343",
+      "status": "approved",
+      "embrace": "நெடுநாள் நட்பு",
+      "avoid": "நெடுநாள் மனஸ்தாபம்"
+    },
+    {
+      "id": "embrace-avoid-344",
+      "status": "approved",
+      "embrace": "கைக்குட்டை மகிழ்ச்சி",
+      "avoid": "கடலளவுக் குழப்பம்"
+    },
+    {
+      "id": "embrace-avoid-345",
+      "status": "approved",
+      "embrace": "அன்பு",
+      "avoid": "அதட்டல்"
+    },
+    {
+      "id": "embrace-avoid-346",
+      "status": "approved",
+      "embrace": "களிப்பு",
+      "avoid": "கசப்பு"
+    },
+    {
+      "id": "embrace-avoid-347",
+      "status": "approved",
+      "embrace": "தெம்பு",
+      "avoid": "தெனாவெட்டு"
+    },
+    {
+      "id": "embrace-avoid-348",
+      "status": "approved",
+      "embrace": "இணக்கம்",
+      "avoid": "பிணக்கு"
+    },
+    {
+      "id": "embrace-avoid-349",
+      "status": "approved",
+      "embrace": "நேசக்கரம்",
+      "avoid": "நெடும்பகை"
+    },
+    {
+      "id": "embrace-avoid-350",
+      "status": "approved",
+      "embrace": "தயாள குணம்",
+      "avoid": "தன்முனைப்பு"
+    },
+    {
+      "id": "embrace-avoid-351",
+      "status": "approved",
+      "embrace": "பரந்த மனப்பான்மை",
+      "avoid": "பத்தாம்பசலித்தனம்"
+    },
+    {
+      "id": "embrace-avoid-352",
+      "status": "approved",
+      "embrace": "அமைதியான காலை",
+      "avoid": "அரக்கப்பரக்க ஓட்டம்"
+    },
+    {
+      "id": "embrace-avoid-353",
+      "status": "approved",
+      "embrace": "சிக்கனமான சொற்கள்",
+      "avoid": "சீண்டல்"
+    },
+    {
+      "id": "embrace-avoid-354",
+      "status": "approved",
+      "embrace": "நிதானித்தல்",
+      "avoid": "நிலைகுலைதல்"
+    },
+    {
+      "id": "embrace-avoid-355",
+      "status": "approved",
+      "embrace": "சந்திப்பு",
+      "avoid": "சாக்குப்போக்கு"
+    },
+    {
+      "id": "embrace-avoid-356",
+      "status": "approved",
+      "embrace": "கைவசம் உள்ளது",
+      "avoid": "கைநழுவியது"
+    },
+    {
+      "id": "embrace-avoid-357",
+      "status": "approved",
+      "embrace": "ஓய்வெடுத்தல்",
+      "avoid": "ஓயாமல் ஓடுதல்"
+    },
+    {
+      "id": "embrace-avoid-358",
+      "status": "approved",
+      "embrace": "வேர்கள்",
+      "avoid": "வேலிகள்"
+    },
+    {
+      "id": "embrace-avoid-359",
+      "status": "approved",
+      "embrace": "பாலங்கள்",
+      "avoid": "சுவர்கள்"
+    },
+    {
+      "id": "embrace-avoid-360",
+      "status": "approved",
+      "embrace": "கை வீசி நடத்தல்",
+      "avoid": "கை பிசைதல்"
+    },
+    {
+      "id": "embrace-avoid-361",
+      "status": "approved",
+      "embrace": "சுருதி",
+      "avoid": "அபஸ்வரம்"
+    },
+    {
+      "id": "embrace-avoid-362",
+      "status": "approved",
+      "embrace": "தாளம்",
+      "avoid": "தடுமாற்றம்"
+    },
+    {
+      "id": "embrace-avoid-363",
+      "status": "approved",
+      "embrace": "குறள் வரி",
+      "avoid": "வெட்டிப்பேச்சு"
+    },
+    {
+      "id": "embrace-avoid-364",
+      "status": "approved",
+      "embrace": "சதுரங்கம்",
+      "avoid": "சச்சரவு"
+    },
+    {
+      "id": "embrace-avoid-365",
+      "status": "approved",
+      "embrace": "பம்பரம் சுற்றல்",
+      "avoid": "பதறிச் சுற்றல்"
     }
   ]
 }
