@@ -40,14 +40,14 @@ Each item has:
 
 **Only approved items reach the sheet.** `content/index.js` lists the packs that ship.
 
-**Shipping today:** the development content, migrated unchanged:
+**Shipping today** (approved items; a pack's cycle is that many days):
 
-- Thirukkural, 2 verses in English and Tamil. The Tamil is checked against Project Madurai. The English lines are original adaptations.
-- Riddles: 7 English, 2 Tamil.
-- Whimsical forecasts: 7 English, 2 Tamil.
-- Embrace/Avoid: 7 English, 2 Tamil.
+- **Riddles, whimsical forecasts, Embrace/Avoid:** 365 each, in English and Tamil, written in Claude sessions.
+- **Thirukkural** (the default wisdom pack): 590 Kurals, the same verses in both languages. The Tamil is Project Madurai's text. The English is quoted verbatim from the 1886 edition: the prose rendering by Drew and Lazarus where it is clear and short, otherwise G. U. Pope's rhymed couplet. Chapter 1 (praise of God) and the Book of Love (1081–1330) are left out. So are verses that are religious, demeaning to women or about birth status, about war, spies or forts, or only meaningful to a king. `content/sources/thirukkural-selection.json` records the decision and reason for every verse.
+- **The Stoics** (English only): 369 passages, 217 from Marcus Aurelius (_Meditations_, tr. George Long, 1862) and 152 from Seneca (_Letters to Lucilius_, tr. Richard M. Gummere), mixed in a fixed shuffled order.
+- **Tao Te Ching** (English only): 104 passages from James Legge's translation (1891).
 
-There is no 365-day pack yet.
+The source texts are in `content/sources/` (see its README). Every quotation passed the word-for-word check in `draft.mjs`. A quotation can start mid-sentence; the sheet capitalises its first letter (`src/content.js`) but the stored text stays verbatim. Packs with no Tamil items fall back to the default pack on Tamil sheets.
 
 ### Which item, which pack (`src/packs.js`)
 
@@ -69,7 +69,7 @@ There is no 365-day pack yet.
    - Every save is validated, and refused if it would break the build.
 3. **Validate** with `npm test` (`tests/packs.test.mjs` and `content/validate.js`). Every approved item must:
 
-   - have the slot's fields, within a character budget per language (a rough proxy; the review fit report is the real measure);
+   - have the slot's fields, within a character budget per language (wisdom: 140 characters in English, which is three lines shrunk to no less than 0.75 of the design size) (a rough proxy; the review fit report is the real measure);
    - have a unique id;
    - not be a near-duplicate of another item;
    - have a source, if it is a quotation.

@@ -1,0 +1,5371 @@
+{
+  "id": "stoics.en",
+  "family": "stoics",
+  "slot": "wisdom",
+  "lang": "en",
+  "title": "The Stoics",
+  "version": 1,
+  "start": "2000-01-01",
+  "origin": "quoted",
+  "licence": "Public domain. Marcus Aurelius, Meditations, tr. George Long (1862), from Project Gutenberg; Seneca, Moral Letters to Lucilius, tr. Richard M. Gummere (1917-25), from Wikisource (content/sources/). Quoted verbatim.",
+  "items": [
+    {
+      "id": "stoics-199",
+      "status": "approved",
+      "lines": [
+        "be content if the smallest thing goes on well, and consider such an event to be no small matter"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-58",
+      "status": "approved",
+      "lines": [
+        "Within ten days thou wilt seem a god to those to whom thou art now a beast and an ape, if thou wilt return to thy principles"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-324",
+      "status": "rejected",
+      "lines": ["We should belong to ourselves, if only these things did not belong to us."],
+      "credit": "Seneca, Letter 42",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 42",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-132",
+      "status": "approved",
+      "lines": ["Whatever any one does or says, I must be emerald and keep my color."],
+      "credit": "Marcus Aurelius, Meditations 7.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-86",
+      "status": "approved",
+      "lines": [
+        "About what am I now employing my own soul? On every occasion I must ask myself this question"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-155",
+      "status": "approved",
+      "lines": [
+        "The perfection of moral character consists in this, in passing every day as the last"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.69",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.69",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-125",
+      "status": "approved",
+      "lines": ["How soon will time cover all things, and how many it has covered already."],
+      "credit": "Marcus Aurelius, Meditations 6.59",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.59",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-330",
+      "status": "rejected",
+      "lines": [
+        "There is no such thing as good or bad fortune for the individual; we live in common."
+      ],
+      "credit": "Seneca, Letter 48",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 48",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-184",
+      "status": "approved",
+      "lines": ["Dost thou wish to be praised by a man who curses himself thrice every hour?"],
+      "credit": "Marcus Aurelius, Meditations 8.53",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.53",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-10",
+      "status": "approved",
+      "lines": ["cheerfulness in all circumstances, as well as in illness"],
+      "credit": "Marcus Aurelius, Meditations 1.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-303",
+      "status": "approved",
+      "lines": ["They live ill who are always beginning to live."],
+      "credit": "Seneca, Letter 23",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 23",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-209",
+      "status": "approved",
+      "lines": [
+        "dost thou seek to be paid for it? just as if the eye demanded a recompense for seeing, or the feet for walking."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.42",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.42",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-328",
+      "status": "approved",
+      "lines": ["Each man acquires his character for himself, but accident assigns his duties."],
+      "credit": "Seneca, Letter 47",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 47",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-202",
+      "status": "approved",
+      "lines": [
+        "Thou canst remove out of the way many useless things among those which disturb thee, for they lie entirely in thy opinion"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.32",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.32",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-267",
+      "status": "approved",
+      "lines": [
+        "What remains, except to enjoy life by joining one good thing to another so as not to leave even the smallest intervals between?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-343",
+      "status": "approved",
+      "lines": ["That which Fortune has not given, she cannot take away."],
+      "credit": "Seneca, Letter 59",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 59",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-373",
+      "status": "approved",
+      "lines": ["Lies are thin stuff; they are transparent, if you examine them with care."],
+      "credit": "Seneca, Letter 79",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 79",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-250",
+      "status": "rejected",
+      "lines": [
+        "The unripe grape, the ripe bunch, the dried grape, are all changes, not into nothing, but into something which exists not yet"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.35",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.35",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-142",
+      "status": "approved",
+      "lines": ["Let the wrong which is done by a man stay there where the wrong was done"],
+      "credit": "Marcus Aurelius, Meditations 7.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-429",
+      "status": "approved",
+      "lines": ["The reason is unwillingness, the excuse, inability."],
+      "credit": "Seneca, Letter 116",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 116",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-176",
+      "status": "approved",
+      "lines": ["See that thou secure this present time to thyself"],
+      "credit": "Marcus Aurelius, Meditations 8.44",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.44",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-431",
+      "status": "rejected",
+      "lines": [
+        "No one who is speeding to save his burning house will scan a checker-board to speculate how the imprisoned piece can be freed."
+      ],
+      "credit": "Seneca, Letter 117",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 117",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-334",
+      "status": "approved",
+      "lines": [
+        "Choose as a guide one whom you will admire more when you see him act than when you hear him speak."
+      ],
+      "credit": "Seneca, Letter 52",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 52",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-192",
+      "status": "approved",
+      "lines": [
+        "To-day I have got out of all trouble, or rather I have cast out all trouble, for it was not outside, but within and in my opinions."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-96",
+      "status": "approved",
+      "lines": [
+        "Thou canst pass thy life in an equable flow of happiness, if thou canst go by the right way, and think and act in the right way."
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.34",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.34",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-30",
+      "status": "rejected",
+      "lines": [
+        "everything which belongs to the body is a stream, and what belongs to the soul is a dream and vapor"
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-414",
+      "status": "approved",
+      "lines": [
+        "If you would escape your troubles, you need not another place but another personality."
+      ],
+      "credit": "Seneca, Letter 104",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 104",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-440",
+      "status": "approved",
+      "lines": [
+        "It is not easy to rid the memory of a catching tune; it stays with us, lasts on, and comes back from time to time."
+      ],
+      "credit": "Seneca, Letter 123",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 123",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-310",
+      "status": "rejected",
+      "lines": [
+        "However, what you think of yourself is much more to the point than what others think of you."
+      ],
+      "credit": "Seneca, Letter 29",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 29",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-213",
+      "status": "approved",
+      "lines": [
+        "if thou seest clear, go by this way content, without turning back; but if thou dost not see clear, stop and take the best advisers"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-195",
+      "status": "approved",
+      "lines": ["All things are changing: and thou thyself art in continuous mutation"],
+      "credit": "Marcus Aurelius, Meditations 9.19",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.19",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-66",
+      "status": "approved",
+      "lines": ["Love the art, poor as it may be, which thou hast learned, and be content with it"],
+      "credit": "Marcus Aurelius, Meditations 4.31",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.31",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-15",
+      "status": "approved",
+      "lines": [
+        "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial."
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-90",
+      "status": "approved",
+      "lines": ["Things themselves touch not the soul, not in the least degree"],
+      "credit": "Marcus Aurelius, Meditations 5.19",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.19",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-274",
+      "status": "approved",
+      "lines": ["It is not the man who has too little, but the man who craves more, that is poor."],
+      "credit": "Seneca, Letter 2",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 2",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-407",
+      "status": "approved",
+      "lines": [
+        "Tears fall, no matter how we try to check them, and by being shed they ease the soul."
+      ],
+      "credit": "Seneca, Letter 99",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 99",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-311",
+      "status": "approved",
+      "lines": [
+        "The archer ought not to hit the mark only sometimes; he ought to miss it only sometimes."
+      ],
+      "credit": "Seneca, Letter 29",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 29",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-27",
+      "status": "approved",
+      "lines": [
+        "no man loses any other life than this which he now lives, nor lives any other than this which he now loses"
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-391",
+      "status": "rejected",
+      "lines": [
+        "Our minds should be sent forward in advance to meet all problems, and we should consider, not what is wont to happen, but what can happen."
+      ],
+      "credit": "Seneca, Letter 91",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 91",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-146",
+      "status": "approved",
+      "lines": ["Look round at the courses of the stars, as if thou wert going along with them"],
+      "credit": "Marcus Aurelius, Meditations 7.47",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.47",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-145",
+      "status": "approved",
+      "lines": ["It is royal to do good and to be abused."],
+      "credit": "Marcus Aurelius, Meditations 7.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-153",
+      "status": "approved",
+      "lines": ["very little indeed is necessary for living a happy life"],
+      "credit": "Marcus Aurelius, Meditations 7.67",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.67",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-171",
+      "status": "approved",
+      "lines": [
+        "Nothing will stand in the way of thy acting justly and soberly and considerately."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.32",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.32",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-20",
+      "status": "approved",
+      "lines": ["Remember how long thou hast been putting off these things"],
+      "credit": "Marcus Aurelius, Meditations 2.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-290",
+      "status": "approved",
+      "lines": ["How often has the expected never come to pass!"],
+      "credit": "Seneca, Letter 13",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 13",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-188",
+      "status": "approved",
+      "lines": [
+        "He often acts unjustly who does not do a certain thing; not only he who does a certain thing."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-354",
+      "status": "approved",
+      "lines": [
+        "When you withdraw from the world your business is to talk with yourself, not to have men talk about you."
+      ],
+      "credit": "Seneca, Letter 68",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 68",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-279",
+      "status": "approved",
+      "lines": [
+        "He is a great man who uses earthenware dishes as if they were silver; but he is equally great who uses silver as if it were earthenware."
+      ],
+      "credit": "Seneca, Letter 5",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 5",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-271",
+      "status": "approved",
+      "lines": [
+        "Lay hold of to-day’s task, and you will not need to depend so much upon to-morrow’s."
+      ],
+      "credit": "Seneca, Letter 1",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 1",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-113",
+      "status": "approved",
+      "lines": ["Return to thy sober senses and call thyself back"],
+      "credit": "Marcus Aurelius, Meditations 6.31",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.31",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-64",
+      "status": "approved",
+      "lines": [
+        "on every occasion a man should ask himself, Is this one of the unnecessary things?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.24",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.24",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-111",
+      "status": "approved",
+      "lines": [
+        "It is a shame for the soul to be first to give way in this life, when thy body does not give way."
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-346",
+      "status": "approved",
+      "lines": ["I am endeavouring to live every day as if it were a complete life."],
+      "credit": "Seneca, Letter 61",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 61",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-282",
+      "status": "approved",
+      "lines": ["Associate with those who will make a better man of you."],
+      "credit": "Seneca, Letter 7",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 7",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-11",
+      "status": "approved",
+      "lines": [
+        "he was a man who looked to what ought to be done, not to the reputation which is got by a man's acts"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-97",
+      "status": "approved",
+      "lines": ["Do not be carried along inconsiderately by the appearance of things"],
+      "credit": "Marcus Aurelius, Meditations 5.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-390",
+      "status": "approved",
+      "lines": ["It was avarice that introduced poverty and, by craving much, lost all."],
+      "credit": "Seneca, Letter 90",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 90",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-98",
+      "status": "approved",
+      "lines": ["a good fortune is good disposition of the soul, good emotions, good actions"],
+      "credit": "Marcus Aurelius, Meditations 5.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-238",
+      "status": "approved",
+      "lines": [
+        "a man must learn a great deal to enable him to pass a correct judgment on another man's acts"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-110",
+      "status": "approved",
+      "lines": ["I do my duty: other things trouble me not"],
+      "credit": "Marcus Aurelius, Meditations 6.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-22",
+      "status": "approved",
+      "lines": [
+        "those who do not observe the movements of their own minds must of necessity be unhappy"
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.8",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.8",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-372",
+      "status": "approved",
+      "lines": ["Fame is the shadow of virtue; it will attend virtue even against her will."],
+      "credit": "Seneca, Letter 79",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 79",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-35",
+      "status": "approved",
+      "lines": [
+        "Labor not unwillingly, nor without regard to the common interest, nor without due consideration, nor with distraction"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-261",
+      "status": "approved",
+      "lines": ["If it is not right, do not do it: if it is not true, do not say it."],
+      "credit": "Marcus Aurelius, Meditations 12.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-219",
+      "status": "rejected",
+      "lines": [
+        "all individual things as to substance are a grain of a fig, and as to time the turning of a gimlet"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-169",
+      "status": "rejected",
+      "lines": ["It is satisfaction to a man to do the proper works of a man."],
+      "credit": "Marcus Aurelius, Meditations 8.26",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.26",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-39",
+      "status": "rejected",
+      "lines": [
+        "If thou findest in human life anything better than justice, truth, temperance, fortitude"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.6",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.6",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-338",
+      "status": "approved",
+      "lines": ["A friend should be retained in the spirit; such a friend can never be absent."],
+      "credit": "Seneca, Letter 55",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 55",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-121",
+      "status": "approved",
+      "lines": [
+        "Accustom thyself to attend carefully to what is said by another, and as much as it is possible, be in the speaker's mind."
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.53",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.53",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-283",
+      "status": "approved",
+      "lines": ["I never bring back home the same character that I took abroad with me."],
+      "credit": "Seneca, Letter 7",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 7",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-37",
+      "status": "approved",
+      "lines": ["A man then must stand erect, not be kept erect by others."],
+      "credit": "Marcus Aurelius, Meditations 3.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-312",
+      "status": "approved",
+      "lines": ["We do not fear death; we fear the thought of death."],
+      "credit": "Seneca, Letter 30",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 30",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-143",
+      "status": "approved",
+      "lines": [
+        "Adorn thyself with simplicity and modesty, and with indifference towards the things which lie between virtue and vice. Love mankind."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.31",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.31",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-106",
+      "status": "approved",
+      "lines": [
+        "How strangely men act! They will not praise those who are living at the same time and living with themselves"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-168",
+      "status": "approved",
+      "lines": ["thou choosest rather to become good to-morrow than to be good to-day"],
+      "credit": "Marcus Aurelius, Meditations 8.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-299",
+      "status": "rejected",
+      "lines": [
+        "Is it not true, however, that you should love poverty, if only for this single reason,—that it will show you those by whom you are loved?"
+      ],
+      "credit": "Seneca, Letter 20",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 20",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-293",
+      "status": "approved",
+      "lines": ["When you see many ahead of you, think how many are behind!"],
+      "credit": "Seneca, Letter 15",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 15",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-197",
+      "status": "approved",
+      "lines": ["thou must be well disposed towards them, for by nature they are friends"],
+      "credit": "Marcus Aurelius, Meditations 9.27",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.27",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-320",
+      "status": "approved",
+      "lines": ["You cannot escape necessities, but you can overcome them."],
+      "credit": "Seneca, Letter 37",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 37",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-172",
+      "status": "approved",
+      "lines": ["Do not disturb thyself by thinking of the whole of thy life."],
+      "credit": "Marcus Aurelius, Meditations 8.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-333",
+      "status": "approved",
+      "lines": [
+        "No man finds it difficult to return to nature, except the man who has deserted nature."
+      ],
+      "credit": "Seneca, Letter 50",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 50",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-397",
+      "status": "approved",
+      "lines": [
+        "Nobody confines his mistakes to himself; people sprinkle folly among their neighbours, and receive it from them in turn."
+      ],
+      "credit": "Seneca, Letter 94",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 94",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-313",
+      "status": "approved",
+      "lines": ["It is not enough if you do not shrink from work; ask for it."],
+      "credit": "Seneca, Letter 31",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 31",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-438",
+      "status": "approved",
+      "lines": [
+        "So let us lengthen our lives; for the duty and the proof of life consist in action."
+      ],
+      "credit": "Seneca, Letter 122",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 122",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-314",
+      "status": "approved",
+      "lines": ["We break up life into little bits, and fritter it away."],
+      "credit": "Seneca, Letter 32",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 32",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-93",
+      "status": "approved",
+      "lines": ["Often think of the rapidity with which things pass by and disappear"],
+      "credit": "Marcus Aurelius, Meditations 5.23",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.23",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-95",
+      "status": "approved",
+      "lines": ["to have good repute amid such a world as this is an empty thing"],
+      "credit": "Marcus Aurelius, Meditations 5.33",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.33",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-52",
+      "status": "approved",
+      "lines": ["our perturbations come only from the opinion which is within"],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-325",
+      "status": "approved",
+      "lines": [
+        "A good conscience welcomes the crowd, but a bad conscience, even in solitude, is disturbed and troubled."
+      ],
+      "credit": "Seneca, Letter 43",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 43",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-178",
+      "status": "approved",
+      "lines": ["why dost thou not rather act than complain?"],
+      "credit": "Marcus Aurelius, Meditations 8.47",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.47",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-167",
+      "status": "approved",
+      "lines": [
+        "Attend to the matter which is before thee, whether it is an opinion or an act or a word."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-126",
+      "status": "approved",
+      "lines": ["There is nothing new: all things are both familiar and short-lived."],
+      "credit": "Marcus Aurelius, Meditations 7.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-322",
+      "status": "rejected",
+      "lines": ["No man ought to glory except in that which is his own."],
+      "credit": "Seneca, Letter 41",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 41",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-59",
+      "status": "approved",
+      "lines": [
+        "Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-376",
+      "status": "approved",
+      "lines": ["It is better, however, to get no return than to confer no benefits."],
+      "credit": "Seneca, Letter 81",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 81",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-236",
+      "status": "rejected",
+      "lines": ["The voice ought to be plainly written on the forehead."],
+      "credit": "Marcus Aurelius, Meditations 11.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-378",
+      "status": "approved",
+      "lines": ["Often the gift is small, but the consequences great."],
+      "credit": "Seneca, Letter 81",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 81",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-212",
+      "status": "rejected",
+      "lines": ["Acquire the contemplative way of seeing how all things change into one another"],
+      "credit": "Marcus Aurelius, Meditations 10.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-88",
+      "status": "approved",
+      "lines": ["where a man can live, there he can also live well"],
+      "credit": "Marcus Aurelius, Meditations 5.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-224",
+      "status": "approved",
+      "lines": ["who is he that shall hinder thee from being good and simple?"],
+      "credit": "Marcus Aurelius, Meditations 10.32",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.32",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-130",
+      "status": "approved",
+      "lines": [
+        "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.8",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.8",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-304",
+      "status": "approved",
+      "lines": [
+        "It is indeed foolish to be unhappy now because you may be unhappy at some future time."
+      ],
+      "credit": "Seneca, Letter 24",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 24",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-275",
+      "status": "approved",
+      "lines": [
+        "When friendship is settled, you must trust; before friendship is formed, you must pass judgment."
+      ],
+      "credit": "Seneca, Letter 3",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 3",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-307",
+      "status": "approved",
+      "lines": [
+        "Of this one thing make sure against your dying day,—let your faults die before you die."
+      ],
+      "credit": "Seneca, Letter 27",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 27",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-203",
+      "status": "approved",
+      "lines": ["Loss is nothing else than change. But the universal nature delights in change"],
+      "credit": "Marcus Aurelius, Meditations 9.35",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.35",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-288",
+      "status": "approved",
+      "lines": [
+        "The smallest circle of all is the day; but even a day has its beginning and its ending, its sunrise and its sunset."
+      ],
+      "credit": "Seneca, Letter 12",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 12",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-356",
+      "status": "approved",
+      "lines": [
+        "When a man does not know what harbour he is making for, no wind is the right wind."
+      ],
+      "credit": "Seneca, Letter 71",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 71",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-54",
+      "status": "approved",
+      "lines": [
+        "do not distract or strain thyself, but be free, and look at things as a man, as a human being, as a citizen, as a mortal"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-439",
+      "status": "approved",
+      "lines": [
+        "A great step towards independence is a good-humoured stomach, one that is willing to endure rough treatment."
+      ],
+      "credit": "Seneca, Letter 123",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 123",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-318",
+      "status": "rejected",
+      "lines": ["Hasten to find me, but hasten to find yourself first."],
+      "credit": "Seneca, Letter 35",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 35",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-329",
+      "status": "approved",
+      "lines": ["No servitude is more disgraceful than that which is self-imposed."],
+      "credit": "Seneca, Letter 47",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 47",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-156",
+      "status": "approved",
+      "lines": ["art thou wearied of enduring the bad, and this too when thou art one of them?"],
+      "credit": "Marcus Aurelius, Meditations 7.70",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.70",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-173",
+      "status": "approved",
+      "lines": ["neither the future nor the past pains thee, but only the present"],
+      "credit": "Marcus Aurelius, Meditations 8.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-297",
+      "status": "approved",
+      "lines": [
+        "You must reflect carefully beforehand with whom you are to eat and drink, rather than what you are to eat and drink."
+      ],
+      "credit": "Seneca, Letter 19",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 19",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-248",
+      "status": "rejected",
+      "lines": [
+        "The Pythagoreans bid us in the morning look to the heavens that we may be reminded of those bodies which continually do the same things"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.27",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.27",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-180",
+      "status": "approved",
+      "lines": ["Say nothing more to thyself than what the first appearances report."],
+      "credit": "Marcus Aurelius, Meditations 8.49",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.49",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-418",
+      "status": "approved",
+      "lines": [
+        "Nothing, however, will help you so much as keeping still—talking very little with others, and as much as may be with yourself."
+      ],
+      "credit": "Seneca, Letter 105",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 105",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-38",
+      "status": "approved",
+      "lines": ["simply and freely choose the better, and hold to it"],
+      "credit": "Marcus Aurelius, Meditations 3.6",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.6",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-210",
+      "status": "approved",
+      "lines": ["Wilt thou never enjoy an affectionate and contented disposition?"],
+      "credit": "Marcus Aurelius, Meditations 10.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-405",
+      "status": "approved",
+      "lines": [
+        "The past is ours, and there is nothing more secure for us than that which has been."
+      ],
+      "credit": "Seneca, Letter 99",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 99",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-139",
+      "status": "approved",
+      "lines": [
+        "When a man has done thee any wrong, immediately consider with what opinion about good or evil he has done wrong."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.26",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.26",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-379",
+      "status": "rejected",
+      "lines": ["Leisure without study is death; it is a tomb for the living man."],
+      "credit": "Seneca, Letter 82",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 82",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-229",
+      "status": "rejected",
+      "lines": [
+        "These are the properties of the rational soul: it sees itself, analyzes itself, and makes itself such as it chooses"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-65",
+      "status": "approved",
+      "lines": ["Be sober in thy relaxation."],
+      "credit": "Marcus Aurelius, Meditations 4.26",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.26",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-416",
+      "status": "approved",
+      "lines": ["If you would enjoy your travels, make healthy the companion of your travels."],
+      "credit": "Seneca, Letter 104",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 104",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-81",
+      "status": "rejected",
+      "lines": [
+        "How easy it is to repel and to wipe away every impression which is troublesome or unsuitable, and immediately to be in all tranquillity."
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-83",
+      "status": "approved",
+      "lines": [
+        "Show those qualities then which are altogether in thy power, sincerity, gravity, endurance of labor"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-177",
+      "status": "approved",
+      "lines": [
+        "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.47",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.47",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-92",
+      "status": "rejected",
+      "lines": ["That which does no harm to the state, does no harm to the citizen."],
+      "credit": "Marcus Aurelius, Meditations 5.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-16",
+      "status": "approved",
+      "lines": [
+        "we are made for co-operation, like feet, like hands, like eyelids, like the rows of the upper and lower teeth"
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-253",
+      "status": "approved",
+      "lines": ["if thou shalt strive to live only what is really thy life, that is, the present"],
+      "credit": "Marcus Aurelius, Meditations 12.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-419",
+      "status": "approved",
+      "lines": [
+        "Whatever happens, assume that it was bound to happen, and do not be willing to rail at Nature."
+      ],
+      "credit": "Seneca, Letter 107",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 107",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-221",
+      "status": "rejected",
+      "lines": [
+        "only to the rational animal is it given to follow voluntarily what happens; but simply to follow is a necessity imposed on all"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.28",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.28",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-349",
+      "status": "approved",
+      "lines": [
+        "I do not surrender myself to my affairs, but loan myself to them, and I do not hunt out excuses for wasting my time."
+      ],
+      "credit": "Seneca, Letter 62",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 62",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-196",
+      "status": "approved",
+      "lines": [
+        "As thou thyself art a component part of a social system, so let every act of thine be a component part of social life."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.23",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.23",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-353",
+      "status": "approved",
+      "lines": [
+        "A great man can spring from a hovel; so can a beautiful and great soul from an ugly and insignificant body."
+      ],
+      "credit": "Seneca, Letter 66",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 66",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-201",
+      "status": "rejected",
+      "lines": [
+        "Look down from above on the countless herds of men and their countless solemnities"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.30",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.30",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-69",
+      "status": "approved",
+      "lines": [
+        "Everything is only for a day, both that which remembers and that which is remembered."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.35",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.35",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-76",
+      "status": "approved",
+      "lines": [
+        "Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.49",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.49",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-335",
+      "status": "approved",
+      "lines": [
+        "Why do you take pleasure in being praised by men whom you yourself cannot praise?"
+      ],
+      "credit": "Seneca, Letter 52",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 52",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-72",
+      "status": "approved",
+      "lines": ["Time is like a river made up of the events which happen, and a violent stream"],
+      "credit": "Marcus Aurelius, Meditations 4.43",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.43",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-29",
+      "status": "approved",
+      "lines": ["Of human life the time is a point, and the substance is in a flux"],
+      "credit": "Marcus Aurelius, Meditations 2.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-191",
+      "status": "approved",
+      "lines": ["Labor not as one who is wretched, nor yet as one who would be pitied or admired"],
+      "credit": "Marcus Aurelius, Meditations 9.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-278",
+      "status": "approved",
+      "lines": [
+        "Philosophy calls for plain living, but not for penance; and we may perfectly well be plain and neat at the same time."
+      ],
+      "credit": "Seneca, Letter 5",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 5",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-144",
+      "status": "rejected",
+      "lines": [
+        "the pain which is intolerable carries us off; but that which lasts a long time is tolerable"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.33",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.33",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-389",
+      "status": "approved",
+      "lines": [
+        "All things were ready for us at our birth; it is we that have made everything difficult for ourselves, through our disdain for what is easy."
+      ],
+      "credit": "Seneca, Letter 90",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 90",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-41",
+      "status": "rejected",
+      "lines": ["Reverence the faculty which produces opinion."],
+      "credit": "Marcus Aurelius, Meditations 3.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-245",
+      "status": "approved",
+      "lines": [
+        "Think of the country mouse and of the town mouse, and of the alarm and trepidation of the town mouse."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-244",
+      "status": "approved",
+      "lines": [
+        "He who has not one and always the same object in life, cannot be one and the same all through his life."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.21",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.21",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-426",
+      "status": "approved",
+      "lines": ["Men love and hate their vices at the same time."],
+      "credit": "Seneca, Letter 112",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 112",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-365",
+      "status": "approved",
+      "lines": [
+        "Let this be the kernel of my idea: let us say what we feel, and feel what we say; let speech harmonize with life."
+      ],
+      "credit": "Seneca, Letter 75",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 75",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-105",
+      "status": "approved",
+      "lines": [
+        "to reverence and honor thy own mind will make thee content with thyself, and in harmony with society"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-85",
+      "status": "rejected",
+      "lines": ["philosophy requires only things which thy nature requires"],
+      "credit": "Marcus Aurelius, Meditations 5.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-117",
+      "status": "approved",
+      "lines": [
+        "We are all working together to one end, some with knowledge and design, and others without knowing what they do"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.42",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.42",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-24",
+      "status": "approved",
+      "lines": [
+        "How quickly all things disappear,--in the universe the bodies themselves, but in time the remembrance of them."
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-417",
+      "status": "approved",
+      "lines": ["The most important contribution to peace of mind is never to do wrong."],
+      "credit": "Seneca, Letter 105",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 105",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-362",
+      "status": "approved",
+      "lines": [
+        "I owe a great debt to the sun and to the moon; and yet they do not rise for me alone."
+      ],
+      "credit": "Seneca, Letter 73",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 73",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-55",
+      "status": "approved",
+      "lines": [
+        "Take away thy opinion, and then there is taken away the complaint, \"I have been harmed.\""
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-25",
+      "status": "rejected",
+      "lines": ["if any one is afraid of an operation of nature, he is a child"],
+      "credit": "Marcus Aurelius, Meditations 2.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-71",
+      "status": "approved",
+      "lines": [
+        "Examine men's ruling principles, even those of the wise, what kind of things they avoid, and what kind they pursue."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.38",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.38",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-162",
+      "status": "approved",
+      "lines": ["Repentance is a kind of self-reproof for having neglected something useful"],
+      "credit": "Marcus Aurelius, Meditations 8.10",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.10",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-135",
+      "status": "rejected",
+      "lines": [
+        "Near is thy forgetfulness of all things; and near the forgetfulness of thee by all."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.21",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.21",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-31",
+      "status": "approved",
+      "lines": [
+        "in the ripe olives the very circumstance of their being near to rottenness adds a peculiar beauty to the fruit"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-114",
+      "status": "approved",
+      "lines": [
+        "Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-270",
+      "status": "rejected",
+      "lines": ["Depart then satisfied, for he also who releases thee is satisfied."],
+      "credit": "Marcus Aurelius, Meditations 12.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-428",
+      "status": "approved",
+      "lines": [
+        "The really great man speaks informally and easily; whatever he says, he speaks with assurance rather than with pains."
+      ],
+      "credit": "Seneca, Letter 115",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 115",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-233",
+      "status": "approved",
+      "lines": [
+        "A branch cut off from the adjacent branch must of necessity be cut off from the whole tree also."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.8",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.8",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-393",
+      "status": "approved",
+      "lines": [
+        "Disasters, therefore, and losses, and wrongs, have only the same power over virtue that a cloud has over the sun."
+      ],
+      "credit": "Seneca, Letter 92",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 92",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-230",
+      "status": "approved",
+      "lines": ["Have I done something for the general interest? Well then, I have had my reward."],
+      "credit": "Marcus Aurelius, Meditations 11.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-74",
+      "status": "approved",
+      "lines": ["we ought not to act and speak as if we were asleep"],
+      "credit": "Marcus Aurelius, Meditations 4.46",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.46",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-181",
+      "status": "approved",
+      "lines": [
+        "A cucumber is bitter--Throw it away.--There are briers in the road--Turn aside from them.--This is enough."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.50",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.50",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-422",
+      "status": "approved",
+      "lines": [
+        "He that walks in the sun, though he walk not for that purpose, must needs become sunburned."
+      ],
+      "credit": "Seneca, Letter 108",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 108",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-119",
+      "status": "approved",
+      "lines": [
+        "One thing here is worth a great deal, to pass thy life in truth and justice, with a benevolent disposition even to liars and unjust men."
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.47",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.47",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-380",
+      "status": "approved",
+      "lines": [
+        "Fortune has not the long reach with which we credit her; she can seize none except him that clings to her."
+      ],
+      "credit": "Seneca, Letter 82",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 82",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-227",
+      "status": "approved",
+      "lines": [
+        "a brief existence is common to all things, and yet thou avoidest and pursuest all things as if they would be eternal"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.34",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.34",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-345",
+      "status": "approved",
+      "lines": [
+        "He really lives who is made use of by many; he really lives who makes use of himself."
+      ],
+      "credit": "Seneca, Letter 60",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 60",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-186",
+      "status": "approved",
+      "lines": [
+        "Enter into every man's ruling faculty; and also let every other man enter into thine."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.61",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.61",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-79",
+      "status": "approved",
+      "lines": [
+        "In the morning when thou risest unwillingly, let this thought be present,--I am rising to the work of a human being."
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-99",
+      "status": "approved",
+      "lines": [
+        "Let it make no difference to thee whether thou art cold or warm, if thou art doing thy duty"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-21",
+      "status": "approved",
+      "lines": [
+        "Give thyself time to learn something new and good, and cease to be whirled around."
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-107",
+      "status": "approved",
+      "lines": [
+        "If a thing is difficult to be accomplished by thyself, do not think that it is impossible for man"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.19",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.19",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-383",
+      "status": "approved",
+      "lines": [
+        "We old men must learn this precept; for there is none of us who is not planting an olive-yard for his successor."
+      ],
+      "credit": "Seneca, Letter 86",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 86",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-109",
+      "status": "approved",
+      "lines": [
+        "If any man is able to convince me and show me that I do not think or act right, I will gladly change"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.21",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.21",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-359",
+      "status": "approved",
+      "lines": ["It matters not only what you see, but with what eyes you see it"],
+      "credit": "Seneca, Letter 71",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 71",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-273",
+      "status": "approved",
+      "lines": [
+        "Everywhere means nowhere. When a person spends all his time in foreign travel, he ends by having many acquaintances, but no friends."
+      ],
+      "credit": "Seneca, Letter 2",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 2",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-337",
+      "status": "approved",
+      "lines": ["Do not study philosophy merely during your spare time."],
+      "credit": "Seneca, Letter 53",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 53",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-170",
+      "status": "approved",
+      "lines": [
+        "Speak both in the senate and to every man, whoever he may be, appropriately, not with any affectation: use plain discourse."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.30",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.30",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-415",
+      "status": "approved",
+      "lines": [
+        "Our lack of confidence is not the result of difficulty; the difficulty comes from our lack of confidence."
+      ],
+      "credit": "Seneca, Letter 104",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 104",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-36",
+      "status": "approved",
+      "lines": ["be not either a man of many words, or busy about too many things"],
+      "credit": "Marcus Aurelius, Meditations 3.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-302",
+      "status": "approved",
+      "lines": ["Above all, my dear Lucilius, make this your business: learn how to feel joy."],
+      "credit": "Seneca, Letter 23",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 23",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-56",
+      "status": "approved",
+      "lines": [
+        "Do not have such an opinion of things as he has who does thee wrong, or such as he wishes thee to have"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-136",
+      "status": "approved",
+      "lines": ["It is peculiar to man to love even those who do wrong."],
+      "credit": "Marcus Aurelius, Meditations 7.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-374",
+      "status": "approved",
+      "lines": [
+        "How many men, I say to myself, train their bodies, and how few train their minds!"
+      ],
+      "credit": "Seneca, Letter 80",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 80",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-34",
+      "status": "rejected",
+      "lines": [
+        "a man should use himself to think of those things only about which if one should suddenly ask, What hast thou now in thy thoughts?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-410",
+      "status": "approved",
+      "lines": ["The point is, not how long you live, but how nobly you live."],
+      "credit": "Seneca, Letter 101",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 101",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-215",
+      "status": "approved",
+      "lines": [
+        "Inquire of thyself as soon as thou wakest from sleep whether it will make any difference to thee if another does what is just and right."
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-277",
+      "status": "approved",
+      "lines": ["Boys fear trifles, children fear shadows, we fear both."],
+      "credit": "Seneca, Letter 4",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 4",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-124",
+      "status": "approved",
+      "lines": ["No man will hinder thee from living according to the reason of thy own nature"],
+      "credit": "Marcus Aurelius, Meditations 6.58",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.58",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-49",
+      "status": "approved",
+      "lines": [
+        "Men seek retreats for themselves, houses in the country, sea-shores, and mountains"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-165",
+      "status": "approved",
+      "lines": [
+        "of what use is it to thee to find fault? for nothing should be done without a purpose."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-194",
+      "status": "approved",
+      "lines": [
+        "Penetrate inwards into men's leading principles, and thou wilt see what judges thou art afraid of"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-341",
+      "status": "approved",
+      "lines": [
+        "None of us is the same man in old age that he was in youth; nor the same on the morrow as on the day preceding."
+      ],
+      "credit": "Seneca, Letter 58",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 58",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-357",
+      "status": "approved",
+      "lines": [
+        "The reason we make mistakes is because we all consider the parts of life, but never life as a whole."
+      ],
+      "credit": "Seneca, Letter 71",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 71",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-140",
+      "status": "approved",
+      "lines": ["Think not so much of what thou hast not as of what thou hast"],
+      "credit": "Marcus Aurelius, Meditations 7.27",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.27",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-208",
+      "status": "approved",
+      "lines": ["every man who errs misses his object and is gone astray"],
+      "credit": "Marcus Aurelius, Meditations 9.42",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.42",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-12",
+      "status": "approved",
+      "lines": [
+        "to foresee things a long way off, and to provide for the smallest without display"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-45",
+      "status": "approved",
+      "lines": [
+        "expecting nothing, fearing nothing, but satisfied with thy present activity according to nature"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-254",
+      "status": "approved",
+      "lines": [
+        "So much more respect have we to what our neighbors shall think of us than to what we shall think of ourselves."
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-305",
+      "status": "approved",
+      "lines": [
+        "The things which we actually need are free for all, or else cheap; nature craves only bread and water."
+      ],
+      "credit": "Seneca, Letter 25",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 25",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-9",
+      "status": "approved",
+      "lines": ["to cherish good hopes, and to believe that I am loved by my friends"],
+      "credit": "Marcus Aurelius, Meditations 1.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-317",
+      "status": "rejected",
+      "lines": ["Hence it is that the larger part of goodness is the will to become good."],
+      "credit": "Seneca, Letter 34",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 34",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-141",
+      "status": "approved",
+      "lines": [
+        "Wipe out the imagination. Stop the pulling of the strings. Confine thyself to the present."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-309",
+      "status": "approved",
+      "lines": [
+        "It helps little to have cast out your own faults if you must quarrel with those of others."
+      ],
+      "credit": "Seneca, Letter 28",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 28",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-182",
+      "status": "approved",
+      "lines": [
+        "Neither in thy actions be sluggish nor in thy conversation without method, nor wandering in thy thoughts"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.51",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.51",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-174",
+      "status": "approved",
+      "lines": [
+        "It is not fit that I should give myself pain, for I have never intentionally given pain even to another."
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.42",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.42",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-370",
+      "status": "approved",
+      "lines": ["A man is as wretched as he has convinced himself that he is."],
+      "credit": "Seneca, Letter 78",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 78",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-154",
+      "status": "rejected",
+      "lines": ["it is very possible to be a divine man and to be recognized as such by no one"],
+      "credit": "Marcus Aurelius, Meditations 7.67",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.67",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-409",
+      "status": "approved",
+      "lines": ["One who daily puts the finishing touches to his life is never in want of time."],
+      "credit": "Seneca, Letter 101",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 101",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-87",
+      "status": "approved",
+      "lines": [
+        "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts."
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-160",
+      "status": "rejected",
+      "lines": ["Every nature is contented with itself when it goes on its way well"],
+      "credit": "Marcus Aurelius, Meditations 8.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-112",
+      "status": "approved",
+      "lines": [
+        "Keep thyself then simple, good, pure, serious, free from affectation, a friend of justice"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.30",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.30",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-350",
+      "status": "approved",
+      "lines": [
+        "Let us greedily enjoy our friends, because we do not know how long this privilege will be ours."
+      ],
+      "credit": "Seneca, Letter 63",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 63",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-316",
+      "status": "approved",
+      "lines": ["Truth lies open for all; it has not yet been monopolized."],
+      "credit": "Seneca, Letter 33",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 33",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-152",
+      "status": "approved",
+      "lines": [
+        "pain is neither intolerable nor everlasting, if thou bearest in mind that it has its limits"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.64",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.64",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-421",
+      "status": "approved",
+      "lines": ["The poor lack much; the greedy man lacks all."],
+      "credit": "Seneca, Letter 108",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 108",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-358",
+      "status": "approved",
+      "lines": [
+        "There remains much more of the road than we have put behind us; but the greater part of progress is the desire to progress."
+      ],
+      "credit": "Seneca, Letter 71",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 71",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-207",
+      "status": "approved",
+      "lines": [
+        "to be intent only on that which thou art now doing and on the instrument by which thou doest it"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.41",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.41",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-399",
+      "status": "approved",
+      "lines": ["As our acts and our thoughts are, so will our lives be."],
+      "credit": "Seneca, Letter 95",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 95",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-147",
+      "status": "rejected",
+      "lines": [
+        "to have contemplated human life for forty years is the same as to have contemplated it for ten thousand years"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.49",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.49",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-120",
+      "status": "approved",
+      "lines": [
+        "When thou wishest to delight thyself, think of the virtues of those who live with thee"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.48",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.48",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-128",
+      "status": "approved",
+      "lines": [
+        "every man is worth just so much as the things are worth about which he busies himself"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-32",
+      "status": "rejected",
+      "lines": ["Thou hast embarked, thou hast made the voyage, thou art come to shore; get out."],
+      "credit": "Marcus Aurelius, Meditations 3.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-377",
+      "status": "approved",
+      "lines": ["After a shipwreck, sailors try the sea again."],
+      "credit": "Seneca, Letter 81",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 81",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-116",
+      "status": "approved",
+      "lines": ["Adapt thyself to the things with which thy lot has been cast"],
+      "credit": "Marcus Aurelius, Meditations 6.39",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.39",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-78",
+      "status": "approved",
+      "lines": ["Always run to the short way; and the short way is the natural"],
+      "credit": "Marcus Aurelius, Meditations 4.51",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.51",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-424",
+      "status": "approved",
+      "lines": [
+        "Good men are mutually helpful; for each gives practice to the other’s virtues and thus maintains wisdom at its proper level."
+      ],
+      "credit": "Seneca, Letter 109",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 109",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-84",
+      "status": "approved",
+      "lines": [
+        "Be not disgusted, nor discouraged, nor dissatisfied, if thou dost not succeed in doing everything according to right principles"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-122",
+      "status": "approved",
+      "lines": ["That which is not good for the swarm, neither is it good for the bee."],
+      "credit": "Marcus Aurelius, Meditations 6.54",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.54",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-131",
+      "status": "rejected",
+      "lines": ["All things are implicated with one another, and the bond is holy"],
+      "credit": "Marcus Aurelius, Meditations 7.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-340",
+      "status": "approved",
+      "lines": [
+        "Night brings our troubles to the light, rather than banishes them; it merely changes the form of our worries."
+      ],
+      "credit": "Seneca, Letter 56",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 56",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-7",
+      "status": "approved",
+      "lines": [
+        "not frequently nor without necessity to say to any one, or to write in a letter, that I have no leisure"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-242",
+      "status": "approved",
+      "lines": [
+        "mildness and gentleness, as they are more agreeable to human nature, so also are they more manly"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-198",
+      "status": "rejected",
+      "lines": [
+        "if there is a god, all is well; and if chance rules, do not thou also be governed by it"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.28",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.28",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-240",
+      "status": "approved",
+      "lines": [
+        "a good disposition is invincible if it be genuine, and not an affected smile and acting a part"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-91",
+      "status": "rejected",
+      "lines": [
+        "the mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.20",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-166",
+      "status": "rejected",
+      "lines": [
+        "Short lived are both the praiser and the praised, and the rememberer and the remembered"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.21",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.21",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-89",
+      "status": "approved",
+      "lines": ["Nothing happens to any man which he is not formed by nature to bear."],
+      "credit": "Marcus Aurelius, Meditations 5.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-265",
+      "status": "rejected",
+      "lines": [
+        "When thou art troubled about anything, thou hast forgotten this, that all things happen according to the universal nature"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.26",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.26",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-14",
+      "status": "rejected",
+      "lines": [
+        "it is possible for a man to live in a palace without wanting either guards or embroidered dresses, or torches and statues"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.17",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.17",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-19",
+      "status": "approved",
+      "lines": [
+        "cast away the thirst after books, that thou mayest not die murmuring, but cheerfully"
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-228",
+      "status": "approved",
+      "lines": ["the healthy understanding ought to be prepared for everything which happens"],
+      "credit": "Marcus Aurelius, Meditations 10.35",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.35",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-292",
+      "status": "approved",
+      "lines": [
+        "The beginning is in our own power; fortune decides the issue, but I do not allow her to pass sentence upon myself."
+      ],
+      "credit": "Seneca, Letter 14",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 14",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-28",
+      "status": "approved",
+      "lines": ["the present is the only thing of which a man can be deprived"],
+      "credit": "Marcus Aurelius, Meditations 2.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-298",
+      "status": "approved",
+      "lines": ["A trifling debt makes a man your debtor; a large one makes him an enemy."],
+      "credit": "Seneca, Letter 19",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 19",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-4",
+      "status": "approved",
+      "lines": [
+        "with respect to those who have offended me by words, or done me wrong, to be easily disposed to be pacified and reconciled"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-400",
+      "status": "approved",
+      "lines": [
+        "Nature produced us related to one another, since she created us from the same source and to the same end."
+      ],
+      "credit": "Seneca, Letter 95",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 95",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-101",
+      "status": "approved",
+      "lines": [
+        "quickly return to thyself, and do not continue out of tune longer than the compulsion lasts"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-323",
+      "status": "approved",
+      "lines": ["Very often the things that cost nothing cost us the most heavily"],
+      "credit": "Seneca, Letter 42",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 42",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-200",
+      "status": "approved",
+      "lines": [
+        "Simple and modest is the work of philosophy. Draw me not aside to insolence and pride."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-291",
+      "status": "approved",
+      "lines": ["He who needs riches least, enjoys riches most."],
+      "credit": "Seneca, Letter 14",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 14",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-368",
+      "status": "rejected",
+      "lines": [
+        "A dwarf is not tall, though he stand upon a mountain-top; a colossal statue will still be tall, though you place it in a well."
+      ],
+      "credit": "Seneca, Letter 76",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 76",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-157",
+      "status": "approved",
+      "lines": [
+        "thou hast had experience of many wanderings without having found happiness anywhere"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-272",
+      "status": "approved",
+      "lines": ["While we are postponing, life speeds by."],
+      "credit": "Seneca, Letter 1",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 1",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-82",
+      "status": "approved",
+      "lines": ["if a thing is good to be done or said, do not consider it unworthy of thee"],
+      "credit": "Marcus Aurelius, Meditations 5.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-214",
+      "status": "approved",
+      "lines": [
+        "He who follows reason in all things is both tranquil and active at the same time, and also cheerful and collected."
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-44",
+      "status": "rejected",
+      "lines": [
+        "If thou workest at that which is before thee, following right reason seriously, vigorously, calmly"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.12",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.12",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-384",
+      "status": "approved",
+      "lines": [
+        "If I have bread, I use figs as a relish; if not, I regard figs as a substitute for bread."
+      ],
+      "credit": "Seneca, Letter 87",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 87",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-259",
+      "status": "approved",
+      "lines": [
+        "be content that in such a tempest thou hast in thyself a certain ruling intelligence"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-68",
+      "status": "approved",
+      "lines": [
+        "What then is that about which we ought to employ our serious pains? This one thing, thoughts just, and acts social"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.33",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.33",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-243",
+      "status": "approved",
+      "lines": [
+        "to expect bad men not to do wrong is madness, for he who expects this desires an impossibility"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-355",
+      "status": "approved",
+      "lines": [
+        "Give your eyes time to unlearn what they have seen, and your ears to grow accustomed to more wholesome words."
+      ],
+      "credit": "Seneca, Letter 69",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 69",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-70",
+      "status": "rejected",
+      "lines": [
+        "the nature of the universe loves nothing so much as to change the things which are and to make new things like them"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-366",
+      "status": "approved",
+      "lines": ["Our words should aim not to please, but to help."],
+      "credit": "Seneca, Letter 75",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 75",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-406",
+      "status": "approved",
+      "lines": [
+        "The display of grief makes more demands than grief itself: how few men are sad in their own company!"
+      ],
+      "credit": "Seneca, Letter 99",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 99",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-3",
+      "status": "approved",
+      "lines": [
+        "to read carefully, and not to be satisfied with a superficial understanding of a book"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-80",
+      "status": "approved",
+      "lines": [
+        "thou valuest thy own nature less than the turner values the turning art, or the dancer the dancing art"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-401",
+      "status": "approved",
+      "lines": [
+        "A long life includes all these troubles, just as a long journey includes dust and mud and rain."
+      ],
+      "credit": "Seneca, Letter 96",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 96",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-326",
+      "status": "approved",
+      "lines": ["Philosophy did not find Plato already a nobleman; it made him one."],
+      "credit": "Seneca, Letter 44",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 44",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-23",
+      "status": "approved",
+      "lines": ["Now that which does not make a man worse, how can it make a man's life worse?"],
+      "credit": "Marcus Aurelius, Meditations 2.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-62",
+      "status": "approved",
+      "lines": [
+        "That which is really beautiful has no need of anything; not more than law, not more than truth"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.20",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-127",
+      "status": "approved",
+      "lines": [
+        "To recover thy life is in thy power. Look at things again as thou didst use to look at them"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-102",
+      "status": "approved",
+      "lines": ["outward show is a wonderful perverter of the reason"],
+      "credit": "Marcus Aurelius, Meditations 6.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-43",
+      "status": "approved",
+      "lines": [
+        "nothing is so productive of elevation of mind as to be able to examine methodically and truly every object"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-339",
+      "status": "rejected",
+      "lines": ["You need not suppose that the soul is at peace when the body is still."],
+      "credit": "Seneca, Letter 56",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 56",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-420",
+      "status": "approved",
+      "lines": ["Let us live thus, and speak thus; let Fate find us ready and alert."],
+      "credit": "Seneca, Letter 107",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 107",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-1",
+      "status": "approved",
+      "lines": [
+        "to want little, and to work with my own hands, and not to meddle with other people's affairs"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-48",
+      "status": "rejected",
+      "lines": [
+        "Let no act be done without a purpose, nor otherwise than according to the perfect principles of art."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-8",
+      "status": "approved",
+      "lines": [
+        "not to be indifferent when a friend finds fault, even if he should find fault without reason"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-411",
+      "status": "approved",
+      "lines": [
+        "Survey everything that lies about you, as if it were luggage in a guest-chamber: you must travel on."
+      ],
+      "credit": "Seneca, Letter 102",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 102",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-75",
+      "status": "approved",
+      "lines": [
+        "end thy journey in content, as an olive falls off when it is ripe, blessing nature who produced it, and thanking the tree on which it grew"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.48",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.48",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-211",
+      "status": "approved",
+      "lines": [
+        "If a man is mistaken, instruct him kindly and show him his error. But if thou art not able, blame thyself, or blame not even thyself."
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-100",
+      "status": "approved",
+      "lines": [
+        "Look within. Let neither the peculiar quality of anything nor its value escape thee."
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-50",
+      "status": "approved",
+      "lines": ["it is in thy power whenever thou shalt choose to retire into thyself"],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-190",
+      "status": "approved",
+      "lines": [
+        "If thou art able, correct by teaching those who do wrong; but if thou canst not, remember that indulgence is given to thee for this purpose."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.11",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.11",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-395",
+      "status": "approved",
+      "lines": [
+        "Just as one of small stature can be a perfect man, so a life of small compass can be a perfect life."
+      ],
+      "credit": "Seneca, Letter 93",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 93",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-137",
+      "status": "approved",
+      "lines": ["A scowling look is altogether unnatural"],
+      "credit": "Marcus Aurelius, Meditations 7.24",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.24",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-33",
+      "status": "rejected",
+      "lines": [
+        "Do not waste the remainder of thy life in thoughts about others, when thou dost not refer thy thoughts to some object of common utility."
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-386",
+      "status": "approved",
+      "lines": [
+        "Temperance knows that the best measure of the appetites is not what you want to take, but what you ought to take."
+      ],
+      "credit": "Seneca, Letter 88",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 88",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-369",
+      "status": "approved",
+      "lines": [
+        "It is with life as it is with a play,—it matters not how long the action is spun out, but how good the acting is."
+      ],
+      "credit": "Seneca, Letter 77",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 77",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-94",
+      "status": "approved",
+      "lines": [
+        "Art thou angry with him whose armpits stink? art thou angry with him whose mouth smells foul?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 5.28",
+      "source": {
+        "work": "Meditations",
+        "ref": "5.28",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-232",
+      "status": "rejected",
+      "lines": [
+        "How plain does it appear that there is not another condition of life so well suited for philosophizing as this"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-363",
+      "status": "rejected",
+      "lines": ["If the inner part be safe, man can be attacked, but never captured."],
+      "credit": "Seneca, Letter 74",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 74",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-264",
+      "status": "approved",
+      "lines": ["Consider that everything is opinion, and opinion is in thy power."],
+      "credit": "Marcus Aurelius, Meditations 12.22",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.22",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-225",
+      "status": "approved",
+      "lines": [
+        "it is in thy power to do it or to say it, and do not make excuses that thou art hindered"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.33",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.33",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-412",
+      "status": "approved",
+      "lines": ["Try, in your dealings with others, to harm not, in order that you be not harmed."],
+      "credit": "Seneca, Letter 103",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 103",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-342",
+      "status": "approved",
+      "lines": [
+        "There is a pleasure in being in one’s own company as long as possible, when a man has made himself worth enjoying."
+      ],
+      "credit": "Seneca, Letter 58",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 58",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-163",
+      "status": "approved",
+      "lines": [
+        "Whatever man thou meetest with, immediately say to thyself: What opinions has this man about good and bad?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-149",
+      "status": "approved",
+      "lines": [
+        "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.59",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.59",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-18",
+      "status": "approved",
+      "lines": ["no longer be either dissatisfied with thy present lot, or shrink from the future"],
+      "credit": "Marcus Aurelius, Meditations 2.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-392",
+      "status": "approved",
+      "lines": ["Oftentimes a reverse has but made room for more prosperous fortune."],
+      "credit": "Seneca, Letter 91",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 91",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-223",
+      "status": "approved",
+      "lines": ["why art thou not content to pass through this short time in an orderly way?"],
+      "credit": "Marcus Aurelius, Meditations 10.31",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.31",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-255",
+      "status": "approved",
+      "lines": ["Practise thyself even in the things which thou despairest of accomplishing."],
+      "credit": "Marcus Aurelius, Meditations 12.6",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.6",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-262",
+      "status": "rejected",
+      "lines": [
+        "Perceive at last that thou hast in thee something better and more divine than the things which cause the various affects"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.19",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.19",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-239",
+      "status": "approved",
+      "lines": [
+        "consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-249",
+      "status": "approved",
+      "lines": [
+        "Neither in writing nor in reading wilt thou be able to lay down rules for others before thou shalt have first learned to obey rules thyself."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.29",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.29",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-134",
+      "status": "approved",
+      "lines": [
+        "One thing only troubles me, lest I should do something which the constitution of man does not allow"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.20",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-103",
+      "status": "approved",
+      "lines": ["Motions and changes are continually renewing the world"],
+      "credit": "Marcus Aurelius, Meditations 6.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-185",
+      "status": "approved",
+      "lines": ["Men exist for the sake of one another. Teach them then, or bear with them."],
+      "credit": "Marcus Aurelius, Meditations 8.59",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.59",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-251",
+      "status": "approved",
+      "lines": ["No man can rob us of our free will"],
+      "credit": "Marcus Aurelius, Meditations 11.36",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.36",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-352",
+      "status": "approved",
+      "lines": ["I want something to overcome, something on which I may test my endurance."],
+      "credit": "Seneca, Letter 64",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 64",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-388",
+      "status": "approved",
+      "lines": ["Philosophy does the going, and wisdom is the goal."],
+      "credit": "Seneca, Letter 89",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 89",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-306",
+      "status": "approved",
+      "lines": [
+        "When we can never prove whether we really know a thing, we must always be learning it."
+      ],
+      "credit": "Seneca, Letter 26",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 26",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-77",
+      "status": "approved",
+      "lines": ["not that this is a misfortune, but that to bear it nobly is good fortune"],
+      "credit": "Marcus Aurelius, Meditations 4.49",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.49",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-17",
+      "status": "approved",
+      "lines": [
+        "To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away."
+      ],
+      "credit": "Marcus Aurelius, Meditations 2.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-5",
+      "status": "rejected",
+      "lines": [
+        "to be always the same, in sharp pains, on the occasion of the loss of a child, and in long illness"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.8",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.8",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-138",
+      "status": "rejected",
+      "lines": [
+        "Nature which governs the whole will soon change all things thou seest, and out of their substance will make other things"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.25",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.25",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-151",
+      "status": "approved",
+      "lines": [
+        "Constantly observe who those are whose approbation thou wishest to have, and what ruling principles they possess."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.62",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.62",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-104",
+      "status": "approved",
+      "lines": ["the praise which comes from the many is a clapping of tongues"],
+      "credit": "Marcus Aurelius, Meditations 6.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-222",
+      "status": "approved",
+      "lines": [
+        "When thou art offended at any man's fault, forthwith turn to thyself and reflect in what like manner thou dost err thyself"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.30",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.30",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-336",
+      "status": "rejected",
+      "lines": ["We can get assistance not only from the living, but from those of the past."],
+      "credit": "Seneca, Letter 52",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 52",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-360",
+      "status": "rejected",
+      "lines": ["Fortune gives us nothing which we can really own."],
+      "credit": "Seneca, Letter 72",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 72",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-257",
+      "status": "rejected",
+      "lines": ["See what things are in themselves, dividing them into matter, form, and purpose."],
+      "credit": "Marcus Aurelius, Meditations 12.10",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.10",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-436",
+      "status": "approved",
+      "lines": [
+        "See to it that men be able to praise you; if not, let them at least identify you."
+      ],
+      "credit": "Seneca, Letter 120",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 120",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-427",
+      "status": "approved",
+      "lines": [
+        "You need not look about for the reward of a just deed; a just deed in itself offers a still greater return."
+      ],
+      "credit": "Seneca, Letter 113",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 113",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-158",
+      "status": "approved",
+      "lines": [
+        "On the occasion of every act ask thyself, How is this with respect to me? Shall I repent of it?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.2",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.2",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-206",
+      "status": "approved",
+      "lines": [
+        "is it not better to use what is in thy power like a free man than to desire in a slavish and abject way what is not in thy power?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.40",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.40",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-287",
+      "status": "approved",
+      "lines": [
+        "Let us cherish and love old age; for it is full of pleasure if one knows how to use it."
+      ],
+      "credit": "Seneca, Letter 12",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 12",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-403",
+      "status": "approved",
+      "lines": ["What madness it is to anticipate one’s troubles!"],
+      "credit": "Seneca, Letter 98",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 98",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-280",
+      "status": "approved",
+      "lines": ["No good thing is pleasant to possess, without friends to share it."],
+      "credit": "Seneca, Letter 6",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 6",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-347",
+      "status": "approved",
+      "lines": [
+        "To have lived long enough depends neither upon our years nor upon our days, but upon our minds."
+      ],
+      "credit": "Seneca, Letter 61",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 61",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-234",
+      "status": "approved",
+      "lines": [
+        "Shall any man hate me? Let him look to it. But I will be mild and benevolent towards every man"
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-321",
+      "status": "approved",
+      "lines": ["Philosophy is good advice; and no one can give advice at the top of his lungs."],
+      "credit": "Seneca, Letter 38",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 38",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-63",
+      "status": "approved",
+      "lines": [
+        "Occupy thyself with few things, says the philosopher, if thou wouldst be tranquil."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.24",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.24",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-118",
+      "status": "approved",
+      "lines": [
+        "my city and country, so far as I am Antoninus, is Rome, but so far as I am a man, it is the world"
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.44",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.44",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-247",
+      "status": "rejected",
+      "lines": [
+        "The Lacedaemonians at their public spectacles used to set seats in the shade for strangers, but themselves sat down anywhere."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.24",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.24",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-387",
+      "status": "approved",
+      "lines": [
+        "Study, not in order to add anything to your knowledge, but to make your knowledge better."
+      ],
+      "credit": "Seneca, Letter 89",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 89",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-241",
+      "status": "approved",
+      "lines": ["begin at last to be a man while thou livest"],
+      "credit": "Marcus Aurelius, Meditations 11.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-220",
+      "status": "approved",
+      "lines": ["all those were such dramas as we see now, only with different actors"],
+      "credit": "Marcus Aurelius, Meditations 10.27",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.27",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-432",
+      "status": "approved",
+      "lines": [
+        "Most men admire that which deceives them at a distance, and by the crowd good things are supposed to be big things."
+      ],
+      "credit": "Seneca, Letter 118",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 118",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-435",
+      "status": "approved",
+      "lines": ["Believe me, it is a great rôle—to play the rôle of one man."],
+      "credit": "Seneca, Letter 120",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 120",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-344",
+      "status": "approved",
+      "lines": [
+        "It is not the natural hunger of our bellies that costs us dear, but our solicitous cravings."
+      ],
+      "credit": "Seneca, Letter 60",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 60",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-268",
+      "status": "approved",
+      "lines": [
+        "There is one light of the sun, though it is interrupted by walls, mountains, and other things infinite."
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.30",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.30",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-26",
+      "status": "rejected",
+      "lines": ["the things from men should be dear to us by reason of kinship"],
+      "credit": "Marcus Aurelius, Meditations 2.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "2.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-67",
+      "status": "approved",
+      "lines": [
+        "it is necessary to remember that the attention given to everything has its proper value and proportion"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.32",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.32",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-434",
+      "status": "approved",
+      "lines": [
+        "Money never made a man rich; on the contrary, it always smites men with a greater craving for itself."
+      ],
+      "credit": "Seneca, Letter 119",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 119",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-295",
+      "status": "approved",
+      "lines": ["Hunger costs but little; squeamishness costs much."],
+      "credit": "Seneca, Letter 17",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 17",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-381",
+      "status": "approved",
+      "lines": [
+        "I shall keep watching myself continually, and—a most useful habit—shall review each day."
+      ],
+      "credit": "Seneca, Letter 83",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 83",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-266",
+      "status": "approved",
+      "lines": ["the pride which is proud of its want of pride is the most intolerable of all"],
+      "credit": "Marcus Aurelius, Meditations 12.27",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.27",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-425",
+      "status": "approved",
+      "lines": [
+        "What is necessary will meet you everywhere; what is superfluous has always to be hunted out—and with great endeavour."
+      ],
+      "credit": "Seneca, Letter 110",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 110",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-246",
+      "status": "rejected",
+      "lines": [
+        "Socrates used to call the opinions of the many by the name of Lamiae,--bugbears to frighten children."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.23",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.23",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-289",
+      "status": "approved",
+      "lines": [
+        "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality."
+      ],
+      "credit": "Seneca, Letter 13",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 13",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-430",
+      "status": "approved",
+      "lines": [
+        "Nature has not given us such a generous and free-handed space of time that we can have the leisure to waste any of it."
+      ],
+      "credit": "Seneca, Letter 117",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 117",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-133",
+      "status": "approved",
+      "lines": ["Is any man afraid of change? Why, what can take place without change?"],
+      "credit": "Marcus Aurelius, Meditations 7.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-269",
+      "status": "approved",
+      "lines": [
+        "consider nothing to be great, except to act as thy nature leads thee, and to endure that which the common nature brings"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.32",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.32",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-404",
+      "status": "approved",
+      "lines": ["To have may be taken from us, to have had, never."],
+      "credit": "Seneca, Letter 98",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 98",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-408",
+      "status": "approved",
+      "lines": [
+        "Therefore, my dear Lucilius, begin at once to live, and count each separate day as a separate life."
+      ],
+      "credit": "Seneca, Letter 101",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 101",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-433",
+      "status": "approved",
+      "lines": ["Enough is never too little, and not-enough is never too much."],
+      "credit": "Seneca, Letter 119",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 119",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-260",
+      "status": "rejected",
+      "lines": [
+        "Does the light of the lamp shine without losing its splendor until it is extinguished?"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-218",
+      "status": "approved",
+      "lines": [
+        "No longer talk at all about the kind of man that a good man ought to be, but be such."
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-60",
+      "status": "approved",
+      "lines": [
+        "How much trouble he avoids who does not look to see what his neighbor says or does or thinks"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.18",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.18",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-256",
+      "status": "rejected",
+      "lines": [
+        "In the application of thy principles thou must be like the pancratiast, not like the gladiator"
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-284",
+      "status": "approved",
+      "lines": ["What Chance has made yours is not really yours."],
+      "credit": "Seneca, Letter 8",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 8",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-300",
+      "status": "approved",
+      "lines": ["Your greatest difficulty is with yourself; for you are your own stumbling-block."],
+      "credit": "Seneca, Letter 21",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 21",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-205",
+      "status": "approved",
+      "lines": ["If a man has done wrong the harm is his own. But perhaps he has not done wrong."],
+      "credit": "Marcus Aurelius, Meditations 9.38",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.38",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-47",
+      "status": "approved",
+      "lines": [
+        "throwing away idle hopes, come to thy own aid, if thou carest at all for thyself, while it is in thy power"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-217",
+      "status": "approved",
+      "lines": ["Short is the little which remains to thee of life. Live as on a mountain."],
+      "credit": "Marcus Aurelius, Meditations 10.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-237",
+      "status": "approved",
+      "lines": [
+        "The good and simple and benevolent show all these things in the eyes, and there is no mistaking."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-187",
+      "status": "approved",
+      "lines": [
+        "He who does wrong does wrong against himself. He who acts unjustly acts unjustly to himself, because he makes himself bad."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.4",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.4",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-189",
+      "status": "rejected",
+      "lines": [
+        "Sooner, then, will one find anything earthy which comes in contact with no earthy thing, than a man altogether separated from other men."
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-364",
+      "status": "approved",
+      "lines": [
+        "Like birds, who cower even at the whirr of an empty sling, we are distracted by mere sounds as well as by blows."
+      ],
+      "credit": "Seneca, Letter 74",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 74",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-13",
+      "status": "approved",
+      "lines": ["to check immediately popular applause and all flattery"],
+      "credit": "Marcus Aurelius, Meditations 1.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-159",
+      "status": "approved",
+      "lines": [
+        "speak as it seems to thee most just, only let it be with a good disposition and with modesty and without hypocrisy"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-296",
+      "status": "approved",
+      "lines": [
+        "If you would not have a man flinch when the crisis comes, train him before it comes."
+      ],
+      "credit": "Seneca, Letter 18",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 18",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-367",
+      "status": "approved",
+      "lines": ["As long as you live, keep learning how to live."],
+      "credit": "Seneca, Letter 76",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 76",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-361",
+      "status": "approved",
+      "lines": ["That is the trouble with every sort of ambition; it does not look back."],
+      "credit": "Seneca, Letter 73",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 73",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-331",
+      "status": "approved",
+      "lines": [
+        "Infinitely swift is the flight of time, as those see more clearly who are looking backwards."
+      ],
+      "credit": "Seneca, Letter 49",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 49",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-73",
+      "status": "approved",
+      "lines": [
+        "Everything which happens is as familiar and well known as the rose in spring and the fruit in summer"
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.44",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.44",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-235",
+      "status": "rejected",
+      "lines": [
+        "Men despise one another and flatter one another; and men wish to raise themselves above one another, and crouch before one another."
+      ],
+      "credit": "Marcus Aurelius, Meditations 11.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-413",
+      "status": "approved",
+      "lines": ["A man may be wise without parade and without arousing enmity."],
+      "credit": "Seneca, Letter 103",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 103",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-150",
+      "status": "approved",
+      "lines": ["The art of life is more like the wrestler's art than the dancer's"],
+      "credit": "Marcus Aurelius, Meditations 7.61",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.61",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-276",
+      "status": "approved",
+      "lines": ["Regard him as loyal, and you will make him loyal."],
+      "credit": "Seneca, Letter 3",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 3",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-286",
+      "status": "approved",
+      "lines": [
+        "Happy is the man who can make others better, not merely when he is in their company, but even when he is in their thoughts!"
+      ],
+      "credit": "Seneca, Letter 11",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 11",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-46",
+      "status": "rejected",
+      "lines": [
+        "As physicians have always their instruments and knives ready for cases which suddenly require their skill, so do thou have principles ready"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-175",
+      "status": "approved",
+      "lines": [
+        "Different things delight different people; but it is my delight to keep the ruling faculty sound"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.43",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.43",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-371",
+      "status": "approved",
+      "lines": ["Be your own spectator; seek your own applause."],
+      "credit": "Seneca, Letter 78",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 78",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-40",
+      "status": "approved",
+      "lines": [
+        "Never value anything as profitable to thyself which shall compel thee to break thy promise, to lose thy self-respect, to hate any man"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-327",
+      "status": "approved",
+      "lines": [
+        "This is what happens when you hurry through a maze; the faster you go, the worse you are entangled."
+      ],
+      "credit": "Seneca, Letter 44",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 44",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-437",
+      "status": "approved",
+      "lines": [
+        "The periods of infancy, boyhood, youth, and old age, are different; but I, who have been infant, boy, and youth, am still the same."
+      ],
+      "credit": "Seneca, Letter 121",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 121",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-382",
+      "status": "approved",
+      "lines": [
+        "Reading nourishes the mind and refreshes it when it is wearied with study; nevertheless, this refreshment is not obtained without study."
+      ],
+      "credit": "Seneca, Letter 84",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 84",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-193",
+      "status": "rejected",
+      "lines": [
+        "Not in passivity but in activity lie the evil and the good of the rational social animal"
+      ],
+      "credit": "Marcus Aurelius, Meditations 9.16",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.16",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-183",
+      "status": "approved",
+      "lines": [
+        "if a man should stand by a limpid pure spring, and curse it, the spring never ceases sending up potable water"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.51",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.51",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-179",
+      "status": "approved",
+      "lines": [
+        "the mind which is free from passions is a citadel, for man has nothing more secure to which he can fly for refuge"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.48",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.48",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-129",
+      "status": "approved",
+      "lines": [
+        "Be not ashamed to be helped; for it is thy business to do thy duty like a soldier in the assault on a town."
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.7",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.7",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-204",
+      "status": "approved",
+      "lines": ["Enough of this wretched life and murmuring and apish tricks."],
+      "credit": "Marcus Aurelius, Meditations 9.37",
+      "source": {
+        "work": "Meditations",
+        "ref": "9.37",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-108",
+      "status": "rejected",
+      "lines": ["let us overlook many things in those who are like antagonists in the gymnasium"],
+      "credit": "Marcus Aurelius, Meditations 6.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.20",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-161",
+      "status": "approved",
+      "lines": [
+        "thou hast leisure to be superior to love of fame, and not to be vexed at stupid and ungrateful people, nay even to care for them"
+      ],
+      "credit": "Marcus Aurelius, Meditations 8.8",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.8",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-348",
+      "status": "approved",
+      "lines": ["The shortest cut to riches is to despise riches."],
+      "credit": "Seneca, Letter 62",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 62",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-423",
+      "status": "approved",
+      "lines": [
+        "Let every day, as soon as it comes, be welcome as being the choicest, and let it be made our own possession."
+      ],
+      "credit": "Seneca, Letter 108",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 108",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-351",
+      "status": "approved",
+      "lines": [
+        "Let us see to it that the recollection of those whom we have lost becomes a pleasant memory to us."
+      ],
+      "credit": "Seneca, Letter 63",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 63",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-6",
+      "status": "approved",
+      "lines": ["to tolerate ignorant persons, and those who form opinions without consideration"],
+      "credit": "Marcus Aurelius, Meditations 1.9",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.9",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-231",
+      "status": "approved",
+      "lines": ["What is thy art? To be good."],
+      "credit": "Marcus Aurelius, Meditations 11.5",
+      "source": {
+        "work": "Meditations",
+        "ref": "11.5",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-51",
+      "status": "approved",
+      "lines": ["I affirm that tranquillity is nothing else than the good ordering of the mind"],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-148",
+      "status": "approved",
+      "lines": [
+        "Another may be more expert in casting his opponent; but he is not more social, nor more modest"
+      ],
+      "credit": "Marcus Aurelius, Meditations 7.52",
+      "source": {
+        "work": "Meditations",
+        "ref": "7.52",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-57",
+      "status": "rejected",
+      "lines": [
+        "Many grains of frankincense on the same altar: one falls before, another falls after; but it makes no difference."
+      ],
+      "credit": "Marcus Aurelius, Meditations 4.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-42",
+      "status": "approved",
+      "lines": [
+        "Short then is the time which every man lives; and small the nook of the earth where he lives"
+      ],
+      "credit": "Marcus Aurelius, Meditations 3.10",
+      "source": {
+        "work": "Meditations",
+        "ref": "3.10",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-315",
+      "status": "approved",
+      "lines": [
+        "Men who have made these discoveries before us are not our masters, but our guides."
+      ],
+      "credit": "Seneca, Letter 33",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 33",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-2",
+      "status": "approved",
+      "lines": [
+        "not to busy myself about trifling things, and not to give credit to what was said by miracle-workers and jugglers"
+      ],
+      "credit": "Marcus Aurelius, Meditations 1.6",
+      "source": {
+        "work": "Meditations",
+        "ref": "1.6",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-123",
+      "status": "rejected",
+      "lines": [
+        "To the jaundiced honey tastes bitter, and to those bitten by mad dogs water causes fear; and to little children the ball is a fine thing."
+      ],
+      "credit": "Marcus Aurelius, Meditations 6.57",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.57",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-226",
+      "status": "approved",
+      "lines": [
+        "a man ought to consider as an enjoyment everything which it is in his power to do according to his own nature"
+      ],
+      "credit": "Marcus Aurelius, Meditations 10.33",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.33",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-301",
+      "status": "approved",
+      "lines": ["No man can swim ashore and take his baggage with him."],
+      "credit": "Seneca, Letter 22",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 22",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-396",
+      "status": "approved",
+      "lines": [
+        "You need never believe that a man can become happy through the unhappiness of another."
+      ],
+      "credit": "Seneca, Letter 94",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 94",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-385",
+      "status": "rejected",
+      "lines": [
+        "You are showing me what the doleful keys are; show me rather how, in the midst of adversity, I may keep from uttering a doleful note."
+      ],
+      "credit": "Seneca, Letter 88",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 88",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-252",
+      "status": "approved",
+      "lines": ["thou mayst always speak the truth freely and without disguise"],
+      "credit": "Marcus Aurelius, Meditations 12.1",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.1",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-394",
+      "status": "rejected",
+      "lines": ["Let us measure them by their performance, not by their duration."],
+      "credit": "Seneca, Letter 93",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 93",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-398",
+      "status": "approved",
+      "lines": ["You need not wonder that diseases are beyond counting: count the cooks!"],
+      "credit": "Seneca, Letter 95",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 95",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-375",
+      "status": "approved",
+      "lines": [
+        "If you wish to set a value on yourself, put away your money, your estates, your honours, and look into your own soul."
+      ],
+      "credit": "Seneca, Letter 80",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 80",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-281",
+      "status": "approved",
+      "lines": ["What progress, you ask, have I made? I have begun to be a friend to myself."],
+      "credit": "Seneca, Letter 6",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 6",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-294",
+      "status": "approved",
+      "lines": [
+        "When you are travelling on a road, there must be an end; but when astray, your wanderings are limitless."
+      ],
+      "credit": "Seneca, Letter 16",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 16",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-402",
+      "status": "rejected",
+      "lines": ["Good luck frees many men from punishment, but no man from fear."],
+      "credit": "Seneca, Letter 97",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 97",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-216",
+      "status": "rejected",
+      "lines": ["Give what thou wilt; take back what thou wilt."],
+      "credit": "Marcus Aurelius, Meditations 10.14",
+      "source": {
+        "work": "Meditations",
+        "ref": "10.14",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-285",
+      "status": "approved",
+      "lines": ["He who begins to be your friend because it pays will also cease because it pays."],
+      "credit": "Seneca, Letter 9",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 9",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-319",
+      "status": "approved",
+      "lines": ["Prosperity is a turbulent thing; it torments itself."],
+      "credit": "Seneca, Letter 36",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 36",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-308",
+      "status": "approved",
+      "lines": ["You need a change of soul rather than a change of climate."],
+      "credit": "Seneca, Letter 28",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 28",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-115",
+      "status": "rejected",
+      "lines": ["He who has seen present things has seen all"],
+      "credit": "Marcus Aurelius, Meditations 6.37",
+      "source": {
+        "work": "Meditations",
+        "ref": "6.37",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-53",
+      "status": "approved",
+      "lines": ["The universe is transformation: life is opinion."],
+      "credit": "Marcus Aurelius, Meditations 4.3",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.3",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-332",
+      "status": "approved",
+      "lines": [
+        "At our birth nature made us teachable, and gave us reason, not perfect, but capable of being perfected."
+      ],
+      "credit": "Seneca, Letter 49",
+      "source": {
+        "work": "Moral Letters to Lucilius",
+        "ref": "Letter 49",
+        "translation": "Richard M. Gummere (1917-25)"
+      }
+    },
+    {
+      "id": "stoics-263",
+      "status": "approved",
+      "lines": ["First, do nothing inconsiderately, nor without a purpose."],
+      "credit": "Marcus Aurelius, Meditations 12.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.20",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-258",
+      "status": "approved",
+      "lines": [
+        "How ridiculous and what a stranger he is who is surprised at anything which happens in life."
+      ],
+      "credit": "Marcus Aurelius, Meditations 12.13",
+      "source": {
+        "work": "Meditations",
+        "ref": "12.13",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-164",
+      "status": "approved",
+      "lines": ["it is a shame to be surprised if the fig-tree produces figs"],
+      "credit": "Marcus Aurelius, Meditations 8.15",
+      "source": {
+        "work": "Meditations",
+        "ref": "8.15",
+        "translation": "George Long (1862)"
+      }
+    },
+    {
+      "id": "stoics-61",
+      "status": "approved",
+      "lines": ["Is such a thing as an emerald made worse than it was, if it is not praised?"],
+      "credit": "Marcus Aurelius, Meditations 4.20",
+      "source": {
+        "work": "Meditations",
+        "ref": "4.20",
+        "translation": "George Long (1862)"
+      }
+    }
+  ]
+}

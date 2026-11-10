@@ -69,14 +69,14 @@ test('undo survives restart, including after a multi-day catch-up', () => {
   assert.equal(readState(bad, TODAY).undoDay, undefined);
 });
 
-test('every date in two languages has a riddle, previous answer and a two-line verse', () => {
+test('every date in two languages has a riddle, previous answer and a verse of 1-3 lines', () => {
   for (const l of ['en', 'ta'])
     for (let i = 0; i < 800; i++) {
       const c = contentFor(addDays('2026-01-01', i), l);
       assert.ok(c.riddle && c.answer && c.previousAnswer && c.forecast);
       assert.ok(c.note.label && c.note.text, `${l} ${addDays('2026-01-01', i)} has a day note`);
       assert.ok(c.embrace && c.avoid);
-      assert.equal(c.wisdom.lines.length, 2);
+      assert.ok(c.wisdom.lines.length >= 1 && c.wisdom.lines.length <= 3);
       assert.ok(c.wisdom.credit);
     }
 });

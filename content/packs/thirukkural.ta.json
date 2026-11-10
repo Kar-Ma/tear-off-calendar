@@ -4,10 +4,10 @@
   "slot": "wisdom",
   "lang": "ta",
   "title": "திருக்குறள்",
-  "version": 1,
+  "version": 2,
   "start": "2000-01-01",
   "origin": "quoted",
-  "licence": "Public domain. Text checked against Project Madurai (docs/SOURCES.md).",
+  "licence": "Public domain. Text from Project Madurai (content/sources/thirukkural-tamil-madurai.txt).",
   "items": [
     {
       "id": "kural-391",
@@ -28,6 +28,6529 @@
       "source": {
         "work": "Thirukkural",
         "ref": "423",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-607",
+      "status": "approved",
+      "lines": ["இடிபுரிந்து எள்ளுஞ் சொல் கேட்பர் மடிபுரிந்து", "மாண்ட உஞற்றி லவர்."],
+      "credit": "திருக்குறள் 607",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "607",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-45",
+      "status": "approved",
+      "lines": ["அன்பும் அறனும் உடைத்தாயின் இல்வாழ்க்கை", "பண்பும் பயனும் அது."],
+      "credit": "திருக்குறள் 45",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "45",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-784",
+      "status": "approved",
+      "lines": ["நகுதற் பொருட்டன்று நட்டல் மிகுதிக்கண்", "மேற்செனறு இடித்தற் பொருட்டு."],
+      "credit": "திருக்குறள் 784",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "784",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-511",
+      "status": "approved",
+      "lines": ["நன்மையும் தீமையும் நாடி நலம்புரிந்த", "தன்மையான் ஆளப் படும்."],
+      "credit": "திருக்குறள் 511",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "511",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-110",
+      "status": "approved",
+      "lines": ["எந்நன்றி கொன்றார்க்கும் உய்வுண்டாம் உய்வில்லை", "செய்ந்நன்றி கொன்ற மகற்கு."],
+      "credit": "திருக்குறள் 110",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "110",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-228",
+      "status": "approved",
+      "lines": ["ஈத்துவக்கும் இன்பம் அறியார்கொல் தாமுடைமை", "வைத்திழக்கும் வன்க ணவர்."],
+      "credit": "திருக்குறள் 228",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "228",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-615",
+      "status": "approved",
+      "lines": ["இன்பம் விழையான் வினைவிழைவான் தன்கேளிர்", "துன்பம் துடைத்தூன்றும் தூண்."],
+      "credit": "திருக்குறள் 615",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "615",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-673",
+      "status": "approved",
+      "lines": ["ஙல்லும்வா யெல்லாம் வினைநன்றே ஒல்லாக்கால்", "செல்லும்வாய் நோக்கிச் செயல்."],
+      "credit": "திருக்குறள் 673",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "673",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-759",
+      "status": "approved",
+      "lines": ["செய்க பொருளைச் செறுநர் செருக்கறுக்கும்", "எஃகதனிற் கூரிய தில்."],
+      "credit": "திருக்குறள் 759",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "759",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1000",
+      "status": "approved",
+      "lines": ["பண்பிலான் பெற்ற பெருஞ்செல்வம் நன்பால்", "கலந்தீமை யால்திரிந் தற்று."],
+      "credit": "திருக்குறள் 1000",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1000",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-595",
+      "status": "approved",
+      "lines": ["வெள்ளத் தனைய மலர்நீட்டம் மாந்தர்தம்", "உள்ளத் தனையது உயர்வு."],
+      "credit": "திருக்குறள் 595",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "595",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-723",
+      "status": "approved",
+      "lines": ["பகையகத்துச் சாவார் எளியர் அரியர்", "அவையகத்து அஞ்சா தவர்."],
+      "credit": "திருக்குறள் 723",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "723",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-841",
+      "status": "approved",
+      "lines": ["அறிவின்மை இன்மையுள் இன்மை பிறிதின்மை", "இன்மையா வையா துலகு."],
+      "credit": "திருக்குறள் 841",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "841",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-130",
+      "status": "approved",
+      "lines": ["கதங்காத்துக் கற்றடங்கல் ஆற்றுவான் செவ்வி", "அறம்பார்க்கும் ஆற்றின் நுழைந்து."],
+      "credit": "திருக்குறள் 130",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "130",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-419",
+      "status": "approved",
+      "lines": ["நுணங்கிய கேள்விய ரல்லார் வணங்கிய", "வாயின ராதல் அரிது."],
+      "credit": "திருக்குறள் 419",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "419",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1079",
+      "status": "approved",
+      "lines": ["உடுப்பதூஉம் உண்பதூஉம் காணின் பிறர்மேல்", "வடுக்காண வற்றாகும் கீழ்."],
+      "credit": "திருக்குறள் 1079",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1079",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-112",
+      "status": "approved",
+      "lines": ["செப்பம் உடையவன் ஆக்கஞ் சிதைவின்றி", "எச்சத்திற் கேமாப்பு உடைத்து."],
+      "credit": "திருக்குறள் 112",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "112",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-284",
+      "status": "approved",
+      "lines": ["களவின்கண் கன்றிய காதல் விளைவின்கண்", "வீயா விழுமம் தரும்."],
+      "credit": "திருக்குறள் 284",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "284",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-380",
+      "status": "approved",
+      "lines": ["ஊழிற் பெருவலி யாவுள மற்றொன்று", "சூழினுந் தான்முந் துறும்."],
+      "credit": "திருக்குறள் 380",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "380",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-536",
+      "status": "approved",
+      "lines": ["இழுக்காமை யார்மாட்டும் என்றும் வழுக்காமை", "வாயின் அதுவொப்பது இல்."],
+      "credit": "திருக்குறள் 536",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "536",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-982",
+      "status": "approved",
+      "lines": ["குணநலம் சான்றோர் நலனே பிறநலம்", "எந்நலத்து உள்ளதூஉம் அன்று."],
+      "credit": "திருக்குறள் 982",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "982",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-973",
+      "status": "approved",
+      "lines": ["மேலிருந்தும் மேலல்லார் மேலல்லர் கீழிருந்தும்", "கீழல்லார் கீழல் லவர்."],
+      "credit": "திருக்குறள் 973",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "973",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-291",
+      "status": "approved",
+      "lines": ["வாய்மை எனப்படுவது யாதெனின் யாதொன்றும்", "தீமை இலாத சொலல்."],
+      "credit": "திருக்குறள் 291",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "291",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-103",
+      "status": "approved",
+      "lines": ["பயன்தூக்கார் செய்த உதவி நயன்தூக்கின்", "நன்மை கடலின் பெரிது."],
+      "credit": "திருக்குறள் 103",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "103",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1030",
+      "status": "approved",
+      "lines": ["இடுக்கண்கால் கொன்றிட வீழும் அடுத்தூன்றும்", "நல்லாள் இலாத குடி."],
+      "credit": "திருக்குறள் 1030",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1030",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-355",
+      "status": "approved",
+      "lines": ["எப்பொருள் எத்தன்மைத் தாயினும் அப்பொருள்", "மெய்ப்பொருள் காண்பது அறிவு."],
+      "credit": "திருக்குறள் 355",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "355",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-376",
+      "status": "rejected",
+      "lines": ["பரியினும் ஆகாவாம் பாலல்ல உய்த்துச்", "சொரியினும் போகா தம."],
+      "credit": "திருக்குறள் 376",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "376",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-669",
+      "status": "approved",
+      "lines": ["துன்பம் உறவரினும் செய்க துணிவாற்றி", "இன்பம் பயக்கும் வினை."],
+      "credit": "திருக்குறள் 669",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "669",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-602",
+      "status": "approved",
+      "lines": ["மடியை மடியா ஒழுகல் குடியைக்", "குடியாக வேண்டு பவர்."],
+      "credit": "திருக்குறள் 602",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "602",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-638",
+      "status": "approved",
+      "lines": ["அறிகொன்று அறியான் எனினும் உறுதி", "உழையிருந்தான் கூறல் கடன்."],
+      "credit": "திருக்குறள் 638",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "638",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-983",
+      "status": "approved",
+      "lines": ["அன்புநாண் ஒப்புரவு கண்ணோட்டம் வாய்மையொடு", "ஐந்துசால் ஊன்றிய தூண்."],
+      "credit": "திருக்குறள் 983",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "983",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-76",
+      "status": "approved",
+      "lines": ["அறத்திற்கே அன்புசார் பென்ப அறியார்", "மறத்திற்கும் அஃதே துணை."],
+      "credit": "திருக்குறள் 76",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "76",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-943",
+      "status": "approved",
+      "lines": ["அற்றால் அறவறிந்து உண்க அஃதுடம்பு", "பெற்றான் நெடிதுய்க்கும் ஆறு."],
+      "credit": "திருக்குறள் 943",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "943",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-429",
+      "status": "approved",
+      "lines": ["எதிரதாக் காக்கும் அறிவினார்க் கில்லை", "அதிர வருவதோர் நோய்."],
+      "credit": "திருக்குறள் 429",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "429",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-131",
+      "status": "approved",
+      "lines": ["ஒழுக்கம் விழுப்பந் தரலான் ஒழுக்கம்", "உயிரினும் ஓம்பப் படும்."],
+      "credit": "திருக்குறள் 131",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "131",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-218",
+      "status": "approved",
+      "lines": ["இடனில் பருவத்தும் ஒப்புரவிற்கு ஒல்கார்", "கடனறி காட்சி யவர்."],
+      "credit": "திருக்குறள் 218",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "218",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-305",
+      "status": "approved",
+      "lines": ["தன்னைத்தான் காக்கின் சினங்காக்க காவாக்கால்", "தன்னையே கொல்லுஞ் சினம்."],
+      "credit": "திருக்குறள் 305",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "305",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-862",
+      "status": "approved",
+      "lines": ["அன்பிலன் ஆன்ற துணையிலன் தான்துவ்வான்", "என்பரியும் ஏதிலான் துப்பு."],
+      "credit": "திருக்குறள் 862",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "862",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-797",
+      "status": "approved",
+      "lines": ["ஊதியம் என்பது ஒருவற்குப் பேதையார்", "கேண்மை ஒரீஇ விடல்."],
+      "credit": "திருக்குறள் 797",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "797",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-478",
+      "status": "approved",
+      "lines": ["ஆகாறு அளவிட்டி தாயினுங் கேடில்லை", "போகாறு அகலாக் கடை."],
+      "credit": "திருக்குறள் 478",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "478",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-524",
+      "status": "approved",
+      "lines": ["சுற்றத்தால் சுற்றப் படஒழுகல் செல்வந்தான்", "பெற்றத்தால் பெற்ற பயன்."],
+      "credit": "திருக்குறள் 524",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "524",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-816",
+      "status": "approved",
+      "lines": ["பேதை பெருங்கெழீஇ நட்பின் அறிவுடையார்", "ஏதின்மை கோடி உறும்."],
+      "credit": "திருக்குறள் 816",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "816",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-962",
+      "status": "approved",
+      "lines": ["சீரினும் சீரல்ல செய்யாரே சீரொடு", "பேராண்மை வேண்டு பவர்."],
+      "credit": "திருக்குறள் 962",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "962",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-61",
+      "status": "approved",
+      "lines": ["பெறுமவற்றுள் யாமறிவது இல்லை அறிவறிந்த", "மக்கட்பேறு அல்ல பிற."],
+      "credit": "திருக்குறள் 61",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "61",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1018",
+      "status": "approved",
+      "lines": ["பிறர்நாணத் தக்கது தான்நாணா னாயின்", "அறம்நாணத் தக்கது உடைத்து."],
+      "credit": "திருக்குறள் 1018",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1018",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-426",
+      "status": "approved",
+      "lines": ["எவ்வ துறைவது உலகம் உலகத்தோடு", "அவ்வ துறைவ தறிவு."],
+      "credit": "திருக்குறள் 426",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "426",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-986",
+      "status": "approved",
+      "lines": ["சால்பிற்குக் கட்டளை யாதெனின் தோல்வி", "துலையல்லார் கண்ணும் கொளல்."],
+      "credit": "திருக்குறள் 986",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "986",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-403",
+      "status": "approved",
+      "lines": ["கல்லா தவரும் நனிநல்லர் கற்றார்முன்", "சொல்லா திருக்கப் பெறின்."],
+      "credit": "திருக்குறள் 403",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "403",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-661",
+      "status": "approved",
+      "lines": ["வினைத்திட்பம் என்பது ஒருவன் மனத்திட்பம்", "மற்றைய எல்லாம் பிற."],
+      "credit": "திருக்குறள் 661",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "661",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-619",
+      "status": "approved",
+      "lines": ["தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்", "மெய்வருத்தக் கூலி தரும்."],
+      "credit": "திருக்குறள் 619",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "619",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-888",
+      "status": "approved",
+      "lines": ["அரம்பொருத பொன்போலத் தேயும் உரம்பொருது", "உட்பகை உற்ற குடி."],
+      "credit": "திருக்குறள் 888",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "888",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-151",
+      "status": "approved",
+      "lines": ["அகழ்வாரைத் தாங்கும் நிலம்போலத் தம்மை", "இகழ்வார்ப் பொறுத்தல் தலை."],
+      "credit": "திருக்குறள் 151",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "151",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-119",
+      "status": "approved",
+      "lines": ["சொற்கோட்டம் இல்லது செப்பம் ஒருதலையா", "உட்கோட்டம் இன்மை பெறின்."],
+      "credit": "திருக்குறள் 119",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "119",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-106",
+      "status": "approved",
+      "lines": ["மறவற்க மாசற்றார் கேண்மை துறவற்க", "துன்பத்துள் துப்பாயார் நட்பு."],
+      "credit": "திருக்குறள் 106",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "106",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-738",
+      "status": "approved",
+      "lines": ["பிணியின்மை செல்வம் விளைவின்பம் ஏமம்", "அணியென்ப நாட்டிவ் வைந்து."],
+      "credit": "திருக்குறள் 738",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "738",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-433",
+      "status": "approved",
+      "lines": ["தினைத்துணையாங் குற்றம் வரினும் பனைத்துணையாக்", "கொள்வர் பழிநாணு வார்."],
+      "credit": "திருக்குறள் 433",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "433",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-301",
+      "status": "approved",
+      "lines": ["செல்லிடத்துக் காப்பான் சினங்காப்பான் அல்லிடத்துக்", "காக்கின்என் காவாக்கால் என்?"],
+      "credit": "திருக்குறள் 301",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "301",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-799",
+      "status": "approved",
+      "lines": ["கெடுங்காலைக் கைவிடுவார் கேண்மை அடுங்காலை", "உள்ளினும் உள்ளஞ் சுடும்."],
+      "credit": "திருக்குறள் 799",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "799",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-191",
+      "status": "approved",
+      "lines": ["பல்லார் முனியப் பயனில சொல்லுவான்", "எல்லாரும் எள்ளப் படும்."],
+      "credit": "திருக்குறள் 191",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "191",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-693",
+      "status": "approved",
+      "lines": ["போற்றின் அரியவை போற்றல் கடுத்தபின்", "தேற்றுதல் யார்க்கும் அரிது."],
+      "credit": "திருக்குறள் 693",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "693",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-691",
+      "status": "rejected",
+      "lines": ["அகலாது அணுகாது தீக்காய்வார் போல்க", "இகல்வேந்தர்ச் சேர்ந்தொழுகு வார்."],
+      "credit": "திருக்குறள் 691",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "691",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1057",
+      "status": "approved",
+      "lines": ["இகழ்ந்தெள்ளாது ஈவாரைக் காணின் மகிழ்ந்துள்ளம்", "உள்ளுள் உவப்பது உடைத்து."],
+      "credit": "திருக்குறள் 1057",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1057",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-298",
+      "status": "approved",
+      "lines": ["புறள்தூய்மை நீரான் அமையும் அகந்தூய்மை", "வாய்மையால் காணப் படும்."],
+      "credit": "திருக்குறள் 298",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "298",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-649",
+      "status": "approved",
+      "lines": ["பலசொல்லக் காமுறுவர் மன்றமா சற்ற", "சிலசொல்லல் தேற்றா தவர்."],
+      "credit": "திருக்குறள் 649",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "649",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-417",
+      "status": "approved",
+      "lines": ["பிழைத் துணர்ந்தும் பேதைமை சொல்லா ரிழைத்துணர்ந்", "தீண்டிய கேள்வி யவர்."],
+      "credit": "திருக்குறள் 417",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "417",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1068",
+      "status": "approved",
+      "lines": ["இரவென்னும் ஏமாப்பில் தோணி கரவென்னும்", "பார்தாக்கப் பக்கு விடும்."],
+      "credit": "திருக்குறள் 1068",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1068",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-820",
+      "status": "approved",
+      "lines": ["எனைத்தும் குறுகுதல் ஓம்பல் மனைக்கெழீஇ", "மன்றில் பழிப்பார் தொடர்பு."],
+      "credit": "திருக்குறள் 820",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "820",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-806",
+      "status": "approved",
+      "lines": ["எல்லைக்கண் நின்றார் துறவார் தொலைவிடத்தும்", "தொல்லைக்கண் நின்றார் தொடர்பு."],
+      "credit": "திருக்குறள் 806",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "806",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-92",
+      "status": "approved",
+      "lines": ["அகன்அமர்ந்து ஈதலின் நன்றே முகனமர்ந்து", "இன்சொலன் ஆகப் பெறின்."],
+      "credit": "திருக்குறள் 92",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "92",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-414",
+      "status": "approved",
+      "lines": ["கற்றில னாயினுங் கேட்க அஃதொருவற்கு", "ஒற்கத்தின் ஊற்றாந் துணை."],
+      "credit": "திருக்குறள் 414",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "414",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-978",
+      "status": "approved",
+      "lines": ["பணியுமாம் என்றும் பெருமை சிறுமை", "அணியுமாம் தன்னை வியந்து."],
+      "credit": "திருக்குறள் 978",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "978",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-845",
+      "status": "approved",
+      "lines": ["கல்லாத மேற்கொண் டொழுகல் கசடற", "வல்லதூஉம் ஐயம் தரும்."],
+      "credit": "திருக்குறள் 845",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "845",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1001",
+      "status": "approved",
+      "lines": ["வைத்தான்வாய் சான்ற பெரும்பொருள் அஃதுண்ணான்", "செத்தான் செயக்கிடந்தது இல்."],
+      "credit": "திருக்குறள் 1001",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1001",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-409",
+      "status": "approved",
+      "lines": ["மேற்பிறந்தா ராயினும் கல்லாதார் கீழ்ப்பிறந்தும்", "கற்றார் அனைத்திலர் பாடு."],
+      "credit": "திருக்குறள் 409",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "409",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-449",
+      "status": "approved",
+      "lines": ["முதலிலார்க ஊதிய மில்லை மதலையாஞ்", "சார்பிலார்க் கில்லை நிலை."],
+      "credit": "திருக்குறள் 449",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "449",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-580",
+      "status": "approved",
+      "lines": ["பெயக்கண்டும் நஞ்சுண் டமைவர் நயத்தக்க", "நாகரிகம் வேண்டு பவர்."],
+      "credit": "திருக்குறள் 580",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "580",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-531",
+      "status": "approved",
+      "lines": ["இறந்த வெகுளியின் தீதே சிறந்த", "உவகை மகிழ்ச்சியிற் சோர்வு."],
+      "credit": "திருக்குறள் 531",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "531",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1014",
+      "status": "approved",
+      "lines": ["அணிஅன்றோ நாணுடைமை சான்றோர்க்கு அஃதின்றேல்", "பிணிஅன்றோ பீடு நடை."],
+      "credit": "திருக்குறள் 1014",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1014",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-401",
+      "status": "approved",
+      "lines": ["அரங்கின்றி வட்டாடி யற்றே நிரம்பிய", "நூலின்றிக் கோட்டி கொளல்."],
+      "credit": "திருக்குறள் 401",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "401",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-280",
+      "status": "approved",
+      "lines": ["மழித்தலும் நீட்டலும் வேண்டா உலகம்", "பழித்தது ஒழித்து விடின்."],
+      "credit": "திருக்குறள் 280",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "280",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-873",
+      "status": "approved",
+      "lines": ["ஏமுற் றவரினும் ஏழை தமியனாய்ப்", "பல்லார் பகைகொள் பவன்."],
+      "credit": "திருக்குறள் 873",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "873",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1075",
+      "status": "approved",
+      "lines": ["அச்சமே கீழ்களது ஆசாரம் எச்சம்", "அவாவுண்டேல் உண்டாம் சிறிது."],
+      "credit": "திருக்குறள் 1075",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1075",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-444",
+      "status": "approved",
+      "lines": ["தம்மிற் பெரியார் தமரா ஒழுகுதல்", "வன்மையு ளெல்லாந் தலை."],
+      "credit": "திருக்குறள் 444",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "444",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-137",
+      "status": "approved",
+      "lines": ["ஒழுக்கத்தின் எய்துவர் மேன்மை இழுக்கத்தின்", "எய்துவர் எய்தாப் பழி."],
+      "credit": "திருக்குறள் 137",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "137",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-849",
+      "status": "approved",
+      "lines": ["காணாதான் காட்டுவான் தான்காணான் காணாதான்", "கண்டானாம் தான்கண்ட வாறு."],
+      "credit": "திருக்குறள் 849",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "849",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-616",
+      "status": "approved",
+      "lines": ["முயற்சி திருவினை ஆக்கும் முயற்றின்மை", "இன்மை புகுத்தி விடும்."],
+      "credit": "திருக்குறள் 616",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "616",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-458",
+      "status": "approved",
+      "lines": ["மனநலம் நன்குடைய ராயினும் சான்றோர்க்கு", "இனநலம் ஏமாப் புடைத்து."],
+      "credit": "திருக்குறள் 458",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "458",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-772",
+      "status": "approved",
+      "lines": ["கான முயலெய்த அம்பினில் யானை", "பிழைத்தவேல் ஏந்தல் இனிது."],
+      "credit": "திருக்குறள் 772",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "772",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-208",
+      "status": "approved",
+      "lines": ["தீயவை செய்தார் கெடுதல் நிழல்தன்னை", "வீயாது அஇஉறைந் தற்று."],
+      "credit": "திருக்குறள் 208",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "208",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-435",
+      "status": "approved",
+      "lines": ["வருமுன்னர்க் காவாதான் வாழ்க்கை எரிமுன்னர்", "வைத்தூறு போலக் கெடும்."],
+      "credit": "திருக்குறள் 435",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "435",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-487",
+      "status": "approved",
+      "lines": ["பொள்ளென ஆங்கே புறம்வேரார் காலம்பார்த்து", "உள்வேர்ப்பர் ஒள்ளி யவர்."],
+      "credit": "திருக்குறள் 487",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "487",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-750",
+      "status": "approved",
+      "lines": ["எனைமாட்சித் தாகியக் கண்ணும் வினைமாட்சி", "இல்லார்கண் இல்லது அரண்."],
+      "credit": "திருக்குறள் 750",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "750",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-722",
+      "status": "rejected",
+      "lines": ["கற்றாருள் கற்றார் எனப்படுவர் கற்றார்முன்", "கற்ற செலச்சொல்லு வார்."],
+      "credit": "திருக்குறள் 722",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "722",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-752",
+      "status": "approved",
+      "lines": ["இல்லாரை எல்லாரும் எள்ளுவர் செல்வரை", "எல்லாரும் செய்வர் சிறப்பு."],
+      "credit": "திருக்குறள் 752",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "752",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-229",
+      "status": "approved",
+      "lines": ["இரத்தலின் இன்னாது மன்ற நிரப்பிய", "தாமே தமியர் உணல்."],
+      "credit": "திருக்குறள் 229",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "229",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1025",
+      "status": "approved",
+      "lines": ["குற்றம் இலனாய்க் குடிசெய்து வாழ்வானைச்", "சுற்றமாச் சுற்றும் உலகு."],
+      "credit": "திருக்குறள் 1025",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1025",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-475",
+      "status": "approved",
+      "lines": ["பீலிபெய் சாகாடும் அச்சிறும் அப்பண்டஞ்", "சால மிகுத்துப் பெயின்."],
+      "credit": "திருக்குறள் 475",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "475",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-556",
+      "status": "approved",
+      "lines": ["மன்னர்க்கு மன்னுதல் செங்கோன்மை அஃதின்றேல்", "மன்னாவாம் மன்னர்க் கொளி."],
+      "credit": "திருக்குறள் 556",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "556",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-99",
+      "status": "approved",
+      "lines": ["இன்சொல் இனிதீன்றல் காண்பான் எவன்கொலோ", "வன்சொல் வழங்கு வது?"],
+      "credit": "திருக்குறள் 99",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "99",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-319",
+      "status": "approved",
+      "lines": ["பிறர்க்கின்னா முற்பகல் செய்யின் தமக்கு இன்னா", "பிற்பகல் தாமே வரும்."],
+      "credit": "திருக்குறள் 319",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "319",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-241",
+      "status": "approved",
+      "lines": ["அருட்செல்வம் செல்வத்துள் செல்வம் பொருட்செல்வம்", "பூரியார் கண்ணும் உள."],
+      "credit": "திருக்குறள் 241",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "241",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-657",
+      "status": "approved",
+      "lines": ["பழிமலைந்து எய்திய ஆக்கத்தின் சான்றோர்", "கழிநல் குரவே தலை."],
+      "credit": "திருக்குறள் 657",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "657",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-807",
+      "status": "approved",
+      "lines": ["அழிவந்த செய்யினும் அன்பறார் அன்பின்", "வழிவந்த கேண்மை யவர்."],
+      "credit": "திருக்குறள் 807",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "807",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-411",
+      "status": "approved",
+      "lines": ["செல்வத்துட் செல்வஞ் செவிச்செல்வம் அச்செல்வம்", "செல்வத்து ளெல்லாந் தலை."],
+      "credit": "திருக்குறள் 411",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "411",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1064",
+      "status": "approved",
+      "lines": ["இடமெல்லாம் கொள்ளாத் தகைத்தே இடமில்லாக்", "காலும் இரவொல்லாச் சால்பு."],
+      "credit": "திருக்குறள் 1064",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1064",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-375",
+      "status": "approved",
+      "lines": ["நல்லவை எல்லாஅந் தீயவாம் தீயவும்", "நல்லவாம் செல்வம் செயற்கு."],
+      "credit": "திருக்குறள் 375",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "375",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-826",
+      "status": "approved",
+      "lines": ["நட்டார்போல் நல்லவை சொல்லினும் ஒட்டார்சொல்", "ஒல்லை உணரப் படும்."],
+      "credit": "திருக்குறள் 826",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "826",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-453",
+      "status": "approved",
+      "lines": ["மனத்தானாம் மாந்தர்க் குணர்ச்சி இனத்தானாம்", "இன்னான் எனப்படுஞ் சொல்."],
+      "credit": "திருக்குறள் 453",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "453",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-676",
+      "status": "approved",
+      "lines": ["முடிவும் இடையூறும் முற்றியாங்கு எய்தும்", "படுபயனும் பார்த்துச் செயல்."],
+      "credit": "திருக்குறள் 676",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "676",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-672",
+      "status": "approved",
+      "lines": ["தூங்குக தூங்கிச் செயற்பால தூங்கற்க", "தூங்காது செய்யும் வினை."],
+      "credit": "திருக்குறள் 672",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "672",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-659",
+      "status": "approved",
+      "lines": ["அழக் கொண்ட எல்லாம் அழப்போம் இழப்பினும்", "பிற்பயக்கும் நற்பா லவை."],
+      "credit": "திருக்குறள் 659",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "659",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-753",
+      "status": "approved",
+      "lines": ["பொருளென்னும் பொய்யா விளக்கம் இருளறுக்கும்", "எண்ணிய தேயத்துச் சென்று."],
+      "credit": "திருக்குறள் 753",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "753",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-953",
+      "status": "approved",
+      "lines": ["நகைஈகை இன்சொல் இகழாமை நான்கும்", "வகையென்ப வாய்மைக் குடிக்கு."],
+      "credit": "திருக்குறள் 953",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "953",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-153",
+      "status": "approved",
+      "lines": ["இன்நம்யுள் இன்மை விருந்தொரால் வன்மையுள்", "வன்மை மடவார்ப் பொறை."],
+      "credit": "திருக்குறள் 153",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "153",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-960",
+      "status": "approved",
+      "lines": ["நலம்வேண்டின் நாணுடைமை வேண்டும் குலம் வேண்டின்", "வேண்டுக யார்க்கும் பணிவு."],
+      "credit": "திருக்குறள் 960",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "960",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-12",
+      "status": "approved",
+      "lines": ["துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத்", "துப்பாய தூஉம் மழை."],
+      "credit": "திருக்குறள் 12",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "12",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-467",
+      "status": "approved",
+      "lines": ["எண்ணித் துணிக கருமம் துணிந்தபின்", "எண்ணுவம் என்பது இழுக்கு."],
+      "credit": "திருக்குறள் 467",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "467",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-547",
+      "status": "approved",
+      "lines": ["இறைகாக்கும் வையகம் எல்லாம் அவனை", "முறைகாக்கும் முட்டாச் செயின்."],
+      "credit": "திருக்குறள் 547",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "547",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-963",
+      "status": "approved",
+      "lines": ["பெருக்கத்து வேண்டும் பணிதல் சிறிய", "சுருக்கத்து வேண்டும் உயர்வு."],
+      "credit": "திருக்குறள் 963",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "963",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-69",
+      "status": "approved",
+      "lines": ["ஈன்ற பொழுதின் பெரிதுவக்கும் தன்மகனைச்", "சான்றோன் எனக்கேட்ட தாய்."],
+      "credit": "திருக்குறள் 69",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "69",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1026",
+      "status": "approved",
+      "lines": ["நல்லாண்மை என்பது ஒருவற்குத் தான்பிறந்த", "இல்லாண்மை ஆக்கிக் கொளல்."],
+      "credit": "திருக்குறள் 1026",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1026",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-503",
+      "status": "approved",
+      "lines": ["அரியகற்று ஆசற்றார் கண்ணும் தெரியுங்கால்", "இன்மை அரிதே வெளிறு."],
+      "credit": "திருக்குறள் 503",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "503",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-843",
+      "status": "approved",
+      "lines": ["அறிவிலார் தாந்தம்மைப் பீழிக்கும் பீழை", "செறுவார்க்கும் செய்தல் அரிது."],
+      "credit": "திருக்குறள் 843",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "843",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-109",
+      "status": "approved",
+      "lines": ["கொன்றன்ன இன்னா செயினும் அவர்செய்த", "ஒன்றுநன்று உள்ளக் கெடும்."],
+      "credit": "திருக்குறள் 109",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "109",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-757",
+      "status": "approved",
+      "lines": ["அருளென்னும் அன்பீன் குழவி பொருளென்னும்", "செல்வச் செவிலியால் உண்டு."],
+      "credit": "திருக்குறள் 757",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "757",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-171",
+      "status": "approved",
+      "lines": ["நடுவின்றி நன்பொருள் வெஃகின் குடிபொன்றிக்", "குற்றமும் ஆங்கே தரும்."],
+      "credit": "திருக்குறள் 171",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "171",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-523",
+      "status": "approved",
+      "lines": ["அளவளா வில்லாதான் வாழ்க்கை குளவளாக்", "கோடின்றி நீர்நிறைந் தற்று."],
+      "credit": "திருக்குறள் 523",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "523",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-177",
+      "status": "approved",
+      "lines": ["வேண்டற்க வெஃகியாம் ஆக்கம் விளைவயின்", "மாண்டற் கரிதாம் பயன்."],
+      "credit": "திருக்குறள் 177",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "177",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-424",
+      "status": "approved",
+      "lines": ["எண்பொருள வாகச் செலச்சொல்லித் தான்பிறர்வாய்", "நுண்பொருள் காண்ப தறிவு."],
+      "credit": "திருக்குறள் 424",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "424",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-923",
+      "status": "approved",
+      "lines": ["ஈன்றாள் முகத்தேயும் இன்னாதால் என்மற்றுச்", "சான்றோர் முகத்துக் களி."],
+      "credit": "திருக்குறள் 923",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "923",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-883",
+      "status": "approved",
+      "lines": ["உட்பகை அஞ்சித்தற் காக்க உலைவிடத்து", "மட்பகையின் மாணத் தெறும்."],
+      "credit": "திருக்குறள் 883",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "883",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-663",
+      "status": "approved",
+      "lines": ["கடைக்கொட்கச் செய்தக்க தாண்மை இடைக்கொட்கின்", "எற்றா விழுமந் தரும்."],
+      "credit": "திருக்குறள் 663",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "663",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-93",
+      "status": "approved",
+      "lines": ["முகத்தான் அமர்ந் துஇனிது நோக்கி அகத்தானாம்", "இன்சொ லினதே அறம்."],
+      "credit": "திருக்குறள் 93",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "93",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-853",
+      "status": "approved",
+      "lines": ["இகலென்னும் எவ்வநோய் நீக்கின் தவலில்லாத்", "தாவில் விளக்கம் தரும்."],
+      "credit": "திருக்குறள் 853",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "853",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-611",
+      "status": "approved",
+      "lines": ["அருமை உடைத்தென்று அசாவாமை வேண்டும்", "பெருமை முயற்சி தரும்."],
+      "credit": "திருக்குறள் 611",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "611",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-647",
+      "status": "approved",
+      "lines": ["சொலல்வல்லன் சோர்விலன் அஞ்சான் அவனை", "இகல்வெல்லல் யார்க்கும் அரிது."],
+      "credit": "திருக்குறள் 647",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "647",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-428",
+      "status": "approved",
+      "lines": ["அஞ்சுவ தஞ்சாமை பேதைமை அஞ்சுவது", "அஞ்சல் அறிவார் தொழில்."],
+      "credit": "திருக்குறள் 428",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "428",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-400",
+      "status": "approved",
+      "lines": ["கேடில் விழுச்செல்வம் கல்வி யொருவற்கு", "மாடல்ல மற்றை யவை."],
+      "credit": "திருக்குறள் 400",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "400",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-332",
+      "status": "approved",
+      "lines": ["கூத்தாட்டு அவைக் குழாத் தற்றே பெருஞ்செல்வம்", "போக்கும் அதுவிளிந் தற்று."],
+      "credit": "திருக்குறள் 332",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "332",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-882",
+      "status": "approved",
+      "lines": ["வாள்போல பகைவரை அஞ்சற்க அஞ்சுக", "கேள்போல் பகைவர் தொடர்பு."],
+      "credit": "திருக்குறள் 882",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "882",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-979",
+      "status": "approved",
+      "lines": ["பெருமை பெருமிதம் இன்மை சிறுமை", "பெருமிதம் ஊர்ந்து விடல்."],
+      "credit": "திருக்குறள் 979",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "979",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-555",
+      "status": "approved",
+      "lines": ["அல்லற்பட்டு ஆற்றாது அழுதகண் ணீரன்றே", "செல்வத்தைத் தேய்க்கும் படை"],
+      "credit": "திருக்குறள் 555",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "555",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-783",
+      "status": "approved",
+      "lines": ["நவில்தொறும் நூல்நயம் போலும் பயில்தொறும்", "பண்புடை யாளர் தொடர்பு."],
+      "credit": "திருக்குறள் 783",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "783",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-539",
+      "status": "approved",
+      "lines": ["இகழ்ச்சியின் கெட்டாரை உள்ளுக தாந்தம்", "மகிழ்ச்சியின் மைந்துறும் போழ்து."],
+      "credit": "திருக்குறள் 539",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "539",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-386",
+      "status": "approved",
+      "lines": ["காட்சிக் கெளியன் கடுஞ்சொல்லன் அல்லனேல்", "மீக்கூறும் மன்னன் நிலம்"],
+      "credit": "திருக்குறள் 386",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "386",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-837",
+      "status": "approved",
+      "lines": ["ஏதிலார் ஆரத் தமர்பசிப்பர் பேதை", "பெருஞ்செல்வம் உற்றக் கடை."],
+      "credit": "திருக்குறள் 837",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "837",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-322",
+      "status": "approved",
+      "lines": ["பகுத்துண்டு பல்லுயிர் ஓம்புதல் நூலோர்", "தொகுத்தவற்றுள் எல்லாந் தலை."],
+      "credit": "திருக்குறள் 322",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "322",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1066",
+      "status": "approved",
+      "lines": ["ஆவிற்கு நீரென்று இரப்பினும் நாவிற்கு", "இரவின் இளிவந்த தில்."],
+      "credit": "திருக்குறள் 1066",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1066",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1006",
+      "status": "approved",
+      "lines": ["ஏதம் பெருஞ்செல்வம் தான்துவ்வான் தக்கார்க்கொன்று", "ஈதல் இயல்பிலா தான்."],
+      "credit": "திருக்குறள் 1006",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1006",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-113",
+      "status": "approved",
+      "lines": ["நன்றே தரினும் நடுவிகந்தாம் ஆக்கத்தை", "அன்றே யொழிய விடல்."],
+      "credit": "திருக்குறள் 113",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "113",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-16",
+      "status": "approved",
+      "lines": ["விசும்பின் துளிவீழின் அல்லால்மற் றாங்கே", "பசும்புல் தலைகாண்பு அரிது."],
+      "credit": "திருக்குறள் 16",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "16",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1032",
+      "status": "approved",
+      "lines": ["உழுவார் உலகத்தார்க்கு ஆணிஅஃ தாற்றாது", "எழுவாரை எல்லாம் பொறுத்து."],
+      "credit": "திருக்குறள் 1032",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1032",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-846",
+      "status": "approved",
+      "lines": ["அற்றம் மறைத்தலோ புல்லறிவு தம்வயின்", "குற்றம் மறையா வழி."],
+      "credit": "திருக்குறள் 846",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "846",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-525",
+      "status": "approved",
+      "lines": ["கொடுத்தலும் இன்சொலும் ஆற்றின் அடுக்கிய", "சுற்றத்தால் சுற்றப் படும்."],
+      "credit": "திருக்குறள் 525",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "525",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-108",
+      "status": "approved",
+      "lines": ["நன்றி மறப்பது நன்றன்று நன்றல்லது", "அன்றே மறப்பது நன்று."],
+      "credit": "திருக்குறள் 108",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "108",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-331",
+      "status": "approved",
+      "lines": ["நில்லாத வற்றை நிலையின என்றுணரும்", "புல்லறி வாண்மை கடை."],
+      "credit": "திருக்குறள் 331",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "331",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-11",
+      "status": "approved",
+      "lines": ["வான்நின்று உலகம் வழங்கி வருதலால்", "தான்அமிழ்தம் என்றுணரற் பாற்று."],
+      "credit": "திருக்குறள் 11",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "11",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-644",
+      "status": "approved",
+      "lines": ["திறனறிந்து சொல்லுக சொல்லை அறனும்", "பொருளும் அதனினூஉங்கு இல்."],
+      "credit": "திருக்குறள் 644",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "644",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-347",
+      "status": "approved",
+      "lines": ["பற்றி விடாஅ இடும்பைகள் பற்றினைப்", "பற்றி விடாஅ தவர் க்கு."],
+      "credit": "திருக்குறள் 347",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "347",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-495",
+      "status": "approved",
+      "lines": ["நெடும்புனலுள் வெல்லும் முதலை அடும்புனலின்", "நீங்கின் அதனைப் பிற."],
+      "credit": "திருக்குறள் 495",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "495",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-965",
+      "status": "approved",
+      "lines": ["குன்றின் அனையாரும் குன்றுவர் குன்றுவ", "குன்றி அனைய செயின்."],
+      "credit": "திருக்குறள் 965",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "965",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-83",
+      "status": "approved",
+      "lines": ["வருவிருந்து வைகலும் ஓம்புவான் வாழ்க்கை", "பருவந்து பாழ்படுதல் இன்று."],
+      "credit": "திருக்குறள் 83",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "83",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-527",
+      "status": "approved",
+      "lines": ["காக்கை கரவா கரைந்துண்ணும் ஆக்கமும்", "அன்னநீ ரார்க்கே உள."],
+      "credit": "திருக்குறள் 527",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "527",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-240",
+      "status": "approved",
+      "lines": ["வசையொழிய வாழ்வாரே வாழ்வார் இசையொழிய", "வாழ்வாரே வாழா தவர்."],
+      "credit": "திருக்குறள் 240",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "240",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-316",
+      "status": "approved",
+      "lines": ["இன்னா எனத்தான் உணர்ந்தவை துன்னாமை", "வேண்டும் பிறன்கண் செயல்."],
+      "credit": "திருக்குறள் 316",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "316",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-812",
+      "status": "approved",
+      "lines": ["உறின்நட்டு அறின்ஙருஉம் ஒப்பிலார் கேண்மை", "பெறினும் இழப்பினும் என்?"],
+      "credit": "திருக்குறள் 812",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "812",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-579",
+      "status": "approved",
+      "lines": ["ஒறுத்தாற்றும் பண்பினார் கண்ணும்கண் ணோடிப்", "பொறுத்தாற்றும் பண்பே தலை."],
+      "credit": "திருக்குறள் 579",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "579",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-195",
+      "status": "approved",
+      "lines": ["சீர்மை சிறப்பொடு நீங்கும் பயனில", "நீர்மை யுடையார் சொலின்."],
+      "credit": "திருக்குறள் 195",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "195",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-570",
+      "status": "approved",
+      "lines": ["கல்லார்ப் பிணிக்கும் கடுங்கோல் அதுவல்லது", "இல்லை நிலக்குப் பொறை."],
+      "credit": "திருக்குறள் 570",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "570",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-925",
+      "status": "approved",
+      "lines": ["கையறி யாமை உடைத்தே பொருள்கொடுத்து", "மெய்யறி யாமை கொளல்."],
+      "credit": "திருக்குறள் 925",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "925",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-100",
+      "status": "approved",
+      "lines": ["இனிய உளவாக இன்னாத கூறல்", "கனிஇருப்பக் காய்கவர்ந் தற்று."],
+      "credit": "திருக்குறள் 100",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "100",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-642",
+      "status": "approved",
+      "lines": ["ஆக்கமுங் கேடும் அதனால் வருதலால்", "காத்தோம்பல் சொல்லின்கட் சோர்வு."],
+      "credit": "திருக்குறள் 642",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "642",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-462",
+      "status": "approved",
+      "lines": ["தெரிந்த இனத்தொடு தேர்ந்தெண்ணிச் செய்வார்க்கு", "அரும்பொருள் யாதொன்றும் இல்"],
+      "credit": "திருக்குறள் 462",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "462",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-651",
+      "status": "approved",
+      "lines": ["துணைநலம் ஆக்கம் த்ருஉம் வினைநலம்", "வேண்டிய எல்லாந் தரும்."],
+      "credit": "திருக்குறள் 651",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "651",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-770",
+      "status": "approved",
+      "lines": ["நிலைமக்கள் சால உடைத்தெனினும் தானை", "தலைமக்கள் இல்வழி இல்."],
+      "credit": "திருக்குறள் 770",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "770",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-668",
+      "status": "approved",
+      "lines": ["கலங்காது கண்ட வினைக்கண் துளங்காது", "தூக்கங் கடிந்து செயல்."],
+      "credit": "திருக்குறள் 668",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "668",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-490",
+      "status": "approved",
+      "lines": ["கொக்கொக்க கூம்பும் பருவத்து மற்றதன்", "குத்தொக்க சீர்த்த இடத்து."],
+      "credit": "திருக்குறள் 490",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "490",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-304",
+      "status": "approved",
+      "lines": ["நகையும் உவகையும் கொல்லும் சினத்தின்", "பகையும் உளவோ பிற."],
+      "credit": "திருக்குறள் 304",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "304",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-115",
+      "status": "approved",
+      "lines": ["கேடும் பெருக்கமும் இல்லல்ல நெஞ்சத்துக்", "கோடாமை சான்றோர்க் கணி."],
+      "credit": "திருக்குறள் 115",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "115",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-392",
+      "status": "approved",
+      "lines": ["எண்ணென்ப ஏனை எழுத்தென்ப இவ்விரண் டும்", "கண்ணென்ப வாழும் உயிர்க்கு."],
+      "credit": "திருக்குறள் 392",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "392",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-833",
+      "status": "approved",
+      "lines": ["நாணாமை நாடாமை நாரின்மை யாதொன்றும்", "பேணாமை பேதை தொழில்"],
+      "credit": "திருக்குறள் 833",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "833",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-987",
+      "status": "approved",
+      "lines": ["இன்னாசெய் தார்க்கும் இனியவே செய்யாக்கால்", "என்ன பயத்ததோ சால்பு."],
+      "credit": "திருக்குறள் 987",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "987",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-707",
+      "status": "approved",
+      "lines": ["முகத்தின் முதுக்குறைந்தது உண்டோ உவப்பினும்", "காயினும் தான்முந் துறும்."],
+      "credit": "திருக்குறள் 707",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "707",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-599",
+      "status": "approved",
+      "lines": ["பரியது கூர்ங்கோட்டது ஆயினும் யானை", "஦வ்ருஉம் புலிதாக் குறின்."],
+      "credit": "திருக்குறள் 599",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "599",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-162",
+      "status": "approved",
+      "lines": ["விழுப்பேற்றின் அஃதொப்பது இல்லையார் மாட்டும்", "அழுக்காற்றின் அன்மை பெறின்."],
+      "credit": "திருக்குறள் 162",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "162",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-425",
+      "status": "approved",
+      "lines": ["உலகம் தழீஇய தொட்பம் மலர்தலும்", "கூம்பலும் இல்ல தறிவு."],
+      "credit": "திருக்குறள் 425",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "425",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-404",
+      "status": "approved",
+      "lines": ["கல்லாதான் ஒட்பம் கழியநன் றாயினும்", "கொள்ளார் அறிவுடை யார்."],
+      "credit": "திருக்குறள் 404",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "404",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-939",
+      "status": "approved",
+      "lines": ["உடைசெல்வம் ஊண்ஒளி கல்விஎன்று ஐந்தும்", "அடையாவாம் ஆயங் கொளின்."],
+      "credit": "திருக்குறள் 939",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "939",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-863",
+      "status": "approved",
+      "lines": ["அஞ்சும் அறியான் அமைவிலன் ஈகலான்", "தஞ்சம் எளியன் பகைக்கு."],
+      "credit": "திருக்குறள் 863",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "863",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-942",
+      "status": "approved",
+      "lines": ["மருந்தென வேண்டாவாம் யாக்கைக்கு அருந்தியது", "அற்றது போற்றி உணின்."],
+      "credit": "திருக்குறள் 942",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "942",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-215",
+      "status": "approved",
+      "lines": ["ஊருணி நீர்நிறைந் தற்றே உலகவாம்", "பேரறி வாளன் திரு."],
+      "credit": "திருக்குறள் 215",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "215",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-385",
+      "status": "approved",
+      "lines": ["இயற்றலும் ஈட்டலுங் காத்தலும் காத்த", "வகுத்தலும் வல்ல தரசு."],
+      "credit": "திருக்குறள் 385",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "385",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-158",
+      "status": "approved",
+      "lines": ["மிகுதியான் மிக்கவை செய்தாரைத் தாந்தம்", "தகுதியான் வென்று விடல்."],
+      "credit": "திருக்குறள் 158",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "158",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-452",
+      "status": "approved",
+      "lines": ["நிலத்தியல்பால் நீர்திரிந் தற்றாகும் மாந்தர்க்கு", "இனத்தியல்ப தாகும் அறிவு."],
+      "credit": "திருக்குறள் 452",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "452",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-740",
+      "status": "approved",
+      "lines": ["ஆங்கமை வெய்தியக் கண்ணும் பயமின்றே", "வேந்தமை வில்லாத நாடு."],
+      "credit": "திருக்குறள் 740",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "740",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-442",
+      "status": "approved",
+      "lines": ["உற்றநோய் நீக்கி உறாஅமை முற்காக்கும்", "பெற்றியார்ப் பேணிக் கொளல்."],
+      "credit": "திருக்குறள் 442",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "442",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-196",
+      "status": "approved",
+      "lines": ["பயனில் சொல் பராட்டு வானை மகன்எனல்", "மக்கட் பதடி யெனல்."],
+      "credit": "திருக்குறள் 196",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "196",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-980",
+      "status": "approved",
+      "lines": ["அற்றம் மறைக்கும் பெருமை சிறுமைதான்", "குற்றமே கூறி விடும்."],
+      "credit": "திருக்குறள் 980",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "980",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-248",
+      "status": "rejected",
+      "lines": ["பொருளற்றார் பூப்பர் ஒருகால் அருளற்றார்", "அற்றார்மற் றாதல் அரிது."],
+      "credit": "திருக்குறள் 248",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "248",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-379",
+      "status": "approved",
+      "lines": ["நன்றாங்கால் நல்லவாக் காண்பவர் அன்றாங்கால்", "அல்லற் படுவ தெவன்?"],
+      "credit": "திருக்குறள் 379",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "379",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-957",
+      "status": "approved",
+      "lines": ["குடிப்பிறந்தார் கண்விளங்கும் குற்றம் விசும்பின்", "மதிக்கண் மறுப்போல் உயர்ந்து."],
+      "credit": "திருக்குறள் 957",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "957",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-78",
+      "status": "approved",
+      "lines": ["அன்பகத் தில்லா உயிர்வாழ்க்கை வன்பாற்கண்", "வற்றல் மரந்தளிர்த் தற்று."],
+      "credit": "திருக்குறள் 78",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "78",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-518",
+      "status": "approved",
+      "lines": ["வினைக் குரிமை நாடிய பின்றை அவனை", "அதற்குரிய னாகச் செயல்."],
+      "credit": "திருக்குறள் 518",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "518",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-612",
+      "status": "approved",
+      "lines": ["வினைக்கண் வினைகெடல் ஓம்பல் வினைக்குறை", "தீர்ந்தாரின் தீர்ந்தன்று உலகு."],
+      "credit": "திருக்குறள் 612",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "612",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-858",
+      "status": "approved",
+      "lines": ["இகலிற்கு எதிர்சாய்தல் ஆக்கம் அதனை", "மிக்லூக்கின் ஊக்குமாம் கேடு."],
+      "credit": "திருக்குறள் 858",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "858",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-773",
+      "status": "approved",
+      "lines": ["பேராண்மை என்ப தறுகண்ஒன் றுற்றக்கால்", "ஊராண்மை மற்றதன் எஃகு."],
+      "credit": "திருக்குறள் 773",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "773",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-563",
+      "status": "approved",
+      "lines": ["வெருவந்த செய்தொழுகும் வெங்கோல னாயின்", "ஒருவந்தம் ஒல்லைக் கெடும்."],
+      "credit": "திருக்குறள் 563",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "563",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-532",
+      "status": "approved",
+      "lines": ["பொச்சாப்புக் கொல்லும் புகழை அறிவினை", "நிச்ச நிரப்புக் கொன் றாங்கு."],
+      "credit": "திருக்குறள் 532",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "532",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-389",
+      "status": "approved",
+      "lines": ["செவிகைப்பச் சொற்பொறுக்கும் பண்புடை வேந்தன்", "கவிகைக்கீழ்த் தங்கும் உலகு."],
+      "credit": "திருக்குறள் 389",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "389",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-482",
+      "status": "approved",
+      "lines": ["பருவத்தோடு ஒட்ட ஒழுகல் திருவினைத்", "தீராமை ஆர்க்குங் கயிறு."],
+      "credit": "திருக்குறள் 482",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "482",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-871",
+      "status": "approved",
+      "lines": ["பகைஎன்னும் பண்பி லதனை ஒருவன்", "நகையேயும் வேண்டற்பாற்று அன்று."],
+      "credit": "திருக்குறள் 871",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "871",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-26",
+      "status": "approved",
+      "lines": ["செயற்கரிய செய்வார் பெரியர் சிறியர்", "செயற்கரிய செய்கலா தார்."],
+      "credit": "திருக்குறள் 26",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "26",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-431",
+      "status": "approved",
+      "lines": ["செருக்குஞ் சினமும் சிறுமையும் இல்லார்", "பெருக்கம் பெருமித நீர்த்து."],
+      "credit": "திருக்குறள் 431",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "431",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-96",
+      "status": "approved",
+      "lines": ["அல்லவை தேய அறம்பெருகும் நல்லவை", "நாடி இனிய சொலின்."],
+      "credit": "திருக்குறள் 96",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "96",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-567",
+      "status": "approved",
+      "lines": ["கடுமொழியும் கையிகந்த தண்டமும் வேந்தன்", "அடுமுரண் தேய்க்கும் அரம்."],
+      "credit": "திருக்குறள் 567",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "567",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-383",
+      "status": "approved",
+      "lines": ["தூங்காமை கல்வி துணிவுடைமை இம்மூன்றும்", "நீங்கா நிலனான் பவர்க்கு."],
+      "credit": "திருக்குறள் 383",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "383",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-601",
+      "status": "approved",
+      "lines": ["குடியென்னும் குன்றா விளக்கம் மடியென்னும்", "மாசூர மாய்ந்து கெடும்."],
+      "credit": "திருக்குறள் 601",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "601",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-128",
+      "status": "approved",
+      "lines": ["ஒன்றானுந் தீச்சொல் பொருட்பயன் உண்டாயின்", "நன்றாகா தாகி விடும்."],
+      "credit": "திருக்குறள் 128",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "128",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-251",
+      "status": "approved",
+      "lines": ["தன்னூன் பெருக்கற்குத் தான்பிறிது ஊனுண்பான்", "எங்ஙனம் ஆளும் அருள்?"],
+      "credit": "திருக்குறள் 251",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "251",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-34",
+      "status": "approved",
+      "lines": ["மனத்துக்கண் மாசிலன் ஆதல் அனைத்து அறன்", "ஆகுல நீர பிற."],
+      "credit": "திருக்குறள் 34",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "34",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-120",
+      "status": "approved",
+      "lines": ["வாணிகம் செய்வார்க்கு வாணிகம் பேணிப்", "பிறவும் தமபோல் செயின்."],
+      "credit": "திருக்குறள் 120",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "120",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-122",
+      "status": "approved",
+      "lines": ["காக்க பொருளா அடக்கத்தை ஆக்கம்", "அதனினூஉங் கில்லை உயிர்க்கு."],
+      "credit": "திருக்குறள் 122",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "122",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-798",
+      "status": "approved",
+      "lines": ["உள்ளற்க உள்ளம் சிறுகுவ கொள்ளற்க", "அல்லற்கண் ஆற்றறுப்பார் நட்பு."],
+      "credit": "திருக்குறள் 798",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "798",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-175",
+      "status": "approved",
+      "lines": ["அஃகி அகன்ற அறிவென்னாம் யார்மாட்டும்", "வெஃகி வெறிய செயின்."],
+      "credit": "திருக்குறள் 175",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "175",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-79",
+      "status": "approved",
+      "lines": ["புறத்துறுப் பெல்லாம் எவன்செய்பு ம் யாக்கை", "அகத்துறுப்பு அன்பி லவர்க்கு."],
+      "credit": "திருக்குறள் 79",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "79",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-921",
+      "status": "approved",
+      "lines": ["உட்கப் படாஅர் ஒளியிழப்பர் எஞ்ஞான்றும்", "கட்காதல் கொண்டொழுகு வார்."],
+      "credit": "திருக்குறள் 921",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "921",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-972",
+      "status": "approved",
+      "lines": ["பிறப்பொக்கும் எல்லா உயிர்க்கும் சிறப்பொவ்வா", "செய்தொழில் வேற்றுமை யான்."],
+      "credit": "திருக்குறள் 972",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "972",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-637",
+      "status": "approved",
+      "lines": ["செயற்கை அறிந்தக் கடைத்தும் உலகத்து", "இயற்கை அறிந்து செயல்."],
+      "credit": "திருக்குறள் 637",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "637",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-337",
+      "status": "approved",
+      "lines": ["ஒருபொழுதும் வாழ்வது அறியார் கருதுப", "கோடியும் அல்ல பல."],
+      "credit": "திருக்குறள் 337",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "337",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-533",
+      "status": "approved",
+      "lines": ["பொச்சாப்பார்க் கில்லை புகழ்மை அதுஉலகத்து", "எப்பால்நூ லோர்க்கும் துணிவு."],
+      "credit": "திருக்குறள் 533",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "533",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-125",
+      "status": "approved",
+      "lines": ["எல்லார்க்கும் நன்றாம் பணிதல் அவருள்ளும்", "செல்வர்க்கே செல்வம் தகைத்து."],
+      "credit": "திருக்குறள் 125",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "125",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-232",
+      "status": "approved",
+      "lines": ["உரைப்பார் உரைப்பவை எல்லாம் இரப்பார்க்கொன்று", "ஈவார்மேல் நிற்கும் புகழ்."],
+      "credit": "திருக்குறள் 232",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "232",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1076",
+      "status": "approved",
+      "lines": ["அறைபறை அன்னர் கயவர்தாம் கேட்ட", "மறைபிறர்க்கு உய்த்துரைக்க லான்."],
+      "credit": "திருக்குறள் 1076",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1076",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-314",
+      "status": "approved",
+      "lines": ["இன்னாசெய் தாரை ஒறுத்தல் அவர்நாண", "நன்னயஞ் செய்து விடல்."],
+      "credit": "திருக்குறள் 314",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "314",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-658",
+      "status": "approved",
+      "lines": ["கடிந்த கடிந்தொரார் செய்தார்க்கு அவைதாம்", "முடிந்தாலும் பீழை தரும்."],
+      "credit": "திருக்குறள் 658",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "658",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-382",
+      "status": "approved",
+      "lines": ["அஞ்சாமை ஈகை அறிவூக்கம் இந்நான்கும்", "எஞ்சாமை வேந்தர்க் கியல்பு."],
+      "credit": "திருக்குறள் 382",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "382",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-571",
+      "status": "approved",
+      "lines": ["கண்ணோட்டம் என்னும் கழிபெருங் காரிகை", "உண்மையான் உண்டிவ் வுலகு."],
+      "credit": "திருக்குறள் 571",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "571",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-300",
+      "status": "approved",
+      "lines": ["யாமெய்யாக் கண்டவற்றுள் இல்லை எனைத்தொன்றும்", "வாய்மையின் நல்ல பிற."],
+      "credit": "திருக்குறள் 300",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "300",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-653",
+      "status": "approved",
+      "lines": ["ஒஓதல் வேண்டும் ஒளிமாழ்கும் செய்வினை", "ஆஅதும் என்னு மவர்."],
+      "credit": "திருக்குறள் 653",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "653",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-600",
+      "status": "approved",
+      "lines": ["உரமொருவற்கு உள்ள வெறுக்கைஅஃ தில்லார்", "மரம்மக்க ளாதலே வேறு."],
+      "credit": "திருக்குறள் 600",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "600",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-706",
+      "status": "approved",
+      "lines": ["அடுத்தது காட்டும் பளிங்குபோல் நெஞ்சம்", "கடுத்தது காட்டும் முகம்."],
+      "credit": "திருக்குறள் 706",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "706",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-929",
+      "status": "approved",
+      "lines": ["களித்தானைக் காரணம் காட்டுதல் கீழ்நீர்க்", "குளித்தானைத் தீத்துரீஇ அற்று."],
+      "credit": "திருக்குறள் 929",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "929",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-457",
+      "status": "approved",
+      "lines": ["மனநலம் மன்னுயிர்க் காக்கம் இனநலம்", "எல்லாப் புகழும் தரும்."],
+      "credit": "திருக்குறள் 457",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "457",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-192",
+      "status": "approved",
+      "lines": ["பயனில பல்லார்முன் சொல்லல் நயனில", "நட்டார்கண் செய்தலிற் றீது."],
+      "credit": "திருக்குறள் 192",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "192",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-463",
+      "status": "approved",
+      "lines": ["ஆக்கம் கருதி முதலிழக்கும் செய்வினை", "ஊக்கார் அறிவுடை யார்."],
+      "credit": "திருக்குறள் 463",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "463",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-186",
+      "status": "approved",
+      "lines": ["பிறன்பழி கூறுவான் தன்பழி யுள்ளும்", "திறன்தெரிந்து கூறப் படும்."],
+      "credit": "திருக்குறள் 186",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "186",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-323",
+      "status": "approved",
+      "lines": ["ஒன்றாக நல்லது கொல்லாமை மற்றதன்", "பின்சாரப் பொய்யாமை நன்று."],
+      "credit": "திருக்குறள் 323",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "323",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-814",
+      "status": "approved",
+      "lines": ["அமரகத்து ஆற்றறுக்கும் கல்லாமா அன்னார்", "தமரின் தனிமை தலை."],
+      "credit": "திருக்குறள் 814",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "814",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-840",
+      "status": "approved",
+      "lines": ["கழாஅக்கால் பள்ளியுள் வைத்தற்றால் சான்றோர்", "குழாஅத்துப் பேதை புகல்."],
+      "credit": "திருக்குறள் 840",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "840",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-542",
+      "status": "approved",
+      "lines": ["வானோக்கி வாழும் உலகெல்லாம் மன்னவன்", "கோல் நோக்கி வாழுங் குடி."],
+      "credit": "திருக்குறள் 542",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "542",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-437",
+      "status": "approved",
+      "lines": ["செயற்பால செய்யா திவறியான் செல்வம்", "உயற்பால தன்றிக் கெடும்."],
+      "credit": "திருக்குறள் 437",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "437",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1041",
+      "status": "approved",
+      "lines": ["இன்மையின் இன்னாதது யாதெனின் இன்மையின்", "இன்மையே இன்னா தது."],
+      "credit": "திருக்குறள் 1041",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1041",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-509",
+      "status": "approved",
+      "lines": ["தே றற்க யாரையும் தேராது தேர்ந்தபின்", "தேறுக தேறும் பொருள்."],
+      "credit": "திருக்குறள் 509",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "509",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-161",
+      "status": "approved",
+      "lines": ["ஒழுக்காறாக் கொள்க ஒருவன்தன் நெஞ்சத்து", "அழுக்காறு இலாத இயல்பு."],
+      "credit": "திருக்குறள் 161",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "161",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-937",
+      "status": "approved",
+      "lines": ["பழகிய செல்வமும் பண்பும் கெடுக்கும்", "கழகத்துக் காலை புகின்."],
+      "credit": "திருக்குறள் 937",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "937",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-755",
+      "status": "approved",
+      "lines": ["அருளொடும் அன்பொடும் வாராப் பொருளாக்கம்", "புல்லார் புரள விடல்."],
+      "credit": "திருக்குறள் 755",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "755",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-572",
+      "status": "approved",
+      "lines": ["கண்ணோட்டத் துள்ளது உலகியல் அஃதிலார்", "உண்மை நிலக்குப் பொறை."],
+      "credit": "திருக்குறள் 572",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "572",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-214",
+      "status": "approved",
+      "lines": ["ஒத்த தறவோன் உயிர்வாழ்வான் மற்றையான்", "செத்தாருள் வைக்கப் படும்."],
+      "credit": "திருக்குறள் 214",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "214",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-932",
+      "status": "approved",
+      "lines": ["ஒன்றெய்தி நூறிழக்கும் சூதர்க்கும் உண்டாங்கொல்", "நன்றெய்தி வாழ்வதோர் ஆறு."],
+      "credit": "திருக்குறள் 932",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "932",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-834",
+      "status": "approved",
+      "lines": ["ஓதி உணர்ந்தும் பிறர் க்குரைத்தும் தானடங்காப்", "பேதையின் பேதையார் இல்."],
+      "credit": "திருக்குறள் 834",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "834",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-515",
+      "status": "approved",
+      "lines": ["அறிந்தாற்றிச் செய்கிற்பாற்கு அல்லால் வினைதான்", "சிறந்தானென்று ஏவற்பாற் றன்று."],
+      "credit": "திருக்குறள் 515",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "515",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-155",
+      "status": "approved",
+      "lines": ["ஒறுத்தாரை ஒன்றாக வையாரே வைப்பர்", "பொறுத்தாரைப் பொன்போற் பொதிந்து."],
+      "credit": "திருக்குறள் 155",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "155",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-930",
+      "status": "approved",
+      "lines": ["கள்ளுண்ணாப் போழ்திற் களித்தானைக் காணுங்கால்", "உள்ளான்கொல் உண்டதன் சோர்வு."],
+      "credit": "திருக்குறள் 930",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "930",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-416",
+      "status": "approved",
+      "lines": ["எனைத்தானும் நல்லவை கேட்க அனைத்தானும்", "ஆன்ற பெருமை தரும்."],
+      "credit": "திருக்குறள் 416",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "416",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-237",
+      "status": "approved",
+      "lines": ["புகழ்பட வாழாதார் தந்நோவார் தம்மை", "இகழ்வாரை நோவது எவன்?"],
+      "credit": "திருக்குறள் 237",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "237",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-448",
+      "status": "approved",
+      "lines": ["இடிப்பாரை இல்லாத ஏமரா மன்னன்", "கெடுப்பா ரிலானுங் கெடும்."],
+      "credit": "திருக்குறள் 448",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "448",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-466",
+      "status": "approved",
+      "lines": ["செய்தக்க அல்ல செயக் கெடும் செய்தக்க", "செய்யாமை யானுங் கெடும்."],
+      "credit": "திருக்குறள் 466",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "466",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-521",
+      "status": "approved",
+      "lines": ["பற்றற்ற கண்ணும் பழைமைபா ராட்டுதல்", "சுற்றத்தார் கண்ணே உள."],
+      "credit": "திருக்குறள் 521",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "521",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-526",
+      "status": "approved",
+      "lines": ["பெருங்கொடையான் பேணான் வெகுளி அவனின்", "மருங்குடையார் மாநிலத்து இல்."],
+      "credit": "திருக்குறள் 526",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "526",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-374",
+      "status": "approved",
+      "lines": ["இருவேறு உலகத்து இயற்கை திருவேறு", "தெள்ளிய ராதலும் வேறு."],
+      "credit": "திருக்குறள் 374",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "374",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-717",
+      "status": "approved",
+      "lines": ["கற்றறிந்தார் கல்வி விளங்கும் கசடறச்", "சொல்தெரிதல் வல்லார் அகத்து."],
+      "credit": "திருக்குறள் 717",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "717",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-157",
+      "status": "approved",
+      "lines": ["திறனல்ல தற்பிறர் செய்யினும் நோநொந்து", "அறனல்ல செய்யாமை நன்று."],
+      "credit": "திருக்குறள் 157",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "157",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-318",
+      "status": "approved",
+      "lines": ["தன்னுயிர்ககு ஏன்னாமை தானறிவான் என்கொலோ", "மன்னுயிர்க்கு இன்னா செயல்."],
+      "credit": "திருக்குறள் 318",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "318",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-434",
+      "status": "approved",
+      "lines": ["குற்றமே காக்க பொருளாகக் குற்றமே", "அற்றந் த்ரூஉம் பகை."],
+      "credit": "திருக்குறள் 434",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "434",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-605",
+      "status": "approved",
+      "lines": ["நெடுநீர் மறவி மடிதுயில் நான்கும்", "கெடுநீரார் காமக் கலன்."],
+      "credit": "திருக்குறள் 605",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "605",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-68",
+      "status": "approved",
+      "lines": ["தம்மின்தம் மக்கள் அறிவுடைமை மாநிலத்து", "மன்னுயிர்க் கெல்லாம் இனிது."],
+      "credit": "திருக்குறள் 68",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "68",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-281",
+      "status": "approved",
+      "lines": ["எள்ளாமை வேண்டுவான் என்பான் எனைத்தொன்றும்", "கள்ளாமை காக்கதன் நெஞ்சு."],
+      "credit": "திருக்குறள் 281",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "281",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-855",
+      "status": "approved",
+      "lines": ["இகலெதிர் சாய்ந்தொழுக வல்லாரை யாரே", "மிக்லூக்கும் தன்மை யவர்."],
+      "credit": "திருக்குறள் 855",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "855",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-127",
+      "status": "approved",
+      "lines": ["யாகாவா ராயினும் நாகாக்க காவாக்கால்", "சோகாப்பர் சொல்லிழுக்குப் பட்டு."],
+      "credit": "திருக்குறள் 127",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "127",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-704",
+      "status": "approved",
+      "lines": ["குறித்தது கூறாமைக் கொள்வாரோ டேனை", "உறுப்போ ரனையரால் வேறு."],
+      "credit": "திருக்குறள் 704",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "704",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-789",
+      "status": "approved",
+      "lines": ["நட்பிற்கு வீற்றிருக்கை யாதெனின் கொட்பின்றி", "ஒல்லும்வாய் ஊன்றும் நிலை."],
+      "credit": "திருக்குறள் 789",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "789",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-138",
+      "status": "approved",
+      "lines": ["நன்றிக்கு வித்தாகும் நல்லொழுக்கம் தீயொழுக்கம்", "என்றும் இடும்பை தரும்."],
+      "credit": "திருக்குறள் 138",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "138",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-36",
+      "status": "approved",
+      "lines": ["அன்றறிவாம் என்னாது அறஞ்செய்க மற்றது", "பொன்றுங்கால் பொன்றாத் துணை."],
+      "credit": "திருக்குறள் 36",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "36",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-801",
+      "status": "approved",
+      "lines": ["பழைமை எனப்படுவது யாதெனின் யாதும்", "கிழமையைக் கீழ்ந்திடா நட்பு."],
+      "credit": "திருக்குறள் 801",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "801",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-406",
+      "status": "approved",
+      "lines": ["உளரென்னும் மாத்திரையர் அல்லால் பயவாக்", "களரனையர் கல்லா தவர்."],
+      "credit": "திருக்குறள் 406",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "406",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-836",
+      "status": "approved",
+      "lines": ["பொய்படும் ஒன்றோ புனைபூணும் கையறியாப்", "பேதை வினைமேற் கொளின்."],
+      "credit": "திருக்குறள் 836",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "836",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-101",
+      "status": "approved",
+      "lines": ["செய்யாமல் செய்த உதவிக்கு வையகமும்", "வானகமும் ஆற்றல் அரிது."],
+      "credit": "திருக்குறள் 101",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "101",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-484",
+      "status": "approved",
+      "lines": ["ஞாலம் கருதினுங் கைகூடுங் காலம்", "கருதி இடத்தாற் செயின்."],
+      "credit": "திருக்குறள் 484",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "484",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-998",
+      "status": "approved",
+      "lines": ["நண்பாற்றார் ஆகி நயமில செய்வார்க்கும்", "பண்பாற்றார் ஆதல் கடை."],
+      "credit": "திருக்குறள் 998",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "998",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-427",
+      "status": "approved",
+      "lines": ["அறிவுடையார் ஆவ தறிவார் அறிவிலார்", "அஃதறி கல்லா தவர்."],
+      "credit": "திருக்குறள் 427",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "427",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-535",
+      "status": "approved",
+      "lines": ["முன்னுறக் காவாது இழுக்கியான் தன்பிழை", "பின்னூறு இரங்கி விடும்."],
+      "credit": "திருக்குறள் 535",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "535",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1020",
+      "status": "approved",
+      "lines": ["நாண்அகத் தில்லார் இயக்கம் மரப்பாவை", "நாணால் உயிர்மருட்டி அற்று."],
+      "credit": "திருக்குறள் 1020",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1020",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-977",
+      "status": "approved",
+      "lines": ["இறப்பே புரிந்த தொழிற்றாம் சிறப்புந்தான்", "சீரல் லவர்கண் படின்."],
+      "credit": "திருக்குறள் 977",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "977",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-15",
+      "status": "approved",
+      "lines": ["கெடுப்பதூஉம் கெட்டார்க்குச் சார்வாய்மற் றாங்கே", "எடுப்பதூஉம் எல்லாம் மழை."],
+      "credit": "திருக்குறள் 15",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "15",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-250",
+      "status": "approved",
+      "lines": ["வலியார்முன் தன்னை நினைக்க தான் தன்னின்", "மெலியார்மேல் செல்லு மிடத்து."],
+      "credit": "திருக்குறள் 250",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "250",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-178",
+      "status": "approved",
+      "lines": ["அஃகாமை செல்வத்திற்கு யாதெனின் வெஃகாமை", "வேண்டும் பிறன்கைப் பொருள்."],
+      "credit": "திருக்குறள் 178",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "178",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-140",
+      "status": "approved",
+      "lines": ["உலகத்தோடு ஒட்ட ஒழுகல் பலகற்றும்", "கல்லார் அறிவிலா தார்."],
+      "credit": "திருக்குறள் 140",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "140",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-206",
+      "status": "approved",
+      "lines": ["தீப்பால தான்பிறர்கண் செய்யற்க நோய்ப்பால", "தன்னை அடல்வேண்டா தான்."],
+      "credit": "திருக்குறள் 206",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "206",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-754",
+      "status": "approved",
+      "lines": ["அறன்ஈனும் இன்பமும் ஈனும் திறனறிந்து", "தீதின்றி வந்த பொருள்."],
+      "credit": "திருக்குறள் 754",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "754",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-469",
+      "status": "approved",
+      "lines": ["நன்றாற்ற லுள்ளுந் தவுறுண்டு அவரவர்", "பண்பறிந் தாற்றாக் கடை."],
+      "credit": "திருக்குறள் 469",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "469",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-989",
+      "status": "approved",
+      "lines": ["ஊழி பெயரினும் தாம்பெயரார் சான்றாண்மைக்கு", "ஆழி எனப்படு வார்."],
+      "credit": "திருக்குறள் 989",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "989",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-40",
+      "status": "approved",
+      "lines": ["செயற்பால தோரும் அறனே ஒருவற்கு", "உயற்பால தோரும் பழி."],
+      "credit": "திருக்குறள் 40",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "40",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1010",
+      "status": "approved",
+      "lines": ["சீருடைச் செல்வர் சிறுதுனி மாரி", "வறங்கூர்ந் தனையது உடைத்து."],
+      "credit": "திருக்குறள் 1010",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1010",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-874",
+      "status": "approved",
+      "lines": ["பகைநட்பாக் கொண்டொழுகும் பண்புடை யாளன்", "தகைமைக்கண் தங்கிற்று உலகு."],
+      "credit": "திருக்குறள் 874",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "874",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-296",
+      "status": "approved",
+      "lines": ["பொய்யாமை அன்ன புகழில்லை எய்யாமை", "எல்லா அறமுந் தரும்."],
+      "credit": "திருக்குறள் 296",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "296",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-447",
+      "status": "approved",
+      "lines": ["இடிக்குந் துணையாரை யாள்வரை யாரே", "கெடுக்குந் தகைமை யவர்."],
+      "credit": "திருக்குறள் 447",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "447",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1009",
+      "status": "approved",
+      "lines": ["அன்பொரீஇத் தற்செற்று அறநோக்காது ஈட்டிய", "ஒண்பொருள் கொள்வார் பிறர்."],
+      "credit": "திருக்குறள் 1009",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1009",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-724",
+      "status": "approved",
+      "lines": ["கற்றார்முன் கற்ற செலச்சொல்லித் தாம்கற்ற", "மிக்காருள் மிக்க கொளல்."],
+      "credit": "திருக்குறள் 724",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "724",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-438",
+      "status": "approved",
+      "lines": ["பற்றுள்ளம் என்னும் இவறன்மை எற்றுள்ளும்", "எண்ணப் படுவதொன் றன்று."],
+      "credit": "திருக்குறள் 438",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "438",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-273",
+      "status": "approved",
+      "lines": ["வலியில் நிலைமையான் வல்லுருவம் பெற்றம்", "புலியின்தோல் போர்த்துமேய்ந் தற்று."],
+      "credit": "திருக்குறள் 273",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "273",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-165",
+      "status": "approved",
+      "lines": ["அழுக்காறு உடையார்க்கு அதுசாலும் ஒன்னார்", "வழுக்காயும் கேடீன் பது."],
+      "credit": "திருக்குறள் 165",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "165",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-501",
+      "status": "rejected",
+      "lines": ["அறம்பொருள் இன்பம் உயிரச்சம் நான்கின்", "திறந்தெரிந்து தேறப் படும்."],
+      "credit": "திருக்குறள் 501",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "501",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-283",
+      "status": "approved",
+      "lines": ["களவினால் ஆகிய ஆக்கம் அளவிறந்து", "ஆவது போலக் கெடும்."],
+      "credit": "திருக்குறள் 283",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "283",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-791",
+      "status": "approved",
+      "lines": ["நாடாது நட் டலிற் கேடில்லை நட்டபின்", "வீடில்லை நட்பாள் பவர்க்கு."],
+      "credit": "திருக்குறள் 791",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "791",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-620",
+      "status": "approved",
+      "lines": ["ஊழையும் உப்பக்கம் காண்பர் உலைவின்றித்", "தாழாது உஞற்று பவர்."],
+      "credit": "திருக்குறள் 620",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "620",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-697",
+      "status": "approved",
+      "lines": ["வேட்பன சொல்லி வினையில எஞ்ஞான்றும்", "கேட்பினும் சொல்லா விடல்."],
+      "credit": "திருக்குறள் 697",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "697",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-854",
+      "status": "approved",
+      "lines": ["இன்பத்துள் இன்பம் பயக்கும் இகலென்னும்", "துன்பத்துள் துன்பங் கெடின்."],
+      "credit": "திருக்குறள் 854",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "854",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1069",
+      "status": "approved",
+      "lines": ["இரவுள்ள உள்ளம் உருகும் கரவுள்ள", "உள்ளதூஉம் இன்றிக் கெடும்."],
+      "credit": "திருக்குறள் 1069",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1069",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-387",
+      "status": "approved",
+      "lines": ["இன்சொலால் ஈத்தளிக்க வல்லார்க்குத் தன்சொலால்", "தான்கண் டனைத்திவ் வுலகு."],
+      "credit": "திருக்குறள் 387",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "387",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-514",
+      "status": "approved",
+      "lines": ["எனைவகையான் தேறியக் கண்ணும் வினைவகையான்", "வேறாகும் மாந்தர் பலர்."],
+      "credit": "திருக்குறள் 514",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "514",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-486",
+      "status": "approved",
+      "lines": ["ஊக்க முடையான் ஒடுக்கம் பொருதகர்", "தாக்கற்குப் பேருந் தகைத்து."],
+      "credit": "திருக்குறள் 486",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "486",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-679",
+      "status": "approved",
+      "lines": ["நட்டார்க்கு நல்ல செயலின் விரைந்ததே", "ஒட்டாரை ஒட்டிக் கொளல்."],
+      "credit": "திருக்குறள் 679",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "679",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-89",
+      "status": "approved",
+      "lines": ["உடைமையுள் இன்மை விருந்தோம்பல் ஓம்பா", "மடமை மடவார்கண் உண்டு."],
+      "credit": "திருக்குறள் 89",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "89",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-847",
+      "status": "approved",
+      "lines": ["அருமறை சோரும் அறிவிலான் செய்யும்", "பெருமிறை தானே தனக்கு."],
+      "credit": "திருக்குறள் 847",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "847",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-889",
+      "status": "approved",
+      "lines": ["எட்பக வன்ன சிறுமைத்தே ஆயினும்", "உட்பகை உள்ளதாங் கேடு."],
+      "credit": "திருக்குறள் 889",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "889",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-294",
+      "status": "approved",
+      "lines": ["உள்ளத்தாற் பொய்யா தொழுகின் உலகத்தார்", "உள்ளத்து ளெல்லாம் உளன்."],
+      "credit": "திருக்குறள் 294",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "294",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-384",
+      "status": "approved",
+      "lines": ["அறனிழுக்கா தல்லவை நீக்கி மறனிழுக்கா", "மானம் உடைய தரசு."],
+      "credit": "திருக்குறள் 384",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "384",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-546",
+      "status": "approved",
+      "lines": ["வேலன்று வென்றி தருவது மன்னவன்", "கோலதூஉங் கோடா தெனின்."],
+      "credit": "திருக்குறள் 546",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "546",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-520",
+      "status": "approved",
+      "lines": ["நாடோ றும் நாடுக மன்னன் வினைசெய்வான்", "கோடாமை கோடா துலகு."],
+      "credit": "திருக்குறள் 520",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "520",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-823",
+      "status": "approved",
+      "lines": ["பலநல்ல கற்றக் கடைத்து மனநல்லர்", "ஆகுதல் மாணார்க் கரிது."],
+      "credit": "திருக்குறள் 823",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "823",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-575",
+      "status": "approved",
+      "lines": ["கண்ணிற்கு அணிகலம் கண்ணோட்டம் அஃதின்றேல்", "புண்ணென்று உணரப் படும்"],
+      "credit": "திருக்குறள் 575",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "575",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-90",
+      "status": "approved",
+      "lines": ["மோப்பக் குழையும் அனிச்சம் முகந்திரிந்து", "நோக்கக் குநழ்யும் விருந்து."],
+      "credit": "திருக்குறள் 90",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "90",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-537",
+      "status": "approved",
+      "lines": ["அரியஎன்று ஆகாத இல்லைபொச் சாவாக்", "கருவியால் போற்றிச் செயின்."],
+      "credit": "திருக்குறள் 537",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "537",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-890",
+      "status": "approved",
+      "lines": ["உடம்பாடு இலாதவர் வாழ்க்கை குடங்கருள்", "பாம்போடு உடனுறைந் தற்று."],
+      "credit": "திருக்குறள் 890",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "890",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1022",
+      "status": "approved",
+      "lines": ["ஆள்வினையும் ஆன்ற அறிவும் எனஇரண்டின்", "நீள்வினையால் நீளும் குடி."],
+      "credit": "திருக்குறள் 1022",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1022",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-613",
+      "status": "approved",
+      "lines": ["தாளாண்மை என்னும் தகைமைக்கண் தங்கிற்றே", "வேளாண்மை என்னுஞ் செருக்கு."],
+      "credit": "திருக்குறள் 613",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "613",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-460",
+      "status": "approved",
+      "lines": ["நல்லினத்தி னூங்குந் துணையில்லை தீயினத்தின்", "அல்லற் படுப்பதூஉம் இல்."],
+      "credit": "திருக்குறள் 460",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "460",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1012",
+      "status": "approved",
+      "lines": ["ஊணுடை எச்சம் உயிர்க்கெல்லாம் வேறல்ல", "நாணுடைமை மாந்தர் சிறப்பு."],
+      "credit": "திருக்குறள் 1012",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1012",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-164",
+      "status": "approved",
+      "lines": ["அழுக்காற்றின் அல்லவை செய்யார் இழுக்காற்றின்", "ஏதம் படுபாக்கு அறிந்து."],
+      "credit": "திருக்குறள் 164",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "164",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-828",
+      "status": "approved",
+      "lines": ["தொழுதகை யுள்ளும் படையொடுங்கும் ஒன்னார்", "அழுதகண் ணீரும் அனைத்து."],
+      "credit": "திருக்குறள் 828",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "828",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-207",
+      "status": "approved",
+      "lines": ["எனைப்பகை யுற்றாரும் உய்வர் வினைப்பகை", "வீயாது பின்சென்று அடும்."],
+      "credit": "திருக்குறள் 207",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "207",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-996",
+      "status": "approved",
+      "lines": ["பண்புடையார்ப் பட்டுண்டு உலகம் அதுஇன்றேல்", "மண்புக்கு மாய்வது மன்."],
+      "credit": "திருக்குறள் 996",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "996",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1040",
+      "status": "approved",
+      "lines": ["இலமென்று அசைஇ இருப்பாரைக் காணின்", "நிலமென்னும் நல்லாள் நகும்."],
+      "credit": "திருக்குறள் 1040",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1040",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-368",
+      "status": "approved",
+      "lines": ["அவாஇல்லார்க் கில்லாகுந் துன்பம் அஃதுண்டேல்", "தவாஅது மேன்மேல் வரும்."],
+      "credit": "திருக்குறள் 368",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "368",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-334",
+      "status": "approved",
+      "lines": ["நாளென ஒன்றுபோற் காட்டி உயிர் ஈரும்", "வாளது உணர்வார்ப் பெறின்."],
+      "credit": "திருக்குறள் 334",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "334",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-852",
+      "status": "approved",
+      "lines": ["பகல்கருதிப் பற்றா செயினும் இகல்கருதி", "இன்னாசெய் யாமை தலை."],
+      "credit": "திருக்குறள் 852",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "852",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-758",
+      "status": "approved",
+      "lines": ["குன்றேறி யானைப் போர் கண்டற்றால் தன்கைத்தொன்று", "உண்டாகச் செய்வான் வினை."],
+      "credit": "திருக்குறள் 758",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "758",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-461",
+      "status": "approved",
+      "lines": ["அழிவதூஉம் ஆவதூஉம் ஆகி வழிபயக்கும்", "ஊதியமும் சூழ்ந்து செயல்."],
+      "credit": "திருக்குறள் 461",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "461",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-445",
+      "status": "approved",
+      "lines": ["சூழ்வார்கண் ணாக ஒழுகலான் மன்னவன்", "சூழ்வாரைக் சூழ்ந்து கொளல்."],
+      "credit": "திருக்குறள் 445",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "445",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-593",
+      "status": "approved",
+      "lines": ["க்கம் இழந்தேமென்று அல்லாவார் ஊக்கம்", "ஒருவந்தம் கைத்துடை யார்."],
+      "credit": "திருக்குறள் 593",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "593",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-984",
+      "status": "approved",
+      "lines": ["கொல்லா நலத்தது நோன்மை பிறர்தீமை", "சொல்லா நலத்தது சால்பு."],
+      "credit": "திருக்குறள் 984",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "984",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1061",
+      "status": "approved",
+      "lines": ["கரவாது உவந்தீயும் கண்ணன்னார் கண்ணும்", "இரவாமை கோடி உறும்."],
+      "credit": "திருக்குறள் 1061",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1061",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-700",
+      "status": "approved",
+      "lines": ["பழையம் எனக்கருதிப் பண்பல்ல செய்யும்", "கெழுதகைமை கேடு தரும்."],
+      "credit": "திருக்குறள் 700",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "700",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-220",
+      "status": "approved",
+      "lines": ["ஒப்புரவி னால்வரும் கேடெனின் அஃதொருவன்", "விற்றுக்கோள் தக்க துடைத்து."],
+      "credit": "திருக்குறள் 220",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "220",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-788",
+      "status": "approved",
+      "lines": ["உடுக்கை இழந்தவன் கைபோல ஆங்கே", "இடுக்கண் களைவதாம் நட்பு."],
+      "credit": "திருக்குறள் 788",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "788",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-307",
+      "status": "approved",
+      "lines": ["சினத்தைப் பொருளென்று கொண்டவன் கேடு", "நிலத்தறைந்தான் கைபிழையா தற்று."],
+      "credit": "திருக்குறள் 307",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "307",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1072",
+      "status": "approved",
+      "lines": ["நன்றறி வாரிற் கயவர் திருவுடையர்", "நெஞ்சத்து அவலம் இலர்."],
+      "credit": "திருக்குறள் 1072",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1072",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-333",
+      "status": "approved",
+      "lines": ["அற்கா இயல்பிற்றுச் செல்வம் அதுபெற்றால்", "அற்குப ஆங்கே செயல்."],
+      "credit": "திருக்குறள் 333",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "333",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1015",
+      "status": "approved",
+      "lines": ["பிறர்பழியும் தம்பழியும் நாணுவார் நாணுக்கு", "உறைபதி என்னும் உலகு."],
+      "credit": "திருக்குறள் 1015",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1015",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-664",
+      "status": "approved",
+      "lines": ["சொல்லுதல் யார்க்கும் எளிய அரியவாம்", "சொல்லிய வண்ணம் செயல்."],
+      "credit": "திருக்குறள் 664",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "664",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-390",
+      "status": "approved",
+      "lines": ["கொடையளி செங்கோல் குடியோம்பல் நான்கும்", "உடையானாம் வேந்தர்க் கொளி."],
+      "credit": "திருக்குறள் 390",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "390",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-321",
+      "status": "approved",
+      "lines": ["அறவினை யாதெனின் கொல்லாமை கோறல்", "பிறவினை எல்லாந் தரும்."],
+      "credit": "திருக்குறள் 321",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "321",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-311",
+      "status": "approved",
+      "lines": ["சிறப்பீனும் செல்வம் பெறினும் பிறர்க்கு இன்னா", "செய்யாமை மாசற்றார் கோள்."],
+      "credit": "திருக்குறள் 311",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "311",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-308",
+      "status": "approved",
+      "lines": ["இணர்எரி தோய்வன்ன இன்னா செயினும்", "புணரின் வெகுளாமை நன்று."],
+      "credit": "திருக்குறள் 308",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "308",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1054",
+      "status": "approved",
+      "lines": ["இரத்தலும் ஈதலே போலும் கரத்தல்", "கனவிலும் தேற்றாதார் மாட்டு."],
+      "credit": "திருக்குறள் 1054",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1054",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-31",
+      "status": "approved",
+      "lines": ["சிறப்பு ஈனும் செல்வமும் ஈனும் அறத்தினூஉங்கு", "ஆக்கம் எவனோ உயிர்க்கு."],
+      "credit": "திருக்குறள் 31",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "31",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1027",
+      "status": "approved",
+      "lines": ["அமரகத்து வன்கண்ணர் போலத் தமரகத்தும்", "ஆற்றுவார் மேற்றே பொறை."],
+      "credit": "திருக்குறள் 1027",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1027",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-366",
+      "status": "approved",
+      "lines": ["அஞ்சுவ தோரும் அறனே ஒருவனை", "வஞ்சிப்ப தோரும் அவா."],
+      "credit": "திருக்குறள் 366",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "366",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-860",
+      "status": "approved",
+      "lines": ["இகலானாம் இன்னாத எல்லாம் நகலானாம்", "நன்னயம் என்னும் செருக்கு."],
+      "credit": "திருக்குறள் 860",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "860",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-190",
+      "status": "approved",
+      "lines": ["ஏதிலார் குற்றம்போல் தங்குற்றங் காண்கிற்பின்", "தீதுண்டோ மன்னும் உயிர்க்கு."],
+      "credit": "திருக்குறள் 190",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "190",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-211",
+      "status": "approved",
+      "lines": ["கைம்மாறு வேண்டா கடப்பாடு மாரிமாட்டு", "என் ஆற்றுங் கொல்லோ உலகு."],
+      "credit": "திருக்குறள் 211",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "211",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-205",
+      "status": "approved",
+      "lines": ["இலன் என்று தீயவை செய்யற்க செய்யின்", "இலனாகும் மற்றும் பெயர்த்து."],
+      "credit": "திருக்குறள் 205",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "205",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1005",
+      "status": "approved",
+      "lines": ["கொடுப்பதூஉம் துய்ப்பதூஉம் இல்லார்க்கு அடுக்கிய", "கோடியுண் டாயினும் இல்."],
+      "credit": "திருக்குறள் 1005",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1005",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-104",
+      "status": "approved",
+      "lines": ["தினைத்துணை நன்றி செயினும் பனைத்துணையாக்", "கொள்வர் பயன்தெரி வார்."],
+      "credit": "திருக்குறள் 104",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "104",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-573",
+      "status": "approved",
+      "lines": ["பண்என்னாம் பாடற்கு இயைபின்றேல் கண்என்னாம்", "கண்ணோட்டம் இல்லாத கண்."],
+      "credit": "திருக்குறள் 573",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "573",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-412",
+      "status": "approved",
+      "lines": ["செவுக்குண வில்லாத போழ்து சிறிது", "வயிற்றுக்கும் ஈயப் படும்."],
+      "credit": "திருக்குறள் 412",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "412",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-111",
+      "status": "approved",
+      "lines": ["தகுதி எனவொன்று நன்றே பகுதியால்", "பாற்பட்டு ஒழுகப் பெறின்."],
+      "credit": "திருக்குறள் 111",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "111",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-105",
+      "status": "approved",
+      "lines": ["உதவி வரைத்தன்று உதவி உதவி", "செயப்பட்டார் சால்பின் வரைத்து."],
+      "credit": "திருக்குறள் 105",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "105",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-282",
+      "status": "approved",
+      "lines": ["உள்ளத்தால் உள்ளலும் தீதே பிறன்பொருளைக்", "கள்ளத்தால் கள்வேம் எனல்."],
+      "credit": "திருக்குறள் 282",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "282",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-709",
+      "status": "approved",
+      "lines": ["பகைமையும் கேண்மையும் கண்ணுரைக்கும் கண்ணின்", "வகைமை உணர்வார்ப் பெறின்."],
+      "credit": "திருக்குறள் 709",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "709",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-961",
+      "status": "approved",
+      "lines": ["இன்றி அமையாச் சிறப்பின ஆயினும்", "குன்ற வருப விடல்."],
+      "credit": "திருக்குறள் 961",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "961",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-360",
+      "status": "approved",
+      "lines": ["காமம் வெகுளி மயக்கம் இநவ்முன்றன்", "நாமம் கெடக்கெடும் நோய்."],
+      "credit": "திருக்குறள் 360",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "360",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-373",
+      "status": "approved",
+      "lines": ["நுண்ணிய நூல்பல கற்பினும் மற்றுந்தன்", "உண்மை யறிவே மிகும்."],
+      "credit": "திருக்குறள் 373",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "373",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-219",
+      "status": "approved",
+      "lines": ["நயனுடையான் நல்கூர்ந்தா னாதல் செயும்நீர", "செய்யாது அமைகலா வாறு."],
+      "credit": "திருக்குறள் 219",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "219",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-489",
+      "status": "approved",
+      "lines": ["எய்தற் கரியது இயைந்தக்கால் அந்நிலையே", "செய்தற் கரிய செயல்."],
+      "credit": "திருக்குறள் 489",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "489",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-415",
+      "status": "approved",
+      "lines": ["இழுக்கல் உடையுழி ஊற்றுக்கோல் அற்றே", "ஒழுக்க முடையார்வாய்ச் சொல்."],
+      "credit": "திருக்குறள் 415",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "415",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-636",
+      "status": "approved",
+      "lines": ["மதிநுட்பம் நூலோடு உடையார்க்கு அதிநுட்பம்", "யாவுள முன்நிற் பவை."],
+      "credit": "திருக்குறள் 636",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "636",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-922",
+      "status": "approved",
+      "lines": ["உண்ணற்க கள்ளை உணில்உண்க சான்றோரான்", "எண்ணப் படவேண்டா தார்."],
+      "credit": "திருக்குறள் 922",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "922",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-198",
+      "status": "approved",
+      "lines": ["அரும்பயன் ஆயும் அறிவினார் சொல்லார்", "பெரும்பயன் இல்லாத சொல்."],
+      "credit": "திருக்குறள் 198",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "198",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-312",
+      "status": "approved",
+      "lines": ["கறுத்துஇன்னா செய்தவக் கண்ணும் மறுத்தின்னா", "செய்யாமை மாசற்றார் கோள்."],
+      "credit": "திருக்குறள் 312",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "312",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-817",
+      "status": "approved",
+      "lines": ["நகைவகைய ராகிய நட்பின் பகைவரால்", "பத்தடுத்த கோடி உறும்."],
+      "credit": "திருக்குறள் 817",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "817",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-451",
+      "status": "approved",
+      "lines": ["சிற்றினம் அஞ்சும் பெருமை சிறுமைதான்", "சுற்றமாச் சூழ்ந்து விடும்."],
+      "credit": "திருக்குறள் 451",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "451",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-507",
+      "status": "approved",
+      "lines": ["காதன்மை கந்தா அறிவறியார்த் தேறுதல்", "பேதைமை எல்லாந் தரும்."],
+      "credit": "திருக்குறள் 507",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "507",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-510",
+      "status": "approved",
+      "lines": ["தேரான் தெளிவும் தெளிந்தான்கண் ஐயுறவும்", "தீரா இடும்பை தரும்."],
+      "credit": "திருக்குறள் 510",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "510",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-592",
+      "status": "approved",
+      "lines": ["உள்ளம் உடைமை உடைமை பொருளுடைமை", "நில்லாது நீங்கி விடும்."],
+      "credit": "திருக்குறள் 592",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "592",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-432",
+      "status": "approved",
+      "lines": ["இவறலும் மாண்பிறந்த மானமும் மாணா", "உவகையும் ஏதம் இறைக்கு."],
+      "credit": "திருக்குறள் 432",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "432",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-202",
+      "status": "approved",
+      "lines": ["தீயவை தீய பயத்தலால் தீயவை", "தீயினும் அஞ்சப் படும்."],
+      "credit": "திருக்குறள் 202",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "202",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-803",
+      "status": "approved",
+      "lines": ["பழகிய நட்பெவன் செய்யுங் கெழுதகைமை", "செய்தாங்கு அமையாக் கடை."],
+      "credit": "திருக்குறள் 803",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "803",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-33",
+      "status": "approved",
+      "lines": ["ஒல்லும் வகையான் அறவினை ஓவாதே", "செல்லும்வாய் எல்லாஞ் செயல்."],
+      "credit": "திருக்குறள் 33",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "33",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-643",
+      "status": "approved",
+      "lines": ["கேட்டார்ப் பிணிக்கும் தகையவாய்க் கேளாரும்", "வேட்ப மொழிவதாம் சொல்."],
+      "credit": "திருக்குறள் 643",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "643",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-32",
+      "status": "approved",
+      "lines": ["அறத்தினூஉங்கு ஆக்கமும் இல்லை அதனை", "மறத்தலின் ஊங்கில்லை கேடு."],
+      "credit": "திருக்குறள் 32",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "32",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-603",
+      "status": "approved",
+      "lines": ["மடிமடிக் கொண்டொழுகும் பேதை பிறந்த", "குடிமடியும் தன்னினும் முந்து."],
+      "credit": "திருக்குறள் 603",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "603",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-129",
+      "status": "approved",
+      "lines": ["தீயினாற் சுட்டபுண் உள்ளாறும் ஆறாதே", "நாவினாற் சுட்ட வடு."],
+      "credit": "திருக்குறள் 129",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "129",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-67",
+      "status": "approved",
+      "lines": ["தந்தை மகற்காற்று நன்றி அவையத்து", "முந்தி இருப்பச் செயல்."],
+      "credit": "திருக்குறள் 67",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "67",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-200",
+      "status": "approved",
+      "lines": ["சொல்லுக சொல்லிற் பயனுடைய சொல்லற்க", "சொல்லிற் பயனிலாச் சொல்."],
+      "credit": "திருக்குறள் 200",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "200",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-997",
+      "status": "approved",
+      "lines": ["அரம்போலும் கூர்மைய ரேனும் மரம்போல்வர்", "மக்கட்பண்பு இல்லா தவர்."],
+      "credit": "திருக்குறள் 997",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "997",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1051",
+      "status": "approved",
+      "lines": ["இரக்க இரத்தக்கார்க் காணின் கரப்பின்", "அவர்பழி தம்பழி அன்று."],
+      "credit": "திருக்குறள் 1051",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1051",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-91",
+      "status": "approved",
+      "lines": ["இன்சொலால் ஈரம் அளைஇப் படிறுஇலவாம்", "செம்பொருள் கண்டார்வாய்ச் சொல்."],
+      "credit": "திருக்குறள் 91",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "91",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-397",
+      "status": "approved",
+      "lines": ["யாதானும் நாடாமால் ஊராமால் என்னொருவன்", "சாந்துணையுங் கல்லாத வாறு."],
+      "credit": "திருக்குறள் 397",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "397",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-785",
+      "status": "approved",
+      "lines": ["புணர்ச்சி பழகுதல் வேண்டா உணர்ச்சிதான்", "நட்பாங் கிழமை தரும்."],
+      "credit": "திருக்குறள் 785",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "785",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-504",
+      "status": "approved",
+      "lines": ["குணம்நாடிக் குற்றமும் நாடி அவற்றுள்", "மிகைநாடி மிக்க கொளல்."],
+      "credit": "திருக்குறள் 504",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "504",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-645",
+      "status": "approved",
+      "lines": ["சொல்லுக சொல்லைப் பிறிதோர்சொல் அச்சொல்லை", "வெல்லுஞ்சொல் இன்மை அறிந்து."],
+      "credit": "திருக்குறள் 645",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "645",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-674",
+      "status": "approved",
+      "lines": ["வினைபகை என்றிரண்டின் எச்சம் நினையுங்கால்", "தீயெச்சம் போலத் தெறும்."],
+      "credit": "திருக்குறள் 674",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "674",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-805",
+      "status": "approved",
+      "lines": ["பேதைமை ஒன்றோ பெருங்கிழமை என்றுணர்க", "நோதக்க நட்டார் செயின்."],
+      "credit": "திருக்குறள் 805",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "805",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-454",
+      "status": "approved",
+      "lines": ["மனத்து ளதுபோலக் காட்டி ஒருவற்கு", "இனத்துள தாகும் அறிவு."],
+      "credit": "திருக்குறள் 454",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "454",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-879",
+      "status": "approved",
+      "lines": ["இளைதாக முள்மரம் கொல்க களையுநர்", "கைகொல்லும் காழ்த்த இடத்து."],
+      "credit": "திருக்குறள் 879",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "879",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-163",
+      "status": "approved",
+      "lines": ["அறன்ஆக்கம் வேண்டாதான் என்பான் பிறனாக்கம்", "பேணாது அழுக்கறுப் பான்."],
+      "credit": "திருக்குறள் 163",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "163",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-317",
+      "status": "approved",
+      "lines": ["எனைத்தானும் எஞ்ஞான்றும் யார்க்கும் மனத்தானாம்", "மாணாசெய் யாமை தலை."],
+      "credit": "திருக்குறள் 317",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "317",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-818",
+      "status": "approved",
+      "lines": ["ஒல்லும் கருமம் உடற்று பவர்கேண்மை", "சொல்லாடார் சோர விடல்."],
+      "credit": "திருக்குறள் 818",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "818",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-630",
+      "status": "approved",
+      "lines": ["இன்னாமை இன்பம் எனக்கொளின் ஆகுந்தன்", "ஒன்னார் விழையுஞ் சிறப்பு."],
+      "credit": "திருக்குறள் 630",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "630",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-399",
+      "status": "approved",
+      "lines": ["தாமின் புறுவது உலகின் புறக் கண்டு", "காமுறுவர் கற்றறிந் தார்."],
+      "credit": "திருக்குறள் 399",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "399",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1031",
+      "status": "approved",
+      "lines": ["சுழன்றும்ஏர்ப் பின்னது உலகம் அதனால்", "உழந்தும் உழவே தலை."],
+      "credit": "திருக்குறள் 1031",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1031",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-650",
+      "status": "approved",
+      "lines": ["இண்ருழ்த்தும் நாறா மலரனையர் கற்றது", "உணர விரித்துரையா தார்."],
+      "credit": "திருக்குறள் 650",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "650",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-159",
+      "status": "approved",
+      "lines": ["துறந்தாரின் தூய்மை உடையர் இறந்தார்வாய்", "இன்னாச்சொல் நோற்கிற் பவர்."],
+      "credit": "திருக்குறள் 159",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "159",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-641",
+      "status": "approved",
+      "lines": ["நாநலம் என்னும் நலனுடைமை அந்நலம்", "யாநலத்து உள்ளதூஉம் அன்று."],
+      "credit": "திருக்குறள் 641",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "641",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1049",
+      "status": "approved",
+      "lines": ["நெருப்பினுள் துஞ்சலும் ஆகும் நிரப்பினுள்", "யாதொன்றும் கண்பாடு அரிது."],
+      "credit": "திருக்குறள் 1049",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1049",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-782",
+      "status": "approved",
+      "lines": ["நிறைநீர நீரவர் கேண்மை பிறைமதிப்", "பின்னீர பேதையார் நட்பு."],
+      "credit": "திருக்குறள் 782",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "782",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-825",
+      "status": "approved",
+      "lines": ["மனத்தின் அமையா தவரை எனைத்தொன்றும்", "சொல்லினால் தேறற்பாற்று அன்று."],
+      "credit": "திருக்குறள் 825",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "825",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-621",
+      "status": "approved",
+      "lines": ["இடுக்கண் வருங்கால் நகுக அதனை", "அடுத்தூர்வது அஃதொப்ப தில்."],
+      "credit": "திருக்குறள் 621",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "621",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-124",
+      "status": "approved",
+      "lines": ["நிலையின் திரியாது அடங்கியான் தோற்றம்", "மலையினும் மாணப் பெரிது."],
+      "credit": "திருக்குறள் 124",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "124",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1065",
+      "status": "approved",
+      "lines": ["தெண்ணீர் அடுபுற்கை ஆயினும் தாள்தந்தது", "உண்ணலின் ஊங்கினிய தில்."],
+      "credit": "திருக்குறள் 1065",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1065",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-540",
+      "status": "approved",
+      "lines": ["உள்ளியது எய்தல் எளிதுமன் மற்றுந்தான்", "உள்ளியது உள்ளப் பெறின்."],
+      "credit": "திருக்குறள் 540",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "540",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-609",
+      "status": "approved",
+      "lines": ["குடியாண்மை யுள்வந்த குற்றம் ஒருவன்", "மடியாண்மை மாற்றக் கெடும்."],
+      "credit": "திருக்குறள் 609",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "609",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-827",
+      "status": "approved",
+      "lines": ["சொல்வணக்கம் ஒன்னார்கண் கொள்ளற்க வில்வணக்கம்", "தீங்கு குறித்தமை யான்."],
+      "credit": "திருக்குறள் 827",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "827",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-74",
+      "status": "approved",
+      "lines": ["அன்பு ஈனும் ஆர்வம் உடைமை அதுஈனும்", "நண்பு என்னும் நாடாச் சிறப்பு."],
+      "credit": "திருக்குறள் 74",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "74",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-479",
+      "status": "approved",
+      "lines": ["அளவற஧ந்து வாழாதான் வாழ்க்கை உளபோல", "இல்லாகித் தோன்றாக் கெடும்."],
+      "credit": "திருக்குறள் 479",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "479",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-787",
+      "status": "approved",
+      "lines": ["அழிவி னவைநீக்கி ஆறுய்த்து அழிவின்கண்", "அல்லல் உழப்பதாம் நட்பு."],
+      "credit": "திருக்குறள் 787",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "787",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-70",
+      "status": "approved",
+      "lines": ["மகன்தந்தைக்கு ஆற்றும் உதவி இவன்தந்தை", "என்நோற்றான் கொல் எனும் சொல்."],
+      "credit": "திருக்குறள் 70",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "70",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-627",
+      "status": "approved",
+      "lines": ["இலக்கம் உடம்பிடும்பைக் கென்று கலக்கத்தைக்", "கையாறாக் கொள்ளாதாம் மேல்."],
+      "credit": "திருக்குறள் 627",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "627",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1035",
+      "status": "approved",
+      "lines": ["இரவார் இரப்பார்க்கொன்று ஈவர் கரவாது", "கைசெய்தூண் மாலை யவர்."],
+      "credit": "திருக்குறள் 1035",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1035",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-64",
+      "status": "approved",
+      "lines": ["அமிழ்தினும் ஆற்ற இனிதேதம் மக்கள்", "சிறுகை அளாவிய கூழ்."],
+      "credit": "திருக்குறள் 64",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "64",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-988",
+      "status": "approved",
+      "lines": ["இன்மை ஒருவற்கு இளிவன்று சால்பென்னும்", "திண்மை உண் டாகப் பெறின்."],
+      "credit": "திருக்குறள் 988",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "988",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-231",
+      "status": "approved",
+      "lines": ["ஈதல் இசைபட வாழ்தல் அதுவல்லது", "ஊதியம் இல்லை உயிர்க்கு."],
+      "credit": "திருக்குறள் 231",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "231",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-792",
+      "status": "approved",
+      "lines": ["ஆய்ந்தாய்ந்து கொள்ளாதான் கேண்மை கடைமுறை", "தான்சாம் துயரம் தரும்."],
+      "credit": "திருக்குறள் 792",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "792",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-831",
+      "status": "approved",
+      "lines": ["பேதைமை என்பதொன்று யாதெனின் ஏதங்கொண்டு", "ஊதியம் போக விடல்."],
+      "credit": "திருக்குறள் 831",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "831",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-696",
+      "status": "approved",
+      "lines": ["குறிப்பறிந்து காலங் கருதி வெறுப்பில", "வேண்டுப வேட்பச் சொலல்."],
+      "credit": "திருக்குறள் 696",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "696",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-66",
+      "status": "approved",
+      "lines": ["குழல் இனிது யாழ்இனிது என்பதம் மக்கள்", "மழலைச்சொல் கேளா தவர்."],
+      "credit": "திருக்குறள் 66",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "66",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-875",
+      "status": "approved",
+      "lines": ["தன்துணை இன்றால் பகையிரண்டால் தான்ஒருவன்", "இன்துணையாக் கொள்கவற்றின் ஒன்று."],
+      "credit": "திருக்குறள் 875",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "875",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-394",
+      "status": "approved",
+      "lines": ["உவப்பத் தலைக்கூடி உள்ளப் பிரிதல்", "அனைத்தே புலவர் தொழில்."],
+      "credit": "திருக்குறள் 394",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "394",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-618",
+      "status": "approved",
+      "lines": ["பொறியின்மை யார்க்கும் பழியன்று அறிவறிந்து", "ஆள்வினை இன்மை பழி."],
+      "credit": "திருக்குறள் 618",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "618",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-623",
+      "status": "approved",
+      "lines": ["இடும்பைக்கு இடும்பை படுப்பர் இடும்பைக்கு", "இடும்பை படாஅ தவர்."],
+      "credit": "திருக்குறள் 623",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "623",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-800",
+      "status": "approved",
+      "lines": ["மருவுக மாசற்றார் கேண்மைஒன் றீத்தும்", "ஒருவுக ஒப்பிலார் நட்பு."],
+      "credit": "திருக்குறள் 800",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "800",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-648",
+      "status": "approved",
+      "lines": ["விரைந்து தொழில்கேட்கும் ஞாலம் நிரந்தினிது", "சொல்லுதல் வல்லார்ப் பெறின்."],
+      "credit": "திருக்குறள் 648",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "648",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-624",
+      "status": "approved",
+      "lines": ["மடுத்தவா யெல்லாம் பகடன்னான் உற்ற", "இடுக்கண் இடர்ப்பாடு உடைத்து."],
+      "credit": "திருக்குறள் 624",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "624",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-364",
+      "status": "approved",
+      "lines": ["தூஉய்மை என்பது அவாவின்மை மற்றது", "வாஅய்மை வேண்ட வரும்."],
+      "credit": "திருக்குறள் 364",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "364",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-851",
+      "status": "approved",
+      "lines": ["இகலென்ப எல்லா உயிர்க்கும் பகலென்னும்", "பண்பின்மை பாரிக்கும் நோய்."],
+      "credit": "திருக்குறள் 851",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "851",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1029",
+      "status": "approved",
+      "lines": ["இடும்பைக்கே கொள்கலம் கொல்லோ குடும்பத்தைக்", "குற்ற மறைப்பான் உடம்பு."],
+      "credit": "திருக்குறள் 1029",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1029",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-640",
+      "status": "approved",
+      "lines": ["முறைப்படச் சூழ்ந்தும் முடிவிலவே செய்வர்", "திறப்பாடு இலாஅ தவர்."],
+      "credit": "திருக்குறள் 640",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "640",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-408",
+      "status": "approved",
+      "lines": ["நல்லார்கண் பட்ட வறுமையின் இன்னாதே", "கல்லார்கண் பட் ட திரு."],
+      "credit": "திருக்குறள் 408",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "408",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-65",
+      "status": "approved",
+      "lines": ["மக்கள்மெய் தீண்டல் உடற்கின்பம் மற்று அவர்", "சொற்கேட்டல் இன்பம் செவிக்கு."],
+      "credit": "திருக்குறள் 65",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "65",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-84",
+      "status": "approved",
+      "lines": ["அகனமர்ந்து செய்யாள் உறையும் முகனமர்ந்து", "நல்விருந்து ஓம்புவான் இல்."],
+      "credit": "திருக்குறள் 84",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "84",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-477",
+      "status": "approved",
+      "lines": ["ஆற்றின் அறவறிந்து ஈக அதுபொருள்", "போற்றி வழங்கு நெறி."],
+      "credit": "திருக்குறள் 477",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "477",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-476",
+      "status": "approved",
+      "lines": ["நுனிக்கொம்பர் ஏறினார் அஃதிறந் தூக்கின்", "உயிர்க்கிறுதி ஆகி விடும்."],
+      "credit": "திருக்குறள் 476",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "476",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-726",
+      "status": "approved",
+      "lines": ["வாளொடென் வன்கண்ணர் அல்லார்க்கு நூலொடென்", "நுண்ணவை அஞ்சு பவர்க்கு."],
+      "credit": "திருக்குறள் 726",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "726",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-233",
+      "status": "approved",
+      "lines": ["ஒன்றா உலகத்து உயர்ந்த புகழல்லால்", "பொன்றாது நிற்பதொன் றில்."],
+      "credit": "திருக்குறள் 233",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "233",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1045",
+      "status": "approved",
+      "lines": ["நல்குரவு என்னும் இடும்பையுள் பல்குரைத்", "துன்பங்கள் சென்று படும்."],
+      "credit": "திருக்குறள் 1045",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1045",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-513",
+      "status": "approved",
+      "lines": ["அன்பறிவு தேற்றம் அவாவின்மை இந்நான்கும்", "நன்குடையான் கட்டே தெளிவு."],
+      "credit": "திருக்குறள் 513",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "513",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-81",
+      "status": "approved",
+      "lines": ["இருந்தோம்பி இல்வாழ்வ தெல்லாம் விருந்தோம்பி", "வேளாண்மை செய்தற் பொருட்டு."],
+      "credit": "திருக்குறள் 81",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "81",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-557",
+      "status": "approved",
+      "lines": ["துளியின்மை ஞாலத்திற்கு எற்றற்றே வேந்தன்", "அளியின்மை வாழும் உயிர்க்கு."],
+      "credit": "திருக்குறள் 557",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "557",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1038",
+      "status": "approved",
+      "lines": ["ஏரினும் நன்றால் எருவிடுதல் கட்டபின்", "நீரினும் நன்றதன் காப்பு."],
+      "credit": "திருக்குறள் 1038",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1038",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-154",
+      "status": "approved",
+      "lines": ["நிறையுடைமை நீங்காமை வேண்டின் பொநற்யுடைமை", "போற்றி யொழுகப் படும்."],
+      "credit": "திருக்குறள் 154",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "154",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-736",
+      "status": "approved",
+      "lines": ["கேடறியாக் கெட்ட இடத்தும் வளங்குன்றா", "நாடென்ப நாட்டின் தலை."],
+      "credit": "திருக்குறள் 736",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "736",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-71",
+      "status": "approved",
+      "lines": ["அன்பிற்கும் உண்டோ அடைக்குந்தாழ் ஆர்வலர்", "புன்கணீர் பூசல் தரும்."],
+      "credit": "திருக்குறள் 71",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "71",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-832",
+      "status": "approved",
+      "lines": ["பேதைமையுள் எல்லாம் பேதைமை காதன்மை", "கையல்ல தன்கட் செயல்."],
+      "credit": "திருக்குறள் 832",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "832",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-931",
+      "status": "approved",
+      "lines": ["வேண்டற்க வென்றிடினும் சூதினை வென்றதூஉம்", "தூண்டிற்பொன் மீன்விழுங்கி அற்று."],
+      "credit": "திருக்குறள் 931",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "931",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1071",
+      "status": "approved",
+      "lines": ["மக்களே போல்வர் கயவர் அவரன்ன", "ஒப்பாரி யாங்கண்ட தில்."],
+      "credit": "திருக்குறள் 1071",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1071",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-714",
+      "status": "approved",
+      "lines": ["ஒளியார்முன் ஒள்ளிய ராதல் வெளியார்முன்", "வான்சுதை வண்ணம் கொளல்."],
+      "credit": "திருக்குறள் 714",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "714",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-226",
+      "status": "approved",
+      "lines": ["அற்றார் அழிபசி தீர்த்தல் அஃதொருவன்", "பெற்றான் பொருள்வைப் புழி."],
+      "credit": "திருக்குறள் 226",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "226",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-715",
+      "status": "approved",
+      "lines": ["நன்றென்ற வற்றுள்ளும் நன்றே முதுவருள்", "முந்து கிளவாச் செறிவு."],
+      "credit": "திருக்குறள் 715",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "715",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-197",
+      "status": "approved",
+      "lines": ["நயனில சொல்லினுஞ் சொல்லுக சான்றோர்", "பயனில சொல்லாமை நன்று."],
+      "credit": "திருக்குறள் 197",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "197",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-418",
+      "status": "approved",
+      "lines": ["கேட்பினுங் கேளாத் தகையவே கேள்வியால்", "தோட்கப் படாத செவி."],
+      "credit": "திருக்குறள் 418",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "418",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-188",
+      "status": "approved",
+      "lines": ["துன்னியார் குற்றமும் தூற்றும் மரபினார்", "என்னைகொல் ஏதிலார் மாட்டு."],
+      "credit": "திருக்குறள் 188",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "188",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-180",
+      "status": "approved",
+      "lines": ["இறலீனும் எண்ணாது வெஃகின் விறல்ஈனும்", "வேண்டாமை என்னுஞ் செருக்கு."],
+      "credit": "திருக்குறள் 180",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "180",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-534",
+      "status": "approved",
+      "lines": ["அச்ச முடையார்க்கு அரணில்லை ஆங்கில்லை", "பொச்சாப் புடையார்க்கு நன்கு."],
+      "credit": "திருக்குறள் 534",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "534",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-371",
+      "status": "approved",
+      "lines": ["ஆகூழால் தோன்றும் அசைவின்மை கைப்பொருள்", "போகூழால் தோன்றும் மடி."],
+      "credit": "திருக்குறள் 371",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "371",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-39",
+      "status": "approved",
+      "lines": ["அறத்தான் வருவதே இன்பம் மற் றெல்லாம்", "புறத்த புகழும் இல."],
+      "credit": "திருக்குறள் 39",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "39",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-790",
+      "status": "approved",
+      "lines": ["இனையர் இவரெமக்கு இன்னம்யாம் என்று", "புனையினும் புல்லென்னும் நட்பு."],
+      "credit": "திருக்குறள் 790",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "790",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-568",
+      "status": "approved",
+      "lines": ["இனத்தாற்றி எண்ணாத வேந்தன் சினத்தாற்றிச்", "சீறிற் சிறுகும் திரு."],
+      "credit": "திருக்குறள் 568",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "568",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-216",
+      "status": "approved",
+      "lines": ["பயன்மரம் உள்ளூர்ப் பழுத்தற்றால் செல்வம்", "நயனுடை யான்கண் படின்."],
+      "credit": "திருக்குறள் 216",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "216",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-667",
+      "status": "approved",
+      "lines": ["உருவுகண்டு எள்ளாமை வேண்டும் உருள்பெருந்தேர்க்கு", "அச்சாணி அன்னார் உடைத்து."],
+      "credit": "திருக்குறள் 667",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "667",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-441",
+      "status": "approved",
+      "lines": ["அறனறிந்து மூத்த அறிவுடையார் கேண்மை", "திறனறிந்து தேர்ந்து கொளல்."],
+      "credit": "திருக்குறள் 441",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "441",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-483",
+      "status": "approved",
+      "lines": ["அருவினை யென்ப உளவோ கருவியான்", "காலம் அறிந்து செயின்."],
+      "credit": "திருக்குறள் 483",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "483",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-711",
+      "status": "approved",
+      "lines": ["அவையறிநது ஆராய்ந்து சொல்லுக சொல்லின்", "தொகையறிந்த தூய்மை யவர்."],
+      "credit": "திருக்குறள் 711",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "711",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-877",
+      "status": "approved",
+      "lines": ["நோவற்க நொந்தது அறியார்க்கு மேவற்க", "மென்மை பகைவர் அகத்து."],
+      "credit": "திருக்குறள் 877",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "877",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-625",
+      "status": "approved",
+      "lines": ["அடுக்கி வரினும் அழிவிலான் உற்ற", "இடுக்கண் இடுக்கட் படும்."],
+      "credit": "திருக்குறள் 625",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "625",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-995",
+      "status": "approved",
+      "lines": ["நகையுள்ளும் இன்னா திகழ்ச்சி பகையுள்ளும்", "பண்புள பாடறிவார் மாட்டு."],
+      "credit": "திருக்குறள் 995",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "995",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-430",
+      "status": "approved",
+      "lines": ["அறிவுடையார் எல்லா முடையார் அறிவிலார்", "என்னுடைய ரேனும் இலர்."],
+      "credit": "திருக்குறள் 430",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "430",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-227",
+      "status": "approved",
+      "lines": ["பாத்தூண் மரீஇ யவனைப் பசியென்னும்", "தீப்பிணி தீண்டல் அரிது."],
+      "credit": "திருக்குறள் 227",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "227",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-95",
+      "status": "approved",
+      "lines": ["பணிவுடையன் இன்சொலன் ஆதல் ஒருவற்கு", "அணியல்ல மற்றுப் பிற."],
+      "credit": "திருக்குறள் 95",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "95",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-981",
+      "status": "approved",
+      "lines": ["கடன்என்ப நல்லவை எல்லாம் கடன்அறிந்து", "சான்றாண்மை மேற்கொள் பவர்க்கு."],
+      "credit": "திருக்குறள் 981",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "981",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-320",
+      "status": "approved",
+      "lines": ["நோயெல்லாம் நோய்செய்தார் மேலவாம் நோய்செய்யார்", "நோயின்மை வேண்டு பவர்."],
+      "credit": "திருக்குறள் 320",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "320",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-80",
+      "status": "approved",
+      "lines": ["அன்பின் வழியது உயிர்நிலை அஃதிலார்க்கு", "என்புதோல் போர்த்த உடம்பு."],
+      "credit": "திருக்குறள் 80",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "80",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-181",
+      "status": "approved",
+      "lines": ["அறங்கூறான் அல்ல செயினும் ஒருவன்", "புறங்கூறான் என்றல் இனிது."],
+      "credit": "திருக்குறள் 181",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "181",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-964",
+      "status": "approved",
+      "lines": ["தலையின் இழிந்த மயிரனையர் மாந்தர்", "நிலையின் இழிந்தக் கடை."],
+      "credit": "திருக்குறள் 964",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "964",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-303",
+      "status": "approved",
+      "lines": ["மறத்தல் வெகுளியை யார்மாட்டும் தீய", "பிறத்தல் அதனான் வரும்."],
+      "credit": "திருக்குறள் 303",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "303",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-522",
+      "status": "approved",
+      "lines": ["விருப்பறாச் சுற்றம் இயையின் அருப்பறா", "ஆக்கம் பலவும் தரும்."],
+      "credit": "திருக்குறள் 522",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "522",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-934",
+      "status": "approved",
+      "lines": ["சிறுமை பலசெய்து சீரழிக்கும் சூதின்", "வறுமை தருவதொன்று இல்."],
+      "credit": "திருக்குறள் 934",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "934",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-279",
+      "status": "approved",
+      "lines": ["கணைகொடிது யாழ்கோடு செவ்விதுஆங் கன்ன", "வினைபடு பாலால் கொளல்."],
+      "credit": "திருக்குறள் 279",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "279",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-838",
+      "status": "approved",
+      "lines": ["மையல் ஒருவன் களித்தற்றால் பேதைதன்", "கையொன்று உடைமை பெறின்."],
+      "credit": "திருக்குறள் 838",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "838",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-505",
+      "status": "approved",
+      "lines": ["பெருமைக்கும் ஏனைச் சிறுமைக்கும் தத்தம்", "கருமமே கட்டளைக் கல்."],
+      "credit": "திருக்குறள் 505",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "505",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-474",
+      "status": "approved",
+      "lines": ["அமைந்தாங் கொழுகான் அளவறியான் தன்னை", "வியந்தான் விரைந்து கெடும்."],
+      "credit": "திருக்குறள் 474",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "474",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-297",
+      "status": "approved",
+      "lines": ["பொய்யாமை பொய்யாமை ஆற்றின் அறம்பிற", "செய்யாமை செய்யாமை நன்று."],
+      "credit": "திருக்குறள் 297",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "297",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-221",
+      "status": "approved",
+      "lines": ["வறியார்க்கொன்று ஈவதே ஈகைமற் றெல்லாம்", "குறியெதிர்ப்பை நீர துடைத்து."],
+      "credit": "திருக்குறள் 221",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "221",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-991",
+      "status": "approved",
+      "lines": ["எண்பதத்தால் எய்தல் எளிதென்ப யார்மாட்டும்", "பண்புடைமை என்னும் வழக்கு."],
+      "credit": "திருக்குறள் 991",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "991",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-760",
+      "status": "approved",
+      "lines": ["ஒண்பொருள் காழ்ப்ப இயற்றியார்க்கு எண்பொருள்", "ஏனை இரண்டும் ஒருங்கு."],
+      "credit": "திருக்குறள் 760",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "760",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-786",
+      "status": "approved",
+      "lines": ["முகநக நட்பது நட்பன்று நெஞ்சத்து", "அகநக நட்பது நட்பு."],
+      "credit": "திருக்குறள் 786",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "786",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-468",
+      "status": "approved",
+      "lines": ["ஆற்றின் வருந்தா வருத்தம் பலர்நின்று", "போற்றினும் பொத்துப் படும்."],
+      "credit": "திருக்குறள் 468",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "468",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-299",
+      "status": "approved",
+      "lines": ["எல்லா விளக்கும் விளக்கல்ல சான்றோர்க்குப்", "பொய்யா விளக்கே விளக்கு."],
+      "credit": "திருக்குறள் 299",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "299",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-718",
+      "status": "approved",
+      "lines": ["உணர்வ துடையார்முன் சொல்லல் வளர்வதன்", "பாத்தியுள் நீர்சொரிந் தற்று."],
+      "credit": "திருக்குறள் 718",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "718",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-872",
+      "status": "approved",
+      "lines": ["வில்லேர் உழவர் பகைகொளினும் கொள்ளற்க", "சொல்லேர் உழவர் பகை."],
+      "credit": "திருக்குறள் 872",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "872",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-341",
+      "status": "approved",
+      "lines": ["யாதனின் யாதனின் நீங்கியான் நோதல்", "அதனின் அதனின் இலன்."],
+      "credit": "திருக்குறள் 341",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "341",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-844",
+      "status": "approved",
+      "lines": ["வெண்மை எனப்படுவ தியாதெனின் ஒண்மை", "உடையம்யாம் என்னும் செருக்கு."],
+      "credit": "திருக்குறள் 844",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "844",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-671",
+      "status": "approved",
+      "lines": ["சூழ்ச்சி முடிவு துணிவெய்தல் அத்துணிவு", "தாழ்ச்சியுள் தங்குதல் தீது."],
+      "credit": "திருக்குறள் 671",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "671",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1019",
+      "status": "approved",
+      "lines": ["குலஞ்சுடும் கொள்கை பிழைப்பின் நலஞ்சுடும்", "நாணின்மை நின்றக் கடை."],
+      "credit": "திருக்குறள் 1019",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1019",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-410",
+      "status": "approved",
+      "lines": ["விலங்கொடு மக்கள் அனையர் இலங்குநூல்", "கற்றாரோடு ஏனை யவர்."],
+      "credit": "திருக்குறள் 410",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "410",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-13",
+      "status": "approved",
+      "lines": ["விண்இன்று பொய்ப்பின் விரிநீர் வியனுலகத்து", "உள்நின்று உடற்றும் பசி."],
+      "credit": "திருக்குறள் 13",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "13",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-292",
+      "status": "approved",
+      "lines": ["பொய்மையும் வாய்மை யிடத்த புரைதீர்ந்த", "நன்மை பயக்கும் எனின்."],
+      "credit": "திருக்குறள் 292",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "292",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-396",
+      "status": "approved",
+      "lines": ["தொட்டனைத் தூறும் மணற்கேணி மாந்தர்க்குக்", "கற்றனைத் தூறும் அறிவு."],
+      "credit": "திருக்குறள் 396",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "396",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-994",
+      "status": "approved",
+      "lines": ["யனொடு நன்றி புரிந்த பயனுடையார்", "பண்புபா ராட்டும் உலகு."],
+      "credit": "திருக்குறள் 994",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "994",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-82",
+      "status": "approved",
+      "lines": ["விருந்து புறத்ததாத் தானுண்டல் சாவா", "மருந்தெனினும் வேண் டற்பாற் றன்று."],
+      "credit": "திருக்குறள் 82",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "82",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-999",
+      "status": "approved",
+      "lines": ["நகல்வல்லர் அல்லார்க்கு மாயிரு ஞாலம்", "பகலும்பாற் பட்டன்று இருள்."],
+      "credit": "திருக்குறள் 999",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "999",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-393",
+      "status": "approved",
+      "lines": ["கண்ணுடையர் என்பவர் கற்றோர் முகத்திரண்டு", "புண்ணுடையர் கல்லா தவர்."],
+      "credit": "திருக்குறள் 393",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "393",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-811",
+      "status": "approved",
+      "lines": ["பருகுவார் போலினும் பண்பிலார் கேண்மை", "பெருகலிற் குன்றல் இனிது."],
+      "credit": "திருக்குறள் 811",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "811",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-529",
+      "status": "approved",
+      "lines": ["தமராகிக் தற்றுறந்தார் சுற்றம் அமராமைக்", "காரணம் இன்றி வரும்."],
+      "credit": "திருக்குறள் 529",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "529",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-597",
+      "status": "approved",
+      "lines": ["சிதைவிடத்து ஒல்கார் உரவோர் புதையம்பிற்", "பட்டுப்பா டூன்றுங் களிறு."],
+      "credit": "திருக்குறள் 597",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "597",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-116",
+      "status": "approved",
+      "lines": ["கெடுவல்யான் என்பது அறிகதன் நெஞ்சம்", "நடுவொரீஇ அல்ல செயின்."],
+      "credit": "திருக்குறள் 116",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "116",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-156",
+      "status": "approved",
+      "lines": ["ஒறுத்தார்க்கு ஒருநாளை இன்பம் பொறுத்தார்க்குப்", "பொன்றுந் துணையும் புகழ்."],
+      "credit": "திருக்குறள் 156",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "156",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-670",
+      "status": "approved",
+      "lines": ["எனைத்திட்பம் எய் தியக் கண்ணும் வினைத்திட்பம்", "வேண்டாரை வேண்டாது உலகு."],
+      "credit": "திருக்குறள் 670",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "670",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-187",
+      "status": "approved",
+      "lines": ["பகச்சொல்லிக் கேளிர்ப் பிரிப்பர் நகச்சொல்லி", "நட்பாடல் தேற்றா தவர்."],
+      "credit": "திருக்குறள் 187",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "187",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-856",
+      "status": "approved",
+      "lines": ["இகலின் மிகலினிது என்பவன் வாழ்க்கை", "தவலும் கெடலும் நணித்து."],
+      "credit": "திருக்குறள் 856",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "856",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-174",
+      "status": "approved",
+      "lines": ["இலமென்று வெஃகுதல் செய்யார் புலம்வென்ற", "புன்மையில் காட்சி யவர்."],
+      "credit": "திருக்குறள் 174",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "174",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-629",
+      "status": "approved",
+      "lines": ["இன்பத்துள் இன்பம் விழையாதான் துன்பத்துள்", "துன்பம் உறுதல் இலன்."],
+      "credit": "திருக்குறள் 629",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "629",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-436",
+      "status": "approved",
+      "lines": ["தன்குற்றம் நீக்கிப் பிறர்குற்றங் காண்கிற்பின்", "என்குற்ற மாகும் இறைக்கு?"],
+      "credit": "திருக்குறள் 436",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "436",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-309",
+      "status": "approved",
+      "lines": ["உள்ளிய தெல்லாம் உடனெய்தும் உள்ளத்தால்", "உள்ளான் வெகுளி எனின்."],
+      "credit": "திருக்குறள் 309",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "309",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-152",
+      "status": "approved",
+      "lines": ["பொறுத்தல் இறப்பினை என்றும் அதனை", "மறத்தல் அதனினும் நன்று."],
+      "credit": "திருக்குறள் 152",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "152",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-666",
+      "status": "approved",
+      "lines": ["எண்ணிய எண்ணியாங்கு எய்து எண்ணியார்", "திண்ணியர் ஆகப் பெறின்."],
+      "credit": "திருக்குறள் 666",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "666",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-117",
+      "status": "approved",
+      "lines": ["கெடுவாக வையாது உலகம் நடுவாக", "நன்றிக்கண் தங்கியான் தாழ்வு."],
+      "credit": "திருக்குறள் 117",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "117",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-591",
+      "status": "approved",
+      "lines": ["உடையர் எனப்படுவது ஊக்கம் அஃ தில்லார்", "உடையது உடையரோ மற்று."],
+      "credit": "திருக்குறள் 591",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "591",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-971",
+      "status": "approved",
+      "lines": ["ஒளிஒருவற்கு உள்ள வெறுக்கை இளிஒருவற்கு", "அஃதிறந்து வாழ்தும் எனல்."],
+      "credit": "திருக்குறள் 971",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "971",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-102",
+      "status": "approved",
+      "lines": ["காலத்தி னாற்செய்த நன்றி சிறிதெனினும்", "ஞாலத்தின் மாணப் பெரிது."],
+      "credit": "திருக்குறள் 102",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "102",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-170",
+      "status": "approved",
+      "lines": ["அழுக்கற்று அகன்றாரும் இல்லை அஃதுஇல்லார்", "பெருக்கத்தில் தீர்ந்தாரும் இல்."],
+      "credit": "திருக்குறள் 170",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "170",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-94",
+      "status": "approved",
+      "lines": ["துன்புறூஉம் துவ்வாமை இல்லாகும் யார்மாட்டும்", "இன்புறூஉம் இன்சொ லவர்க்கு."],
+      "credit": "திருக்குறள் 94",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "94",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-212",
+      "status": "approved",
+      "lines": ["தாளாற்றித் தந்த பொருளெல்லாம் தக்கார்க்கு", "வேளாண்மை செய்தற் பொருட்டு."],
+      "credit": "திருக்குறள் 212",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "212",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-72",
+      "status": "approved",
+      "lines": ["அன்பிலார் எல்லாம் தமக்குரியர் அன்புடையார்", "என்பும் உரியர் பிறர்க்கு."],
+      "credit": "திருக்குறள் 72",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "72",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-118",
+      "status": "approved",
+      "lines": ["சமன்செய்து சீர்தூக்குங் கோல்போல் அமைந்தொருபால்", "கோடாமை சான்றோர்க் கணி."],
+      "credit": "திருக்குறள் 118",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "118",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-439",
+      "status": "approved",
+      "lines": ["வியவற்க எஞ்ஞான்றும் தன்னை நயவற்க", "நன்றி பயவா வினை."],
+      "credit": "திருக்குறள் 439",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "439",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-802",
+      "status": "approved",
+      "lines": ["நட்பிற் குறுப்புக் கெழுதகைமை மற்றதற்கு", "உப்பாதல் சான்றோர் கடன்."],
+      "credit": "திருக்குறள் 802",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "802",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1046",
+      "status": "approved",
+      "lines": ["நற்பொருள் நன்குணர்ந்து சொல்லினும் நல்கூர்ந்தார்", "சொற்பொருள் சோர்வு படும்."],
+      "credit": "திருக்குறள் 1046",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1046",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-203",
+      "status": "approved",
+      "lines": ["அறிவினுள் எல்லாந் தலையென்ப தீய", "செறுவார்க்கும் செய்யா விடல்."],
+      "credit": "திருக்குறள் 203",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "203",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-85",
+      "status": "approved",
+      "lines": ["வித்தும் இடல்வேண்டும் கொல்லோ விருந்தோம்பி", "மிச்சில் மிசைவான் புலம்."],
+      "credit": "திருக்குறள் 85",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "85",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-993",
+      "status": "approved",
+      "lines": ["உறுப்பொத்தல் மக்களொப்பு அன்றால் வெறுத்தக்க", "பண்பொத்தல் ஒப்பதாம் ஒப்பு."],
+      "credit": "திருக்குறள் 993",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "993",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-864",
+      "status": "approved",
+      "lines": ["நீங்கான் வெகுளி நிறையிலன் எஞ்ஞான்றும்", "யாங்கணும் யார்க்கும் எளிது."],
+      "credit": "திருக்குறள் 864",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "864",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-182",
+      "status": "approved",
+      "lines": ["அறனழீஇ அல்லவை செய்தலின் தீதே", "புறனழீஇப் பொய்த்து நகை."],
+      "credit": "திருக்குறள் 182",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "182",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1028",
+      "status": "approved",
+      "lines": ["குடிசெய்வார்க் கில்லை பருவம் மடிசெய்து", "மானங் கருதக் கெடும்."],
+      "credit": "திருக்குறள் 1028",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1028",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-594",
+      "status": "approved",
+      "lines": ["க்கம் அதர்வினாய்ச் செல்லும் அசைவிலா", "ஊக்க முடையா னுழை."],
+      "credit": "திருக்குறள் 594",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "594",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-819",
+      "status": "approved",
+      "lines": ["கனவினும் இன்னாது மன்னோ வினைவேறு", "சொல்வேறு பட்டார் தொடர்பு."],
+      "credit": "திருக்குறள் 819",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "819",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-576",
+      "status": "approved",
+      "lines": ["மண்ணோ டியைந்த மரத்தனையர் கண்ணோ", "டியைந்துகண் ணோடா தவர்."],
+      "credit": "திருக்குறள் 576",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "576",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-422",
+      "status": "approved",
+      "lines": ["சென்ற இடத்தால் செலவிடா தீதொரீஇ", "நன்றின்பால் உய்ப்ப தறிவு."],
+      "credit": "திருக்குறள் 422",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "422",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-622",
+      "status": "approved",
+      "lines": ["வெள்ளத் தனைய இடும்பை அறிவுடையான்", "உள்ளத்தின் உள்ளக் கெடும்."],
+      "credit": "திருக்குறள் 622",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "622",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-975",
+      "status": "approved",
+      "lines": ["பெருமை யுடையவர் ஆற்றுவார் ஆற்றின்", "அருமை உடைய செயல்."],
+      "credit": "திருக்குறள் 975",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "975",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1058",
+      "status": "approved",
+      "lines": ["இரப்பாரை இல்லாயின் ஈர்ங்கண்மா ஞாலம்", "மரப்பாவை சென்றுவந் தற்று."],
+      "credit": "திருக்குறள் 1058",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1058",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-293",
+      "status": "approved",
+      "lines": ["தன்நெஞ் சறிவது பொய்யற்க பொய்த்தபின்", "தன்நெஞ்சே தன்னைச் சுடும்."],
+      "credit": "திருக்குறள் 293",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "293",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-824",
+      "status": "approved",
+      "lines": ["முகத்தின் இனிய நகாஅ அகத்தின்னா", "வஞ்சரை அஞ்சப் படும்."],
+      "credit": "திருக்குறள் 824",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "824",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-139",
+      "status": "approved",
+      "lines": ["ஒழுக்க முடையவர்க்கு ஒல்லாவே தீய", "வழுக்கியும் வாயாற் சொலல்."],
+      "credit": "திருக்குறள் 139",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "139",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-751",
+      "status": "approved",
+      "lines": ["பொருளல் லவரைப் பொருளாகச் செய்யும்", "பொருளல்லது இல்லை பொருள்."],
+      "credit": "திருக்குறள் 751",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "751",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-35",
+      "status": "approved",
+      "lines": ["அழுக்காறு அவாவெகுளி இன்னாச்சொல் நான்கும்", "இழுக்கா இயன்றது அறம்."],
+      "credit": "திருக்குறள் 35",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "35",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-946",
+      "status": "approved",
+      "lines": ["இழிவறிந்து உண்பான்கண் இன்பம்போல் நிற்கும்", "கழிபேர் இரையான்கண் நோய்."],
+      "credit": "திருக்குறள் 946",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "946",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-464",
+      "status": "approved",
+      "lines": ["தெளிவி லதனைத் தொடங்கார் இளிவென்னும்", "ஏதப்பாடு அஞ்சு பவர்."],
+      "credit": "திருக்குறள் 464",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "464",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-938",
+      "status": "approved",
+      "lines": ["பொருள் கெடுத்துப் பொய்மேற் கொளீஇ அருள்கெடுத்து", "அல்லல் உழப்பிக்கும் சூது."],
+      "credit": "திருக்குறள் 938",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "938",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-1021",
+      "status": "approved",
+      "lines": ["கருமம் செயஒருவன் கைதூவேன் என்னும்", "பெருமையின் பீடுடையது இல்."],
+      "credit": "திருக்குறள் 1021",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "1021",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-172",
+      "status": "approved",
+      "lines": ["படுபயன் வெஃகிப் பழிப்படுவ செய்யார்", "நடுவன்மை நாணு பவர்."],
+      "credit": "திருக்குறள் 172",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "172",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-440",
+      "status": "approved",
+      "lines": ["காதல காதல் அறியாமை உய்க்கிற்பின்", "ஏதில ஏதிலார் நூல்."],
+      "credit": "திருக்குறள் 440",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "440",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-945",
+      "status": "approved",
+      "lines": ["மாறுபாடு இல்லாத உண்டி மறுத்துண்ணின்", "ஊறுபாடு இல்லை உயிர்க்கு."],
+      "credit": "திருக்குறள் 945",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "945",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-496",
+      "status": "approved",
+      "lines": ["கடலோடா கால்வல் நெடுந்தேர் கடலோடும்", "நாவாயும் ஓடா நிலத்து."],
+      "credit": "திருக்குறள் 496",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "496",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-421",
+      "status": "approved",
+      "lines": ["அறிவற்றங் காக்குங் கருவி செறுவார்க்கும்", "உள்ளழிக்க லாகா அரண்."],
+      "credit": "திருக்குறள் 421",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "421",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-306",
+      "status": "approved",
+      "lines": ["சினமென்னும் சேர்ந்தாரைக் கொல்லி இனமென்னும்", "ஏமப் புணையைச் சுடும்."],
+      "credit": "திருக்குறள் 306",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "306",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-781",
+      "status": "approved",
+      "lines": ["செயற்கரிய யாவுள நட்பின் அதுபோல்", "வினைக்கரிய யாவுள காப்பு."],
+      "credit": "திருக்குறள் 781",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "781",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-796",
+      "status": "approved",
+      "lines": ["கேட்டினும் உண்டோ ர் உறுதி கிளைஞரை", "நீட்டி அளப்பதோர் கோல்."],
+      "credit": "திருக்குறள் 796",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "796",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-878",
+      "status": "approved",
+      "lines": ["வகையறிந்து தற்செய்து தற்காப்ப மாயும்", "பகைவர்கண் பட்ட செருக்கு."],
+      "credit": "திருக்குறள் 878",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "878",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-209",
+      "status": "approved",
+      "lines": ["தன்னைத்தான் காதல னாயின் எனைத்தொன்றும்", "துன்னற்க தீவினைப் பால்."],
+      "credit": "திருக்குறள் 209",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "209",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-315",
+      "status": "approved",
+      "lines": ["அறிவினான் ஆகுவ துண்டோ பிறிதின்நோய்", "தந்நோய்போல் போற்றாக் கடை."],
+      "credit": "திருக்குறள் 315",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "315",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-450",
+      "status": "approved",
+      "lines": ["பல்லார் பகை கொளலிற் பத்தடுத்த தீமைத்தே", "நல்லார் தொடர்கை விடல்."],
+      "credit": "திருக்குறள் 450",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "450",
+        "translation": "original Tamil"
+      }
+    },
+    {
+      "id": "kural-626",
+      "status": "approved",
+      "lines": ["அற்றேமென்று அல்லற் படுபவோ பெற்றேமென்று", "ஓம்புதல் தேற்றா தவர்."],
+      "credit": "திருக்குறள் 626",
+      "source": {
+        "work": "Thirukkural",
+        "ref": "626",
         "translation": "original Tamil"
       }
     }

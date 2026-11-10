@@ -1,0 +1,5945 @@
+{
+  "note": "Thirukkural selection: which of kurals 11-1080 ship, and which English rendering. Made by Claude with per-verse judgement, Nov 2026 (docs/CONTENT.md).",
+  "decisions": [
+    {
+      "n": 11,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 12,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 13,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 14,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 15,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 16,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 17,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 18,
+      "keep": false,
+      "why": "worship/offerings"
+    },
+    {
+      "n": 19,
+      "keep": false,
+      "why": "penance/religious"
+    },
+    {
+      "n": 20,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 21,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 22,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 23,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 24,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 25,
+      "keep": false,
+      "why": "Indra/truncated"
+    },
+    {
+      "n": 26,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 27,
+      "keep": false,
+      "why": "obscure/mystical"
+    },
+    {
+      "n": 28,
+      "keep": false,
+      "why": "ascetic powers"
+    },
+    {
+      "n": 29,
+      "keep": false,
+      "why": "ascetic powers"
+    },
+    {
+      "n": 30,
+      "keep": false,
+      "why": "anthanar"
+    },
+    {
+      "n": 31,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 32,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 33,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 34,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 35,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 36,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 37,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 38,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 39,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 40,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 41,
+      "keep": false,
+      "why": "caste orders"
+    },
+    {
+      "n": 42,
+      "keep": false,
+      "why": "ancestor offerings"
+    },
+    {
+      "n": 43,
+      "keep": false,
+      "why": "ancestor offerings"
+    },
+    {
+      "n": 44,
+      "keep": false,
+      "why": "awkward English"
+    },
+    {
+      "n": 45,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 46,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 47,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 48,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 49,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 50,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 51,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 52,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 53,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 54,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 55,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 56,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 57,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 58,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 59,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 60,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 61,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 62,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 63,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 64,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 65,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 66,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 67,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 68,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 69,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 70,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 71,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 72,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 73,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 74,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 75,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 76,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 77,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 78,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 79,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 80,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 81,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 82,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 83,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 84,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 85,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 86,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 87,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 88,
+      "keep": false,
+      "why": "too long/awkward"
+    },
+    {
+      "n": 89,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 90,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 91,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 92,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 93,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 94,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 95,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 96,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 97,
+      "keep": false,
+      "why": "afterlife"
+    },
+    {
+      "n": 98,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 99,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 100,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 101,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 102,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 103,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 104,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 105,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 106,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 107,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 108,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 109,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 110,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 111,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 112,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 113,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 114,
+      "keep": false,
+      "why": "dated: judged by offspring"
+    },
+    {
+      "n": 115,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 116,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 117,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 118,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 119,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 120,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 121,
+      "keep": false,
+      "why": "heaven/hell"
+    },
+    {
+      "n": 122,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 123,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 124,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 125,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 126,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 127,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 128,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 129,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 130,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 131,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 132,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 133,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 134,
+      "keep": false,
+      "why": "caste"
+    },
+    {
+      "n": 135,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 136,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 137,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 138,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 139,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 140,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 141,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 142,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 143,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 144,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 145,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 146,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 147,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 148,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 149,
+      "keep": false,
+      "why": "dated on women"
+    },
+    {
+      "n": 150,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 151,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 152,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 153,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 154,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 155,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 156,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 157,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 158,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 159,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 160,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 161,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 162,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 163,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 164,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 165,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 166,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 167,
+      "keep": false,
+      "why": "Lakshmi"
+    },
+    {
+      "n": 168,
+      "keep": false,
+      "why": "hell"
+    },
+    {
+      "n": 169,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 170,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 171,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 172,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 173,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 174,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 175,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 176,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 177,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 178,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 179,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 180,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 181,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 182,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 183,
+      "keep": false,
+      "why": "bleak"
+    },
+    {
+      "n": 184,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 185,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 186,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 187,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 188,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 189,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 190,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 191,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 192,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 193,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 194,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 195,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 196,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 197,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 198,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 199,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 200,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 201,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 202,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 203,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 204,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 205,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 206,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 207,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 208,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 209,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 210,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 211,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 212,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 213,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 214,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 215,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 216,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 217,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 218,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 219,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 220,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 221,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 222,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 223,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 224,
+      "keep": false,
+      "why": "typo in English"
+    },
+    {
+      "n": 225,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 226,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 227,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 228,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 229,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 230,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 231,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 232,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 233,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 234,
+      "keep": false,
+      "why": "gods/heaven"
+    },
+    {
+      "n": 235,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 236,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 237,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 238,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 239,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 240,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 241,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 242,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 243,
+      "keep": false,
+      "why": "hell"
+    },
+    {
+      "n": 244,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 245,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 246,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 247,
+      "keep": false,
+      "why": "afterlife"
+    },
+    {
+      "n": 248,
+      "keep": false,
+      "why": "too long for the sheet"
+    },
+    {
+      "n": 249,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 250,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 251,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 252,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 253,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 254,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 255,
+      "keep": false,
+      "why": "hell"
+    },
+    {
+      "n": 256,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 257,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 258,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 259,
+      "keep": false,
+      "why": "offerings/truncated"
+    },
+    {
+      "n": 260,
+      "keep": false,
+      "why": "worship"
+    },
+    {
+      "n": 261,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 262,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 263,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 264,
+      "keep": false,
+      "why": "ascetic powers"
+    },
+    {
+      "n": 265,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 266,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 267,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 268,
+      "keep": false,
+      "why": "worship"
+    },
+    {
+      "n": 269,
+      "keep": false,
+      "why": "ascetic powers"
+    },
+    {
+      "n": 270,
+      "keep": false,
+      "why": "penance"
+    },
+    {
+      "n": 271,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 272,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 273,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 274,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 275,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 276,
+      "keep": false,
+      "why": "typo in English"
+    },
+    {
+      "n": 277,
+      "keep": false,
+      "why": "obscure"
+    },
+    {
+      "n": 278,
+      "keep": false,
+      "why": "religious ablutions"
+    },
+    {
+      "n": 279,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 280,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 281,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 282,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 283,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 284,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 285,
+      "keep": false,
+      "why": "typo in English"
+    },
+    {
+      "n": 286,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 287,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 288,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 289,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 290,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 291,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 292,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 293,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 294,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 295,
+      "keep": false,
+      "why": "austerities"
+    },
+    {
+      "n": 296,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 297,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 298,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 299,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 300,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 301,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 302,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 303,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 304,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 305,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 306,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 307,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 308,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 309,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 310,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 311,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 312,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 313,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 314,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 315,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 316,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 317,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 318,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 319,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 320,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 321,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 322,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 323,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 324,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 325,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 326,
+      "keep": false,
+      "why": "Yama"
+    },
+    {
+      "n": 327,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 328,
+      "keep": false,
+      "why": "sacrifice"
+    },
+    {
+      "n": 329,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 330,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 331,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 332,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 333,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 334,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 335,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 336,
+      "keep": false,
+      "why": "bleak"
+    },
+    {
+      "n": 337,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 338,
+      "keep": false,
+      "why": "bleak"
+    },
+    {
+      "n": 339,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 340,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 341,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 342,
+      "keep": false,
+      "why": "too long"
+    },
+    {
+      "n": 343,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 344,
+      "keep": false,
+      "why": "ascetic renunciation"
+    },
+    {
+      "n": 345,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 346,
+      "keep": false,
+      "why": "gods/heaven"
+    },
+    {
+      "n": 347,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 348,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 349,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 350,
+      "keep": false,
+      "why": "religious"
+    },
+    {
+      "n": 351,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 352,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 353,
+      "keep": false,
+      "why": "heaven"
+    },
+    {
+      "n": 354,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 355,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 356,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 357,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 358,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 359,
+      "keep": false,
+      "why": "religious"
+    },
+    {
+      "n": 360,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 361,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 362,
+      "keep": false,
+      "why": "rebirth"
+    },
+    {
+      "n": 363,
+      "keep": false,
+      "why": "afterlife"
+    },
+    {
+      "n": 364,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 365,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 366,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 367,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 368,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 369,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 370,
+      "keep": false,
+      "why": "confusing"
+    },
+    {
+      "n": 371,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 372,
+      "keep": false,
+      "why": "near-duplicate of 371"
+    },
+    {
+      "n": 373,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 374,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 375,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 376,
+      "keep": false,
+      "why": "too long for the sheet"
+    },
+    {
+      "n": 377,
+      "keep": false,
+      "why": "\"disposer\" theology, unclear"
+    },
+    {
+      "n": 378,
+      "keep": false,
+      "why": "ascetics, confusing"
+    },
+    {
+      "n": 379,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 380,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 381,
+      "keep": false,
+      "why": "army and fortress"
+    },
+    {
+      "n": 382,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 383,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 384,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 385,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 386,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 387,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 388,
+      "keep": false,
+      "why": "king as god"
+    },
+    {
+      "n": 389,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 390,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 391,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 392,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 393,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 394,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 395,
+      "keep": false,
+      "why": "demeaning, duplicate"
+    },
+    {
+      "n": 396,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 397,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 398,
+      "keep": false,
+      "why": "seven births"
+    },
+    {
+      "n": 399,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 400,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 401,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 402,
+      "keep": false,
+      "why": "demeaning image of women"
+    },
+    {
+      "n": 403,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 404,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 405,
+      "keep": false,
+      "why": "typo, weak duplicate"
+    },
+    {
+      "n": 406,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 407,
+      "keep": false,
+      "why": "near-duplicate, long"
+    },
+    {
+      "n": 408,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 409,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 410,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 411,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 412,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 413,
+      "keep": false,
+      "why": "gods and sacrifices"
+    },
+    {
+      "n": 414,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 415,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 416,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 417,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 418,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 419,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 420,
+      "keep": false,
+      "why": "harsh, bleak"
+    },
+    {
+      "n": 421,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 422,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 423,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 424,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 425,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 426,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 427,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 428,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 429,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 430,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 431,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 432,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 433,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 434,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 435,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 436,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 437,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 438,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 439,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 440,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 441,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 442,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 443,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 444,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 445,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 446,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 447,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 448,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 449,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 450,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 451,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 452,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 453,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 454,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 455,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 456,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 457,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 458,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 459,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 460,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 461,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 462,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 463,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 464,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 465,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 466,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 467,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 468,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 469,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 470,
+      "keep": false,
+      "why": "king-only, archaic"
+    },
+    {
+      "n": 471,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 472,
+      "keep": false,
+      "why": "warfare, unclear"
+    },
+    {
+      "n": 473,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 474,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 475,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 476,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 477,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 478,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 479,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 480,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 481,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 482,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 483,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 484,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 485,
+      "keep": false,
+      "why": "near-duplicate, conquest"
+    },
+    {
+      "n": 486,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 487,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 488,
+      "keep": false,
+      "why": "endorses killing foe"
+    },
+    {
+      "n": 489,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 490,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 491,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 492,
+      "keep": false,
+      "why": "fortress"
+    },
+    {
+      "n": 493,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 494,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 495,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 496,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 497,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 498,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 499,
+      "keep": false,
+      "why": "warfare"
+    },
+    {
+      "n": 500,
+      "keep": false,
+      "why": "warfare, near-duplicate"
+    },
+    {
+      "n": 501,
+      "keep": false,
+      "why": "too long for the sheet"
+    },
+    {
+      "n": 502,
+      "keep": false,
+      "why": "garbled, birth status"
+    },
+    {
+      "n": 503,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 504,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 505,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 506,
+      "keep": false,
+      "why": "dated about people without kin"
+    },
+    {
+      "n": 507,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 508,
+      "keep": false,
+      "why": "near-duplicate, \"race\""
+    },
+    {
+      "n": 509,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 510,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 511,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 512,
+      "keep": false,
+      "why": "archaic, king-only"
+    },
+    {
+      "n": 513,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 514,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 515,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 516,
+      "keep": false,
+      "why": "archaic, near-duplicate"
+    },
+    {
+      "n": 517,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 518,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 519,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 520,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 521,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 522,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 523,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 524,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 525,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 526,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 527,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 528,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 529,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 530,
+      "keep": false,
+      "why": "king-only, archaic"
+    },
+    {
+      "n": 531,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 532,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 533,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 534,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 535,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 536,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 537,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 538,
+      "keep": false,
+      "why": "seven births"
+    },
+    {
+      "n": 539,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 540,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 541,
+      "keep": false,
+      "why": "punishment"
+    },
+    {
+      "n": 542,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 543,
+      "keep": false,
+      "why": "Brahmins and Vedas"
+    },
+    {
+      "n": 544,
+      "keep": false,
+      "why": "king-only, feet worship"
+    },
+    {
+      "n": 545,
+      "keep": false,
+      "why": "supernatural rain"
+    },
+    {
+      "n": 546,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 547,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 548,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 549,
+      "keep": false,
+      "why": "punishment"
+    },
+    {
+      "n": 550,
+      "keep": false,
+      "why": "death penalty"
+    },
+    {
+      "n": 551,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 552,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 553,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 554,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 555,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 556,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 557,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 558,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 559,
+      "keep": false,
+      "why": "supernatural rain"
+    },
+    {
+      "n": 560,
+      "keep": false,
+      "why": "Brahmins and Vedas"
+    },
+    {
+      "n": 561,
+      "keep": false,
+      "why": "punishment"
+    },
+    {
+      "n": 562,
+      "keep": false,
+      "why": "garbled, heaven"
+    },
+    {
+      "n": 563,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 564,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 565,
+      "keep": false,
+      "why": "devil, king-only"
+    },
+    {
+      "n": 566,
+      "keep": false,
+      "why": "typo"
+    },
+    {
+      "n": 567,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 568,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 569,
+      "keep": false,
+      "why": "fortress and war"
+    },
+    {
+      "n": 570,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 571,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 572,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 573,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 574,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 575,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 576,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 577,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 578,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 579,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 580,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 581,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 582,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 583,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 584,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 585,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 586,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 587,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 588,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 589,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 590,
+      "keep": false,
+      "why": "spies"
+    },
+    {
+      "n": 591,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 592,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 593,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 594,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 595,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 596,
+      "keep": false,
+      "why": "typo, king-only"
+    },
+    {
+      "n": 597,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 598,
+      "keep": false,
+      "why": "typos"
+    },
+    {
+      "n": 599,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 600,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 601,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 602,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 603,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 604,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 605,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 606,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 607,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 608,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 609,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 610,
+      "keep": false,
+      "why": "garbled, god"
+    },
+    {
+      "n": 611,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 612,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 613,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 614,
+      "keep": false,
+      "why": "demeaning (hermaphrodite)"
+    },
+    {
+      "n": 615,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 616,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 617,
+      "keep": false,
+      "why": "goddesses"
+    },
+    {
+      "n": 618,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 619,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 620,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 621,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 622,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 623,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 624,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 625,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 626,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 627,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 628,
+      "keep": false,
+      "why": "bleak, duplicate"
+    },
+    {
+      "n": 629,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 630,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 631,
+      "keep": false,
+      "why": "king-only (minister)"
+    },
+    {
+      "n": 632,
+      "keep": false,
+      "why": "king-only (minister)"
+    },
+    {
+      "n": 633,
+      "keep": false,
+      "why": "king-only (minister)"
+    },
+    {
+      "n": 634,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 635,
+      "keep": false,
+      "why": "near-duplicate, minister"
+    },
+    {
+      "n": 636,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 637,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 638,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 639,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 640,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 641,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 642,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 643,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 644,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 645,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 646,
+      "keep": false,
+      "why": "near-duplicate, unclear"
+    },
+    {
+      "n": 647,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 648,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 649,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 650,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 651,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 652,
+      "keep": false,
+      "why": "archaic"
+    },
+    {
+      "n": 653,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 654,
+      "keep": false,
+      "why": "obscure"
+    },
+    {
+      "n": 655,
+      "keep": false,
+      "why": "garbled text"
+    },
+    {
+      "n": 656,
+      "keep": false,
+      "why": "harsh, ungrammatical"
+    },
+    {
+      "n": 657,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 658,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 659,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 660,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 661,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 662,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 663,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 664,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 665,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 666,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 667,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 668,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 669,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 670,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 671,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 672,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 673,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 674,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 675,
+      "keep": false,
+      "why": "typos"
+    },
+    {
+      "n": 676,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 677,
+      "keep": false,
+      "why": "typos"
+    },
+    {
+      "n": 678,
+      "keep": false,
+      "why": "unclear image"
+    },
+    {
+      "n": 679,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 680,
+      "keep": false,
+      "why": "king-only diplomacy"
+    },
+    {
+      "n": 681,
+      "keep": false,
+      "why": "envoy, high birth"
+    },
+    {
+      "n": 682,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 683,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 684,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 685,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 686,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 687,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 688,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 689,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 690,
+      "keep": false,
+      "why": "envoy, king-only"
+    },
+    {
+      "n": 691,
+      "keep": false,
+      "why": "too long for the sheet"
+    },
+    {
+      "n": 692,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 693,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 694,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 695,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 696,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 697,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 698,
+      "keep": false,
+      "why": "divine kingship"
+    },
+    {
+      "n": 699,
+      "keep": false,
+      "why": "obscure"
+    },
+    {
+      "n": 700,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 701,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 702,
+      "keep": false,
+      "why": "man as deity"
+    },
+    {
+      "n": 703,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 704,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 705,
+      "keep": false,
+      "why": "typo"
+    },
+    {
+      "n": 706,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 707,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 708,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 709,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 710,
+      "keep": false,
+      "why": "garbled"
+    },
+    {
+      "n": 711,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 712,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 713,
+      "keep": false,
+      "why": "typo, weak"
+    },
+    {
+      "n": 714,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 715,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 716,
+      "keep": false,
+      "why": "unclear"
+    },
+    {
+      "n": 717,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 718,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 719,
+      "keep": false,
+      "why": "too long, elitist"
+    },
+    {
+      "n": 720,
+      "keep": false,
+      "why": "demeaning (\"alien herd\")"
+    },
+    {
+      "n": 721,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 722,
+      "keep": false,
+      "why": "too long for the sheet"
+    },
+    {
+      "n": 723,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 724,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 725,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 726,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 727,
+      "keep": false,
+      "why": "demeaning (hermaphrodite)"
+    },
+    {
+      "n": 728,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 729,
+      "keep": false,
+      "why": "near-duplicate"
+    },
+    {
+      "n": 730,
+      "keep": false,
+      "why": "bleak, duplicate"
+    },
+    {
+      "n": 731,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 732,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 733,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 734,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 735,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 736,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 737,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 738,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 739,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 740,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 741,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 742,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 743,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 744,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 745,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 746,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 747,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 748,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 749,
+      "keep": false,
+      "why": "fortress tactics"
+    },
+    {
+      "n": 750,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 751,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 752,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 753,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 754,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 755,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 756,
+      "keep": false,
+      "why": "kingdom-only statecraft"
+    },
+    {
+      "n": 757,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 758,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 759,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 760,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 761,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 762,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 763,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 764,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 765,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 766,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 767,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 768,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 769,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 770,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 771,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 772,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 773,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 774,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 775,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 776,
+      "keep": false,
+      "why": "glorifies death in battle"
+    },
+    {
+      "n": 777,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 778,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 779,
+      "keep": false,
+      "why": "glorifies death in battle"
+    },
+    {
+      "n": 780,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 781,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 782,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 783,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 784,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 785,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 786,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 787,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 788,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 789,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 790,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 791,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 792,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 793,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 794,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 795,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 796,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 797,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 798,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 799,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 800,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 801,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 802,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 803,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 804,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 805,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 806,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 807,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 808,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 809,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 810,
+      "keep": false,
+      "why": "typos in English"
+    },
+    {
+      "n": 811,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 812,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 813,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 814,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 815,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 816,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 817,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 818,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 819,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 820,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 821,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 822,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 823,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 824,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 825,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 826,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 827,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 828,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 829,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 830,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 831,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 832,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 833,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 834,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 835,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 836,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 837,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 838,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 839,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 840,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 841,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 842,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 843,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 844,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 845,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 846,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 847,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 848,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 849,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 850,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 851,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 852,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 853,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 854,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 855,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 856,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 857,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 858,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 859,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 860,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 861,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 862,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 863,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 864,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 865,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 866,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 867,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 868,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 869,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 870,
+      "keep": false,
+      "why": "army/warfare"
+    },
+    {
+      "n": 871,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 872,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 873,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 874,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 875,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 876,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 877,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 878,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 879,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 880,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 881,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 882,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 883,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 884,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 885,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 886,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 887,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 888,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 889,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 890,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 891,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 892,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 893,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 894,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 895,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 896,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 897,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 898,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 899,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 900,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 901,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 902,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 903,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 904,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 905,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 906,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 907,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 908,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 909,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 910,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 911,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 912,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 913,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 914,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 915,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 916,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 917,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 918,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 919,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 920,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 921,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 922,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 923,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 924,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 925,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 926,
+      "keep": false,
+      "why": "poison/sleep metaphor, typo"
+    },
+    {
+      "n": 927,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 928,
+      "keep": false,
+      "why": "unclear"
+    },
+    {
+      "n": 929,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 930,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 931,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 932,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 933,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 934,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 935,
+      "keep": false,
+      "why": "unclear"
+    },
+    {
+      "n": 936,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 937,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 938,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 939,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 940,
+      "keep": false,
+      "why": "soul/body metaphysics"
+    },
+    {
+      "n": 941,
+      "keep": false,
+      "why": "medical theory, dated"
+    },
+    {
+      "n": 942,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 943,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 944,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 945,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 946,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 947,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 948,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 949,
+      "keep": false,
+      "why": "medical theory, dated"
+    },
+    {
+      "n": 950,
+      "keep": false,
+      "why": "medical theory, dated"
+    },
+    {
+      "n": 951,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 952,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 953,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 954,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 955,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 956,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 957,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 958,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 959,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 960,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 961,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 962,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 963,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 964,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 965,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 966,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 967,
+      "keep": false,
+      "why": "valorises dying for honour"
+    },
+    {
+      "n": 968,
+      "keep": false,
+      "why": "valorises dying for honour"
+    },
+    {
+      "n": 969,
+      "keep": false,
+      "why": "valorises dying for honour"
+    },
+    {
+      "n": 970,
+      "keep": false,
+      "why": "valorises dying for honour"
+    },
+    {
+      "n": 971,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 972,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 973,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 974,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 975,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 976,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 977,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 978,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 979,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 980,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 981,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 982,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 983,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 984,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 985,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 986,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 987,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 988,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 989,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 990,
+      "keep": false,
+      "why": "too vague on its own"
+    },
+    {
+      "n": 991,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 992,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 993,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 994,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 995,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 996,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 997,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 998,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 999,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 1000,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1001,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1002,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 1003,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1004,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 1005,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 1006,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1007,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 1008,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 1009,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1010,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1011,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 1012,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1013,
+      "keep": false,
+      "why": "religious"
+    },
+    {
+      "n": 1014,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1015,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1016,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 1017,
+      "keep": false,
+      "why": "valorises dying for honour"
+    },
+    {
+      "n": 1018,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1019,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1020,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1021,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 1022,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1023,
+      "keep": false,
+      "why": "religious"
+    },
+    {
+      "n": 1024,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 1025,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1026,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1027,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1028,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1029,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1030,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1031,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1032,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1033,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1034,
+      "keep": false,
+      "why": "king-only"
+    },
+    {
+      "n": 1035,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1036,
+      "keep": false,
+      "why": "supernatural power of the great/ascetics"
+    },
+    {
+      "n": 1037,
+      "keep": false,
+      "why": "medical theory, dated"
+    },
+    {
+      "n": 1038,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1039,
+      "keep": false,
+      "why": "demeaning to women"
+    },
+    {
+      "n": 1040,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 1041,
+      "keep": true,
+      "en": "pope",
+      "quality": "A"
+    },
+    {
+      "n": 1042,
+      "keep": false,
+      "why": "rebirth/hell/afterlife"
+    },
+    {
+      "n": 1043,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 1044,
+      "keep": false,
+      "why": "birth status"
+    },
+    {
+      "n": 1045,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1046,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1047,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1048,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1049,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 1050,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1051,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1052,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1053,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1054,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1055,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1056,
+      "keep": false,
+      "why": "typos in English"
+    },
+    {
+      "n": 1057,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1058,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1059,
+      "keep": false,
+      "why": "archaic/unclear English"
+    },
+    {
+      "n": 1060,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1061,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1062,
+      "keep": false,
+      "why": "religious"
+    },
+    {
+      "n": 1063,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1064,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1065,
+      "keep": true,
+      "en": "prose",
+      "quality": "A"
+    },
+    {
+      "n": 1066,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1067,
+      "keep": false,
+      "why": "near-duplicate, weaker"
+    },
+    {
+      "n": 1068,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1069,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1070,
+      "keep": false,
+      "why": "harsh/bleak"
+    },
+    {
+      "n": 1071,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1072,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1073,
+      "keep": false,
+      "why": "garbled English"
+    },
+    {
+      "n": 1074,
+      "keep": false,
+      "why": "typos in English"
+    },
+    {
+      "n": 1075,
+      "keep": true,
+      "en": "pope",
+      "quality": "B"
+    },
+    {
+      "n": 1076,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1077,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 1078,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    },
+    {
+      "n": 1079,
+      "keep": true,
+      "en": "prose",
+      "quality": "B"
+    },
+    {
+      "n": 1080,
+      "keep": false,
+      "why": "endorses deceit/cruelty"
+    }
+  ]
+}
