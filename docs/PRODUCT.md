@@ -33,13 +33,15 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 
 The owner agreed with this change after Claude's review.
 
-- **Tear yesterday in the morning to reveal today.** Only sheets older than today can be torn. Today's sheet stays up all day; you can lift a corner to peek at tomorrow, but it won't tear.
+- **Tear yesterday in the morning to reveal today.**
+- **Every sheet tears, today's and later ones too** (owner, 10 Dec 2026; until then today's sheet was locked). Sheets torn past today are a look-ahead for the session and are never saved, so the next morning still opens on yesterday's sheet. **Back to today**, a label printed on the calendar's paper with a gold double rule, embossed low in the artwork (owner: a translucent first try was too faint, a drop-shadowed one floated), fades in softly with a single gold glint across it while you are ahead of today (the owner's pick of four reveals) and presses in like a button. Using it rewinds the tear: the sheets in between float back up from below and settle onto the binding, today's last; catching up, the missed sheets fall away like a tear (the owner chose this over a 3D flip, a drop from above and a deal from the side). With the board off, a strip opens above the sheet for it.
 - **A fresh install starts on yesterday's sheet**, so the first thing a new user does is a real tear.
 - In 0.1.0, today's sheet could be torn, which then left _tomorrow's_ date showing for the rest of the day. Codex chose this because a fresh install had nothing to tear.
-- After days away, the top sheet is the last one torn. You can tear sheets one by one or use **Catch up**, which takes them off in one go.
-- **Undo** restores the previous sheet. It survives a restart.
+- After days away, the top sheet is the last one torn. You can tear sheets one by one; from two sheets behind, **Back to today** takes them off in one go (it replaced Catch up).
+- **No controls under the calendar** (owner, 10 Dec 2026): the status line and the Tear, Keep, Undo and Catch up buttons are gone. Undo is ⌘Z, **Keep this sheet** is in Settings above the kept sheets, and the sheet's text stays in the page for screen readers only.
+- **Undo** (⌘Z) restores the previous sheet. It survives a restart; looking ahead, it steps back one sheet.
 - Practice mode tears without limit and never touches real progress.
-- **Peeking is limited:** today's sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).
+- **Peeking is limited** (from when today's sheet was locked): a locked sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).
 
 ## 2027 test pad (2 November to December 2026; removed)
 

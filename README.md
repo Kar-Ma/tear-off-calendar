@@ -51,10 +51,10 @@ The build produces a universal .app beside the repository, ad-hoc signed unless 
 
 ## Use
 
-- **Tearing:** each morning, tear off yesterday's sheet to reveal today. Grab a lower corner and pull down and away; the paper tears from the side you pull. You can also press **Tear sheet**, or focus the sheet and press Enter or Space.
-- **Today's sheet** stays up until tomorrow. You can lift a corner (it bows out towards you) to peek at tomorrow's sheet, about a third of the way, but it won't tear.
-- **After days away**, tear the missed sheets one by one, or press **Catch up**.
-- **Undo tear** restores the previous sheet, even after a restart.
+- **Tearing:** each morning, tear off yesterday's sheet to reveal today. Grab a lower corner and pull down and away; the paper tears from the side you pull. You can also focus the sheet and press Enter or Space.
+- **Tearing ahead:** today's sheet and the ones after it tear too. Sheets past today are a look-ahead that isn't saved: **Back to today** fades in low in the artwork, a paper label with a gold rule, and puts them back. Tomorrow morning yesterday's sheet is still waiting.
+- **After days away**, tear the missed sheets one by one, or press **Back to today**.
+- **Undo** with ⌘Z restores the previous sheet, even after a restart. **Keep this sheet** is in Settings.
 - **Yesterday's riddle answer** appears on today's sheet.
 
 Settings:

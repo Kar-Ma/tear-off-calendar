@@ -96,8 +96,12 @@ function safeParse(text) {
   }
 }
 
-export function canTear(day, today, practice = false) {
-  return practice || daysBetween(day, today) > 0;
+// Every sheet tears, today's and the ones after it too (owner, 10 Dec 2026). Sheets past
+// today are a look-ahead that is never saved (src/main.js `ahead`), so the next morning
+// still opens on yesterday's sheet. "Back to today" appears when the top sheet is ahead of
+// today, or two or more sheets behind it (it replaced Catch up).
+export function offToday(top, today) {
+  return top > today || daysBetween(top, today) >= 2;
 }
 
 // Number of sheets between the top sheet and today's sheet.

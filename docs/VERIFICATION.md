@@ -1,5 +1,14 @@
 # Verification record
 
+## 10 December 2026: Back to today, and no controls under the calendar
+
+- `npm test`: 43 pass (the ritual tests now cover `offToday`; a stored future day still clamps to today).
+- **Browser** (dist, in-app browser): a fresh state tore 9 → 10 → 11 → 12 Dec by keyboard; the button showed from 11 Dec; storage kept 10 Dec. A state 3 sheets behind showed the button low in the artwork (screenshot checked); clicking it moved to 10 Dec, saved it with undo 7 Dec, and faded it out; ⌘Z went back to 7 Dec. The bar under the calendar is gone.
+- **Mac review copy** (board off, so the strip layout): from 39 sheets behind, the button showed; clicking it went to 10 Dec; two real-WebKit pointer tears went to 11 and 12 Dec with the button shown; clicking it returned to 10 Dec, and the saved state stayed 10 Dec.
+- **Stress probe:** `"fails":0`, 25 of 25, ending idle.
+- **Later the same day** (owner's rounds of feedback): the button became an embossed paper label with a gold rim that fades in with one gold glint (probe: the glint ran once and stopped at rest), and the way back became a rewind of the tear. Review-copy probes: back from 3 sheets ahead, 3 sheets rose in turn and the day ended on 10 Dec; catching up from 5 behind, 5 sheets fell away in turn and the day ended on 10 Dec; the animated sheets were removed both times.
+- **Not verified:** the fade's feel by eye in the Mac app (screen capture of the window isn't permitted here), the website embed after the change, VoiceOver reading the hidden sheet text.
+
 ## 10 December 2026: first signed release candidate and idle cost (#6)
 
 - **Signing:** a new Developer ID Application certificate (Karthik Mahadevan B.V., 9PM25HR9FX, valid to Jan 2028) was created from a request made on the build Mac. Double-clicking the `.cer` did not make a usable identity; `security import` into the login keychain, with Apple's Developer ID G2 intermediate, did (`security find-identity -v -p codesigning`: 1 valid).

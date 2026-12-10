@@ -19,6 +19,9 @@
         <div id="art">
           <img src="board.png" alt="Printed bird, jasmine and marigold artwork" />
           <div class="hole"></div>
+          <button id="backToToday" class="today" tabindex="-1" aria-hidden="true">
+            Back to today
+          </button>
         </div>
         <div id="paper">
           <div class="edges"></div>
@@ -35,11 +38,7 @@
           ></div>
         </div>
       </section>
-      <p id="status" role="status" aria-live="polite"></p>
-      <nav id="actions">
-        <button id="undo" hidden>Undo tear</button><button id="tear">Tear sheet</button
-        ><button id="save">Keep this sheet</button><button id="catchup" hidden>Catch up</button>
-      </nav>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
       <section id="detached" hidden>
         <div class="receipt">
           <span id="receiptDate"></span><button id="dismiss">Put away</button>
@@ -80,6 +79,7 @@
         ><button id="practice">Try the tear · practice mode</button>
         <p id="practiceNote" class="fine">Practice leaves your real calendar progress untouched.</p>
         <h3>Kept sheets</h3>
+        <button id="save">Keep this sheet</button>
         <div id="saved"></div>
         <p id="packNote" class="fine"></p>
         <a
@@ -90,10 +90,11 @@
           >Thirukkural source · Project Madurai</a
         >
       </section>
-      <details id="readable">
-        <summary>Read this sheet as text</summary>
+      <!-- The sheet as text, for screen readers; not shown. -->
+      <section id="readable" class="sr-only">
+        <h2>This sheet as text</h2>
         <div id="accessible"></div>
-      </details>
+      </section>
     </main>
     <script src="app.js" defer></script>
   </body>

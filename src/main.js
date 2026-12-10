@@ -16,7 +16,7 @@ import {
   readState,
   newestState,
   defaultState,
-  canTear,
+  offToday,
   sheetsBehind,
 } from './state.js';
 import { contentFor, LABELS } from './content.js';
@@ -64,8 +64,8 @@ function bridge(action, value) {
 // The native shell's copy (injected at document start) and localStorage can disagree after
 // a reload; take the newer one by save count.
 // On the website every visit starts a few sheets back and nothing is saved, so every
-// visitor (returning ones too) gets to tear, then meets today's sheet, which stays up.
-// Saving there made the demo a dead end after the first tear (owner, 10 Dec 2026).
+// visitor (returning ones too) starts with sheets to tear. Saving there once made the demo
+// a dead end after the first tear (owner, 10 Dec 2026).
 const DEMO_SHEETS = 3;
 let state = embedded
   ? { ...defaultState(dateKey()), day: addDays(dateKey(), -DEMO_SHEETS) }
@@ -74,6 +74,9 @@ let state = embedded
 // source of truth for which sheet is on top.
 let practice = false;
 let practiceDay = state.day;
+// Sheets torn past today: a look-ahead for this session only, never saved, so tomorrow
+// still opens on the real pad. While it is set, state.day is today.
+let ahead = null;
 
 function persist() {
   state.rev = (state.rev || 0) + 1;
@@ -84,7 +87,7 @@ function persist() {
 const today = () => dateKey();
 const mode = () => (practice ? 'practice' : 'daily');
 // The sheet on top: practice or the real daily calendar.
-const current = () => ({ practice: practiceDay, daily: state.day })[mode()];
+const current = () => ({ practice: practiceDay, daily: ahead || state.day })[mode()];
 const free = () => mode() !== 'daily'; // every sheet tears
 const lang = () => state.language;
 const L = (en, ta) => (lang() === 'ta' ? ta : en);
@@ -142,28 +145,22 @@ const TEXT = {
   en: {
     settingsButton: 'Settings',
     hide: 'Hide',
-    tear: 'Tear sheet',
-    tearPractice: 'Practice tear',
     save: 'Keep this sheet',
     saved: 'Sheet kept',
-    catchup: 'Catch up',
+    today: 'Back to today',
     dismiss: 'Put away',
     practice: 'Try the tear · practice mode',
     practiceEnd: 'Finish practice',
-    undo: 'Undo tear',
   },
   ta: {
     settingsButton: 'அமைப்புகள்',
     hide: 'மறை',
-    tear: 'தாளைக் கிழி',
-    tearPractice: 'கிழித்துப் பழகு',
     save: 'சேமி',
     saved: 'சேமிக்கப்பட்டது',
-    catchup: 'இன்றைக்கு வா',
+    today: 'இன்றைக்குத் திரும்பு',
     dismiss: 'மூடு',
     practice: 'கிழித்துப் பழகு',
     practiceEnd: 'பயிற்சியை முடி',
-    undo: 'மீட்டெடு',
   },
 };
 
@@ -175,18 +172,19 @@ function statusText() {
       `Practice · ${k} · tear as many as you like; your calendar is unchanged`,
       `பயிற்சி · ${k} · உங்கள் நாள்காட்டி மாறாது`,
     );
-  if (behind === 0)
+  if (k > today())
     return L(
-      'Today’s sheet stays up until tomorrow morning. Lift a corner to peek.',
-      'இன்றைய தாள் நாளை காலை வரை இருக்கும்.',
+      `Looking ahead to ${k}. Back to today returns to today’s sheet.`,
+      `${k} · முன்னோட்டம்.`,
     );
+  if (behind === 0) return L('Today’s sheet.', 'இன்றைய தாள்.');
   if (behind === 1)
     return L(
       'Good morning. Pull a lower corner to tear off yesterday.',
       'காலை வணக்கம். நேற்றைய தாளைக் கிழிக்க கீழ் மூலையை இழுக்கவும்.',
     );
   return L(
-    `${behind} sheets to catch up. Tear them one by one, or Catch up.`,
+    `${behind} sheets to catch up. Tear them one by one, or go back to today.`,
     `${behind} தாள்கள் மீதம். ஒவ்வொன்றாகக் கிழிக்கலாம்.`,
   );
 }
@@ -242,8 +240,7 @@ function ui() {
     ['Keep above app windows', 'பிற சாளரங்களுக்கு மேலே'],
   ];
   Array.from($('#level').options).forEach((o, i) => (o.textContent = L(...levels[i])));
-  for (const id of ['settingsButton', 'hide', 'catchup', 'dismiss'])
-    $('#' + id).textContent = t[id];
+  for (const id of ['settingsButton', 'hide', 'dismiss']) $('#' + id).textContent = t[id];
 
   $('#language').value = lang();
   $('#board').checked = state.board;
@@ -252,13 +249,13 @@ function ui() {
   $('#level').value = state.level;
   $('#object').classList.toggle('bare', !state.board);
 
-  $('#undo').hidden = !undoDay();
-  $('#undo').textContent = t.undo;
   $('#practice').textContent = mode() === 'practice' ? t.practiceEnd : t.practice;
-  $('#tear').textContent = mode() === 'practice' ? t.tearPractice : t.tear;
-  $('#catchup').hidden = free() || sheetsBehind(current(), today()) < 2;
   $('#save').textContent = state.saved.includes(current()) ? t.saved : t.save;
-  $('#readable summary').textContent = L('Read this sheet as text', 'தாளை உரையாகப் படி');
+  $('#readable h2').textContent = L('This sheet as text', 'இந்தத் தாள் உரையாக');
+  // The website demo starts a few sheets back on purpose: there it only offers a way back
+  // from tearing ahead.
+  showToday(!free() && (embedded ? current() > today() : offToday(current(), today())));
+  $('#backToToday').textContent = t.today;
   $('#settings h2').textContent = L('Make it yours', 'உங்கள் விருப்பம்');
   $('#settings h3').textContent = L('Kept sheets', 'சேமித்த தாள்கள்');
   $('#packNote').textContent = L(
@@ -329,37 +326,119 @@ const tear = createTearController({
   audio,
   seedFor: () => daySerial(current()) * 31 + 7,
   sheet: () => renderSheet(current(), lang(), sheetScale(), { choices: state.packs }),
-  locked: () => !canTear(current(), today(), free()),
+  locked: () => false, // every sheet tears (owner, 10 Dec 2026)
   reducedMotion,
   haptic: kind => native && bridge('haptic', kind),
-  onLockedTug: () =>
-    status(
-      embedded
-        ? L(
-            'That’s today’s sheet: it stays up until tomorrow. Reload the page to tear again.',
-            'இது இன்றைய தாள்: நாளை வரை இருக்கும். மீண்டும் கிழிக்கப் பக்கத்தைப் புதுப்பிக்கவும்.',
-          )
-        : L(
-            'That’s today’s sheet: it stays up until tomorrow. Peek all you like.',
-            'இது இன்றைய தாள்: நாளை வரை இருக்கும்.',
-          ),
-    ),
+  onLockedTug: () => {},
   onTorn: ({ all }) => {
     const old = current();
     if (mode() === 'practice') {
       practiceUndo = old;
       practiceDay = addDays(old, 1);
-    } else {
+    } else if (all || addDays(old, 1) <= today()) {
       state.day = all ? today() : addDays(old, 1);
       state.undoDay = old;
       persist();
+    } else {
+      ahead = addDays(old, 1); // past today: look-ahead only
     }
     sync();
   },
 });
 
-$('#tear').onclick = () => tear.tear(false);
-$('#catchup').onclick = () => tear.tear(true);
+// "Back to today": embossed in the artwork, it reveals itself while the top sheet is ahead
+// of today or two or more sheets behind, and closes once used. CSS transitions only.
+function showToday(on) {
+  const b = $('#backToToday');
+  b.classList.toggle('shown', on);
+  b.tabIndex = on ? 0 : -1;
+  b.setAttribute('aria-hidden', String(!on));
+  $('#object').classList.toggle('offToday', on);
+}
+
+// The way back rewinds the tear (owner's pick, 10 Dec 2026): from ahead, the sheets in between
+// float back up from below, tilted the way they fell, and settle onto the binding one after
+// another, today's last; from behind, the missed sheets fall away like a tear until today's
+// shows. Flat 2D movement (a 3D flip over the binding looked distorted). At most RIFFLE
+// sheets move; the rest change unseen. Web Animations on throwaway 2D canvases, removed
+// when done.
+const RIFFLE = 5;
+let riffling = false;
+function sheetCard(k) {
+  const c = document.createElement('canvas');
+  c.className = 'riffle';
+  blit(c, renderSheet(k, lang(), sheetScale(), { choices: state.packs }));
+  return c;
+}
+async function riffle(days, back) {
+  const paper = $('#paper');
+  const cards = days.map(sheetCard);
+  // Coming back down, the last card (today's) ends on top; flying away, the first goes first.
+  if (back) cards.forEach(c => paper.insertBefore(c, $('#stubs')));
+  else
+    cards
+      .slice()
+      .reverse()
+      .forEach(c => paper.insertBefore(c, $('#stubs')));
+  // Each sheet starts while the one before is still settling.
+  const gap = Math.max(140, Math.min(220, 800 / cards.length));
+  const rewind = [
+    { transform: 'translate(16%, 115%) rotate(14deg)', opacity: 0 },
+    { opacity: 1, offset: 0.25 },
+    { transform: 'translate(0.8%, 1.5%) rotate(1.2deg)', offset: 0.8 },
+    { transform: 'none', opacity: 1 },
+  ];
+  const fallAway = [
+    { transform: 'none', opacity: 1 },
+    { transform: 'translate(3%, 12%) rotate(3deg)', opacity: 1, offset: 0.35 },
+    { transform: 'translate(14%, 120%) rotate(13deg)', opacity: 0 },
+  ];
+  const runs = cards.map(
+    (c, i) =>
+      c.animate(back ? rewind : fallAway, {
+        duration: back ? 850 : 650,
+        delay: i * gap,
+        easing: back ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.45,0,.8,.5)',
+        fill: 'both',
+      }).finished,
+  );
+  if (native) runs.at(-1).then(() => bridge('haptic', 'tick'));
+  await Promise.all(runs).catch(() => {});
+  return cards;
+}
+
+$('#backToToday').onclick = async () => {
+  if (free() || riffling || !tear.reset()) return;
+  const from = current();
+  const go = () => {
+    if (ahead) ahead = null;
+    else if (state.day < today()) {
+      state.undoDay = state.day;
+      state.day = today();
+      persist();
+    }
+    sync();
+  };
+  if (reducedMotion()) return go();
+  riffling = true;
+  showToday(false);
+  let cards = [];
+  if (from > today()) {
+    // Back down: the sheets nearest today, landing in turn, today's last.
+    const days = [];
+    for (let k = today(); k < from && days.length < RIFFLE; k = addDays(k, 1)) days.unshift(k);
+    cards = await riffle(days, true);
+    go();
+  } else {
+    // Up and away: today's goes underneath first, then the missed sheets fly off it.
+    const days = [];
+    for (let k = from; k < today() && days.length < RIFFLE; k = addDays(k, 1)) days.push(k);
+    go();
+    cards = await riffle(days, false);
+  }
+  cards.forEach(c => c.remove());
+  riffling = false;
+};
 $('#canvasHost').addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
@@ -367,9 +446,16 @@ $('#canvasHost').addEventListener('keydown', e => {
   }
 });
 
-$('#undo').onclick = () => {
+// Undo the last tear with Cmd-Z (Ctrl-Z elsewhere). Looking ahead, it steps back a sheet.
+function undo() {
+  if (!tear.reset()) return;
+  if (mode() === 'daily' && ahead) {
+    const back = addDays(ahead, -1);
+    ahead = back > today() ? back : null;
+    return sync();
+  }
   const back = undoDay();
-  if (!back || !tear.reset()) return;
+  if (!back) return;
   if (mode() === 'practice') {
     practiceDay = back;
     practiceUndo = null;
@@ -379,7 +465,13 @@ $('#undo').onclick = () => {
     persist();
   }
   sync();
-};
+}
+document.addEventListener('keydown', e => {
+  if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.key.toLowerCase() !== 'z') return;
+  if (e.target.closest?.('input, select, textarea')) return;
+  e.preventDefault();
+  undo();
+});
 
 // --- Settings and other controls ---------------------------------------------------------
 
@@ -440,7 +532,7 @@ $('#login').onchange = e => bridge('login', e.target.checked);
 $('#practice').onclick = () => {
   if (!tear.reset()) return;
   practice = !practice;
-  practiceDay = state.day;
+  practiceDay = current();
   practiceUndo = null;
   $('#detached').hidden = true;
   sync();
@@ -465,6 +557,7 @@ function scheduleMidnight() {
 }
 function refresh() {
   if (tear.busy()) return;
+  if (ahead && ahead <= today()) ahead = null; // the day caught up with the look-ahead
   state = readState(state, today()); // clamps if the clock moved backwards
   sync();
   scheduleMidnight(); // timers drift during sleep; re-arm from the real clock

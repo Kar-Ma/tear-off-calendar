@@ -110,6 +110,25 @@ main {
 #object.bare #art {
   display: none;
 }
+/* Without the board there is no artwork to press the button into: a strip opens above the
+   sheet while it is needed. */
+#object.bare.offToday #art {
+  display: block;
+  aspect-ratio: auto;
+  height: 34px;
+  margin: 0 0 8px;
+  border: 0;
+  box-shadow: none;
+  filter: none;
+  overflow: visible;
+}
+#object.bare.offToday #art img,
+#object.bare.offToday .hole {
+  display: none;
+}
+#object.bare .today {
+  bottom: 4px;
+}
 #paper {
   position: relative;
   aspect-ratio: 1200/850;
@@ -180,22 +199,102 @@ main {
 .staple.right {
   right: 23%;
 }
-#status {
-  text-align: center;
-  margin: 22px 0 8px;
-  min-height: 18px;
-  font-size: 12px;
-  color: #39352c;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-#actions {
-  display: flex;
-  gap: 7px;
-  justify-content: center;
-  flex-wrap: wrap;
+/* "Back to today": a paper label with a gold rim, embossed into the artwork rather than
+   floating on it (owner, 10 Dec 2026): tight light and dark edges, no soft drop shadow. While
+   the top sheet is off today it fades in softly and a single gold glint passes across it
+   (owner's pick of four); it presses in like a button and fades out once used. One-shot
+   transitions and one animation; nothing runs at rest. */
+.today {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  translate: -50% 0;
+  padding: 7px 18px 8px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#f4ecda, #ebe0c8) padding-box,
+    linear-gradient(135deg, #f3dc95, #a77f2e 35%, #e9cd7d 60%, #8c6824) border-box;
+  color: #2b2119;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 #fffaf0b3;
+  box-shadow:
+    -1px -1px 0 #fff1cc59,
+    1px 1px 0 #1e140859,
+    inset 1px 1px 0 #fffaf0,
+    inset -1px -1px 0 #b8a27a80;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    scale 0.12s ease,
+    visibility 0s linear 0.45s;
+}
+.today.shown {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.8s ease 0.1s,
+    scale 0.12s ease,
+    visibility 0s;
+}
+/* The glint: a band of warm light that crosses once, just after the label has faded in. */
+.today::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #fff8e0cc 50%, transparent 65%);
+  translate: -120% 0;
+}
+.today.shown::after {
+  animation: glint 1s ease 0.75s both;
+}
+@keyframes glint {
+  to {
+    translate: 120% 0;
+  }
+}
+.today:hover {
+  background:
+    linear-gradient(#f9f2e2, #efe5cf) padding-box,
+    linear-gradient(135deg, #f7e3a3, #b28935 35%, #efd486 60%, #957029) border-box;
+}
+/* Pressed: the label sinks into the board. */
+.today:active {
+  scale: 0.97;
+  background:
+    linear-gradient(#e6dac0, #efe5cf) padding-box,
+    linear-gradient(135deg, #8c6824, #e9cd7d 40%, #a77f2e 65%, #f3dc95) border-box;
+  box-shadow:
+    -1px -1px 0 #1e140840,
+    1px 1px 0 #fff1cc59,
+    inset 1px 1px 2px #6b552f73,
+    inset -1px -1px 0 #fffaf0;
+}
+/* Back to today: the torn sheets rewind back onto the pad (src/main.js riffle()). */
+.riffle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #2a1d1040);
 }
 #settings,
-#detached,
-#readable {
+#detached {
   background: #f8f3e8;
   border: 1px solid #a99b82;
   margin: 14px auto 0;
@@ -262,12 +361,6 @@ main {
   gap: 5px;
   flex-wrap: wrap;
 }
-#readable {
-  font-size: 12px;
-}
-#readable summary {
-  cursor: pointer;
-}
 #accessible p {
   margin: 7px 0;
 }
@@ -313,6 +406,14 @@ body.embed #handle {
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
+  }
+  .today,
+  .today.shown {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+  .today.shown::after {
+    animation: none;
   }
 }
 

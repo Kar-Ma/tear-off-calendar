@@ -18,8 +18,8 @@ Observed behaviour of a stapled/glued daily pad, which the simulation tries to r
 
 | Situation                     | Behaviour                                                                                                                                                                            |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Top sheet is older than today | A firm pull (~70 px past taut) starts the tear where you pull hardest; it runs as you keep pulling and nearly stops when you stop.                                                   |
-| Top sheet is today's          | "Locked": you can lift and peek (upward motion is free); downward tugs get ~28 px of rubber-band give and spring back; status line explains why.                                     |
+| Any top sheet                 | A firm pull (~70 px past taut) starts the tear where you pull hardest; it runs as you keep pulling and nearly stops when you stop.                                                   |
+| Top sheet is today's or later | Tears like any other (owner, 10 Dec 2026). The "locked" mode (lift and peek, ~28 px of rubber-band give) is still in `physics.js` and tested, but the app no longer uses it.         |
 | Released ≥ 50 % torn          | The sheet's weight finishes the tear (`assistFraction`).                                                                                                                             |
 | Released < 50 % torn          | The sheet stays hanging from the remaining binding until you pull again. A resize, a language/date change or Undo heals it.                                                          |
 | After detaching               | The sheet hangs from the pointer and can be thrown (capped, smoothed); on release it falls with drag and flutter, past the edge of the pad, fading at the window's edge (max 3.5 s). |

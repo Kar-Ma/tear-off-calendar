@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, daysBetween, ordinal, daySerial, msUntilNextDay } from '../src/dates.js';
-import { readState, newestState, canTear, defaultState, sheetsBehind } from '../src/state.js';
+import { readState, newestState, offToday, defaultState, sheetsBehind } from '../src/state.js';
 import { contentFor, puzzleFor } from '../src/content.js';
 
 const TODAY = '2026-11-02';
@@ -25,15 +25,14 @@ test('next-midnight timer is between 1 s and 24 h', () => {
 test('ritual: a fresh install starts on yesterday so the first tear reveals today', () => {
   const s = readState(null, TODAY);
   assert.equal(s.day, '2026-11-01');
-  assert.equal(canTear(s.day, TODAY), true);
-  assert.equal(canTear(addDays(s.day, 1), TODAY), false, 'today stays up all day');
+  assert.equal(offToday(s.day, TODAY), false, 'the morning tear needs no Back to today');
 });
 
-test('ritual: only past sheets tear; practice tears anything', () => {
-  assert.equal(canTear('2026-11-01', TODAY), true);
-  assert.equal(canTear(TODAY, TODAY), false);
-  assert.equal(canTear('2026-11-03', TODAY), false);
-  assert.equal(canTear(TODAY, TODAY, true), true);
+test('Back to today shows when ahead of today or two or more sheets behind', () => {
+  assert.equal(offToday(TODAY, TODAY), false);
+  assert.equal(offToday('2026-11-01', TODAY), false);
+  assert.equal(offToday('2026-10-31', TODAY), true, 'two behind: replaces Catch up');
+  assert.equal(offToday('2026-11-03', TODAY), true, 'torn past today');
   assert.equal(sheetsBehind('2026-10-20', TODAY), 13);
   assert.equal(sheetsBehind('2026-11-03', TODAY), 0);
 });
@@ -42,7 +41,8 @@ test('corrupt, impossible and future states recover safely', () => {
   assert.equal(readState('oops', TODAY).day, '2026-11-01');
   assert.equal(readState('{"version":1,"day":"2026-02-31"}', TODAY).day, '2026-11-01');
   assert.equal(readState('{"version":2,"day":"2026-10-01"}', TODAY).day, '2026-11-01');
-  // 0.1.0 let people tear today and store tomorrow; that now clamps back to today.
+  // Sheets past today are never saved (a session-only look-ahead); a stored future day,
+  // as 0.1.0 wrote, clamps back to today.
   assert.equal(readState('{"version":1,"day":"2026-11-03"}', TODAY).day, TODAY);
   assert.equal(readState('{"version":1,"day":"2027-06-01"}', TODAY).day, TODAY);
 });
