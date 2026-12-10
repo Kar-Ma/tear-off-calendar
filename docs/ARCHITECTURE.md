@@ -98,7 +98,7 @@ The page calls `window.webkit.messageHandlers.dayleaf.postMessage({ action, valu
 | `reset`        | Centre the window.                                                                                                                      |
 | `login`        | `true` / `false`: register or unregister the app as a login item (`SMAppService.mainApp`).                                              |
 
-Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change), `window.dayleaf.showSettings()` and `window.dayleaf.setLoginItem(on)` (after `ready` and after every login-item change). The menu-bar menu also has Open at login and About. On the very first launch a popover points at the menu-bar icon and offers Open at login. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
+Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change), `window.dayleaf.showSettings()` and `window.dayleaf.setLoginItem(on)` (after `ready` and after every login-item change). The menu-bar menu also has Open at login, Check for Updates…, Check for updates automatically (both hidden in builds without an update key; docs/RELEASE.md, "Updates") and About. On the very first launch a popover points at the menu-bar icon and offers Open at login. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
 
 ## Time
 

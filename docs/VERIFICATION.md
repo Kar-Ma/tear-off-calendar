@@ -1,5 +1,15 @@
 # Verification record
 
+## 10 December 2026: auto-updates (Sparkle)
+
+- Sparkle 2.10.1 downloaded from its GitHub release (owner's OK); SHA-256 `1a856d2a…cf27` matches the digest GitHub publishes for the asset.
+- `./build-mac.sh`: universal build with Sparkle embedded; `codesign --verify --deep --strict` passes; the binary links `@rpath/Sparkle.framework`.
+- **Found and fixed:** the first test build crashed at launch: dyld refused Sparkle ("mapping process and mapped file (non-platform) have different Team IDs"), the hardened runtime's library validation with ad-hoc signatures. Ad-hoc builds now sign without the runtime; Developer ID builds keep it.
+- **`tools/release/update-test.sh` passes:** the 0.0.1 build, pointed at a local appcast, found 0.0.2, downloaded it, accepted its EdDSA signature (throwaway key) and replaced itself on disk; the replaced app's signature verifies. It did not relaunch in this silent install-now path (the test's own delegate hook); the normal path, through Sparkle's window, was not exercised.
+- **Idle cost:** at rest over 60 s, the app plus its WebKit processes used 0.00 s with the updater running and 0.01 s without.
+- `npm test` 43 pass.
+- **Not verified:** a Developer ID-signed update (needs the owner's certificate); Sparkle's update window and the gentle-reminder badge on screen; an update from a real GitHub Release and the live appcast.
+
 ## 10 December 2026: release preparation and the website
 
 - `npm test`: 43 pass. The pad test is replaced by one that loads an old save with `pad`, `padDay` and `padUndo` and checks the daily calendar is untouched.

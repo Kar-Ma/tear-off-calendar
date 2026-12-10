@@ -31,7 +31,7 @@ npm ci
 npm test                 # calendar logic, physics, packs and layout checks
 npm run build            # the renderer, in dist/
 python3 -m http.server 8765 --directory dist     # open http://localhost:8765
-./build-mac.sh           # the Mac app, beside the repository (macOS only)
+./build-mac.sh           # the Mac app, beside the repository (macOS; downloads Sparkle once)
 npm run site             # the website, in _site/
 ```
 

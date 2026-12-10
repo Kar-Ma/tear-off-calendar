@@ -20,11 +20,14 @@ Precisely, at rest there is: no polling and no animation frame; **one** timer fo
 
 Apple Silicon Mac, macOS 27, external 1920 × 1050 display, window visible, no interaction. CPU is the summed CPU time of the app and its WebKit GPU, WebContent and Networking processes over the interval; memory is summed RSS (which double-counts shared frameworks, so compare it only against other rows of this table).
 
-| Build                                       | CPU time while idle                | Summed RSS |
-| ------------------------------------------- | ---------------------------------- | ---------- |
-| 0.1.0 (`3275ad0`)                           | 0.67 s per 70 s (0.96 % of a core) | ~368 MB    |
-| This branch                                 | 0.00 s per 60 s                    | ~210 MB    |
-| Blank page in the same shell, for reference | ~0                                 | ~170 MB    |
+| Build                                       | CPU time while idle                | Summed RSS   |
+| ------------------------------------------- | ---------------------------------- | ------------ |
+| 0.1.0 (`3275ad0`)                           | 0.67 s per 70 s (0.96 % of a core) | ~368 MB      |
+| This branch                                 | 0.00 s per 60 s                    | ~210 MB      |
+| Blank page in the same shell, for reference | ~0                                 | ~170 MB      |
+| 0.9.0 with Sparkle running (10 Dec 2026)    | 0.00 s per 60 s (0.01 s without)   | not measured |
+
+Sparkle (release builds only) adds one standing timer for its once-a-day update check; measured with the updater started against an unreachable feed, the app and its WebKit processes used no measurable CPU at rest.
 
 0.1.0's idle cost came from a 60-second `setInterval` that regenerated two 1200 × 850 textures and re-rendered WebGL, and from a WebGL context kept alive permanently.
 

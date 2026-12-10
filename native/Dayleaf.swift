@@ -8,6 +8,7 @@
 // release bundle id copies the prototype's preferences once (see migratePrototypeDefaults).
 import Cocoa
 import ServiceManagement
+import Sparkle
 import WebKit
 
 /// The bundle id the prototype shipped with (0.1.0 to Dec 2026). Its UserDefaults hold the
@@ -20,7 +21,8 @@ final class CalendarWindow: NSWindow {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler,
-    WKNavigationDelegate, NSWindowDelegate, NSMenuDelegate
+    WKNavigationDelegate, NSWindowDelegate, NSMenuDelegate, SPUUpdaterDelegate,
+    SPUStandardUserDriverDelegate
 {
     /// Posted by a second copy of the app to ask the running one to show itself.
     static let showNotification = Notification.Name(
@@ -38,11 +40,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var dragExclusions: [NSRect] = []
     var mouseMonitor: Any?
     var loginMenuItem: NSMenuItem?
+    /// Sparkle (docs/RELEASE.md). Started only when the build carries an update-signing key
+    /// (SUPublicEDKey), so development builds never check for updates.
+    var updaterController: SPUStandardUpdaterController!
+    var updateMenuItem: NSMenuItem?
+    var autoUpdateMenuItem: NSMenuItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if handOffToRunningInstance() { return }
         NSApp.setActivationPolicy(.accessory)
         migratePrototypeDefaults()
+        updaterController = SPUStandardUpdaterController(
+            startingUpdater: Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil,
+            updaterDelegate: self, userDriverDelegate: self)
 
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "dayleaf")
@@ -147,6 +157,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         item("Open at login", #selector(toggleLoginItem))
         loginMenuItem = menu.items.last
         menu.addItem(.separator())
+        let check = NSMenuItem(
+            title: "Check for Updates…",
+            action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+        check.target = updaterController
+        menu.addItem(check)
+        updateMenuItem = check
+        item("Check for updates automatically", #selector(toggleAutomaticChecks))
+        autoUpdateMenuItem = menu.items.last
         item("About Tear Off Calendar", #selector(showAbout))
         item("Quit Tear Off Calendar", #selector(quit), "q")
         menu.delegate = self
@@ -225,6 +243,63 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
     func menuNeedsUpdate(_ menu: NSMenu) {
         loginMenuItem?.state = opensAtLogin ? .on : .off
+        // Development builds carry no update-signing key and never update: hide both items.
+        let updates = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil
+        updateMenuItem?.isHidden = !updates
+        autoUpdateMenuItem?.isHidden = !updates
+        autoUpdateMenuItem?.state =
+            updaterController.updater.automaticallyChecksForUpdates ? .on : .off
+    }
+
+    // --- Updates (Sparkle) ----------------------------------------------------------------
+    //
+    // Sparkle checks the appcast on the website at most once a day (its own scheduler; no
+    // other standing work). A menu-bar app shouldn't throw a window over whatever you're
+    // doing, so a *scheduled* check that finds an update only badges the menu-bar icon and
+    // renames the menu item ("gentle reminders"); choosing it shows Sparkle's window.
+
+    @objc func toggleAutomaticChecks() {
+        let updater = updaterController.updater
+        updater.automaticallyChecksForUpdates.toggle()
+    }
+
+    /// For testing a local appcast: `defaults write <bundle id> updateFeedOverride <url>`.
+    /// Updates are still only accepted with a valid EdDSA signature.
+    func feedURLString(for updater: SPUUpdater) -> String? {
+        UserDefaults.standard.string(forKey: "updateFeedOverride")
+    }
+
+    var supportsGentleScheduledUpdateReminders: Bool { true }
+
+    func standardUserDriverShouldHandleShowingScheduledUpdate(
+        _ update: SUAppcastItem, andInImmediateFocus immediateFocus: Bool
+    ) -> Bool {
+        immediateFocus
+    }
+
+    func standardUserDriverWillHandleShowingUpdate(
+        _ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState
+    ) {
+        if handleShowingUpdate {
+            NSApp.activate(ignoringOtherApps: true)  // an accessory app's windows open behind
+        } else {
+            updateMenuItem?.title = "Update available: \(update.displayVersionString)…"
+            statusItem.button?.image = NSImage(
+                systemSymbolName: "calendar.badge.exclamationmark",
+                accessibilityDescription: "Tear Off Calendar: update available")
+        }
+    }
+
+    func standardUserDriverDidReceiveUserAttention(forUpdate update: SUAppcastItem) {
+        clearUpdateBadge()
+    }
+
+    func standardUserDriverWillFinishUpdateSession() { clearUpdateBadge() }
+
+    func clearUpdateBadge() {
+        updateMenuItem?.title = "Check for Updates…"
+        statusItem.button?.image = NSImage(
+            systemSymbolName: "calendar", accessibilityDescription: "Tear Off Calendar")
     }
 
     @objc func showAbout() {

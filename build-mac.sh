@@ -7,13 +7,28 @@
 #                                           signed for distribution (then tools/release/)
 #
 # The version comes from package.json; the build number is the commit count.
+#
+# Updates (Sparkle, vendor/sparkle via tools/release/fetch-sparkle.sh): the build carries the
+# public half of the update-signing key from native/sparkle-public-key.txt when that file
+# exists (docs/RELEASE.md). Without it the app never checks for updates. SPARKLE_PUBLIC_KEY
+# overrides the file (used by the update test).
 set -eu
 cd "$(dirname "$0")"
 npm run build
+tools/release/fetch-sparkle.sh
+SPARKLE=vendor/sparkle/Sparkle.framework
+FEED_URL="https://kar-ma.github.io/tear-off-calendar/appcast.xml"
+PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-$(cat native/sparkle-public-key.txt 2>/dev/null || true)}"
+UPDATE_KEYS=""
+if [ -n "$PUBLIC_KEY" ]; then
+  UPDATE_KEYS="<key>SUPublicEDKey</key><string>$PUBLIC_KEY</string>"
+fi
 APP="${APP:-../Tear Off Calendar.app}"
-BUNDLE_ID="io.github.kar-ma.tear-off-calendar"
-VERSION=$(node -p "require('./package.json').version")
-BUILD=$(git rev-list --count HEAD 2>/dev/null || echo 1)
+# BUNDLE_ID, VERSION, BUILD and SWIFT_SOURCE overrides exist for tools/release/update-test.sh.
+BUNDLE_ID="${BUNDLE_ID:-io.github.kar-ma.tear-off-calendar}"
+VERSION="${VERSION:-$(node -p "require('./package.json').version")}"
+SWIFT_SOURCE="${SWIFT_SOURCE:-native/Dayleaf.swift}"
+BUILD="${BUILD:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 CACHE=$(mktemp -d)
 
@@ -39,23 +54,44 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHighResolutionCapable</key><true/>
   <key>LSUIElement</key><true/>
   <key>NSHumanReadableCopyright</key><string>© 2026 Karthik Mahadevan</string>
+  <key>SUFeedURL</key><string>$FEED_URL</string>
+  <key>SUEnableAutomaticChecks</key><true/>
+  <key>SUScheduledCheckInterval</key><integer>86400</integer>
+  $UPDATE_KEYS
 </dict>
 </plist>
 PLIST
 
 # One slice per architecture, then lipo them into a universal binary.
 for arch in arm64 x86_64; do
-  swiftc native/Dayleaf.swift -O -o "$CACHE/Dayleaf-$arch" \
+  swiftc "$SWIFT_SOURCE" -O -o "$CACHE/Dayleaf-$arch" \
     -framework Cocoa -framework WebKit -framework ServiceManagement \
+    -F vendor/sparkle -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
     -target "$arch-apple-macos13.0" -module-cache-path "$CACHE/swift-$arch"
 done
 lipo -create "$CACHE/Dayleaf-arm64" "$CACHE/Dayleaf-x86_64" -output "$APP/Contents/MacOS/Dayleaf"
 rm -rf "$CACHE"
 
-# Hardened runtime is required for notarization. "-" signs ad hoc (a development build).
-if [ "$SIGN_IDENTITY" = "-" ]; then
-  codesign --force --options runtime --sign - "$APP"
-else
-  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$APP"
-fi
+# Embed Sparkle. The app isn't sandboxed, so Sparkle's XPC services aren't needed.
+mkdir -p "$APP/Contents/Frameworks"
+ditto "$SPARKLE" "$APP/Contents/Frameworks/Sparkle.framework"
+rm -rf "$APP/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices" \
+  "$APP/Contents/Frameworks/Sparkle.framework/XPCServices"
+
+# Sign inside out. A Developer ID build gets the hardened runtime notarization requires.
+# "-" signs ad hoc (a development build) *without* it: the hardened runtime's library
+# validation only loads frameworks signed by the app's own team, and ad-hoc signatures have
+# no team, so an ad-hoc app with the runtime crashes loading Sparkle (seen 10 Dec 2026).
+sign() {
+  if [ "$SIGN_IDENTITY" = "-" ]; then
+    codesign --force --sign - "$@"
+  else
+    codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$@"
+  fi
+}
+FW="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+sign "$FW/Autoupdate"
+sign "$FW/Updater.app"
+sign "$APP/Contents/Frameworks/Sparkle.framework"
+sign "$APP"
 printf 'Built %s (%s, build %s, %s)\n' "$APP" "$VERSION" "$BUILD" "$(lipo -archs "$APP/Contents/MacOS/Dayleaf")"

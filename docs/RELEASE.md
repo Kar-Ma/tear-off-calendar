@@ -33,24 +33,24 @@ The critical path is **Developer ID ([#1](https://github.com/Kar-Ma/tear-off-cal
 
 ## Status
 
-| Item                                                               | Status                                                                                                                                             |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Release bundle id `io.github.kar-ma.tear-off-calendar`, migration  | Done (10 Dec). Prototype progress is copied once on first launch. Not seen working yet [#3](https://github.com/Kar-Ma/tear-off-calendar/issues/3). |
-| Version from `package.json` (0.9.0), build number = commit count   | Done                                                                                                                                               |
-| Universal binary (arm64 + x86_64)                                  | Done. Not yet run on an Intel Mac [#4](https://github.com/Kar-Ma/tear-off-calendar/issues/4).                                                      |
-| App icon (`tools/icon/make-icon.sh` → `assets/AppIcon.icns`)       | Done. A first version drawn in code; replace it if you get a designed one.                                                                         |
-| About panel, Open at Login, first-launch hint                      | Done. Not yet checked by hand [#3](https://github.com/Kar-Ma/tear-off-calendar/issues/3).                                                          |
-| 2027 test pad removed                                              | Done. The stress probe uses practice mode instead.                                                                                                 |
-| Public repository, website on Pages, Checks workflow               | Done (10 Dec): https://kar-ma.github.io/tear-off-calendar/                                                                                         |
-| Open project: licences, CONTRIBUTING, templates                    | Done (10 Dec)                                                                                                                                      |
-| Website demo                                                       | Fixed: every visit starts three sheets back and never saves.                                                                                       |
-| Developer ID signing and notarization (`tools/release/release.sh`) | Script written, untested [#1](https://github.com/Kar-Ma/tear-off-calendar/issues/1), [#12](https://github.com/Kar-Ma/tear-off-calendar/issues/12). |
-| Sparkle updates                                                    | Not started [#2](https://github.com/Kar-Ma/tear-off-calendar/issues/2).                                                                            |
-| Download button                                                    | Points at the newest release; gives "not found" until v0.9.0 is published [#12](https://github.com/Kar-Ma/tear-off-calendar/issues/12).            |
-| Sound                                                              | Off by default. Still to judge by ear [#7](https://github.com/Kar-Ma/tear-off-calendar/issues/7).                                                  |
-| Tamil fluent review                                                | Open to contributors [#8](https://github.com/Kar-Ma/tear-off-calendar/issues/8). The website and Settings say it is still being reviewed.          |
-| Feedback route                                                     | GitHub Issues (the bug template asks for the app and macOS versions).                                                                              |
-| "Buy me a filter coffee" link                                      | Owner picks a platform [#11](https://github.com/Kar-Ma/tear-off-calendar/issues/11).                                                               |
+| Item                                                               | Status                                                                                                                                                       |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Release bundle id `io.github.kar-ma.tear-off-calendar`, migration  | Done (10 Dec). Prototype progress is copied once on first launch. Not seen working yet [#3](https://github.com/Kar-Ma/tear-off-calendar/issues/3).           |
+| Version from `package.json` (0.9.0), build number = commit count   | Done                                                                                                                                                         |
+| Universal binary (arm64 + x86_64)                                  | Done. Not yet run on an Intel Mac [#4](https://github.com/Kar-Ma/tear-off-calendar/issues/4).                                                                |
+| App icon (`tools/icon/make-icon.sh` → `assets/AppIcon.icns`)       | Done. A first version drawn in code; replace it if you get a designed one.                                                                                   |
+| About panel, Open at Login, first-launch hint                      | Done. Not yet checked by hand [#3](https://github.com/Kar-Ma/tear-off-calendar/issues/3).                                                                    |
+| 2027 test pad removed                                              | Done. The stress probe uses practice mode instead.                                                                                                           |
+| Public repository, website on Pages, Checks workflow               | Done (10 Dec): https://kar-ma.github.io/tear-off-calendar/                                                                                                   |
+| Open project: licences, CONTRIBUTING, templates                    | Done (10 Dec)                                                                                                                                                |
+| Website demo                                                       | Fixed: every visit starts three sheets back and never saves.                                                                                                 |
+| Developer ID signing and notarization (`tools/release/release.sh`) | Script written, untested [#1](https://github.com/Kar-Ma/tear-off-calendar/issues/1), [#12](https://github.com/Kar-Ma/tear-off-calendar/issues/12).           |
+| Sparkle updates                                                    | Built in and tested end to end with a throwaway key (10 Dec). Needs the owner's real signing key [#2](https://github.com/Kar-Ma/tear-off-calendar/issues/2). |
+| Download button                                                    | Points at the newest release; gives "not found" until v0.9.0 is published [#12](https://github.com/Kar-Ma/tear-off-calendar/issues/12).                      |
+| Sound                                                              | Off by default. Still to judge by ear [#7](https://github.com/Kar-Ma/tear-off-calendar/issues/7).                                                            |
+| Tamil fluent review                                                | Open to contributors [#8](https://github.com/Kar-Ma/tear-off-calendar/issues/8). The website and Settings say it is still being reviewed.                    |
+| Feedback route                                                     | GitHub Issues (the bug template asks for the app and macOS versions).                                                                                        |
+| "Buy me a filter coffee" link                                      | Owner picks a platform [#11](https://github.com/Kar-Ma/tear-off-calendar/issues/11).                                                                         |
 
 ## Hosting
 
@@ -66,6 +66,7 @@ One-time setup, with the owner's Apple Developer account (US$99 a year):
 
 1. Create a **Developer ID Application** certificate and install it in the login keychain.
 2. Store notarization credentials: `xcrun notarytool store-credentials tear-off-notary --apple-id … --team-id … --password <app-specific password>`.
+3. **The update-signing key (once, ever):** `tools/release/fetch-sparkle.sh && vendor/sparkle/bin/generate_keys`. It stores the private key in the login keychain and prints the public key. Put the public key (just the base64 string) in `native/sparkle-public-key.txt` and commit it. **Back up the private key** (`generate_keys -x <file>`, kept somewhere safe and never committed): if it's lost, existing installs can never be updated again.
 
 Each release:
 
@@ -75,7 +76,15 @@ SIGN_IDENTITY="Developer ID Application: … (TEAMID)" tools/release/release.sh
 gh release create v0.9.1 release/Tear-Off-Calendar.zip --notes "…"
 ```
 
-`release.sh` runs the tests, builds a universal app signed with the hardened runtime, notarizes it, staples the ticket and checks it with `spctl`.
+`release.sh` runs the tests, builds a universal app signed with the hardened runtime, notarizes it, staples the ticket, checks it with `spctl`, signs the zip for Sparkle and adds it to `site/appcast.xml`. Commit and push that file after the GitHub Release exists: pushing it is what tells existing installs about the update.
+
+## Updates (Sparkle)
+
+- **Sparkle 2.10.1**, pinned with its SHA-256 in `tools/release/fetch-sparkle.sh`, which `build-mac.sh` runs. It is downloaded into `vendor/sparkle/` (not committed) and embedded in `Contents/Frameworks` without its XPC services (the app isn't sandboxed).
+- **Feed:** `https://kar-ma.github.io/tear-off-calendar/appcast.xml`, which is `site/appcast.xml` published by the website workflow. Each item's zip is the GitHub Release asset, with an EdDSA signature the app checks before installing.
+- **In the app:** "Check for Updates…" and "Check for updates automatically" in the menu-bar menu; a check once a day by default. A scheduled check that finds an update doesn't open a window: it badges the menu-bar icon and renames the menu item ("gentle reminders"). Builds without `native/sparkle-public-key.txt` (development builds) never check and hide both items.
+- **Signing:** a Developer ID build signs Sparkle's `Autoupdate`, `Updater.app`, the framework and the app, inside out, with the hardened runtime. Ad-hoc development builds are signed **without** the hardened runtime, because its library validation refuses a framework that isn't signed by the app's own team, and ad-hoc signatures have none (the app crashed at launch, 10 Dec).
+- **Testing:** `tools/release/update-test.sh` builds 0.0.1 and 0.0.2 under a test bundle id with a throwaway key, serves a local appcast, and checks that the old app replaces itself. It doesn't touch the real preferences, key or feed.
 
 ## QA by hand before launch
 

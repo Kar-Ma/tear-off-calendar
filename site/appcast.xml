@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tear Off Calendar's update feed (Sparkle). tools/release/appcast.mjs adds each release;
+     every enclosure carries an EdDSA signature the app checks before installing. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Tear Off Calendar</title>
+    <link>https://kar-ma.github.io/tear-off-calendar/appcast.xml</link>
+    <description>Updates to Tear Off Calendar for Mac.</description>
+    <language>en</language>
+  </channel>
+</rss>
