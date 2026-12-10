@@ -1,14 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, daysBetween, ordinal, daySerial, msUntilNextDay } from '../src/dates.js';
-import {
-  readState,
-  newestState,
-  canTear,
-  defaultState,
-  sheetsBehind,
-  PAD_START,
-} from '../src/state.js';
+import { readState, newestState, canTear, defaultState, sheetsBehind } from '../src/state.js';
 import { contentFor, puzzleFor } from '../src/content.js';
 
 const TODAY = '2026-11-02';
@@ -57,8 +50,7 @@ test('corrupt, impossible and future states recover safely', () => {
 test('missing preferences fall back to defaults instead of undefined', () => {
   const s = readState(JSON.stringify({ version: 1, day: '2026-10-30' }), TODAY);
   const d = defaultState(TODAY);
-  for (const k of ['board', 'sound', 'reduced', 'level', 'language', 'pad', 'padDay'])
-    assert.equal(s[k], d[k]);
+  for (const k of ['board', 'sound', 'reduced', 'level', 'language']) assert.equal(s[k], d[k]);
   assert.deepEqual(s.saved, []);
 });
 
@@ -97,11 +89,7 @@ test('the next sheet carries the previous riddle answer, across year boundaries'
       assert.equal(contentFor(addDays(k, 1), l).previousAnswer, contentFor(k, l).answer);
 });
 
-test('the 2027 test pad starts on 1 January, persists, and keeps its own undo', () => {
-  const fresh = readState(null, TODAY);
-  assert.equal(fresh.pad, false, 'off by default since 4 Nov 2026 (testers expect a calendar)');
-  assert.equal(fresh.padDay, PAD_START);
-  assert.equal(PAD_START, '2027-01-01');
+test('saves from the 2027 test pad era load without the pad', () => {
   const raw = JSON.stringify({
     version: 1,
     day: '2026-10-30',
@@ -110,17 +98,8 @@ test('the 2027 test pad starts on 1 January, persists, and keeps its own undo', 
     padUndo: '2027-03-13',
   });
   const s = readState(raw, TODAY);
-  assert.equal(s.padDay, '2027-03-14', 'a future pad day is not clamped to today');
-  assert.equal(s.padUndo, '2027-03-13');
   assert.equal(s.day, '2026-10-30', 'the daily calendar is untouched');
-  assert.equal(
-    readState(JSON.stringify({ version: 1, day: '2026-10-30', pad: false }), TODAY).pad,
-    false,
-  );
-  assert.equal(
-    readState(JSON.stringify({ version: 1, day: '2026-10-30', padDay: 'x' }), TODAY).padDay,
-    PAD_START,
-  );
+  for (const k of ['pad', 'padDay', 'padUndo']) assert.equal(k in s, false);
 });
 
 test('the day note names fixed observances and date facts, and otherwise rotates', async () => {

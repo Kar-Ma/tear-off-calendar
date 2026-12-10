@@ -11,10 +11,8 @@
 // real tear that reveals today. (Version 0.1.0 allowed tearing today's sheet, which left
 // tomorrow's date showing all day; see docs/PRODUCT.md.)
 //
-// Test pad (owner's request, 2 Nov 2026, while the tear is being tuned): a 2027 pad that
-// starts on 1 January, where every sheet can be torn and Reset returns to 1 January.
-// It has its own day (`padDay`) and undo, so the daily calendar above is untouched. It is
-// off by default (4 Nov 2026, before testers); turn it on in Settings.
+// The 2027 test pad used while the tear was tuned (2 Nov 2026) was removed before release
+// (Dec 2026). Old saves may still carry `pad`, `padDay` and `padUndo`; they are ignored.
 //
 // `rev` counts saves. The Mac shell hands the page a copy of its saved state at document
 // start, and the page also has localStorage; `newestState` picks whichever copy is newer, so
@@ -25,7 +23,6 @@ import { isChoice } from './packs.js';
 export const STORAGE_KEY = 'dayleaf.v1'; // kept from the prototype so preferences survive
 export const LANGUAGES = ['en', 'ta'];
 export const LEVELS = ['normal', 'desktop', 'floating'];
-export const PAD_START = '2027-01-01';
 const MAX_CHOICES = 50;
 
 // Record a pack switch for `slot`, effective from the sheet `from` (the one on top when the
@@ -45,8 +42,6 @@ export function defaultState(today) {
     reduced: false,
     level: 'normal',
     saved: [],
-    pad: false,
-    padDay: PAD_START,
     rev: 0,
     // Pack switches, oldest first: [{ slot, family, from: 'YYYY-MM-DD' }] (src/packs.js).
     packs: [],
@@ -71,12 +66,9 @@ export function readState(raw, today) {
     reduced: typeof s.reduced === 'boolean' ? s.reduced : base.reduced,
     level: LEVELS.includes(s.level) ? s.level : base.level,
     saved: Array.isArray(s.saved) ? s.saved.filter(isDateKey).slice(-100) : [],
-    pad: typeof s.pad === 'boolean' ? s.pad : base.pad,
-    padDay: isDateKey(s.padDay) ? s.padDay : base.padDay,
     rev: Number.isInteger(s.rev) && s.rev >= 0 ? s.rev : 0,
     packs: Array.isArray(s.packs) ? s.packs.filter(isChoice).slice(-MAX_CHOICES) : [],
   };
-  if (isDateKey(s.padUndo) && s.padUndo < state.padDay) state.padUndo = s.padUndo;
   // Undo survives a restart as long as it still points backwards from the current sheet.
   if (isDateKey(s.undoDay) && s.undoDay < state.day) state.undoDay = s.undoDay;
   return state;

@@ -9,7 +9,7 @@ The owner has signed off the tear mechanics after five hand-test rounds (docs/HA
 - **Sound by ear:** tune the rip texture. If it isn't convincing, use real paper-tear recordings (the owner offered to help; ask before downloading CC0 clips), played through the existing damage-driven scheduler.
 - **Feel details** from the owner's sessions, using the tuning table in docs/TEAR.md. Re-run `npm test` and `tools/review/stress.js` after each change.
 - **Haptics** checked by hand on a Force Touch trackpad.
-- **Before release:** turn off or remove the 2027 test pad.
+- **Before release:** docs/RELEASE.md.
 - **Window dragging** checked with a real cursor (synchronous drag region), plus the desktop and floating levels, Spaces, multiple monitors, and sleep/wake across midnight.
 - **One message catalogue** for UI and sheet strings, before adding any language.
 - **Accessibility:** VoiceOver reading order, keyboard-only tearing, and a reduced-motion pass.

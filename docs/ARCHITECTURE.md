@@ -68,7 +68,7 @@ State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In th
 ```
 { version: 1, day: 'YYYY-MM-DD', language: 'en'|'ta', board, sound, reduced,
   level: 'normal'|'desktop'|'floating', saved: ['YYYY-MM-DD', …≤100], undoDay?,
-  pad: boolean, padDay: 'YYYY-MM-DD', padUndo?, rev: number,
+  rev: number,
   packs: [{ slot, family, from: 'YYYY-MM-DD' }, …≤50] }
 ```
 
@@ -76,12 +76,12 @@ State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In th
 - `readState` merges with defaults, validates every field and drops anything invalid. Unknown or old fields (for example 0.1.0's `lower`) are ignored.
 - `undoDay` is kept whenever it is earlier than `day`, so Undo survives a restart and a multi-day catch-up.
 - Practice mode keeps its own in-memory day and undo, and never writes state.
-- Exactly one mode is active, `mode()` in `src/main.js`: `pad` if `state.pad`, else `practice` for the session, else `daily`. Switching the pad ends practice.
+- Exactly one mode is active, `mode()` in `src/main.js`: `practice` for the session, else `daily`. (The 2027 test pad was removed in December 2026; old saves that carry `pad`, `padDay` or `padUndo` load without them.)
 - `rev` increments on every save; see above.
 - `packs` is the reader's history of pack switches (src/packs.js). For each block it stays ordered by `from`: a new switch replaces any later or same-day ones. Invalid entries are dropped on load.
 - Kept sheets are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
 
-Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler, the bundle id `local.dayleaf.prototype` and the executable `Dayleaf`, so prototype preferences survive. A shipping bundle id and a migration remain release work.
+The release bundle id is `io.github.kar-ma.tear-off-calendar` (December 2026). On first launch, when its defaults hold no calendar yet, the shell copies `calendarState`, `windowLevel` and the window frame from the prototype's domain (`local.dayleaf.prototype`) once (`migratePrototypeDefaults`). Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler and the executable `Dayleaf`.
 
 ## Native bridge
 
@@ -96,8 +96,9 @@ The page calls `window.webkit.messageHandlers.dayleaf.postMessage({ action, valu
 | `dragRegion`   | `{ height, exclude: [[x, y, w, h], …] }` in CSS px. Mouse-downs inside it start `performDrag` synchronously from a local event monitor. |
 | `haptic`       | `tick` or `snap` → `NSHapticFeedbackManager`.                                                                                           |
 | `reset`        | Centre the window.                                                                                                                      |
+| `login`        | `true` / `false`: register or unregister the app as a login item (`SMAppService.mainApp`).                                              |
 
-Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change) and `window.dayleaf.showSettings()`. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
+Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change), `window.dayleaf.showSettings()` and `window.dayleaf.setLoginItem(on)` (after `ready` and after every login-item change). The menu-bar menu also has Open at login and About. On the very first launch a popover points at the menu-bar icon and offers Open at login. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
 
 ## Time
 

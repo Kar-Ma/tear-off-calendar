@@ -21,5 +21,7 @@ await build({
 
 fs.copyFileSync('src/index.html', 'dist/index.html');
 fs.copyFileSync('src/style.css', 'dist/style.css');
-for (const f of fs.readdirSync('assets')) fs.copyFileSync('assets/' + f, 'dist/' + f);
+// The app icon goes into the .app's Resources (build-mac.sh) and the website, not the page.
+for (const f of fs.readdirSync('assets'))
+  if (!f.startsWith('AppIcon.')) fs.copyFileSync('assets/' + f, 'dist/' + f);
 console.log('Built offline renderer in dist/');

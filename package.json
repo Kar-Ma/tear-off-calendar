@@ -1,6 +1,6 @@
 {
   "name": "tear-off-calendar",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "format:check": "prettier --check .",
     "content:draft": "node tools/content/draft.mjs",
     "content:review": "node tools/content/review.mjs",
-    "fit": "node tools/layout/fit.mjs"
+    "fit": "node tools/layout/fit.mjs",
+    "site": "npm run build && node tools/site/build.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

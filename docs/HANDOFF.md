@@ -67,15 +67,14 @@ Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state 
 
 **9 November:** content packs and the drafting pipeline landed. See docs/CONTENT.md ("Content packs" and "The pipeline") and section 6 of docs/PLAN.md. Drafting happens in Claude Code sessions (the owner's Max plan, no API key; docs/CONTENT.md, "Drafting in a Claude session"). After the owner kept all of the first 60 riddles, they asked Claude to write the rest and approve it on its own judgement. Riddles, forecasts and Embrace/Avoid now have 365 approved items each in English and Tamil. **10 November:** with the owner's OK to download public-domain texts, wisdom filled in too. The Thirukkural has 590 Kurals (Tamil, plus the 1886 Pope/Drew/Lazarus English), The Stoics has 369 passages (Marcus Aurelius and Seneca) and the Tao Te Ching has 104. All are verbatim and checked against `content/sources/`. Every block now has at least a year of content in English; in Tamil, wisdom is the Thirukkural only. Later that day the sheet layout became data (`src/layout.js`), drawn pixel-for-pixel as before, with geometry tests and a fit check that measures every text the sheet can show in headless WebKit (`npm run fit`; docs/ARCHITECTURE.md, "Layout").
 
+**10 December:** release preparation for a free public beta on 1 January 2027, hosted entirely on GitHub (website on Pages, downloads on Releases). Done: the release bundle id with a migration, version 0.9.0, the icon, About, a universal build, Open at login, a first-launch hint, the test pad removed, and a website in `site/` that embeds the real calendar. Waiting on the owner: an Apple Developer ID for signing and notarization, a public repository (or a separate public one) for Pages and Releases, and the OK to download Sparkle. **docs/RELEASE.md has the status table, hosting options and the QA checklist.**
+
 ## What is next (tinkering and details)
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
 2. **Feel details** from the owner's next sessions. The tuning table in docs/TEAR.md maps a complaint to a parameter. Re-run `npm test` and the stress probe after any change.
 3. **Content:** a fluent-Tamil skim of the new Tamil packs; an editorial check of the day notes (docs/CONTENT.md), and fluent Tamil review, including இன்றைய அறிவுரை. Optionally, leave rejected items and `source` fields out of the bundle (2.58 MB now, all text).
-4. **Before release:**
-   - turn the 2027 test pad off by default, or remove it;
-   - get a stable bundle id, Developer ID signing and notarization;
-   - QA window levels, Spaces, multiple monitors, VoiceOver, Retina and Intel.
+4. **Before release:** see docs/RELEASE.md (signing and notarization, Sparkle, hosting, and the QA checklist). The test pad and the bundle id are done.
 5. **Engineering:** one message catalogue (docs/ROADMAP.md). The declarative layout is done; run `npm run fit` after content or layout changes.
 
 ## Things that bit us (read before changing the tear)

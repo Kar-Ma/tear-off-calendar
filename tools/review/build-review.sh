@@ -48,7 +48,7 @@ s = s.replace('            let point = NSPoint(x: p.x, y: content.bounds.height 
               '            print("DOWN", p, point, self.dragHeight); fflush(stdout)\n', 1)
 open(p, 'w').write(s)
 PY
-swiftc "$REVIEW_DIR/Review.swift" -o "$APP/Contents/MacOS/Dayleaf" -framework Cocoa -framework WebKit \
+swiftc "$REVIEW_DIR/Review.swift" -o "$APP/Contents/MacOS/Dayleaf" -framework Cocoa -framework WebKit -framework ServiceManagement \
   -target "$(uname -m)-apple-macos13.0" -module-cache-path "$REVIEW_DIR/swiftcache"
 codesign --force --options runtime --sign - "$APP" >/dev/null 2>&1
 ("$APP/Contents/MacOS/Dayleaf" > "$REVIEW_DIR/debug.log" 2>&1 &)
