@@ -38,8 +38,7 @@
       <p id="status" role="status" aria-live="polite"></p>
       <nav id="actions">
         <button id="undo" hidden>Undo tear</button><button id="tear">Tear sheet</button
-        ><button id="save">Keep this sheet</button><button id="catchup" hidden>Catch up</button
-        ><button id="reset" hidden>Reset to 1 January</button>
+        ><button id="save">Keep this sheet</button><button id="catchup" hidden>Catch up</button>
       </nav>
       <section id="detached" hidden>
         <div class="receipt">
@@ -58,9 +57,7 @@
             <option value="ta">தமிழ் · Tamil</option>
           </select></label
         >
-        <p id="languageNote" class="fine">
-          Two-language development preview. Other language editions are not included yet.
-        </p>
+        <p id="languageNote" class="fine">English and Tamil editions.</p>
         <div id="packChoices"></div>
         <label
           ><input type="checkbox" id="board" /><span id="labelBoard"
@@ -71,7 +68,6 @@
           ><input type="checkbox" id="reduced" /><span id="labelReduced"
             >Reduced motion</span
           ></label
-        ><label><input type="checkbox" id="pad" /><span id="labelPad">2027 test pad</span></label
         ><label
           ><span id="labelLevel">Desktop position</span>
           <select id="level">
@@ -79,14 +75,13 @@
             <option value="desktop">Behind app windows</option>
             <option value="floating">Keep above app windows</option>
           </select></label
+        ><label class="nativeOnly"
+          ><input type="checkbox" id="login" /><span id="labelLogin">Open at login</span></label
         ><button id="practice">Try the tear · practice mode</button>
         <p id="practiceNote" class="fine">Practice leaves your real calendar progress untouched.</p>
         <h3>Kept sheets</h3>
         <div id="saved"></div>
-        <p id="packNote" class="fine">
-          Development content pack: 7 English / 2 Tamil entries repeat; 2 verified Kurals. Tamil
-          editorial copy awaits fluent review. English Kural lines are original adaptations.
-        </p>
+        <p id="packNote" class="fine"></p>
         <a
           id="kuralSource"
           href="https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html"

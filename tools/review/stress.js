@@ -5,18 +5,14 @@
 // the next grab while the last sheet is still falling. It counts pulls that did not commit.
 //
 // Expected result (2 Nov 2026): "fails":0 and an idle end state (busy false, overlay
-// hidden, 2D sheet visible). Before the NaN fix, 22 of 25 failed. It switches on the 2027
-// test pad (off by default since 4 Nov) so every sheet can be torn. Change `seed` for a
+// hidden, 2D sheet visible). Before the NaN fix, 22 of 25 failed. It switches on practice
+// mode (session-only, every sheet tears; the 2027 test pad was removed in Dec 2026). Change `seed` for a
 // different pattern.
 (() => {
   if (!window.__st && performance.now() > 2500) {
     window.__st = { fails: 0, n: 0, done: false };
     const S = window.__st;
-    const pad = document.querySelector('#pad');
-    if (!pad.checked) {
-      pad.checked = true;
-      pad.dispatchEvent(new Event('change'));
-    }
+    if (window.dayleaf.snapshot().mode !== 'practice') document.querySelector('#practice').click();
     const host = document.querySelector('#canvasHost');
     const wait = ms => new Promise(f => setTimeout(f, ms));
     let seed = 7;

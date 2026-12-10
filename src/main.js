@@ -10,15 +10,7 @@
 //   tear.js       pointer/keyboard controller tying physics, view, sound and haptics
 //   audio.js      procedural tear sound
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
-import {
-  STORAGE_KEY,
-  PAD_START,
-  choosePack,
-  readState,
-  newestState,
-  canTear,
-  sheetsBehind,
-} from './state.js';
+import { STORAGE_KEY, choosePack, readState, newestState, canTear, sheetsBehind } from './state.js';
 import { contentFor, LABELS } from './content.js';
 import { SLOT_NAMES, catalogue, familyOn, activePack, approved } from './packs.js';
 import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
@@ -29,6 +21,14 @@ import { createTearAudio } from './audio.js';
 const $ = s => document.querySelector(s);
 const native = !!window.webkit?.messageHandlers?.dayleaf;
 document.body.classList.add(native ? 'native' : 'web');
+// Embedded on the website (site/, `?embed`): no page chrome, transparent around the board.
+const embedded = !native && new URLSearchParams(location.search).has('embed');
+document.body.classList.toggle('embed', embedded);
+// Tell the website how tall the calendar is, so its frame fits without a scrollbar.
+if (embedded)
+  new ResizeObserver(() =>
+    parent.postMessage({ tearOffHeight: Math.ceil(document.body.scrollHeight) }, '*'),
+  ).observe(document.body);
 
 // --- Persistence and native bridge -------------------------------------------------------
 
@@ -56,9 +56,7 @@ function bridge(action, value) {
 // The native shell's copy (injected at document start) and localStorage can disagree after
 // a reload; take the newer one by save count.
 let state = newestState(dateKey(), window.DAYLEAF_STATE, storage.get());
-// Practice is a session-only mode on top of the daily calendar. The pad and practice are
-// mutually exclusive: switching the pad on or off ends practice (Codex review, 3 Nov 2026:
-// practice used to win over the pad and both ways out were hidden). `mode()` is the single
+// Practice is a session-only mode on top of the daily calendar. `mode()` is the single
 // source of truth for which sheet is on top.
 let practice = false;
 let practiceDay = state.day;
@@ -70,9 +68,9 @@ function persist() {
 }
 
 const today = () => dateKey();
-const mode = () => (state.pad ? 'pad' : practice ? 'practice' : 'daily');
-// The sheet on top: practice, the 2027 test pad (state.js) or the real daily calendar.
-const current = () => ({ pad: state.padDay, practice: practiceDay, daily: state.day })[mode()];
+const mode = () => (practice ? 'practice' : 'daily');
+// The sheet on top: practice or the real daily calendar.
+const current = () => ({ practice: practiceDay, daily: state.day })[mode()];
 const free = () => mode() !== 'daily'; // every sheet tears
 const lang = () => state.language;
 const L = (en, ta) => (lang() === 'ta' ? ta : en);
@@ -80,8 +78,7 @@ const status = s => ($('#status').textContent = s);
 const reducedMotion = () => state.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Undo target: persisted for the real calendar, in-memory for practice.
 let practiceUndo = null;
-const undoDay = () =>
-  ({ pad: state.padUndo, practice: practiceUndo, daily: state.undoDay })[mode()];
+const undoDay = () => ({ practice: practiceUndo, daily: state.undoDay })[mode()];
 
 // --- Rendering (only when something actually changed) ------------------------------------
 
@@ -140,7 +137,6 @@ const TEXT = {
     practice: 'Try the tear · practice mode',
     practiceEnd: 'Finish practice',
     undo: 'Undo tear',
-    reset: 'Reset to 1 January',
   },
   ta: {
     settingsButton: 'அமைப்புகள்',
@@ -154,7 +150,6 @@ const TEXT = {
     practice: 'கிழித்துப் பழகு',
     practiceEnd: 'பயிற்சியை முடி',
     undo: 'மீட்டெடு',
-    reset: 'ஜனவரி 1க்குத் திரும்பு',
   },
 };
 
@@ -165,11 +160,6 @@ function statusText() {
     return L(
       `Practice · ${k} · tear as many as you like; your calendar is unchanged`,
       `பயிற்சி · ${k} · உங்கள் நாள்காட்டி மாறாது`,
-    );
-  if (mode() === 'pad')
-    return L(
-      '2027 test pad: tear as many sheets as you like. Reset goes back to 1 January.',
-      '2027 சோதனைத் தாள்கட்டு: விருப்பம்போல் கிழிக்கலாம்.',
     );
   if (behind === 0)
     return L(
@@ -228,7 +218,7 @@ function ui() {
     labelBoard: ['Illustrated cardboard board', 'படத்துடன் அட்டை'],
     labelSound: ['Paper sound', 'காகித ஒலி'],
     labelReduced: ['Reduced motion', 'குறைந்த அசைவு'],
-    labelPad: ['2027 test pad (tear freely)', '2027 சோதனைத் தாள்கட்டு'],
+    labelLogin: ['Open at login', 'கணினி தொடங்கும்போது திற'],
     kuralSource: ['Thirukkural source · Project Madurai', 'திருக்குறள் மூலம் · மதுரைத் திட்டம்'],
   };
   for (const [id, v] of Object.entries(captions)) $('#' + id).textContent = L(...v);
@@ -245,33 +235,26 @@ function ui() {
   $('#board').checked = state.board;
   $('#sound').checked = state.sound;
   $('#reduced').checked = state.reduced;
-  $('#pad').checked = state.pad;
   $('#level').value = state.level;
   $('#object').classList.toggle('bare', !state.board);
 
   $('#undo').hidden = !undoDay();
   $('#undo').textContent = t.undo;
   $('#practice').textContent = mode() === 'practice' ? t.practiceEnd : t.practice;
-  $('#practice').hidden = $('#practiceNote').hidden = mode() === 'pad';
-  $('#reset').hidden = mode() !== 'pad';
-  $('#reset').textContent = t.reset;
   $('#tear').textContent = mode() === 'practice' ? t.tearPractice : t.tear;
   $('#catchup').hidden = free() || sheetsBehind(current(), today()) < 2;
   $('#save').textContent = state.saved.includes(current()) ? t.saved : t.save;
   $('#readable summary').textContent = L('Read this sheet as text', 'தாளை உரையாகப் படி');
   $('#settings h2').textContent = L('Make it yours', 'உங்கள் விருப்பம்');
   $('#settings h3').textContent = L('Kept sheets', 'சேமித்த தாள்கள்');
-  const sizes = SLOT_NAMES.map(
-    slot => approved(activePack(slot, current(), lang(), state.packs)).length,
-  );
   $('#packNote').textContent = L(
-    `Development content: ${sizes.join(' / ')} approved items in the wisdom, puzzle, forecast and Embrace/Avoid packs, so sheets repeat. Tamil copy awaits fluent review. English Kural lines are original adaptations.`,
-    `சோதனைப் பதிப்பு: ${sizes.join(' / ')} பதிவுகள் மீண்டும் வரும். தமிழ் உள்ளடக்கத்திற்கு மொழிச் சரிபார்ப்பு தேவை.`,
+    'Quotations are from public-domain texts and translations, credited on each sheet. Tamil copy is still being reviewed by fluent readers.',
+    'மேற்கோள்கள் பொதுவுடைமை நூல்களிலிருந்து எடுக்கப்பட்டவை. தமிழ் உள்ளடக்கம் இன்னும் சரிபார்க்கப்படுகிறது.',
   );
   packChoices();
   $('#languageNote').textContent = L(
-    'Two-language development preview. Other language editions are not included yet.',
-    'இருமொழிச் சோதனைப் பதிப்பு. பிற மொழிகள் இன்னும் சேர்க்கப்படவில்லை.',
+    'English and Tamil editions. More languages may follow.',
+    'ஆங்கிலம், தமிழ் பதிப்புகள். பிற மொழிகள் பின்னர் வரலாம்.',
   );
   $('#practiceNote').textContent = L(
     'Practice leaves your real calendar progress untouched.',
@@ -347,10 +330,6 @@ const tear = createTearController({
     if (mode() === 'practice') {
       practiceUndo = old;
       practiceDay = addDays(old, 1);
-    } else if (mode() === 'pad') {
-      state.padUndo = old;
-      state.padDay = addDays(old, 1);
-      persist();
     } else {
       state.day = all ? today() : addDays(old, 1);
       state.undoDay = old;
@@ -375,10 +354,6 @@ $('#undo').onclick = () => {
   if (mode() === 'practice') {
     practiceDay = back;
     practiceUndo = null;
-  } else if (mode() === 'pad') {
-    state.padDay = back;
-    delete state.padUndo;
-    persist();
   } else {
     state.day = back;
     delete state.undoDay;
@@ -431,30 +406,20 @@ $('#level').onchange = e => {
       ),
     );
 };
-$('#reset').onclick = () => {
-  if (!tear.reset()) return;
-  state.padDay = PAD_START;
-  delete state.padUndo;
-  $('#detached').hidden = true;
-  persist();
-  sync();
-};
-for (const id of ['language', 'board', 'sound', 'reduced', 'pad'])
+for (const id of ['language', 'board', 'sound', 'reduced'])
   $('#' + id).onchange = e => {
     if (!tear.reset()) return ui();
     state[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    if (id === 'pad') {
-      practice = false; // one mode at a time
-      practiceUndo = null;
-      $('#detached').hidden = true;
-    }
     audio.enabled = state.sound;
     persist();
     sync();
     bridge('fit');
   };
+// Open at Login is a macOS login item owned by the native shell, not part of the saved
+// state: the shell reports the real status after load and after every change.
+$('#login').onchange = e => bridge('login', e.target.checked);
 $('#practice').onclick = () => {
-  if (!tear.reset() || mode() === 'pad') return;
+  if (!tear.reset()) return;
   practice = !practice;
   practiceDay = state.day;
   practiceUndo = null;
@@ -492,10 +457,12 @@ window.dayleaf = {
     bridge('fit');
   },
   refresh,
+  setLoginItem(on) {
+    $('#login').checked = on;
+  },
   snapshot: () => ({
     day: current(),
     practice,
-    pad: state.pad,
     mode: mode(),
     busy: tear.busy(),
     webgl: view.ready(),

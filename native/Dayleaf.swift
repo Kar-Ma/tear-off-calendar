@@ -3,10 +3,16 @@
 // Responsibilities: menu-bar app (no Dock icon), a transparent borderless window that can
 // sit at three desktop levels, persistence of the renderer's state in UserDefaults, window
 // dragging, trackpad haptics during a tear, and telling the renderer when the date may
-// have changed (wake, midnight, clock change). Internal names still say "Dayleaf" so
-// prototype preferences carry over; see docs/ARCHITECTURE.md.
+// have changed (wake, midnight, clock change). Also: Open at Login, the About panel and a
+// one-time hint pointing at the menu-bar icon. Internal names still say "Dayleaf"; the
+// release bundle id copies the prototype's preferences once (see migratePrototypeDefaults).
 import Cocoa
+import ServiceManagement
 import WebKit
+
+/// The bundle id the prototype shipped with (0.1.0 to Dec 2026). Its UserDefaults hold the
+/// progress of everyone who ran a build from source before the release id.
+let prototypeBundleID = "local.dayleaf.prototype"
 
 final class CalendarWindow: NSWindow {
     override var canBecomeKey: Bool { true }
@@ -14,9 +20,11 @@ final class CalendarWindow: NSWindow {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler,
-    WKNavigationDelegate, NSWindowDelegate
+    WKNavigationDelegate, NSWindowDelegate, NSMenuDelegate
 {
-    static let showNotification = Notification.Name("local.dayleaf.prototype.show")
+    /// Posted by a second copy of the app to ask the running one to show itself.
+    static let showNotification = Notification.Name(
+        (Bundle.main.bundleIdentifier ?? prototypeBundleID) + ".show")
 
     var window: CalendarWindow!
     var web: WKWebView!
@@ -29,10 +37,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var dragHeight: CGFloat = 0
     var dragExclusions: [NSRect] = []
     var mouseMonitor: Any?
+    var loginMenuItem: NSMenuItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if handOffToRunningInstance() { return }
         NSApp.setActivationPolicy(.accessory)
+        migratePrototypeDefaults()
 
         let config = WKWebViewConfiguration()
         config.userContentController.add(self, name: "dayleaf")
@@ -89,6 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         web.loadFileURL(
             rootURL.appendingPathComponent("index.html"), allowingReadAccessTo: rootURL)
         showCalendar()
+        showWelcomeOnce()
 
         // The renderer re-checks the date whenever it may have changed.
         let workspace = NSWorkspace.shared.notificationCenter
@@ -133,8 +144,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         item("Show calendar", #selector(showCalendar))
         item("Settings", #selector(showSettings), ",")
         item("Reset position", #selector(resetPosition))
+        item("Open at login", #selector(toggleLoginItem))
+        loginMenuItem = menu.items.last
         menu.addItem(.separator())
+        item("About Tear Off Calendar", #selector(showAbout))
         item("Quit Tear Off Calendar", #selector(quit), "q")
+        menu.delegate = self
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         statusItem.button?.image = NSImage(
             systemSymbolName: "calendar", accessibilityDescription: "Tear Off Calendar")
@@ -166,6 +181,98 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         showCalendar()
     }
     @objc func quit() { NSApp.terminate(nil) }
+
+    // --- Release: preferences migration, Open at Login, About, first-launch hint ----------
+
+    /// Copies the prototype's progress and window preferences into this bundle id's
+    /// defaults once, so people who ran the prototype keep their place in the calendar.
+    /// Runs only when this domain has no saved calendar yet.
+    func migratePrototypeDefaults() {
+        let defaults = UserDefaults.standard
+        guard Bundle.main.bundleIdentifier != prototypeBundleID,
+            defaults.string(forKey: "calendarState") == nil,
+            !defaults.bool(forKey: "migratedPrototype"),
+            let old = UserDefaults(suiteName: prototypeBundleID)
+        else { return }
+        for key in ["calendarState", "windowLevel"] {
+            if let value = old.string(forKey: key) { defaults.set(value, forKey: key) }
+        }
+        if let frame = old.string(forKey: "NSWindow Frame DayleafCalendar") {
+            defaults.set(frame, forKey: "NSWindow Frame DayleafCalendar")
+        }
+        defaults.set(true, forKey: "migratedPrototype")
+    }
+
+    var opensAtLogin: Bool { SMAppService.mainApp.status == .enabled }
+
+    /// Registers or unregisters the app as a login item. macOS may ask the person to
+    /// approve it in System Settings > General > Login Items; we then point them there.
+    func setOpensAtLogin(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch {
+            if on, SMAppService.mainApp.status == .requiresApproval {
+                SMAppService.openSystemSettingsLoginItems()
+            } else {
+                NSLog("Open at login: %@", error.localizedDescription)
+            }
+        }
+        reportLoginItem()
+    }
+    @objc func toggleLoginItem() { setOpensAtLogin(!opensAtLogin) }
+    func reportLoginItem() {
+        web?.evaluateJavaScript("window.dayleaf?.setLoginItem(\(opensAtLogin))")
+    }
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        loginMenuItem?.state = opensAtLogin ? .on : .off
+    }
+
+    @objc func showAbout() {
+        let credits = NSAttributedString(
+            string: "A daily tear-off calendar for your desktop. Tear yesterday's sheet "
+                + "each morning to reveal today.\n\nThirukkural text: Project Madurai; "
+                + "English by G. U. Pope, W. H. Drew and J. Lazarus (1886). Marcus Aurelius "
+                + "tr. George Long; Seneca tr. R. M. Gummere; Tao Te Ching tr. James Legge. "
+                + "Date typeface under the SIL Open Font License; three.js under the MIT "
+                + "License.",
+            attributes: [
+                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                .foregroundColor: NSColor.secondaryLabelColor,
+            ])
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
+    /// A menu-bar-only app has no Dock icon, so on the very first launch point at the
+    /// menu-bar icon once, and offer Open at Login there.
+    func showWelcomeOnce() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: "welcomed"), let button = statusItem.button else { return }
+        defaults.set(true, forKey: "welcomed")
+        let label = NSTextField(
+            wrappingLabelWithString:
+                "Tear Off Calendar lives here in the menu bar. Click the calendar icon to "
+                + "bring it back after you hide it.")
+        label.preferredMaxLayoutWidth = 260
+        let login = NSButton(
+            checkboxWithTitle: "Open at login", target: self, action: #selector(welcomeLogin(_:)))
+        login.state = opensAtLogin ? .on : .off
+        let stack = NSStackView(views: [label, login])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 10
+        stack.edgeInsets = NSEdgeInsets(top: 14, left: 16, bottom: 14, right: 16)
+        let controller = NSViewController()
+        controller.view = stack
+        let popover = NSPopover()
+        popover.contentViewController = controller
+        popover.behavior = .transient
+        // Wait a moment so the status item has its final position.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        }
+    }
+    @objc func welcomeLogin(_ sender: NSButton) { setOpensAtLogin(sender.state == .on) }
     @objc func refresh() { web?.evaluateJavaScript("window.dayleaf?.refresh()") }
 
     func windowShouldClose(_ sender: NSWindow) -> Bool {
@@ -229,7 +336,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "haptic": haptic(body["value"] as? String ?? "tick")
         case "level": if let level = body["value"] as? String { applyLevel(level) }
         case "reset": resetPosition()
-        case "fit", "ready": fitContent()
+        case "fit": fitContent()
+        case "ready":
+            fitContent()
+            reportLoginItem()
+        case "login": setOpensAtLogin((body["value"] as? Bool) ?? false)
         default: break
         }
     }

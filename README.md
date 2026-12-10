@@ -2,7 +2,7 @@
 
 A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Former working names: Dayleaf and, in an external concept, Kizhi.
 
-**Status: working Mac development prototype, not a release-ready product.** It was built on 2 November 2026, then reviewed and reworked by Claude the same day over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The owner is happy with the tear mechanics, and what remains is details. The 2027 test pad used for tuning the tear is now off by default (Settings turns it on). It has English and Tamil sample editions and runs on Apple Silicon with macOS 13 or later. Content repeats from a small pack. There's no Windows build yet.
+**Status: preparing a free public beta (0.9.0) for 1 January 2027.** Built on 2 November 2026 and reworked over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The tear is signed off, every block has a year of content in English and Tamil, and the app is a universal (Apple Silicon and Intel) build for macOS 13 or later. What's left before launch is in [docs/RELEASE.md](docs/RELEASE.md): Developer ID signing and notarization, Sparkle updates and a by-hand QA pass. There's no Windows build yet.
 
 ## Start here
 
@@ -16,6 +16,7 @@ A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall 
 - [Content specification](docs/CONTENT.md): sheet grid, scheduling and editorial requirements.
 - [Verification](docs/VERIFICATION.md): what was tested and what was not.
 - [Review findings and status](docs/REVIEW.md).
+- [Release](docs/RELEASE.md): the launch plan, the website, signing and the QA checklist.
 - [Development history](docs/HISTORY.md), [Sources](docs/SOURCES.md), [Roadmap](docs/ROADMAP.md).
 
 ## Run and build
@@ -33,15 +34,19 @@ Open http://localhost:8765 for the shared web renderer. Native window placement 
     ./build-mac.sh
     open "../Tear Off Calendar.app"
 
+The website (GitHub Pages: the landing page plus a working calendar under `try/`):
+
+    npm run site
+    python3 -m http.server 8766 --directory _site
+
 To check the real app automatically (a review copy plus probe scripts, including the 25-tear stress test):
 
     tools/review/build-review.sh tools/review/stress.js
 
-The build produces an arm64 .app beside the repository. It is ad-hoc signed, not notarized. Do not treat it as a public-distribution package. GitHub Releases has a `v0.1.0-preview` archive, but it predates the reworked tear and the morning ritual (it was built before commit `5a37995`), so it is **not** the current app; build from source until a new preview is published.
+The build produces a universal .app beside the repository, ad-hoc signed unless `SIGN_IDENTITY` names a Developer ID. `tools/release/release.sh` signs, notarizes and zips a release (docs/RELEASE.md). GitHub Releases has a `v0.1.0-preview` archive, but it predates the reworked tear and the morning ritual, so it is **not** the current app.
 
 ## Use
 
-- **2027 test pad (default in this development build):** starts on 1 January 2027. Every sheet can be torn, and **Reset to 1 January** starts over. Untick "2027 test pad" in Settings to use the daily calendar described below.
 - **Tearing:** each morning, tear off yesterday's sheet to reveal today. Grab a lower corner and pull down and away; the paper tears from the side you pull. You can also press **Tear sheet**, or focus the sheet and press Enter or Space.
 - **Today's sheet** stays up until tomorrow. You can lift a corner (it bows out towards you) to peek at tomorrow's sheet, about a third of the way, but it won't tear.
 - **After days away**, tear the missed sheets one by one, or press **Catch up**.
@@ -53,7 +58,7 @@ Settings:
 - board or bare stack;
 - English or Tamil;
 - paper sound (a procedural rip that plays only while paper is breaking; off by default);
-- 2027 test pad;
+- Open at login (Mac app);
 - reduced motion;
 - practice mode (tear freely without touching your progress);
 - window level (ordinary, behind app windows, above app windows).

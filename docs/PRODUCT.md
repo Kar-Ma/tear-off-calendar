@@ -41,9 +41,13 @@ The owner agreed with this change after Claude's review.
 - Practice mode tears without limit and never touches real progress.
 - **Peeking is limited:** today's sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).
 
-## 2027 test pad (owner's request, 2 November 2026; temporary)
+## 2027 test pad (2 November to December 2026; removed)
 
-While the tear is being tuned, the owner wants a simple pad to test with: the **2027 calendar from 1 January**, every sheet tearable, and a **Reset to 1 January** button. It was on by default while the tear was tuned; since 4 November 2026 it is **off by default** (testers expect a real calendar) and can be switched on in Settings ("2027 test pad"). It keeps its own day and undo (`padDay`, `padUndo` in `src/state.js`), so the daily calendar is untouched. Practice mode is hidden while the pad is on, and switching the pad on or off ends practice, so only one mode is ever active. Remove it before release.
+While the tear was being tuned, the owner asked for a 2027 pad starting on 1 January where every sheet tears, with **Reset to 1 January**. It was off by default from 4 November and was **removed before the public beta** (December 2026), as planned. Practice mode (Settings → Try the tear) covers tearing freely, and the stress probe now uses it.
+
+## Public beta (December 2026)
+
+The owner wants to launch from GitHub: the website on GitHub Pages and the downloads on GitHub Releases (docs/RELEASE.md). The website embeds the real browser build of the calendar, so a visitor can tear a sheet before downloading. A first visit starts on yesterday's sheet, exactly like a fresh install.
 
 ## The tear
 

@@ -277,6 +277,21 @@ main {
 body.native #level {
   max-width: 160px;
 }
+body.web .nativeOnly {
+  display: none;
+}
+body.embed {
+  background: transparent;
+  min-height: 0;
+  padding-top: 8px;
+}
+body.embed #hide,
+body.embed #handle > span {
+  visibility: hidden;
+}
+body.embed #handle {
+  cursor: default;
+}
 [hidden] {
   display: none !important;
 }

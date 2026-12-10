@@ -1,5 +1,17 @@
 # Verification record
 
+## 10 December 2026: release preparation and the website
+
+- `npm test`: 43 pass. The pad test is replaced by one that loads an old save with `pad`, `padDay` and `padUndo` and checks the daily calendar is untouched.
+- `./build-mac.sh` builds a universal binary (`lipo -archs`: x86_64 arm64) with the new bundle id, the icon and version 0.9.0 (build 30).
+- **Stress probe in real WebKit** (review copy, now in practice mode): `"fails":0`, 25 of 25, ending idle (busy false, 2D sheet visible).
+- **Website** (`npm run site`, served locally, checked in the in-app browser): the embedded calendar loads with no console errors; a first visit shows yesterday (9 Dec) and Tear sheet revealed today (10 Dec) with Undo; at 375 px wide there is no sideways scroll and the frame resizes to the calendar (606 px).
+- **Not verified:**
+  - The release app was not opened by hand. The first-launch popover, the About panel, Open at login (including after a real log-in) and the defaults migration have not been seen working.
+  - The x86_64 slice has not run on an Intel Mac or under Rosetta.
+  - `tools/release/release.sh` has not run: there is no Developer ID yet. Only its syntax was checked (`sh -n`).
+  - The GitHub Pages workflow has not run (the repository is private and Pages is not enabled).
+
 ## 10 November 2026: the sheet layout as data
 
 - **Pixels unchanged:** before the change, 160 sheets (every 9th day from 1 Nov 2026, English and Tamil, scales 1 and 2, with a pack switch in the history) were rendered in headless WebKit and their pixels hashed. The hashes were identical twice in a row before the change, and identical after it.

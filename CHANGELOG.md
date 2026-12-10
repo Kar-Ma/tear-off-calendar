@@ -2,6 +2,15 @@
 
 Newest first. Each entry says what changed and why. The commit messages have the full detail and evidence.
 
+## Unreleased: release preparation and the website (10 December 2026)
+
+- **Release identity:** bundle id `io.github.kar-ma.tear-off-calendar` (was `local.dayleaf.prototype`), version 0.9.0, an app icon drawn from the calendar's own date face (`tools/icon/`), an About panel with credits, and a universal build for Apple Silicon and Intel. The prototype's progress and window position are copied over once on first launch.
+- **Open at login**, in the menu-bar menu and in Settings, and a one-time popover on first launch that points at the menu-bar icon (a menu-bar-only app is otherwise easy to lose).
+- **The 2027 test pad is gone**, as planned before release. Old saves still load. The stress probe uses practice mode instead.
+- Settings no longer says "Development content… sheets repeat"; it credits the public-domain sources instead.
+- **Website** (`site/`, `npm run site`): a landing page for GitHub Pages that embeds the real calendar, so visitors can tear a sheet, plus install steps and questions. A workflow publishes it on every push to `main`.
+- **Release script** (`tools/release/release.sh`): Developer ID signing, notarization and stapling. Untested until there is a Developer ID. The plan and the QA checklist are in docs/RELEASE.md.
+
 ## Unreleased: the sheet layout as data (10 November 2026)
 
 - **Declarative layout:** every box, rule, heading and text block of the sheet is now described in `src/layout.js`, and `src/sheet.js` draws from that list instead of hardcoded calls. Sheets look exactly as before: 160 sheets (40 dates, English and Tamil, two scales) are pixel-identical in WebKit.
