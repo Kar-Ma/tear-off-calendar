@@ -1,6 +1,6 @@
 # Working on Tear Off Calendar (for Codex, Claude and people)
 
-Read [docs/HANDOFF.md](docs/HANDOFF.md) first (state, decisions, every hand-test round and what's next), then [README.md](README.md), [docs/PRODUCT.md](docs/PRODUCT.md) (decisions the owner made), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TEAR.md](docs/TEAR.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md). [CHANGELOG.md](CHANGELOG.md) summarises what changed and why.
+Read [docs/HANDOFF.md](docs/HANDOFF.md) first (and [docs/EXPLORE.md](docs/EXPLORE.md) for the owner's next design explorations) (state, decisions, every hand-test round and what's next), then [README.md](README.md), [docs/PRODUCT.md](docs/PRODUCT.md) (decisions the owner made), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TEAR.md](docs/TEAR.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md). [CHANGELOG.md](CHANGELOG.md) summarises what changed and why.
 
 ## Before every commit
 

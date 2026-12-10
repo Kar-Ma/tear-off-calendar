@@ -75,6 +75,8 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
+The owner's next design explorations, written up with options in [EXPLORE.md](EXPLORE.md): settings on the back of a flipping board, and a torn sheet that falls across the whole screen.
+
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
 2. **Feel details** from the owner's next sessions. The tuning table in docs/TEAR.md maps a complaint to a parameter. Re-run `npm test` and the stress probe after any change.
 3. **Content:** a fluent-Tamil skim of the new Tamil packs; an editorial check of the day notes (docs/CONTENT.md), and fluent Tamil review, including இன்றைய அறிவுரை. Optionally, leave rejected items and `source` fields out of the bundle (2.58 MB now, all text).
