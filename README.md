@@ -1,6 +1,10 @@
 # Tear Off Calendar
 
-A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Former working names: Dayleaf and, in an external concept, Kizhi.
+A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Each morning you tear yesterday's sheet to reveal today: a riddle (answered on tomorrow's sheet), a whimsical forecast, a line of public-domain wisdom, Embrace/Avoid, and something fun about the day. Former working names: Dayleaf and, in an external concept, Kizhi.
+
+**Try it and download it at https://kar-ma.github.io/tear-off-calendar/** (Mac, macOS 13 or later).
+
+**Make it with us.** The sheet is built from blocks, and each block takes its text from a pack: a JSON file anyone can write. New packs, languages, boards and fixes are welcome, and so are forks that take it somewhere this project won't. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Code is MIT ([LICENSE](LICENSE)); original writing is CC BY 4.0 and quotations are public domain ([content/LICENSE.md](content/LICENSE.md)).
 
 **Status: preparing a free public beta (0.9.0) for 1 January 2027.** Built on 2 November 2026 and reworked over five rounds of the owner's hand testing; see docs/HANDOFF.md and CHANGELOG.md. The tear is signed off, every block has a year of content in English and Tamil, and the app is a universal (Apple Silicon and Intel) build for macOS 13 or later. What's left before launch is in [docs/RELEASE.md](docs/RELEASE.md): Developer ID signing and notarization, Sparkle updates and a by-hand QA pass. There's no Windows build yet.
 

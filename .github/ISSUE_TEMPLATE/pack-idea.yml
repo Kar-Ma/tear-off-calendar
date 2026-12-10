@@ -1,0 +1,47 @@
+name: Pack idea
+description: Suggest something for a block of the sheet (wisdom, puzzle, forecast, Embrace/Avoid, the day note) or a new language.
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Have a look at "What goes in the main calendar" in CONTRIBUTING.md first. Ideas that don't fit the main app (astrology, for example) are perfect for a fork.
+  - type: dropdown
+    id: block
+    attributes:
+      label: Which block?
+      options:
+        [
+          Wisdom,
+          Puzzle,
+          Forecast,
+          Embrace / Avoid,
+          Something about the day,
+          A new language,
+          Something else,
+        ]
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would appear on the sheet, and why would someone enjoy reading it every morning?
+    validations:
+      required: true
+  - type: textarea
+    id: samples
+    attributes:
+      label: Three sample items
+      description: As they would print on the sheet.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source (for quotations)
+      description: The public-domain text and translation, with a link. Quotations must be word for word.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help write it?
+      options:
+        - label: I'd like to write or curate this pack myself

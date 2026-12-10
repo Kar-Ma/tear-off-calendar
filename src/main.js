@@ -10,7 +10,15 @@
 //   tear.js       pointer/keyboard controller tying physics, view, sound and haptics
 //   audio.js      procedural tear sound
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
-import { STORAGE_KEY, choosePack, readState, newestState, canTear, sheetsBehind } from './state.js';
+import {
+  STORAGE_KEY,
+  choosePack,
+  readState,
+  newestState,
+  defaultState,
+  canTear,
+  sheetsBehind,
+} from './state.js';
 import { contentFor, LABELS } from './content.js';
 import { SLOT_NAMES, catalogue, familyOn, activePack, approved } from './packs.js';
 import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
@@ -55,7 +63,13 @@ function bridge(action, value) {
 
 // The native shell's copy (injected at document start) and localStorage can disagree after
 // a reload; take the newer one by save count.
-let state = newestState(dateKey(), window.DAYLEAF_STATE, storage.get());
+// On the website every visit starts a few sheets back and nothing is saved, so every
+// visitor (returning ones too) gets to tear, then meets today's sheet, which stays up.
+// Saving there made the demo a dead end after the first tear (owner, 10 Dec 2026).
+const DEMO_SHEETS = 3;
+let state = embedded
+  ? { ...defaultState(dateKey()), day: addDays(dateKey(), -DEMO_SHEETS) }
+  : newestState(dateKey(), window.DAYLEAF_STATE, storage.get());
 // Practice is a session-only mode on top of the daily calendar. `mode()` is the single
 // source of truth for which sheet is on top.
 let practice = false;
@@ -63,7 +77,7 @@ let practiceDay = state.day;
 
 function persist() {
   state.rev = (state.rev || 0) + 1;
-  storage.set(state);
+  if (!embedded) storage.set(state);
   bridge('save', JSON.stringify(state));
 }
 
@@ -320,10 +334,15 @@ const tear = createTearController({
   haptic: kind => native && bridge('haptic', kind),
   onLockedTug: () =>
     status(
-      L(
-        'That’s today’s sheet: it stays up until tomorrow. Peek all you like.',
-        'இது இன்றைய தாள்: நாளை வரை இருக்கும்.',
-      ),
+      embedded
+        ? L(
+            'That’s today’s sheet: it stays up until tomorrow. Reload the page to tear again.',
+            'இது இன்றைய தாள்: நாளை வரை இருக்கும். மீண்டும் கிழிக்கப் பக்கத்தைப் புதுப்பிக்கவும்.',
+          )
+        : L(
+            'That’s today’s sheet: it stays up until tomorrow. Peek all you like.',
+            'இது இன்றைய தாள்: நாளை வரை இருக்கும்.',
+          ),
     ),
   onTorn: ({ all }) => {
     const old = current();

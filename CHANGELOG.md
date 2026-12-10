@@ -10,6 +10,8 @@ Newest first. Each entry says what changed and why. The commit messages have the
 - Settings no longer says "Development content… sheets repeat"; it credits the public-domain sources instead.
 - **Website** (`site/`, `npm run site`): a landing page for GitHub Pages that embeds the real calendar, so visitors can tear a sheet, plus install steps and questions. A workflow publishes it on every push to `main`.
 - **Public repository:** the project moved to a fresh public `Kar-Ma/tear-off-calendar` with `docs/references/` (third-party calendar photos) removed from its history. The original is now the private `Kar-Ma/tear-off-calendar-dev` (docs/RELEASE.md, "Hosting").
+- **An open project:** an MIT licence for the code and CC BY 4.0 for original writing (`content/LICENSE.md`), CONTRIBUTING.md (how to add a pack, and what goes in the main calendar), a code of conduct, issue templates (pack idea, bug), a pull-request template, and a Checks workflow that runs format, tests and build on every pull request. The website gains "Make it with us".
+- **Fixed: the website demo stopped tearing** after one visit. It saved progress like the app, so once a visitor had torn yesterday's sheet, every later visit opened on today's sheet, which can't be torn. The demo now starts three sheets back on every visit and never saves.
 - **Release script** (`tools/release/release.sh`): Developer ID signing, notarization and stapling. Untested until there is a Developer ID. The plan and the QA checklist are in docs/RELEASE.md.
 
 ## Unreleased: the sheet layout as data (10 November 2026)

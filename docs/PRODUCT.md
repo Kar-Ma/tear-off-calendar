@@ -45,6 +45,10 @@ The owner agreed with this change after Claude's review.
 
 While the tear was being tuned, the owner asked for a 2027 pad starting on 1 January where every sheet tears, with **Reset to 1 January**. It was off by default from 4 November and was **removed before the public beta** (December 2026), as planned. Practice mode (Settings → Try the tear) covers tearing freely, and the stress probe now uses it.
 
+## An open project (owner, 10 December 2026)
+
+The owner wants to keep designing this with other people. The repository is public. Contributors add packs (the modular blocks make daily-changing text easy to add), languages, boards and fixes through pull requests, and anyone can fork it and make their own version. The main calendar keeps its point of view: secular, with no real astrology. As the owner put it, someone who wants astrology is free to fork and build it. CONTRIBUTING.md has the rules for what goes in the main calendar. Licences: code MIT, original writing and the board CC BY 4.0, and quotations from public-domain sources only.
+
 ## Public beta (December 2026)
 
 The owner wants to launch from GitHub: the website on GitHub Pages and the downloads on GitHub Releases (docs/RELEASE.md). The website embeds the real browser build of the calendar, so a visitor can tear a sheet before downloading. A first visit starts on yesterday's sheet, exactly like a fresh install.
