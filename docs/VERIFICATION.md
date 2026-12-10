@@ -8,6 +8,7 @@
 - **`tools/release/update-test.sh` passes:** the 0.0.1 build, pointed at a local appcast, found 0.0.2, downloaded it, accepted its EdDSA signature (throwaway key) and replaced itself on disk; the replaced app's signature verifies. It did not relaunch in this silent install-now path (the test's own delegate hook); the normal path, through Sparkle's window, was not exercised.
 - **Idle cost:** at rest over 60 s, the app plus its WebKit processes used 0.00 s with the updater running and 0.01 s without.
 - `npm test` 43 pass.
+- **The real update key** was created in the owner's login keychain (`generate_keys`); a signature made with it verifies against `native/sparkle-public-key.txt` (checked with Node's Ed25519). Only Developer ID builds carry it; an ad-hoc build's Info.plist has no `SUPublicEDKey`.
 - **Not verified:** a Developer ID-signed update (needs the owner's certificate); Sparkle's update window and the gentle-reminder badge on screen; an update from a real GitHub Release and the live appcast.
 
 ## 10 December 2026: release preparation and the website

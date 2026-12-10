@@ -66,7 +66,7 @@ One-time setup, with the owner's Apple Developer account (US$99 a year):
 
 1. Create a **Developer ID Application** certificate and install it in the login keychain.
 2. Store notarization credentials: `xcrun notarytool store-credentials tear-off-notary --apple-id … --team-id … --password <app-specific password>`.
-3. **The update-signing key (once, ever):** `tools/release/fetch-sparkle.sh && vendor/sparkle/bin/generate_keys`. It stores the private key in the login keychain and prints the public key. Put the public key (just the base64 string) in `native/sparkle-public-key.txt` and commit it. **Back up the private key** (`generate_keys -x <file>`, kept somewhere safe and never committed): if it's lost, existing installs can never be updated again.
+3. **The update-signing key (once, ever; done 10 Dec 2026, public key committed):** `tools/release/fetch-sparkle.sh && vendor/sparkle/bin/generate_keys`. It stores the private key in the login keychain and prints the public key. Put the public key (just the base64 string) in `native/sparkle-public-key.txt` and commit it. **Back up the private key** (`generate_keys -x <file>`, kept somewhere safe and never committed): if it's lost, existing installs can never be updated again.
 
 Each release:
 
@@ -82,7 +82,7 @@ gh release create v0.9.1 release/Tear-Off-Calendar.zip --notes "…"
 
 - **Sparkle 2.10.1**, pinned with its SHA-256 in `tools/release/fetch-sparkle.sh`, which `build-mac.sh` runs. It is downloaded into `vendor/sparkle/` (not committed) and embedded in `Contents/Frameworks` without its XPC services (the app isn't sandboxed).
 - **Feed:** `https://kar-ma.github.io/tear-off-calendar/appcast.xml`, which is `site/appcast.xml` published by the website workflow. Each item's zip is the GitHub Release asset, with an EdDSA signature the app checks before installing.
-- **In the app:** "Check for Updates…" and "Check for updates automatically" in the menu-bar menu; a check once a day by default. A scheduled check that finds an update doesn't open a window: it badges the menu-bar icon and renames the menu item ("gentle reminders"). Builds without `native/sparkle-public-key.txt` (development builds) never check and hide both items.
+- **In the app:** "Check for Updates…" and "Check for updates automatically" in the menu-bar menu; a check once a day by default. A scheduled check that finds an update doesn't open a window: it badges the menu-bar icon and renames the menu item ("gentle reminders"). Only Developer ID builds carry the public key (`native/sparkle-public-key.txt`); ad-hoc development builds never check and hide both items, so builds from source never replace themselves with a release.
 - **Signing:** a Developer ID build signs Sparkle's `Autoupdate`, `Updater.app`, the framework and the app, inside out, with the hardened runtime. Ad-hoc development builds are signed **without** the hardened runtime, because its library validation refuses a framework that isn't signed by the app's own team, and ad-hoc signatures have none (the app crashed at launch, 10 Dec).
 - **Testing:** `tools/release/update-test.sh` builds 0.0.1 and 0.0.2 under a test bundle id with a throwaway key, serves a local appcast, and checks that the old app replaces itself. It doesn't touch the real preferences, key or feed.
 

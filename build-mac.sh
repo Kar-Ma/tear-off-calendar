@@ -8,17 +8,22 @@
 #
 # The version comes from package.json; the build number is the commit count.
 #
-# Updates (Sparkle, vendor/sparkle via tools/release/fetch-sparkle.sh): the build carries the
-# public half of the update-signing key from native/sparkle-public-key.txt when that file
-# exists (docs/RELEASE.md). Without it the app never checks for updates. SPARKLE_PUBLIC_KEY
-# overrides the file (used by the update test).
+# Updates (Sparkle, vendor/sparkle via tools/release/fetch-sparkle.sh): a Developer ID build
+# carries the public half of the update-signing key, native/sparkle-public-key.txt
+# (docs/RELEASE.md). Ad-hoc development builds don't, so builds from source never check the
+# live feed or replace themselves with a release. SPARKLE_PUBLIC_KEY sets a key for any
+# build (used by the update test).
 set -eu
 cd "$(dirname "$0")"
 npm run build
 tools/release/fetch-sparkle.sh
 SPARKLE=vendor/sparkle/Sparkle.framework
 FEED_URL="https://kar-ma.github.io/tear-off-calendar/appcast.xml"
-PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-$(cat native/sparkle-public-key.txt 2>/dev/null || true)}"
+SIGN_IDENTITY="${SIGN_IDENTITY:--}"
+PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-}"
+if [ -z "$PUBLIC_KEY" ] && [ "$SIGN_IDENTITY" != "-" ]; then
+  PUBLIC_KEY=$(cat native/sparkle-public-key.txt)
+fi
 UPDATE_KEYS=""
 if [ -n "$PUBLIC_KEY" ]; then
   UPDATE_KEYS="<key>SUPublicEDKey</key><string>$PUBLIC_KEY</string>"
@@ -29,7 +34,6 @@ BUNDLE_ID="${BUNDLE_ID:-io.github.kar-ma.tear-off-calendar}"
 VERSION="${VERSION:-$(node -p "require('./package.json').version")}"
 SWIFT_SOURCE="${SWIFT_SOURCE:-native/Dayleaf.swift}"
 BUILD="${BUILD:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
-SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 CACHE=$(mktemp -d)
 
 rm -rf "$APP"
