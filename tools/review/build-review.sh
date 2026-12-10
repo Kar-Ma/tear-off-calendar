@@ -49,7 +49,10 @@ s = s.replace('            let point = NSPoint(x: p.x, y: content.bounds.height 
 open(p, 'w').write(s)
 PY
 swiftc "$REVIEW_DIR/Review.swift" -o "$APP/Contents/MacOS/Dayleaf" -framework Cocoa -framework WebKit -framework ServiceManagement \
+  -F "$ROOT/vendor/sparkle" -framework Sparkle -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
   -target "$(uname -m)-apple-macos13.0" -module-cache-path "$REVIEW_DIR/swiftcache"
-codesign --force --options runtime --sign - "$APP" >/dev/null 2>&1
+# Ad hoc and without the hardened runtime, like build-mac.sh's ad hoc builds: with the
+# runtime, library validation refuses the embedded ad hoc Sparkle framework.
+codesign --force --sign - "$APP" >/dev/null 2>&1
 ("$APP/Contents/MacOS/Dayleaf" > "$REVIEW_DIR/debug.log" 2>&1 &)
 echo "Review copy running; log: $REVIEW_DIR/debug.log"

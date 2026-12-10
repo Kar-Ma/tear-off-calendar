@@ -26,8 +26,11 @@ Apple Silicon Mac, macOS 27, external 1920 × 1050 display, window visible, no i
 | This branch                                 | 0.00 s per 60 s                    | ~210 MB      |
 | Blank page in the same shell, for reference | ~0                                 | ~170 MB      |
 | 0.9.0 with Sparkle running (10 Dec 2026)    | 0.00 s per 60 s (0.01 s without)   | not measured |
+| 0.9.0-rc.1, notarized (10 Dec 2026)         | 0.00 s per 70 s at steady state    | ~238 MB      |
 
 Sparkle (release builds only) adds one standing timer for its once-a-day update check; measured with the updater started against an unreachable feed, the app and its WebKit processes used no measurable CPU at rest.
+
+For 0.9.0-rc.1 the first 70 s window after launch read 0.08 s (start-up settling, including Sparkle's first check); the next 70 s read 0.00 s in the app and all three WebKit processes. After a hover and three tears (review copy, same source), audio was suspended within 3 s, WebGL released within 25 s (20 s by design; 7 s after a hover alone), and the WebKit processes then used 0.00 s over 60 s.
 
 0.1.0's idle cost came from a 60-second `setInterval` that regenerated two 1200 × 850 textures and re-rendered WebGL, and from a WebGL context kept alive permanently.
 

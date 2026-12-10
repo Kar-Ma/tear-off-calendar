@@ -1,5 +1,15 @@
 # Verification record
 
+## 10 December 2026: first signed release candidate and idle cost (#6)
+
+- **Signing:** a new Developer ID Application certificate (Karthik Mahadevan B.V., 9PM25HR9FX, valid to Jan 2028) was created from a request made on the build Mac. Double-clicking the `.cer` did not make a usable identity; `security import` into the login keychain, with Apple's Developer ID G2 intermediate, did (`security find-identity -v -p codesigning`: 1 valid).
+- **`tools/release/release.sh`** ran for the first time: tests 43 pass, universal build 0.9.0 (37), notarization Accepted, ticket stapled, `spctl`: `source=Notarized Developer ID`. A copy unzipped from the release zip and given a quarantine flag also passes Gatekeeper. The app carries `SUPublicEDKey`, and the zip is EdDSA-signed.
+- **Published** as the pre-release [v0.9.0-rc.1](https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.0-rc.1); the zip downloaded back from GitHub is byte-identical. `releases/latest/download/...` still 404s, as intended for a pre-release. The appcast entry was not committed.
+- **Idle cost, release build:** 0.00 s over 70 s at steady state across the app and its three WebKit processes (the first 70 s after launch read 0.08 s); ~238 MB summed RSS.
+- **After interaction** (review copy, probe with sound on): WebGL released 5 s after a hover alone, audio suspended within 3 s of the last tear and WebGL released within 25 s; then 0.00 s over 60 s in the WebKit processes. All three tears committed.
+- **Fixed:** `tools/review/build-review.sh` had not been updated for Sparkle and would no longer compile; it now links Sparkle and signs ad hoc without the hardened runtime (as `build-mac.sh` does).
+- **Not verified:** the Intel slice (Rosetta is not installed on the build Mac) [#4](https://github.com/Kar-Ma/tear-off-calendar/issues/4); the release build's first launch on a clean Mac, and the update window on screen.
+
 ## 10 December 2026: auto-updates (Sparkle)
 
 - Sparkle 2.10.1 downloaded from its GitHub release (owner's OK); SHA-256 `1a856d2a…cf27` matches the digest GitHub publishes for the asset.

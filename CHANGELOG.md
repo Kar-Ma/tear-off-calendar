@@ -13,7 +13,8 @@ Newest first. Each entry says what changed and why. The commit messages have the
 - **An open project:** an MIT licence for the code and CC BY 4.0 for original writing (`content/LICENSE.md`), CONTRIBUTING.md (how to add a pack, and what goes in the main calendar), a code of conduct, issue templates (pack idea, bug), a pull-request template, and a Checks workflow that runs format, tests and build on every pull request. The website gains "Make it with us".
 - **Fixed: the website demo stopped tearing** after one visit. It saved progress like the app, so once a visitor had torn yesterday's sheet, every later visit opened on today's sheet, which can't be torn. The demo now starts three sheets back on every visit and never saves.
 - **Auto-updates (Sparkle 2.10.1):** "Check for Updates…" and an automatic once-a-day check; a scheduled update badges the menu-bar icon instead of opening a window. The feed is `site/appcast.xml` on the website, and `release.sh` signs each release for it. `tools/release/update-test.sh` proves an old build replaces itself with a new one. Development builds no longer use the hardened runtime, which refused to load the embedded framework.
-- **Release script** (`tools/release/release.sh`): Developer ID signing, notarization and stapling. Untested until there is a Developer ID. The plan and the QA checklist are in docs/RELEASE.md.
+- **Release script** (`tools/release/release.sh`): Developer ID signing, notarization and stapling. The plan and the QA checklist are in docs/RELEASE.md.
+- **First signed release candidate:** [v0.9.0-rc.1](https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.0-rc.1), notarized and accepted by Gatekeeper, published as a GitHub pre-release. Idle cost in the release build is still zero, including after a hover and after tears. The review-copy script links Sparkle again.
 
 ## Unreleased: the sheet layout as data (10 November 2026)
 
