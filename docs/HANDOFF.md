@@ -69,6 +69,8 @@ Codex reviewed `5a37995` independently (3 Nov). Its three bugs are fixed: state 
 
 **10 December:** release preparation for a free public beta on 1 January 2027, hosted entirely on GitHub (website on Pages, downloads on Releases). Done: the release bundle id with a migration, version 0.9.0, the icon, About, a universal build, Open at login, a first-launch hint, the test pad removed, and a website in `site/` that embeds the real calendar. Waiting on the owner: an Apple Developer ID for signing and notarization, a public repository (or a separate public one) for Pages and Releases, and the OK to download Sparkle. **docs/RELEASE.md has the status table, hosting options and the QA checklist.**
 
+**10 December, later:** the project is public and open to contributors (Kar-Ma/tear-off-calendar; the private archive is Kar-Ma/tear-off-calendar-dev). The launch plan is tracked as the [0.9 public beta milestone](https://github.com/Kar-Ma/tear-off-calendar/milestone/1) with one issue per step; docs/RELEASE.md has the week-by-week schedule.
+
 ## What is next (tinkering and details)
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
