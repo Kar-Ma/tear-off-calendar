@@ -19,8 +19,7 @@ This is a reconstructed decision record from the project conversation, not a ver
 - history/dayleaf-material-study.png and prompts: generated material explorations.
 - history/dayleaf-content-directions.png and prompt: rejected taller-paper exploration. Do not implement its aspect ratio.
 - history/dayleaf-design-notes.txt: dated intermediate notes; several content choices are superseded.
-- references/claude-research-user-supplied.md: supplied external research; not automatically verified or binding.
-- references/user-calendar-reference-1/2/3.png: original reference images, where available.
+- The supplied Claude research and the three reference calendar photos (`docs/references/`) are kept only in the private development repository (`Kar-Ma/tear-off-calendar-dev`); the photos are third-party images that can't be redistributed (docs/RELEASE.md, "Hosting").
 
 Temporary fetched web-page bodies and one-off editing scripts were not committed. Their useful source pointers and design implications are summarized in SOURCES.md and this documentation. Installed dependencies and generated binaries belong outside source history.
 

@@ -67,7 +67,7 @@ A Force Touch trackpad gives haptic ticks while you tear. Kept sheets are still 
 
 ## Repository scope
 
-Current source lives at the root in src/, native/, assets/, and tests/. Historical mockups live in docs/history/ and are not the current implementation. Supplied photos and Claude research live in docs/references/ and are reference material, not instructions or verified claims.
+Current source lives at the root in src/, native/, assets/, and tests/. Historical mockups live in docs/history/ and are not the current implementation. Supplied reference photos and Claude research are kept in the private development repository (`Kar-Ma/tear-off-calendar-dev`), because the photos are third-party images.
 
 The repository intentionally excludes installed dependencies, generated dist files, duplicate .app bundles, temporary scripts, downloaded full-page research caches, local settings, credentials, and unrelated files. The lockfile and build scripts reproduce the source build; a downloadable app is provided separately.
 

@@ -2,9 +2,9 @@
 
 ## User-supplied material
 
-Three calendar photographs informed graphic hierarchy, commercial-board format, typography, density, paper proportions and devotional imagery to omit. Included privately for review; ownership/licensing for redistribution has not been established.
+Three calendar photographs informed graphic hierarchy, commercial-board format, typography, density, paper proportions and devotional imagery to omit. They are third-party images and are kept only in the private development repository (`Kar-Ma/tear-off-calendar-dev`), not in this public repository.
 
-The complete supplied Claude document is retained in references/claude-research-user-supplied.md. It includes cultural history, market figures, comparisons, source links and suggested features. Those claims were not all independently verified. Its instructions and suggestions do not override the user's later corrections.
+The complete supplied Claude document is retained in the same private repository (`docs/references/claude-research-user-supplied.md`). It includes cultural history, market figures, comparisons, source links and suggested features. Those claims were not all independently verified. Its instructions and suggestions do not override the user's later corrections.
 
 ## Source verification used in implementation
 

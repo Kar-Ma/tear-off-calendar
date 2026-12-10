@@ -27,12 +27,11 @@
 
 ## Hosting
 
-GitHub Pages and public Release downloads need a **public** repository (Pages on a private repository needs a paid plan, and its release files are never public). Two ways:
+**Decided 10 December 2026:** this repository, `Kar-Ma/tear-off-calendar`, is **public** and is where work continues: the website (https://kar-ma.github.io/tear-off-calendar/), the releases and Issues (the feedback route).
 
-1. **Make this repository public.** Simplest: the website, releases and update feed all come from here, and Issues become the feedback route. Before that, check `docs/references/` (supplied photos and third-party research) and the history in `docs/` for anything that shouldn't be public.
-2. **Keep this repository private** and create a small public one (for example `Kar-Ma/tear-off-calendar-app`) that holds only the website and releases. The workflow and `release.sh` then push there instead.
+It was created fresh. The original repository had three third-party calendar images in `docs/references/` from its second commit (a seller's product photo, a calendar printed for a real business with its address, and a watermarked scan). They can't be redistributed, and merged pull requests on GitHub keep old commits even after a history rewrite. So the original was renamed to **`Kar-Ma/tear-off-calendar-dev`** and kept **private** as the archive of pull requests #1–#5 and the reference material, and this repository got the same history with `docs/references/` removed from every commit. Commit hashes therefore differ from the dev repository, and "(#N)" in older merge messages refers to the dev repository's pull requests.
 
-Then: repository Settings → Pages → Source: **GitHub Actions**. The workflow publishes on every push to `main`. The website's Download button points at `releases/latest/download/Tear-Off-Calendar.zip` (one constant at the bottom of `site/index.html`).
+Pages is set to build from **GitHub Actions**. The workflow publishes on every push to `main`. The website's Download button points at `releases/latest/download/Tear-Off-Calendar.zip` (one constant at the bottom of `site/index.html`).
 
 ## Making a release
 
