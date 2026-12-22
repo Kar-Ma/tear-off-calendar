@@ -52,7 +52,7 @@ const sheetFragment = /* glsl */ `
     vec3 col = c.rgb;
     if (!gl_FrontFacing) {
       n = -n;
-      col = vec3(0.93, 0.905, 0.845);
+      col = vec3(0.945, 0.878, 0.79);
     }
     float shade = clamp(1.0 + 0.5 * (dot(n, L) - L.z), 0.78, 1.06);
     vec2 edge = (1.0 - abs(vScreen)) * 0.5 * viewport; // px to the nearest edge, per axis

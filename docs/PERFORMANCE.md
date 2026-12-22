@@ -27,6 +27,7 @@ Apple Silicon Mac, macOS 27, external 1920 × 1050 display, window visible, no i
 | Blank page in the same shell, for reference | ~0                                 | ~170 MB      |
 | 0.9.0 with Sparkle running (10 Dec 2026)    | 0.00 s per 60 s (0.01 s without)   | not measured |
 | 0.9.0-rc.1, notarized (10 Dec 2026)         | 0.00 s per 70 s at steady state    | ~238 MB      |
+| Offset-print look, dev build (22 Dec 2026)  | 0.00 s per 60 s                    | ~234 MB      |
 
 Sparkle (release builds only) adds one standing timer for its once-a-day update check; measured with the updater started against an unreachable feed, the app and its WebKit processes used no measurable CPU at rest.
 

@@ -22,13 +22,15 @@ Tauri was considered in planning. The development Mac had no Rust toolchain, so 
 | `tools/content/`                  | `draft.mjs` (draft items with Claude; quotations only from a supplied source text, checked word for word) and `review.mjs` (local review page on the real sheet renderer).        |
 | `src/layout.js`                   | The sheet layout as data: every box, rule, heading and text block, with its position, width, design size and line limits (see "Layout" below).                                    |
 | `src/sheet.js`                    | Draws the layout at device resolution (text measured and fitted per block, `fitReport`), paper grain, per-date tear lines, torn-fibre edges, the stub fringe, and the plain text. |
+| `src/print.js`                    | The offset-print look: paper and ink colours, the speckle tile, and `printPlate`, which prints one layer of ink onto the paper. Used by `sheet.js` once per rendered sheet        |
+| `tools/art/halftone.sh`           | Prints `assets/board.jpg` from the smooth master `tools/art/board-master.png` (done offline because WKWebView can't read the pixels of `file://` images)                          |
 | `tools/layout/`                   | The fit check: `npm run fit` measures every text the sheet can show in headless WebKit and writes `content/fit-report.json`.                                                      |
 | `src/physics.js`                  | Paper simulation: Verlet + XPBD grid, binding fracture, reach limit, fall with air drag. Pure JS; no DOM.                                                                         |
 | `src/tear.js`                     | Tear controller: pointer, keyboard and scripted input → simulation → overlay, sound and haptics; lifecycle; recovery when the window is hidden.                                   |
 | `src/tear-view.js`                | Full-window WebGL overlay used only while a sheet moves, with custom sheet and shadow shaders; two mesh slots (the sheet in hand and the one falling); lazy creation and release. |
 | `src/audio.js`                    | Procedural tear sound (power-law crackle, rip bed, rustle, snap).                                                                                                                 |
 | `src/index.html`, `src/style.css` | Board, stack edges, canvases (`#under`, `#top`, `#stubs`), the input layer (`#canvasHost`), controls, settings, and the readable-text alternative.                                |
-| `native/Dayleaf.swift`            | Menu bar, window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                                                       |
+| `native/Dayleaf.swift`            | Menu bar (and its icon with today's date), window levels, drag region, single instance, haptics, persistence, and date-change notifications.                                      |
 | `build.mjs` / `build-mac.sh`      | Clean `dist/`, bundle and copy assets, then build, sign (hardened runtime, ad hoc) and assemble the arm64 `.app` beside the repository.                                           |
 | `tests/*.test.mjs`                | `node:test` suites for calendar logic, packs, the layout and physics.                                                                                                             |
 

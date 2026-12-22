@@ -11,46 +11,90 @@
 import { parseDay, ordinal, daysInYear, addDays, daySerial } from './dates.js';
 import { contentFor, LABELS } from './content.js';
 import { LAYOUT, HEADING, sizeFor } from './layout.js';
+import {
+  PAPER,
+  INK,
+  HOLIDAY_INK,
+  PLATE,
+  PLATE_SHIFT,
+  INK_SPREAD,
+  printPlate,
+  rng,
+} from './print.js';
 
 export const SHEET_W = 1200;
 export const SHEET_H = 850;
 export const TEAR_Y = 26; // mean height of the tear line in sheet units
 export const STUB_H = 44; // height of the stub fringe canvas in sheet units
 const TEAR_POINTS = 241; // one point every 5 sheet units
-const PAPER = '#f4eddb';
 
 const fontFor = lang => (lang === 'ta' ? '"Tamil Sangam MN", sans-serif' : 'Arial, sans-serif');
 
-function rng(seed) {
-  let s = seed % 2147483647 || 1;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
+// --- Paper grain: one tile generated once and reused as a pattern. -----------------------
+//
+// Uncoated paper: a soft, uneven surface lit from the upper left, with short fibres lying in
+// it. Matte paper has no highlight of its own, so no gradient runs across the sheet (one used
+// to, and it read as gloss; owner, 22 Dec 2026).
 
-// --- Paper grain: one small tile generated once and reused as a pattern. ---------------
-
+const GRAIN = 512;
 let grainTile = null;
 function grain() {
   if (grainTile) return grainTile;
-  const c = document.createElement('canvas');
-  c.width = c.height = 256;
-  const g = c.getContext('2d');
   const r = rng(91);
-  for (let i = 0; i < 2600; i++) {
-    g.fillStyle = i % 3 === 0 ? 'rgba(92,71,38,.13)' : 'rgba(255,255,255,.24)';
-    g.fillRect(r() * 256, r() * 256, 1 + (i % 2), 1);
+  // Smooth random height, repeating at the tile's edges; `w` x `h` is the size of a bump.
+  const bumps = (w, h) => {
+    const nx = GRAIN / w;
+    const ny = GRAIN / h;
+    const lattice = Array.from({ length: nx * ny }, r);
+    return (x, y) => {
+      const cx = Math.floor(x / w);
+      const cy = Math.floor(y / h);
+      const u = x / w - cx;
+      const v = y / h - cy;
+      const at = (i, j) => lattice[((cy + j) % ny) * nx + ((cx + i) % nx)];
+      const top = at(0, 0) + (at(1, 0) - at(0, 0)) * u;
+      const low = at(0, 1) + (at(1, 1) - at(0, 1)) * u;
+      return top + (low - top) * v;
+    };
+  };
+  const layers = [
+    [bumps(2, 2), 0.5],
+    [bumps(8, 4), 1.1],
+    [bumps(16, 16), 1],
+  ];
+  const height = new Float32Array(GRAIN * GRAIN);
+  for (let y = 0; y < GRAIN; y++)
+    for (let x = 0; x < GRAIN; x++)
+      for (const [f, k] of layers) height[y * GRAIN + x] += f(x, y) * k;
+  // Fibres: short, slightly bent ridges in every direction.
+  for (let i = 0; i < 900; i++) {
+    let x = r() * GRAIN;
+    let y = r() * GRAIN;
+    let angle = r() * Math.PI;
+    const bend = (r() - 0.5) * 0.16;
+    for (let n = 6 + r() * 16; n > 0; n--) {
+      height[(Math.floor(y) & (GRAIN - 1)) * GRAIN + (Math.floor(x) & (GRAIN - 1))] += 0.3;
+      x += Math.cos(angle);
+      y += Math.sin(angle);
+      angle += bend;
+    }
   }
-  g.lineWidth = 0.7;
-  g.strokeStyle = 'rgba(104,87,51,.07)';
-  for (let i = 0; i < 110; i++) {
-    const x = r() * 256;
-    const y = r() * 256;
-    g.beginPath();
-    g.moveTo(x, y);
-    g.lineTo(x + 3 + (i % 7), y + (r() - 0.5) * 2);
-    g.stroke();
+  const c = document.createElement('canvas');
+  c.width = c.height = GRAIN;
+  const g = c.getContext('2d');
+  const image = g.createImageData(GRAIN, GRAIN);
+  for (let y = 0; y < GRAIN; y++) {
+    for (let x = 0; x < GRAIN; x++) {
+      const next = ((y + 1) & (GRAIN - 1)) * GRAIN + ((x + 1) & (GRAIN - 1));
+      const slope = height[next] - height[y * GRAIN + x]; // facing the light if positive
+      const o = (y * GRAIN + x) * 4;
+      const [red, green, blue, alpha] =
+        slope > 0 ? [255, 250, 238, slope * 0.36] : [104, 74, 40, -slope * 0.115];
+      image.data.set([red, green, blue, Math.min(1, alpha) * 255], o);
+    }
   }
-  grainTile = c;
-  return c;
+  g.putImageData(image, 0, 0);
+  return (grainTile = c);
 }
 
 function paper(g, x, y, w, h, tint = 0) {
@@ -217,7 +261,9 @@ function drawElement(g, el, v, t, lang, ink) {
     return g.stroke();
   }
   g.save();
-  g.fillStyle = el.color === 'paper' ? PAPER : ink;
+  g.fillStyle = ink;
+  // Reversed text is bare paper: a hole in the ink, not cream ink on top.
+  if (el.color === 'paper') g.globalCompositeOperation = 'destination-out';
   g.textAlign = el.align || 'left';
   if (el.type === 'labelled') {
     // A quiet label, then the text fitted into the rest of the line.
@@ -236,6 +282,12 @@ function drawElement(g, el, v, t, lang, ink) {
   if (el.centre) {
     const n = Math.min(r.baseLines, el.max);
     y = el.centre.top + (el.centre.height - (n - 1) * el.lineHeight - r.base) / 2 + r.base * 0.8;
+  }
+  if (el.block === 'date') {
+    g.lineJoin = 'round';
+    g.lineWidth = INK_SPREAD;
+    g.strokeStyle = ink;
+    r.lines.forEach((l, i) => g.strokeText(l, r.x, y + i * r.lineHeight));
   }
   r.lines.forEach((l, i) => g.fillText(l, r.x, y + i * r.lineHeight));
   fitReport[el.block] = {
@@ -274,12 +326,25 @@ export function sheetValues(k, lang, c) {
 
 function typeset(g, k, lang, c) {
   for (const key of Object.keys(fitReport)) delete fitReport[key];
-  const ink = [0, 6].includes(parseDay(k).getDay()) ? '#ac3025' : '#24231f';
+  const ink = [0, 6].includes(parseDay(k).getDay()) ? HOLIDAY_INK : INK;
   const v = sheetValues(k, lang, c);
   g.strokeStyle = ink;
   g.fillStyle = ink;
   g.lineWidth = 3;
   for (const el of LAYOUT) drawElement(g, el, v, LABELS[lang], lang, ink);
+}
+
+// The orange plate: the date again, slightly out of register. The date itself is knocked out
+// of it, so the dark ink prints on bare paper and keeps one even colour.
+const DATE = LAYOUT.find(el => el.block === 'date');
+function datePlate(g, k, lang, c) {
+  const v = sheetValues(k, lang, c);
+  g.save();
+  g.translate(...PLATE_SHIFT);
+  drawElement(g, DATE, v, LABELS[lang], lang, PLATE);
+  g.restore();
+  g.globalCompositeOperation = 'destination-out';
+  drawElement(g, DATE, v, LABELS[lang], lang, '#000');
 }
 
 const sheetCache = new Map();
@@ -296,14 +361,9 @@ export function renderSheet(k, lang, scale, { choices = [], content = null } = {
   const g = c.getContext('2d');
   g.scale(scale, scale);
   paper(g, 0, 0, SHEET_W, SHEET_H);
-  const shade = g.createLinearGradient(0, 0, SHEET_W, SHEET_H);
-  shade.addColorStop(0, 'rgba(124,95,45,.07)');
-  shade.addColorStop(0.25, 'rgba(255,255,255,.04)');
-  shade.addColorStop(0.8, 'rgba(124,95,45,.015)');
-  shade.addColorStop(1, 'rgba(124,95,45,.12)');
-  g.fillStyle = shade;
-  g.fillRect(0, 0, SHEET_W, SHEET_H);
-  typeset(g, k, lang, content || contentFor(k, lang, choices));
+  const values = content || contentFor(k, lang, choices);
+  printPlate(g, SHEET_W, SHEET_H, scale, 0.6, q => datePlate(q, k, lang, values));
+  printPlate(g, SHEET_W, SHEET_H, scale, 1, q => typeset(q, k, lang, values));
   // Cut away the binding band and give the edge torn fibres.
   const ys = tearLine(k);
   g.save();

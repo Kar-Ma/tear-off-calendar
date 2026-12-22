@@ -15,6 +15,87 @@ import WebKit
 /// progress of everyone who ran a build from source before the release id.
 let prototypeBundleID = "local.dayleaf.prototype"
 
+// MARK: menu-bar icon
+/// The menu-bar icon: a sheet with today's date under the torn stub of yesterday's (owner's
+/// pick, 22 Dec 2026). It is a template image, so macOS colours it to suit the menu bar, and
+/// it is drawn from shapes, so it is sharp on any display. Points, y up.
+enum MenuBarIcon {
+    static let size = NSSize(width: 20, height: 18)
+
+    static func image(day: Int, updateAvailable: Bool, fontURL: URL?) -> NSImage {
+        let font = dateFont(fontURL)
+        let image = NSImage(size: size, flipped: false) { _ in
+            draw(day: day, updateAvailable: updateAvailable, font: font)
+            return true
+        }
+        image.isTemplate = true
+        return image
+    }
+
+    /// The typeface of the big date on the sheet, read from the page's own font file.
+    private static func dateFont(_ url: URL?) -> NSFont {
+        let points: CGFloat = 11.4
+        if let url = url,
+            let fonts = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL)
+                as? [CTFontDescriptor],
+            let first = fonts.first
+        {
+            return CTFontCreateWithFontDescriptor(first, points, nil) as NSFont
+        }
+        return .systemFont(ofSize: points, weight: .heavy)
+    }
+
+    private static func draw(day: Int, updateAvailable: Bool, font: NSFont) {
+        guard let g = NSGraphicsContext.current?.cgContext else { return }
+        NSColor.black.set()
+
+        // The stub left in the binding: rounded on top, torn below.
+        let stub = NSBezierPath()
+        stub.move(to: NSPoint(x: 1, y: 13.6))
+        stub.line(to: NSPoint(x: 1, y: 15.8))
+        stub.appendArc(from: NSPoint(x: 1, y: 17), to: NSPoint(x: 2.2, y: 17), radius: 1.2)
+        stub.line(to: NSPoint(x: 17.8, y: 17))
+        stub.appendArc(from: NSPoint(x: 19, y: 17), to: NSPoint(x: 19, y: 15.8), radius: 1.2)
+        for step in 0...12 {
+            stub.line(to: NSPoint(x: 19 - 1.5 * Double(step), y: step % 2 == 0 ? 13.6 : 12.3))
+        }
+        stub.close()
+        stub.fill()
+
+        // Today's sheet, its lower-left corner lifted.
+        let sheet = NSBezierPath()
+        sheet.lineWidth = 1.3
+        sheet.move(to: NSPoint(x: 1.7, y: 12.2))
+        sheet.line(to: NSPoint(x: 1.7, y: 5))
+        sheet.line(to: NSPoint(x: 5, y: 1.65))
+        sheet.line(to: NSPoint(x: 16.9, y: 1.65))
+        sheet.appendArc(
+            from: NSPoint(x: 18.3, y: 1.65), to: NSPoint(x: 18.3, y: 3.05), radius: 1.4)
+        sheet.line(to: NSPoint(x: 18.3, y: 12.2))
+        sheet.stroke()
+
+        // The date, centred by its ink; two digits sit a little right, clear of the corner.
+        let text = NSAttributedString(
+            string: String(day),
+            attributes: [.font: font, .foregroundColor: NSColor.black, .kern: 0.15])
+        let line = CTLineCreateWithAttributedString(text)
+        let ink = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)
+        g.textPosition = CGPoint(
+            x: 10 + (day > 9 ? 0.4 : 0) - ink.midX, y: 7.3 - ink.midY)
+        CTLineDraw(line, g)
+
+        // An update is waiting: a dot on the top-right corner, with a clear ring around it.
+        if updateAvailable {
+            let dot = CGRect(x: 14, y: 12, width: 6, height: 6)
+            g.setBlendMode(.clear)
+            g.fillEllipse(in: dot.insetBy(dx: -1.3, dy: -1.3))
+            g.setBlendMode(.normal)
+            g.fillEllipse(in: dot)
+        }
+    }
+}
+// MARK: end of menu-bar icon
+
 final class CalendarWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
@@ -31,6 +112,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var window: CalendarWindow!
     var web: WKWebView!
     var statusItem: NSStatusItem!
+    /// What the menu-bar icon shows now, so it's redrawn only when that changes.
+    var shownIcon: (day: Int, update: Bool)?
+    var updateAvailable = false { didSet { updateMenuBarIcon() } }
     /// The draggable header, reported by the page in CSS pixels from the top-left of the
     /// web view: its height and the rectangles of controls inside it. Mouse-downs inside it
     /// start a native window drag synchronously, like Electron's -webkit-app-region. (0.1.0
@@ -169,14 +253,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         item("Quit Tear Off Calendar", #selector(quit), "q")
         menu.delegate = self
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(
-            systemSymbolName: "calendar", accessibilityDescription: "Tear Off Calendar")
         statusItem.menu = menu
+        updateMenuBarIcon()
         let mainMenu = NSMenu()
         let root = NSMenuItem()
         mainMenu.addItem(root)
         root.submenu = menu.copy() as? NSMenu
         NSApp.mainMenu = mainMenu
+    }
+
+    /// Shows today's real date, whichever sheet the calendar is on.
+    func updateMenuBarIcon() {
+        guard let button = statusItem?.button else { return }
+        let today = Date()
+        let day = Calendar(identifier: .gregorian).component(.day, from: today)
+        if let shown = shownIcon, shown == (day, updateAvailable) { return }
+        shownIcon = (day, updateAvailable)
+        button.image = MenuBarIcon.image(
+            day: day, updateAvailable: updateAvailable,
+            fontURL: Bundle.main.resourceURL?.appendingPathComponent("web/date.ttf"))
+        button.setAccessibilityLabel(
+            "Tear Off Calendar, "
+                + DateFormatter.localizedString(from: today, dateStyle: .full, timeStyle: .none)
+                + (updateAvailable ? ", update available" : ""))
     }
 
     func showError(_ text: String) {
@@ -284,9 +383,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             NSApp.activate(ignoringOtherApps: true)  // an accessory app's windows open behind
         } else {
             updateMenuItem?.title = "Update available: \(update.displayVersionString)…"
-            statusItem.button?.image = NSImage(
-                systemSymbolName: "calendar.badge.exclamationmark",
-                accessibilityDescription: "Tear Off Calendar: update available")
+            updateAvailable = true
         }
     }
 
@@ -298,8 +395,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
     func clearUpdateBadge() {
         updateMenuItem?.title = "Check for Updates…"
-        statusItem.button?.image = NSImage(
-            systemSymbolName: "calendar", accessibilityDescription: "Tear Off Calendar")
+        updateAvailable = false
     }
 
     @objc func showAbout() {
@@ -326,8 +422,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         defaults.set(true, forKey: "welcomed")
         let label = NSTextField(
             wrappingLabelWithString:
-                "Tear Off Calendar lives here in the menu bar. Click the calendar icon to "
-                + "bring it back after you hide it.")
+                "Tear Off Calendar lives here in the menu bar. Click the icon with "
+                + "today's date to bring it back after you hide it.")
         label.preferredMaxLayoutWidth = 260
         let login = NSButton(
             checkboxWithTitle: "Open at login", target: self, action: #selector(welcomeLogin(_:)))
@@ -348,7 +444,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
     }
     @objc func welcomeLogin(_ sender: NSButton) { setOpensAtLogin(sender.state == .on) }
-    @objc func refresh() { web?.evaluateJavaScript("window.dayleaf?.refresh()") }
+    /// The date may have changed. macOS can post these notifications off the main thread.
+    @objc func refresh() {
+        DispatchQueue.main.async {
+            NSTimeZone.resetSystemTimeZone()
+            self.updateMenuBarIcon()
+            self.web?.evaluateJavaScript("window.dayleaf?.refresh()")
+        }
+    }
 
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         sender.orderOut(nil)

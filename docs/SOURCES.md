@@ -22,7 +22,7 @@ Research tools were intermittently unavailable (search-service 503/DNS restricti
 
 ## Assets
 
-- assets/board.png: AI-generated for this project. Secular Indian commercial-print direction: Indian roller, banana foliage, jasmine and marigolds, muted printed colours and matte cardboard. The exact original board-generation prompt was not preserved as a standalone file; this is a description, not a claimed verbatim prompt.
+- tools/art/board-master.png (printed as assets/board.jpg by tools/art/halftone.sh): AI-generated for this project. Secular Indian commercial-print direction: Indian roller, banana foliage, jasmine and marigolds, muted printed colours and matte cardboard. The exact original board-generation prompt was not preserved as a standalone file; this is a description, not a claimed verbatim prompt.
 - Generated historical design studies and their available prompts are archived in history/.
 - assets/date.ttf: Barlow Condensed ExtraBold from the Google Fonts repository; OFL text in FONT-LICENSE.txt.
 - Three.js MIT license in THREE-LICENSE.txt.

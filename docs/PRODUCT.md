@@ -15,6 +15,8 @@ Mac desktop first; Windows next. Shared web and browser new-tab versions are pos
 - Matte uncoated paper, fibres, layered sheet edges, metal staples, tangible printed cardboard. Fresh print-shop material rather than glossy plastic or distressed parchment.
 - Choice of illustrated board or bare stack.
 - Secular Indian motifs: kolam, flowers, foliage, local commercial-print character. No devotional imagery required. Current board has bird/banana leaves/jasmine/marigolds; kolam alternatives remain unbuilt.
+- **Offset-print look** (owner, 22 Dec 2026, from the approved Soft Offset icon; picked over printing only the sheet, and over an oxblood board): speckled warm brown-black ink on cream, an orange plate out of register under the big date only (small text stays clean for reading), and halftoned artwork. The paper is matte, with no gradient or highlight across the sheet. The board stays cardboard.
+- **Menu-bar icon** (owner, 22 Dec 2026; picked "torn stub" over a solid cut-out sheet and a printed sheet in colour): today's real date on an outlined sheet with a lifted corner, under a torn stub. One colour, following the menu bar. It never shows the sheet you're on when that differs from today.
 - Weekend colour variation (currently both Saturday and Sunday vermilion). Festival artwork/colours are desired but not implemented.
 - One selected language throughout, not a Tamil-English mixed sheet. Proper names and script choice need editorial judgment.
 - Eventually support major Indian languages; English plus all 22 scheduled languages was recorded as the target, not delivered scope.

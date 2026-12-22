@@ -1,5 +1,15 @@
 # Verification record
 
+## 22 December 2026: the offset-print look
+
+- **Tests:** 43 pass. The fit report was regenerated in WebKit: 11,348 texts, none that don't fit.
+- **Looked at:** English, a red Sunday and Tamil at 2x, and a 520 px window at 1x, in headless Chrome; the shipped page in WebKit from `file://`.
+- **Stress probe** (review copy, 25 tears): one run had 1 failed pull, the next 0. The previous commit, run the same day with the same probe, also had 1, so the odd failure is not from this change (it was 0 of 25 on 10 Dec; not investigated). Frame gaps over 40 ms in 25 tears: 43 and 68 ms with the new look, none before.
+- **Idle:** 0.00 s over 60 s in the app and its three WebKit processes.
+- **Matte paper and the board-free icon (later the same day):** stress probe 0 of 25 failed, one frame gap over 40 ms (45 ms). The page was rendered in WebKit from the built app. The icon macOS assigns to the app was drawn at 128, 64 and 32 pt on light and dark: nothing is cut off by the rounded corners and the year is legible at 32 pt.
+- **Menu-bar icon (same day):** the app's drawing code rendered 1 to 31 and the update dot at 1x and 2x on light and dark; all legible. In a throwaway copy, the real status button was set to 22, was redrawn after a day-change notification posted from a background thread, and gained and lost the update dot; its VoiceOver label gives the full date. Idle: 0.00 s of CPU over 55 s in the app and its three WebKit processes.
+- **Not verified:** the feel of a tear by hand with the new sheets, the icon in Launchpad, the menu-bar icon seen on the real menu bar (macOS hosts it outside the app, so it could not be captured), a real midnight, and Intel.
+
 ## 10 December 2026: Back to today, and no controls under the calendar
 
 - `npm test`: 43 pass (the ritual tests now cover `offToday`; a stored future day still clamps to today).
