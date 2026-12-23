@@ -6,28 +6,32 @@ Precisely, at rest there is: no polling and no animation frame; **one** timer fo
 
 ## Rules the code follows
 
-| Area              | Rule                                                                                                                                                                                                        | Where                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Rendering at rest | Plain 2D canvases, drawn once per date, language and quantised scale, and cached. No WebGL.                                                                                                                 | `src/main.js` `render()`, `src/sheet.js` |
-| WebGL             | Created on hover over the sheet, draws only while something moves, destroyed (with `forceContextLoss`) 20 s after the last tear. Stays `display:none` until a tear starts.                                  | `src/tear-view.js`                       |
-| Animation loop    | `requestAnimationFrame` runs only while a sheet is held, settling or falling, and stops as soon as it settles.                                                                                              | `src/tear.js`                            |
-| Date checks       | One `setTimeout` armed for the next local midnight, re-armed from the real clock on every check; plus `visibilitychange` and native wake, day-change, clock-change and time-zone notifications. No polling. | `src/main.js`, `native/Dayleaf.swift`    |
-| Audio             | AudioContext created on first use with sound on; loops only while paper moves; context suspended 2 s after the last sound.                                                                                  | `src/audio.js`                           |
-| Paper texture     | One 256 px grain tile generated once and reused as a pattern (0.1.0 drew 42,000 rects and 1,500 strokes per sheet).                                                                                         | `src/sheet.js`                           |
-| Redraw on resize  | Sheet scale is quantised to 0.25 steps, so ordinary resizes don't redraw.                                                                                                                                   | `src/main.js` `sheetScale()`             |
+| Area                | Rule                                                                                                                                                                                                                  | Where                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Rendering at rest   | Plain 2D canvases, drawn once per date, language and quantised scale, and cached. No WebGL.                                                                                                                           | `src/main.js` `render()`, `src/sheet.js` |
+| WebGL               | Created on hover over the sheet, draws only while something moves, destroyed (with `forceContextLoss`) 20 s after the last tear. Stays `display:none` until a tear starts.                                            | `src/tear-view.js`                       |
+| Animation loop      | `requestAnimationFrame` runs only while a sheet is held, settling or falling, and stops as soon as it settles.                                                                                                        | `src/tear.js`                            |
+| Date checks         | One `setTimeout` armed for the next local midnight, re-armed from the real clock on every check; plus `visibilitychange` and native wake, day-change, clock-change and time-zone notifications. No polling.           | `src/main.js`, `native/Dayleaf.swift`    |
+| Screen-wide overlay | The overlay window and its SceneKit view exist only while a sheet is in motion, redraw only when the page sends a frame, and have no timers. Closed when the last sheet ends and when the page is hidden or reloaded. | `native/Dayleaf.swift` `FallOverlay`     |
+| Audio               | AudioContext created on first use with sound on; loops only while paper moves; context suspended 2 s after the last sound.                                                                                            | `src/audio.js`                           |
+| Paper texture       | One 256 px grain tile generated once and reused as a pattern (0.1.0 drew 42,000 rects and 1,500 strokes per sheet).                                                                                                   | `src/sheet.js`                           |
+| Redraw on resize    | Sheet scale is quantised to 0.25 steps, so ordinary resizes don't redraw.                                                                                                                                             | `src/main.js` `sheetScale()`             |
 
 ## Measurements
 
 Apple Silicon Mac, macOS 27, external 1920 × 1050 display, window visible, no interaction. CPU is the summed CPU time of the app and its WebKit GPU, WebContent and Networking processes over the interval; memory is summed RSS (which double-counts shared frameworks, so compare it only against other rows of this table).
 
-| Build                                       | CPU time while idle                | Summed RSS   |
-| ------------------------------------------- | ---------------------------------- | ------------ |
-| 0.1.0 (`3275ad0`)                           | 0.67 s per 70 s (0.96 % of a core) | ~368 MB      |
-| This branch                                 | 0.00 s per 60 s                    | ~210 MB      |
-| Blank page in the same shell, for reference | ~0                                 | ~170 MB      |
-| 0.9.0 with Sparkle running (10 Dec 2026)    | 0.00 s per 60 s (0.01 s without)   | not measured |
-| 0.9.0-rc.1, notarized (10 Dec 2026)         | 0.00 s per 70 s at steady state    | ~238 MB      |
-| Offset-print look, dev build (22 Dec 2026)  | 0.00 s per 60 s                    | ~234 MB      |
+| Build                                          | CPU time while idle                                        | Summed RSS         |
+| ---------------------------------------------- | ---------------------------------------------------------- | ------------------ |
+| 0.1.0 (`3275ad0`)                              | 0.67 s per 70 s (0.96 % of a core)                         | ~368 MB            |
+| This branch                                    | 0.00 s per 60 s                                            | ~210 MB            |
+| Blank page in the same shell, for reference    | ~0                                                         | ~170 MB            |
+| 0.9.0 with Sparkle running (10 Dec 2026)       | 0.00 s per 60 s (0.01 s without)                           | not measured       |
+| 0.9.0-rc.1, notarized (10 Dec 2026)            | 0.00 s per 70 s at steady state                            | ~238 MB            |
+| Offset-print look, dev build (22 Dec 2026)     | 0.00 s per 60 s                                            | ~234 MB            |
+| Screen-wide overlay, review copy (23 Dec 2026) | no more than the review copy's own probe timer (see below) | app process +23 MB |
+
+The screen-wide overlay was measured in the review copy, whose probe timer (a script evaluated every 1.5 s) costs CPU by itself: untouched, the app and its WebKit processes used 0.12 s over 60 s; starting 40 s after three tears through the overlay, 0.09 s over 60 s, with 0.00 s in the GPU process both times. So the overlay leaves nothing running. After three tears the app process held 113 MB with the overlay and 90 MB with it switched off (SceneKit stays loaded). Not measured: the shipped app without a probe timer after a tear by hand.
 
 Sparkle (release builds only) adds one standing timer for its once-a-day update check; measured with the updater started against an unreachable feed, the app and its WebKit processes used no measurable CPU at rest.
 

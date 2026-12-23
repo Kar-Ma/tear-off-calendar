@@ -59,6 +59,7 @@ Every row was reproduced or measured before it was fixed. docs/TEAR.md has the f
 - **Real-app checks:**
   - `tools/review/build-review.sh <probe.js>` builds a Dock-visible review copy that runs a probe script in the page.
   - `tools/review/stress.js` runs the 25-tear stress test.
+  - `tools/review/fall-probe.js` tears a sheet every few seconds through the screen-wide overlay and records sharp folds in the paper.
   - Set `window.DAYLEAF_DEBUG = {}` in a probe to read the live simulation, and `window.DAYLEAF_PAPER = {...}` to try parameters.
 
 ## Since then (4 November 2026)
@@ -77,7 +78,7 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
-The owner's next design explorations, written up with options in [EXPLORE.md](EXPLORE.md): settings on the back of a flipping board, and a torn sheet that falls across the whole screen.
+The owner's next design explorations, written up with options in [EXPLORE.md](EXPLORE.md): settings on the back of a flipping board (not started), and a torn sheet that falls across the whole screen (**built on 23 December**: a sheet in motion is drawn by a screen-wide overlay from the moment it is grabbed; docs/TEAR.md, "Beyond the window"; open points in the 23 December entry of docs/VERIFICATION.md).
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.
 2. **Feel details** from the owner's next sessions. The tuning table in docs/TEAR.md maps a complaint to a parameter. Re-run `npm test` and the stress probe after any change.

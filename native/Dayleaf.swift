@@ -7,6 +7,7 @@
 // one-time hint pointing at the menu-bar icon. Internal names still say "Dayleaf"; the
 // release bundle id copies the prototype's preferences once (see migratePrototypeDefaults).
 import Cocoa
+import SceneKit
 import ServiceManagement
 import Sparkle
 import WebKit
@@ -96,6 +97,242 @@ enum MenuBarIcon {
 }
 // MARK: end of menu-bar icon
 
+// MARK: a sheet in motion, drawn across the whole screen
+//
+// The calendar's window is only as large as the calendar, so a sheet drawn inside it was
+// cut off at its edge: while you pulled it, and when it fell (owner, 22 Dec 2026). The
+// paper stays the page's: src/tear.js runs the same simulation as ever. Only the drawing
+// moves. When a sheet is grabbed, the page sends its picture once ('fall' with `png`),
+// then the positions of the paper's grid points every frame (`pos`). FallOverlay draws
+// that mesh with SceneKit in a clear, click-through window that covers the calendar's
+// screen, with the camera and the shading of src/tear-view.js, so the sheet looks the
+// same on either side of the hand-over. When a sheet's first frame is on screen the page
+// is told (`window.dayleaf.fallShown`) and stops drawing that sheet in the window. Two
+// sheets can be up at once: the one in hand and the one still falling.
+//
+// Zero idle: the overlay exists only while a sheet is in motion (from a grab until the
+// sheet lies still again or is out of sight), it redraws only when a frame arrives, and
+// it has no timers. If the page goes away (hidden, reloaded, crashed) it is closed.
+final class FallOverlay: NSObject, SCNSceneRendererDelegate {
+
+    /// One sheet of paper: a front that shows its picture and a plain back.
+    private final class Sheet {
+        let node = SCNNode()
+        let front = SCNNode()
+        let back = SCNNode()
+        let frontMaterial = SCNMaterial()
+        let backMaterial = SCNMaterial()
+        var grid = (cols: 0, rows: 0)
+        var triangles: SCNGeometryElement?
+        var coordinates: SCNGeometrySource?
+        var frames = 0
+        var announced = false
+    }
+
+    private let window: NSWindow
+    private let view: SCNView
+    private var sheets: [Int: Sheet] = [:]
+    private weak var calendar: NSWindow?
+    private let screenFrame: NSRect
+    private let cameraNode = SCNNode()
+    /// The calendar window's top-left corner in the overlay's coordinates (y up), and the
+    /// calendar frame it and the camera were worked out for.
+    private var pageOrigin = CGPoint.zero
+    private var aimedAt = NSRect.zero
+    private var shownOnce = false
+    private let whenShown: (Int) -> Void
+
+    var isEmpty: Bool { sheets.isEmpty }
+
+    /// The paper's shading, as in src/tear-view.js: matte, normalised so that a flat
+    /// sheet facing the viewer keeps the picture's own colours, with a plain paper back.
+    /// SceneKit shades in linear light and the page in sRGB values, hence the powers.
+    /// Each side gets its own text, so nothing has to be passed to the shader.
+    private static func shading(front: Bool) -> String {
+        """
+        #pragma body
+        if (_output.color.a < 0.5) { discard_fragment(); }
+        float3 L = normalize(float3(-0.35, 0.5, 0.8));
+        float3 n = normalize(_surface.normal) * \(front ? "1.0" : "-1.0");
+        float shade = clamp(1.0 + 0.5 * (dot(n, L) - L.z), 0.78, 1.06);
+        float3 paper = \(front ? "_output.color.rgb" : "pow(float3(0.945, 0.878, 0.79), float3(2.2))");
+        _output.color = float4(paper * pow(shade, 2.2), 1.0);
+        """
+    }
+
+    init(above calendar: NSWindow, on screen: NSScreen, whenShown: @escaping (Int) -> Void) {
+        self.calendar = calendar
+        self.whenShown = whenShown
+        screenFrame = screen.frame
+        window = NSWindow(
+            contentRect: screen.frame, styleMask: .borderless, backing: .buffered, defer: false)
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        window.hasShadow = false
+        window.ignoresMouseEvents = true
+        window.isReleasedWhenClosed = false
+        window.level = calendar.level
+        window.collectionBehavior = calendar.collectionBehavior.union([.ignoresCycle, .transient])
+        view = SCNView(frame: NSRect(origin: .zero, size: screen.frame.size))
+        view.backgroundColor = .clear
+        view.antialiasingMode = .multisampling4X
+        view.autoenablesDefaultLighting = false
+        view.rendersContinuously = false
+        window.contentView = view
+        super.init()
+
+        cameraNode.camera = SCNCamera()
+        let scene = SCNScene()
+        scene.rootNode.addChildNode(cameraNode)
+        view.scene = scene
+        view.pointOfView = cameraNode
+        view.delegate = self
+        aim()
+    }
+
+    /// Lines the overlay up with the calendar window, again if that has moved. The page's
+    /// camera (tear-view.js) has 30° of view over the web view's height and looks straight
+    /// at the middle of the calendar window, where the z = 0 plane maps one to one onto
+    /// points. The overlay is larger than that window and not centred on it, so the same
+    /// eye needs an off-centre frustum.
+    private func aim() {
+        guard let frame = calendar?.frame, frame != aimedAt else { return }
+        aimedAt = frame
+        let size = screenFrame.size
+        pageOrigin = CGPoint(x: frame.minX - screenFrame.minX, y: frame.maxY - screenFrame.minY)
+        let eye = CGPoint(x: frame.midX - screenFrame.minX, y: frame.midY - screenFrame.minY)
+        let distance = frame.height / 2 / tan(15 * .pi / 180)
+        let near: CGFloat = 20
+        let far = distance + 4000
+        let left = -eye.x * near / distance
+        let right = (size.width - eye.x) * near / distance
+        let bottom = -eye.y * near / distance
+        let top = (size.height - eye.y) * near / distance
+        var projection = SCNMatrix4Identity
+        projection.m11 = 2 * near / (right - left)
+        projection.m22 = 2 * near / (top - bottom)
+        projection.m31 = (right + left) / (right - left)
+        projection.m32 = (top + bottom) / (top - bottom)
+        projection.m33 = -(far + near) / (far - near)
+        projection.m34 = -1
+        projection.m43 = -2 * far * near / (far - near)
+        projection.m44 = 0
+        cameraNode.camera?.projectionTransform = projection
+        cameraNode.position = SCNVector3(eye.x, eye.y, distance)
+    }
+
+    /// A sheet has been grabbed: its picture, once.
+    func add(id: Int, image: CGImage) {
+        let sheet = Sheet()
+        for (material, isFront) in [(sheet.frontMaterial, true), (sheet.backMaterial, false)] {
+            material.lightingModel = .constant
+            material.diffuse.contents = image
+            material.diffuse.mipFilter = .linear
+            material.diffuse.maxAnisotropy = 4
+            material.isDoubleSided = false
+            material.cullMode = isFront ? .back : .front
+            material.shaderModifiers = [.fragment: FallOverlay.shading(front: isFront)]
+        }
+        sheet.node.addChildNode(sheet.front)
+        sheet.node.addChildNode(sheet.back)
+        view.scene?.rootNode.addChildNode(sheet.node)
+        sheets[id] = sheet
+    }
+
+    /// One frame of a sheet: grid points in sheet coordinates (x right, y down, z towards
+    /// the viewer), with the sheet's top-left corner at (left, top) in the web view.
+    /// `inFront` is the torn-off sheet, which passes in front of the one on the pad.
+    func update(
+        id: Int, left: CGFloat, top: CGFloat, cols: Int, rows: Int, pos: [NSNumber], inFront: Bool
+    ) {
+        let nx = cols + 1
+        let count = nx * (rows + 1)
+        guard let sheet = sheets[id], cols > 0, rows > 0, pos.count == count * 3 else { return }
+        aim()
+        if sheet.grid != (cols, rows) {
+            sheet.grid = (cols, rows)
+            var index: [Int32] = []
+            var uv: [CGPoint] = []
+            for iy in 0...rows {
+                for ix in 0...cols {
+                    uv.append(CGPoint(x: CGFloat(ix) / CGFloat(cols), y: CGFloat(iy) / CGFloat(rows)))
+                    guard ix < cols, iy < rows else { continue }
+                    let a = Int32(iy * nx + ix)  // top left; b top right, c and d below them
+                    let (b, c, d) = (a + 1, a + Int32(nx), a + Int32(nx) + 1)
+                    index += [a, c, d, a, d, b]  // anticlockwise seen from the front
+                }
+            }
+            sheet.triangles = SCNGeometryElement(indices: index, primitiveType: .triangles)
+            sheet.coordinates = SCNGeometrySource(textureCoordinates: uv)
+        }
+        guard let triangles = sheet.triangles, let coordinates = sheet.coordinates else { return }
+
+        var points = [SIMD3<Float>](repeating: .zero, count: count)
+        for i in 0..<count {
+            points[i] = SIMD3(
+                Float(pageOrigin.x + left) + pos[i * 3].floatValue,
+                Float(pageOrigin.y - top) - pos[i * 3 + 1].floatValue,
+                pos[i * 3 + 2].floatValue)
+        }
+        // Smooth normals: each grid point takes the sum of its triangles' normals.
+        var normals = [SIMD3<Float>](repeating: .zero, count: count)
+        for iy in 0..<rows {
+            for ix in 0..<cols {
+                let a = iy * nx + ix
+                let (b, c, d) = (a + 1, a + nx, a + nx + 1)
+                let first = simd_cross(points[c] - points[a], points[d] - points[a])
+                let second = simd_cross(points[d] - points[a], points[b] - points[a])
+                normals[a] += first + second
+                normals[c] += first
+                normals[d] += first + second
+                normals[b] += second
+            }
+        }
+        let geometry = { (material: SCNMaterial) -> SCNGeometry in
+            let g = SCNGeometry(
+                sources: [
+                    SCNGeometrySource(vertices: points.map { SCNVector3($0) }),
+                    SCNGeometrySource(normals: normals.map { SCNVector3(simd_normalize($0)) }),
+                    coordinates,
+                ], elements: [triangles])
+            g.materials = [material]
+            return g
+        }
+        sheet.front.geometry = geometry(sheet.frontMaterial)
+        sheet.back.geometry = geometry(sheet.backMaterial)
+        // Two flat sheets would share a plane: the torn-off one sits a hair nearer.
+        sheet.node.position.z = inFront ? 1.5 : 0
+        sheet.frames += 1
+        if !shownOnce {
+            shownOnce = true
+            window.orderFrontRegardless()
+        }
+    }
+
+    /// The sheet lies still again or is out of sight.
+    func remove(id: Int) {
+        guard let sheet = sheets.removeValue(forKey: id) else { return }
+        sheet.node.removeFromParentNode()
+    }
+
+    /// Called on SceneKit's render thread after each frame it draws.
+    func renderer(_ renderer: SCNSceneRenderer, didRenderScene scene: SCNScene, atTime time: TimeInterval) {
+        DispatchQueue.main.async { [self] in
+            for (id, sheet) in sheets where sheet.frames > 0 && !sheet.announced {
+                sheet.announced = true
+                whenShown(id)
+            }
+        }
+    }
+
+    func close() {
+        view.delegate = nil
+        window.orderOut(nil)
+        window.close()
+    }
+}
+// MARK: end of the screen-wide overlay
+
 final class CalendarWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
@@ -129,6 +366,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var updaterController: SPUStandardUpdaterController!
     var updateMenuItem: NSMenuItem?
     var autoUpdateMenuItem: NSMenuItem?
+    /// Up only while a sheet is in motion (see FallOverlay).
+    var fallOverlay: FallOverlay?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         if handOffToRunningInstance() { return }
@@ -497,7 +736,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 // starts from this save rather than from launch (Codex review, 3 Nov).
                 installSavedState(value, into: userContentController)
             }
-        case "hide": window.orderOut(nil)
+        case "hide":
+            window.orderOut(nil)
+            closeFallOverlay()
+        case "fall": if let value = body["value"] as? [String: Any] { fall(value) }
         case "dragRegion":
             if let region = body["value"] as? [String: Any] {
                 // WebKit hands numbers over as NSNumber; a mix of integers and fractions
@@ -516,11 +758,52 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "reset": resetPosition()
         case "fit": fitContent()
         case "ready":
+            closeFallOverlay()  // a reloaded page knows nothing of the sheets it had up
             fitContent()
             reportLoginItem()
         case "login": setOpensAtLogin((body["value"] as? Bool) ?? false)
         default: break
         }
+    }
+
+    /// One message about a sheet in motion (see FallOverlay): its picture when it is
+    /// grabbed, then its shape every frame, then `end`.
+    func fall(_ value: [String: Any]) {
+        guard let id = (value["id"] as? NSNumber)?.intValue else { return }
+        func num(_ key: String) -> CGFloat { CGFloat((value[key] as? NSNumber)?.doubleValue ?? 0) }
+        if let png = value["png"] as? String {
+            guard window.isVisible, let screen = window.screen,
+                let comma = png.firstIndex(of: ","),
+                let data = Data(base64Encoded: String(png[png.index(after: comma)...])),
+                let image = NSImage(data: data)?.cgImage(
+                    forProposedRect: nil, context: nil, hints: nil)
+            else { return }
+            if fallOverlay == nil {
+                // Where the screen ends, in the page's coordinates (y down from the web
+                // view's top): a sheet is out of sight once all of it is below this.
+                let floor = window.frame.maxY - screen.frame.minY + 20
+                fallOverlay = FallOverlay(above: window, on: screen) { [weak self] shown in
+                    self?.web.evaluateJavaScript("window.dayleaf.fallShown(\(shown), \(floor))")
+                }
+            }
+            fallOverlay?.add(id: id, image: image)
+        } else if let overlay = fallOverlay {
+            if value["end"] != nil {
+                overlay.remove(id: id)
+                if overlay.isEmpty { closeFallOverlay() }
+            } else if let pos = value["pos"] as? [NSNumber] {
+                overlay.update(
+                    id: id, left: num("left"), top: num("top"),
+                    cols: (value["cols"] as? NSNumber)?.intValue ?? 0,
+                    rows: (value["rows"] as? NSNumber)?.intValue ?? 0, pos: pos,
+                    inFront: (value["front"] as? Bool) ?? false)
+            }
+        }
+    }
+
+    func closeFallOverlay() {
+        fallOverlay?.close()
+        fallOverlay = nil
     }
 
     /// Hands the saved state to the page at document start as `window.DAYLEAF_STATE`.
@@ -564,7 +847,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         decisionHandler(.allow)
     }
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        closeFallOverlay()
+        webView.reload()
+    }
     func webView(
         _ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
         withError error: Error

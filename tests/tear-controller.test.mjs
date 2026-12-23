@@ -18,7 +18,7 @@ globalThis.cancelAnimationFrame = () => {};
 
 const { createTearController } = await import('../src/tear.js');
 
-function harness() {
+function harness({ overlay = null } = {}) {
   const host = {
     handlers: {},
     addEventListener(t, fn) {
@@ -37,7 +37,14 @@ function harness() {
     hide() {
       this.visible = false;
     },
-    draw: (a, f) => draws.push({ active: a, falling: f, ay: a?.pos[a.grab.index * 3 + 1] }),
+    draw: (a, f, _rect, activeElsewhere = false, fallingElsewhere = false) =>
+      draws.push({
+        active: a,
+        falling: f,
+        ay: a?.pos[a.grab.index * 3 + 1],
+        activeElsewhere,
+        fallingElsewhere,
+      }),
     releaseIn: null, // ms of the pending release, null if none
     alive: false,
     ensure() {
@@ -77,6 +84,7 @@ function harness() {
     onTorn: () => torn.push(++day),
     onLockedTug() {},
     haptic() {},
+    overlay,
   });
   const ev = (x, y) => ({
     button: 0,
@@ -196,4 +204,105 @@ test('hovering without tearing never keeps WebGL alive', () => {
   assert.equal(h.view.releaseIn, null, 'no release while a sheet is in hand');
   h.host.handlers.pointerup(h.ev(W - 30, H));
   h.tick(60 * 5);
+});
+
+// --- The screen-wide overlay (the Mac app draws a moving sheet beyond the window) --------
+
+// Stands in for the overlay: it "shows" a sheet from its third frame on, and its screen
+// ends at `floor` (viewport px), far below the window's 900.
+function fakeOverlay({ floor = 2400 } = {}) {
+  const o = {
+    prepared: 0,
+    begun: [],
+    ended: [],
+    sent: [],
+    live: new Map(),
+    prepare: () => o.prepared++,
+    begin(canvas) {
+      o.begun.push(canvas);
+      o.live.set(o.begun.length, 0);
+      return o.begun.length;
+    },
+    frame(id, sim, rect, front) {
+      assert.ok(o.live.has(id), 'no frame for a sheet that was ended or never begun');
+      o.live.set(id, o.live.get(id) + 1);
+      o.sent.push({ id, front, top: sim.top() + rect.top });
+      return o.live.get(id) >= 3;
+    },
+    floor: () => floor,
+    end(id) {
+      o.ended.push(id);
+      o.live.delete(id);
+    },
+  };
+  return o;
+}
+
+test('a grabbed sheet goes to the overlay, and the window draws it until the overlay does', () => {
+  const overlay = fakeOverlay();
+  const h = harness({ overlay });
+  h.host.handlers.pointerdown(h.ev(W - 20, H - 20));
+  assert.equal(overlay.begun.length, 1, 'handed over at the grab, not at the tear');
+  h.host.handlers.pointermove(h.ev(W - 40, H - 60));
+  h.tick(2);
+  assert.equal(h.draws.at(-1).activeElsewhere, false, 'the window still draws it: no gap');
+  h.tick(2);
+  assert.equal(h.draws.at(-1).activeElsewhere, true, 'the overlay has it now');
+  assert.ok(overlay.sent.every(f => f.id === 1 && !f.front));
+});
+
+test('a sheet let go untorn leaves the overlay when it lies flat again', () => {
+  const overlay = fakeOverlay();
+  const h = harness({ overlay });
+  h.host.handlers.pointerdown(h.ev(W - 20, H - 20));
+  h.host.handlers.pointermove(h.ev(W - 40, H - 60));
+  h.tick(5);
+  h.host.handlers.pointerup(h.ev(W - 40, H - 60));
+  h.tick(400);
+  assert.equal(h.torn.length, 0);
+  assert.deepEqual(overlay.ended, [1]);
+  assert.equal(overlay.live.size, 0, 'nothing stays up at rest');
+  assert.equal(h.view.visible, false);
+});
+
+test('a torn sheet falls to the bottom of the screen, not of the window', () => {
+  const overlay = fakeOverlay();
+  const h = harness({ overlay });
+  h.tearOff();
+  assert.equal(overlay.begun.length, 1, 'the same sheet, not handed over again when it tears');
+  assert.equal(overlay.prepared, 1, "the next sheet's picture is made ready while this one falls");
+  h.host.handlers.pointerup(h.ev(W - 300, H + 300));
+  h.tick(240);
+  const fall = overlay.sent.filter(f => f.id === 1 && f.front);
+  assert.ok(fall.length > 0, 'the falling sheet passes in front');
+  const lowest = Math.max(...fall.map(f => f.top));
+  assert.ok(lowest > window.innerHeight + 200, `it fell past the window (top at ${lowest})`);
+  assert.deepEqual(overlay.ended, [1], 'and was let go once out of sight');
+  assert.equal(overlay.live.size, 0);
+});
+
+test('the sheet in hand and the falling sheet are both in the overlay', () => {
+  const overlay = fakeOverlay();
+  const h = harness({ overlay });
+  h.tearOff();
+  h.host.handlers.pointerup(h.ev(W - 300, H + 300));
+  h.tick(3);
+  h.host.handlers.pointerdown(h.ev(W - 20, H - 20)); // the next sheet, straight away
+  h.tick(4);
+  assert.deepEqual([...overlay.live.keys()], [1, 2]);
+  const last = h.draws.at(-1);
+  assert.ok(last.activeElsewhere && last.fallingElsewhere);
+  h.host.handlers.pointerup(h.ev(W - 20, H - 20));
+  h.tick(600);
+  assert.equal(overlay.live.size, 0, 'both let go in the end');
+});
+
+test('an overlay that will not take a sheet is never sent one', () => {
+  const overlay = { ...fakeOverlay(), begin: () => 0, frame: () => assert.fail('frame sent') };
+  const h = harness({ overlay });
+  h.tearOff();
+  h.host.handlers.pointerup(h.ev(W - 300, H + 300));
+  h.tick(240);
+  assert.equal(h.torn.length, 1);
+  assert.ok(h.draws.every(d => !d.activeElsewhere && !d.fallingElsewhere));
 });

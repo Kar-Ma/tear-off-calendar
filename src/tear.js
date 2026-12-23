@@ -18,6 +18,7 @@ import { createPaper } from './physics.js';
 const SETTLE_SPEED = 4; // px/s
 const SETTLE_DEVIATION = 0.8; // px
 const FALL_TIMEOUT = 3.5; // s after detaching
+const SCREEN_FALL_TIMEOUT = 8; // ... when the sheet has the whole screen to fall across
 const PREWARM_MS = 20000; // a hovered but untouched renderer is freed after this
 const LEAVE_MS = 5000; // ... or this long after the pointer leaves
 
@@ -34,6 +35,14 @@ export function createTearController({
   onTorn, // ({ all }) => void, commit the tear
   onLockedTug, // () => void, explain why today's sheet does not tear
   haptic, // (kind) => void
+  // Optional: something that can draw a moving sheet beyond the window (the Mac app's
+  // screen-wide overlay, docs/TEAR.md). The simulation stays here; only the drawing
+  // moves, from the moment a sheet is grabbed until it lies still again or has fallen out
+  // of sight. prepare(canvas) gets a sheet's picture ready ahead of a grab;
+  // begin(canvas) => an id, or 0 if it won't take the sheet; frame(id, sim, rect, front)
+  // sends the sheet's shape and returns true once the overlay is showing it; floor() is
+  // the y (in viewport px) below which a sheet is out of sight; end(id) lets it go.
+  overlay = null,
 }) {
   let sim = null; // the current top sheet (null when flat and idle)
   let hanging = false; // sim is part torn and at rest: drawn, not stepped
@@ -65,11 +74,16 @@ export function createTearController({
   // Prepare the current sheet for interaction. False if there is no WebGL.
   function start() {
     if (!view.ensure()) return false;
-    if (!sim || sim.locked !== locked()) sim = newSim();
+    if (!sim || sim.locked !== locked()) {
+      offOverlay(sim);
+      sim = newSim();
+    }
     if (window.DAYLEAF_DEBUG) window.DAYLEAF_DEBUG.sim = sim; // dev: inspect the live sheet
     hanging = false;
     quiet = 0;
-    view.setSheet(sheet(), sim.cols, sim.rows);
+    sim.canvas = sheet();
+    view.setSheet(sim.canvas, sim.cols, sim.rows);
+    toOverlay(sim);
     topCanvas.style.visibility = 'hidden';
     view.show();
     audio.begin();
@@ -81,6 +95,26 @@ export function createTearController({
     if (raf) return;
     last = performance.now();
     raf = requestAnimationFrame(frame);
+  }
+
+  // A sheet in motion is drawn by the overlay, if there is one and it takes it. Until the
+  // overlay says it shows the sheet (`onScreen`), the window keeps drawing it: no gap.
+  function toOverlay(s) {
+    if (!overlay || s.overlayId) return;
+    s.overlayId = overlay.begin(s.canvas) || 0;
+    s.onScreen = false;
+  }
+  function offOverlay(s) {
+    if (!s?.overlayId) return;
+    overlay.end(s.overlayId);
+    s.overlayId = 0;
+    s.onScreen = false;
+  }
+
+  // The falling sheet is finished with, wherever it was being drawn.
+  function dropFalling() {
+    offOverlay(falling);
+    falling = null;
   }
 
   function haptics(ev) {
@@ -116,6 +150,7 @@ export function createTearController({
       const e = merge(sim.step(dt));
       if (e.detached) {
         // Torn off. A sheet still falling from before is dropped (its slot is reused).
+        dropFalling();
         view.detach();
         falling = sim;
         falling.releasedAt = null;
@@ -124,6 +159,7 @@ export function createTearController({
         onTorn({ all: tearAll });
         tearAll = false;
         topCanvas.style.visibility = 'visible';
+        overlay?.prepare(sheet()); // the next sheet's picture, while this one falls
       } else {
         quiet = e.speed < SETTLE_SPEED ? quiet + 1 : 0;
       }
@@ -132,30 +168,37 @@ export function createTearController({
     // to block every later tear.
     if (sim && !sim.ok()) {
       if (held === sim) held = null;
+      offOverlay(sim);
       sim = null;
       script = null;
       topCanvas.style.visibility = 'visible';
     }
     if (falling && !falling.ok()) {
       if (held === falling) held = null;
-      falling = null;
+      dropFalling();
     }
     audio.update(ev, dt);
     haptics(ev);
-    view.draw(sim, falling, r);
+    for (const s of [sim, falling])
+      if (s?.overlayId) s.onScreen = overlay.frame(s.overlayId, s, r, s === falling) || s.onScreen;
+    view.draw(sim, falling, r, !!sim?.onScreen, !!falling?.onScreen);
 
-    // The falling sheet is done once it has left the window, or a while after release.
+    // The falling sheet is done once it has left the window (or the screen, when the
+    // overlay draws it), or a while after release.
     if (falling && falling !== held) {
       falling.releasedAt ??= falling.time;
-      const gone = falling.top() + r.top > window.innerHeight + 20;
-      if (gone || falling.time - falling.releasedAt > FALL_TIMEOUT) falling = null;
+      const floor = falling.onScreen ? overlay.floor() : window.innerHeight + 20;
+      const limit = falling.onScreen ? SCREEN_FALL_TIMEOUT : FALL_TIMEOUT;
+      if (falling.top() + r.top > floor || falling.time - falling.releasedAt > limit) dropFalling();
     }
     // The sheet on the pad settles flat, or stays hanging if part torn.
     if (sim && !hanging && sim !== held && !script) {
       const intact = sim.brokenFraction() === 0;
       const dev = sim.deviation();
-      if (intact && (dev < SETTLE_DEVIATION || (quiet > 20 && dev < 4))) sim = null;
-      else if (quiet > 20) hanging = true;
+      if (intact && (dev < SETTLE_DEVIATION || (quiet > 20 && dev < 4))) {
+        offOverlay(sim);
+        sim = null;
+      } else if (quiet > 20) hanging = true;
     }
 
     if (falling || (sim && !hanging) || script) raf = requestAnimationFrame(frame);
@@ -168,6 +211,7 @@ export function createTearController({
     quiet = 0;
     if (sim) {
       view.draw(sim, null, rect()); // hanging: keep the static overlay
+      offOverlay(sim); // ... in the window: nothing outside it stays up at rest
       return;
     }
     view.hide();
@@ -182,7 +226,8 @@ export function createTearController({
     pointerId = null;
     held = null;
     script = null;
-    falling = null;
+    dropFalling();
+    offOverlay(sim);
     sim = null;
     hanging = false;
     tearAll = false;
@@ -232,6 +277,7 @@ export function createTearController({
   const idle = () => !sim && !falling && !raf && !script && pointerId === null;
   host.addEventListener('pointerenter', () => {
     if (reducedMotion() || !view.ensure()) return;
+    overlay?.prepare(sheet());
     if (idle()) view.scheduleRelease(PREWARM_MS);
   });
   host.addEventListener('pointerleave', () => {

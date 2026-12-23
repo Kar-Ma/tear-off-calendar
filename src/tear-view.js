@@ -266,12 +266,16 @@ export function createTearView({ onContextLost } = {}) {
   }
 
   // Draw the sheet in hand (`active`, may be null) and the falling sheet (may be null),
-  // both given as simulations in sheet px (y down), at the paper's screen rect.
-  view.draw = (active, falling, rect) => {
+  // both given as simulations in sheet px (y down), at the paper's screen rect. A sheet
+  // that is `Elsewhere` is being drawn by the screen-wide overlay, so only its shadow on
+  // the pad is drawn here.
+  view.draw = (active, falling, rect, activeElsewhere = false, fallingElsewhere = false) => {
     if (!renderer) return;
     resize();
     place(slots.active, active, rect);
     place(slots.falling, falling, rect);
+    if (activeElsewhere && slots.active.sheet) slots.active.sheet.visible = false;
+    if (fallingElsewhere && slots.falling.sheet) slots.falling.sheet.visible = false;
     renderer.render(scene, camera);
   };
 

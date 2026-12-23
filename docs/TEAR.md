@@ -101,7 +101,18 @@ All values live in `PAPER_DEFAULTS`. Change one at a time and run `npm test` (th
 - **Seamless swap:** the custom shader is normalised so a flat sheet facing the viewer is shaded exactly 1.0, identical to the 2D canvas. The 2D top sheet is hidden only once the overlay has drawn.
 - **Lighting:** Lambert-style from the upper left (`LIGHT`) in a narrow range (0.78–1.06): calendar paper is matte, and strong light and dark bands read as fabric sheen. The **back** of the sheet is plain, opaque warm paper (showing the front's ink through it read as translucent in the first hand test).
 - **Shadow:** the same mesh flattened onto the pad, offset away from the light in proportion to height, strongest when slightly lifted and fading as the paper rises further (a higher shadow is softer and spread). It is clipped to the pad, since the page around it is much further back, and fades out within 0.3 s of the sheet tearing off.
-- **Window edges:** the sheet fades out within 22 px of the window edge, so a thrown sheet leaves softly instead of being cut off.
+- **Window edges:** in a browser, the sheet fades out within 22 px of the window edge, so a thrown sheet leaves softly instead of being cut off. In the Mac app the sheet isn't drawn in the window while it moves (next section).
+
+### Beyond the window (Mac app, 23 Dec 2026)
+
+The calendar's window is only as large as the calendar, so a sheet used to be cut off at its edge, both while you pulled it and when it fell. The owner asked for the sheet to fall across the screen. A first spike handed a bitmap of the sheet to Core Animation at the window's edge; the owner found that flat ("it doesn't have the paper feel"), and on a 1080-point screen there were only about 110 points under the window anyway. What is built:
+
+- **The paper stays in the page.** `src/tear.js` runs the same simulation as ever. From the grab until the sheet lies still again or is out of sight, each frame also sends the grid points to the app (the `fall` message; `fallOverlay` in `src/main.js`).
+- **The app draws them** (`FallOverlay` in `native/Dayleaf.swift`): a clear, click-through window over the calendar's screen, at the calendar's level, with a SceneKit mesh of the same grid, the same camera (an off-centre frustum, since the overlay isn't centred on the calendar) and the same shading as `tear-view.js`.
+- **No gap at the hand-over.** The sheet's picture is encoded ahead of time (on hover, and the next sheet's while the last one falls). The window keeps drawing the sheet until the app reports that its first frame is on screen (`window.dayleaf.fallShown`); then WebGL draws only the shadow on the pad.
+- **Two sheets** can be up: the one in hand and the one still falling. The falling one sits 1.5 points nearer.
+- **The end:** a torn sheet is done once all of it is below the screen (or 8 s after release). A sheet let go untorn, or left hanging part torn, goes back to the window. The overlay closes when it has no sheet, and when the page is hidden or reloaded.
+- **Not there:** Reduced Motion (nothing moves), the browser and the website demo (no overlay), and `window.DAYLEAF_FALL_OVERLAY = false` for a comparison.
 - **Torn edges:** every date has a deterministic jagged tear line made of low-frequency wander, a perforation zigzag, fibre-scale roughness and a per-sheet height offset (`tearLine`). The sheet is cut along it and gets a light rim with short fibres standing up; the stub gets fibres hanging down.
 - **Stub fringe:** the bands of the current sheet and of the sheets already torn this year (`ordinal − 1`, capped at 8 visible layers; none on 1 January, when the pad is new), each with a hairline shadow. Oldest stubs sit in front, as on a real pad.
 
@@ -136,3 +147,5 @@ On a Force Touch trackpad the native shell plays `NSHapticFeedbackManager` `.ali
 - The grid is coarse for very large windows. 24 × 17 is plenty at desktop sizes; raise `cols`/`rows` with care, since cost grows linearly with constraints × substeps.
 - Partially torn sheets are not persisted across restarts (they heal).
 - Sound and haptics have not been tuned by ear or hand yet.
+- The hand holds the paper by **one grid point**, so a fast pull creases the sheet exactly there, where fingers would hold a small patch flat. `tools/review/fall-probe.js` records these folds: in the owner's hand tears on 23 Dec the sharpest fold was always at the grabbed point, while attached. Gripping a patch would change the tear's feel, so it is the owner's call.
+- The screen-wide overlay uses the screen the calendar is on and doesn't cross to another display. The fall runs at the tear's own gravity (about a second to the bottom of a 1080-point screen).

@@ -1,5 +1,16 @@
 # Verification record
 
+## 23 December 2026: a sheet in motion is drawn across the whole screen
+
+- **Tests:** 48 pass (5 new, for the hand-over in `tests/tear-controller.test.mjs`).
+- **Looked at:** captures of the overlay window alone during scripted tears in the review copy: the still-attached sheet mid-pull, the curled sheet falling, its front and its plain back, on a transparent background. The owner tore by hand in the review copy ("seems to be working good now").
+- **Stress probe** (review copy, 25 tears), overlay on: 4 clean runs (0 failed), 1 run with 1 failed pull, and 2 runs that stalled partway (19 and 24 of 25 after 3 minutes) in one batch around midnight. The runs straight after (three with the overlay and two without, with a counter on `visibilitychange`) were clean and the page was never hidden, so the stall was not reproduced and its cause is not known. A window that is covered stops animating (AGENTS.md), which would look like this.
+- **Stress probe, overlay off** (`window.DAYLEAF_FALL_OVERLAY = false`): 5 runs, 0 failed.
+- **Earlier the same session**, before the overlay moved into the app: with the page's hook present but off, 9 runs had 4 failed pulls in 225 (every sheet did come off); 3 runs of the commit before had none. The 22 December entry saw the same odd failure without any of this.
+- **Idle:** see docs/PERFORMANCE.md: nothing left running after tears through the overlay; the app process holds about 23 MB more.
+- **Fold recorder** (`tools/review/fall-probe.js`): in 13 hand tears by the owner, the sharp folds were all at the grabbed point while the sheet was attached (docs/TEAR.md, "Known gaps").
+- **Not verified:** the release build (`./build-mac.sh` built, but only the review copy was run); "Behind app windows" and "Keep above" levels by eye (the review copy runs floating); several displays; a full-screen app's Space; moving the calendar while a sheet is up (the overlay re-aims each frame, untested); x86_64.
+
 ## 22 December 2026: the offset-print look
 
 - **Tests:** 43 pass. The fit report was regenerated in WebKit: 11,348 texts, none that don't fit.

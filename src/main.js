@@ -318,6 +318,80 @@ const view = createTearView({
     ),
 });
 
+// A sheet in motion is drawn across the whole screen by the Mac app (FallOverlay in
+// native/Dayleaf.swift), so it isn't cut off at the edge of the calendar's window while
+// you pull it or when it falls (owner, 22 Dec 2026). The paper is still simulated here. A
+// sheet's picture goes over once, when it is grabbed (it is made ready on hover, and the
+// next sheet's while the last one falls); after that each frame sends only the shape of
+// the paper. The app answers through `window.dayleaf.fallShown` once it has drawn a
+// sheet, and says how far down the screen goes. Two sheets can be up at once: the one in
+// hand and the one still falling. In a browser there is no overlay and the sheet stays in
+// the page, as before. `window.DAYLEAF_FALL_OVERLAY = false` turns it off for a comparison.
+const fallOverlay = (() => {
+  const on = () => native && window.DAYLEAF_FALL_OVERLAY !== false;
+  const live = new Map(); // id -> { sent, shown }
+  let lastId = 0;
+  let floor = Infinity;
+  // The last sheet's picture as a data URL: encoding it takes longer than a frame.
+  let picture = { canvas: null, url: null, waiting: [] };
+  function withPicture(canvas, then) {
+    if (picture.canvas !== canvas) {
+      const mine = (picture = { canvas, url: null, waiting: [] });
+      canvas.toBlob(blob => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          mine.url = reader.result;
+          mine.waiting.splice(0).forEach(f => f(mine.url));
+        };
+        reader.readAsDataURL(blob);
+      });
+    }
+    if (!then) return;
+    if (picture.url) then(picture.url);
+    else picture.waiting.push(then);
+  }
+  return {
+    prepare(canvas) {
+      if (on()) withPicture(canvas);
+    },
+    begin(canvas) {
+      if (!on()) return 0;
+      const id = ++lastId;
+      const state = { sent: false, shown: false };
+      live.set(id, state);
+      withPicture(canvas, png => {
+        if (live.get(id) !== state) return;
+        bridge('fall', { id, png });
+        state.sent = true;
+      });
+      return id;
+    },
+    frame(id, sim, rect, front) {
+      const state = live.get(id);
+      if (!state?.sent) return false;
+      bridge('fall', {
+        id,
+        front,
+        left: rect.left,
+        top: rect.top,
+        cols: sim.cols,
+        rows: sim.rows,
+        pos: Array.from(sim.pos, v => Math.round(v * 100) / 100),
+      });
+      return state.shown;
+    },
+    floor: () => floor,
+    end(id) {
+      if (live.delete(id)) bridge('fall', { id, end: true });
+    },
+    shown(id, bottom) {
+      const state = live.get(id);
+      if (state) state.shown = true;
+      floor = bottom;
+    },
+  };
+})();
+
 const tear = createTearController({
   host: $('#canvasHost'),
   paper: $('#paper'),
@@ -329,6 +403,7 @@ const tear = createTearController({
   locked: () => false, // every sheet tears (owner, 10 Dec 2026)
   reducedMotion,
   haptic: kind => native && bridge('haptic', kind),
+  overlay: fallOverlay,
   onLockedTug: () => {},
   onTorn: ({ all }) => {
     const old = current();
@@ -572,6 +647,7 @@ window.dayleaf = {
   setLoginItem(on) {
     $('#login').checked = on;
   },
+  fallShown: (id, bottom) => fallOverlay.shown(id, bottom),
   snapshot: () => ({
     day: current(),
     practice,

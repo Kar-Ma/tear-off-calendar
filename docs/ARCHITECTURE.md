@@ -59,7 +59,7 @@ From back to front inside `#paper`:
 5. `.staple`: the two staples.
 6. `#canvasHost`: a transparent input layer (pointer and keyboard).
 
-`canvas#tearLayer` is appended to `<body>`. It's fixed, full-window, `pointer-events: none` and `display: none` except during a tear. That's how a sheet can lift past and fall beyond the pad without being clipped.
+`canvas#tearLayer` is appended to `<body>`. It's fixed, full-window, `pointer-events: none` and `display: none` except during a tear. That's how a sheet can lift past and fall beyond the pad without being clipped. In the Mac app a moving sheet is drawn outside the page altogether, across the whole screen, by `FallOverlay` in `native/Dayleaf.swift` (docs/TEAR.md, "Beyond the window"); the WebGL layer then draws only its shadow on the pad.
 
 Each sheet canvas is cut along that date's tear line. The band above the line is drawn by the stub canvas instead, so a torn sheet leaves its stub behind with no extra work.
 
@@ -89,16 +89,17 @@ The release bundle id is `io.github.kar-ma.tear-off-calendar` (December 2026). O
 
 The page calls `window.webkit.messageHandlers.dayleaf.postMessage({ action, value })`. All of these are optional, and the browser build ignores them.
 
-| Action         | Effect                                                                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `save`         | Store the state JSON in UserDefaults.                                                                                                   |
-| `ready`, `fit` | Fit the window height to the page content.                                                                                              |
-| `hide`         | Order the window out (it stays reachable from the menu bar).                                                                            |
-| `level`        | `normal` / `desktop` (behind app windows, on all Spaces) / `floating`.                                                                  |
-| `dragRegion`   | `{ height, exclude: [[x, y, w, h], …] }` in CSS px. Mouse-downs inside it start `performDrag` synchronously from a local event monitor. |
-| `haptic`       | `tick` or `snap` → `NSHapticFeedbackManager`.                                                                                           |
-| `reset`        | Centre the window.                                                                                                                      |
-| `login`        | `true` / `false`: register or unregister the app as a login item (`SMAppService.mainApp`).                                              |
+| Action         | Effect                                                                                                                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `save`         | Store the state JSON in UserDefaults.                                                                                                                                                                                                      |
+| `ready`, `fit` | Fit the window height to the page content.                                                                                                                                                                                                 |
+| `hide`         | Order the window out (it stays reachable from the menu bar).                                                                                                                                                                               |
+| `level`        | `normal` / `desktop` (behind app windows, on all Spaces) / `floating`.                                                                                                                                                                     |
+| `dragRegion`   | `{ height, exclude: [[x, y, w, h], …] }` in CSS px. Mouse-downs inside it start `performDrag` synchronously from a local event monitor.                                                                                                    |
+| `haptic`       | `tick` or `snap` → `NSHapticFeedbackManager`.                                                                                                                                                                                              |
+| `reset`        | Centre the window.                                                                                                                                                                                                                         |
+| `login`        | `true` / `false`: register or unregister the app as a login item (`SMAppService.mainApp`).                                                                                                                                                 |
+| `fall`         | A sheet in motion, for the screen-wide overlay: `{ id, png }` once when it is grabbed, `{ id, left, top, cols, rows, pos, front }` every frame, `{ id, end }` when it is done. The app answers with `window.dayleaf.fallShown(id, floor)`. |
 
 Native → page calls: `window.dayleaf.refresh()` (on wake, screen wake, calendar day change, clock change and time-zone change), `window.dayleaf.showSettings()` and `window.dayleaf.setLoginItem(on)` (after `ready` and after every login-item change). The menu-bar menu also has Open at login, Check for Updates…, Check for updates automatically (both hidden in builds without an update key; docs/RELEASE.md, "Updates") and About. On the very first launch a popover points at the menu-bar icon and offers Open at login. A second launch of the app posts a distributed notification asking the running copy to show itself, then quits.
 

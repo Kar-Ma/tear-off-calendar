@@ -29,6 +29,8 @@ Noted by the owner on 10 December 2026, after the public-beta work, to pick up i
 
 ## 2. A torn sheet that falls across the screen
 
+> **Built on 23 December 2026**, differently from the options below. The owner tried a spike of option B (a bitmap carried by Core Animation) and found it flat: "it doesn't have the paper feel of the tear". What shipped keeps the paper simulation in the page and moves only the drawing to an overlay window, from the moment the sheet is grabbed. See docs/TEAR.md, "Beyond the window". The options are kept here for the reasoning. Not built: landing on the Dock (the owner wants the sheet to flow cleanly off the screen), and the website demo.
+
 **What the owner wants:** a torn sheet shouldn't vanish at the edge of the calendar's rectangle. It should fall across the screen and land at the side or bottom of it.
 
 **Today:** the window is borderless, transparent, shadowless and sized to the calendar (`CalendarWindow` in `native/Dayleaf.swift`, `fitContent()`). The tear is drawn by WebGL in `#tearLayer`, which covers the web view (`src/tear-view.js`). After release, the falling sheet is simulated until it leaves the window (`tear.js`, "falls until it leaves the window"). So the window's edge is where the paper disappears. The website demo is an iframe and is clipped the same way.
