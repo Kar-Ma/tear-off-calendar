@@ -21,6 +21,14 @@ const FALL_TIMEOUT = 3.5; // s after detaching
 const SCREEN_FALL_TIMEOUT = 8; // ... when the sheet has the whole screen to fall across
 const PREWARM_MS = 20000; // a hovered but untouched renderer is freed after this
 const LEAVE_MS = 5000; // ... or this long after the pointer leaves
+// The paper is always simulated at this width (about the calendar's size when the tear
+// was tuned) and drawn scaled to the sheet on screen, so a calendar resized larger or
+// smaller tears, curls and falls exactly the same (owner asked for resizing, 24 Dec 2026).
+// Everything that meets the screen converts with `scaleOf`: pointer positions on the way
+// in; the view, the overlay and the fall's floor on the way out.
+export const SIM_WIDTH = 600;
+// Screen px per simulation px for a sheet drawn at `rect`.
+export const scaleOf = (sim, rect) => rect.width / sim.width || 1;
 
 export function createTearController({
   host, // element receiving pointer input (covers the sheet)
@@ -63,8 +71,8 @@ export function createTearController({
     // `window.DAYLEAF_PAPER` (normally unset) overrides PAPER_DEFAULTS for live tuning in
     // the browser preview; see docs/TEAR.md.
     return createPaper({
-      width: r.width,
-      height: r.height,
+      width: SIM_WIDTH,
+      height: (SIM_WIDTH * r.height) / r.width,
       seed: seedFor(),
       locked: locked(),
       params: window.DAYLEAF_PAPER,
@@ -189,7 +197,11 @@ export function createTearController({
       falling.releasedAt ??= falling.time;
       const floor = falling.onScreen ? overlay.floor() : window.innerHeight + 20;
       const limit = falling.onScreen ? SCREEN_FALL_TIMEOUT : FALL_TIMEOUT;
-      if (falling.top() + r.top > floor || falling.time - falling.releasedAt > limit) dropFalling();
+      if (
+        falling.top() * scaleOf(falling, r) + r.top > floor ||
+        falling.time - falling.releasedAt > limit
+      )
+        dropFalling();
     }
     // The sheet on the pad settles flat, or stays hanging if part torn.
     if (sim && !hanging && sim !== held && !script) {
@@ -262,8 +274,8 @@ export function createTearController({
     if (commit) onTorn({ all });
   }
 
-  // A resize changes the sheet's pixel size; let a hanging partial tear heal rather than
-  // distort.
+  // A resize changes the sheet's size on screen; let a hanging partial tear heal rather
+  // than be redrawn at the new size.
   window.addEventListener('resize', () => {
     if (sim && hanging && !raf) clear();
   });
@@ -298,7 +310,8 @@ export function createTearController({
       return;
     }
     const r = rect();
-    sim.grabAt(e.clientX - r.left, e.clientY - r.top);
+    const k = scaleOf(sim, r);
+    sim.grabAt((e.clientX - r.left) / k, (e.clientY - r.top) / k);
     held = sim;
     if (sim.locked) onLockedTug();
     pointerId = e.pointerId;
@@ -313,7 +326,8 @@ export function createTearController({
   host.addEventListener('pointermove', e => {
     if (e.pointerId !== pointerId || !held) return;
     const r = rect();
-    held.drag(e.clientX - r.left, e.clientY - r.top);
+    const k = scaleOf(held, r);
+    held.drag((e.clientX - r.left) / k, (e.clientY - r.top) / k);
   });
 
   const up = e => {

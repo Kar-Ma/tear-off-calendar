@@ -18,7 +18,8 @@ globalThis.cancelAnimationFrame = () => {};
 
 const { createTearController } = await import('../src/tear.js');
 
-function harness({ overlay = null } = {}) {
+// `size` scales the sheet's rect on screen (the calendar resized), 1 being W x H.
+function harness({ overlay = null, size = 1 } = {}) {
   const host = {
     handlers: {},
     addEventListener(t, fn) {
@@ -68,10 +69,10 @@ function harness({ overlay = null } = {}) {
       getBoundingClientRect: () => ({
         left: 0,
         top: 100,
-        right: W,
-        bottom: 100 + H,
-        width: W,
-        height: H,
+        right: W * size,
+        bottom: 100 + H * size,
+        width: W * size,
+        height: H * size,
       }),
     },
     topCanvas: { style: {} },
@@ -305,4 +306,37 @@ test('an overlay that will not take a sheet is never sent one', () => {
   h.tick(240);
   assert.equal(h.torn.length, 1);
   assert.ok(h.draws.every(d => !d.activeElsewhere && !d.fallingElsewhere));
+});
+
+test('a calendar resized smaller or larger tears exactly the same', () => {
+  // The same pull, as fractions of the sheet, at three sizes: the paper is simulated at one
+  // size whatever the sheet's size on screen (SIM_WIDTH in src/tear.js), so the sheet must
+  // come off on the same frame, having moved the same way.
+  const pull = size => {
+    const h = harness({ size });
+    const at = (x, y) => h.ev(x * W * size, y * H * size);
+    const path = [];
+    h.host.handlers.pointerdown(at(0.96, 0.95));
+    let frame = 0;
+    while (!h.torn.length && frame < 400) {
+      frame++;
+      h.host.handlers.pointermove(at(0.96 - frame * 0.004, 0.95 + frame * 0.012));
+      h.tick();
+      path.push(h.draws.at(-1).ay ?? null);
+    }
+    return { frame, path, torn: h.torn.length };
+  };
+  const base = pull(1);
+  assert.equal(base.torn, 1, 'the pull tears the sheet off');
+  for (const size of [0.6, 1.8]) {
+    const other = pull(size);
+    assert.equal(other.frame, base.frame, `torn on the same frame at ${size}x`);
+    other.path.forEach((y, i) => {
+      if (y === null || base.path[i] === null) return;
+      assert.ok(
+        Math.abs(y - base.path[i]) < 0.01,
+        `frame ${i} at ${size}x: ${y} vs ${base.path[i]}`,
+      );
+    });
+  }
 });

@@ -31,6 +31,8 @@ The date is committed (`onTorn`) at the instant the last binding point breaks, n
 
 ## The simulation (`src/physics.js`)
 
+**One size for the physics:** the paper is always simulated 600 px wide (`SIM_WIDTH` in `src/tear.js`, about the sheet's width in the first window, where every number below was tuned) and drawn scaled to the sheet on screen (`scaleOf`): pointer positions are divided by the scale on the way in, and the view, the screen-wide overlay and the fall's floor multiply by it on the way out. So a calendar resized by its corners tears, curls and falls the same at every size (a test pulls the same sheet at 0.6×, 1× and 1.8× and compares frame by frame). Before 24 Dec 2026 the simulation ran in screen px, which would have made a large calendar tear easily and fall slowly.
+
 Pure JavaScript with no DOM; unit-tested in Node (`tests/physics.test.mjs`).
 
 - **Grid:** 25 × 18 particles (24 × 17 cells, ~27 px per cell on a 660 px sheet). Units are CSS pixels; x right, y down, z towards the viewer; the pad is z = 0.

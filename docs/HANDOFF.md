@@ -78,6 +78,8 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
+**24 December 2026:** the owner listed three changes to build one by one. Done: the torn edge of a sheet in motion (a regression in `renderSheet`), and resizing the calendar by its corners (grips handled by the app; the paper simulated at one size; see CHANGELOG and docs/TEAR.md). The same day: the overlay is kept above the calendar after clicks, and the board's top drags the window; the owner tried all three by hand. Next: settings on the back of a flipping board (EXPLORE.md, section 1), starting with a static mock of the back for the owner.
+
 The owner's next design explorations, written up with options in [EXPLORE.md](EXPLORE.md): settings on the back of a flipping board (not started), and a torn sheet that falls across the whole screen (**built on 23 December**: a sheet in motion is drawn by a screen-wide overlay from the moment it is grabbed; docs/TEAR.md, "Beyond the window"; open points in the 23 December entry of docs/VERIFICATION.md).
 
 1. **Sound by ear.** Tune the rip texture (docs/TEAR.md, "Sound"). If it still doesn't sound like paper, use real recordings: the owner's own, or a CC0 clip (ask before downloading), sliced into grains and played by the same damage-driven scheduler.

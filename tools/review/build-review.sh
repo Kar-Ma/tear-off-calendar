@@ -10,6 +10,8 @@
 # single-instance hand-off), a regular activation policy (visible to screen tools), and a
 # timer that evaluates the given probe file in the page every 1.5 s and prints the result.
 # It also logs the drag region the page reports (DRAG) and every mouse-down decision (DOWN).
+# To try another size (the corner grips need a real mouse): `echo 460 > "$REVIEW_DIR/width"`
+# resizes the window to that width, keeping the calendar's proportions, within 1.5 s.
 # Keep its window uncovered: `defaults write local.dayleaf.review windowLevel floating`
 # (a covered window stops requestAnimationFrame).
 set -e
@@ -27,17 +29,27 @@ cp -R "$ROOT/../Tear Off Calendar.app" "$APP"
   -c "Set :CFBundleName TearOffReview" -c "Delete :LSUIElement" "$APP/Contents/Info.plist"
 sed 's/setActivationPolicy(.accessory)/setActivationPolicy(.regular)/' \
   "$ROOT/native/Dayleaf.swift" > "$REVIEW_DIR/Review.swift"
-python3 - "$REVIEW_DIR/Review.swift" "$PROBE" <<'PY'
+python3 - "$REVIEW_DIR/Review.swift" "$PROBE" "$REVIEW_DIR/width" <<'PY'
 import sys
-p, probe = sys.argv[1], sys.argv[2]
+p, probe, width = sys.argv[1], sys.argv[2], sys.argv[3]
 s = open(p).read()
 hook = '''        Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
+            if let me = self, let t = try? String(contentsOfFile: "%s", encoding: .utf8),
+                let w = Double(t.trimmingCharacters(in: .whitespacesAndNewlines)),
+                abs(Double(me.window.frame.width) - w) > 0.5 {
+                var f = me.window.frame
+                let h = f.height + (CGFloat(w) - f.width) * me.resizeSlope
+                f.origin.y = f.maxY - h
+                f.size = NSSize(width: CGFloat(w), height: h)
+                me.window.setFrame(f, display: true)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { me.fitContent() }
+            }
             guard let js = try? String(contentsOfFile: "%s", encoding: .utf8) else { return }
             self?.web.evaluateJavaScript(js) { v, e in
                 print("PROBE", v ?? "nil", e.map { "\\($0)" } ?? ""); fflush(stdout)
             }
         }
-''' % probe
+''' % (width, probe)
 anchor = '        // The renderer re-checks'
 assert anchor in s, 'probe anchor missing in Dayleaf.swift'
 s = s.replace(anchor, hook + anchor, 1)

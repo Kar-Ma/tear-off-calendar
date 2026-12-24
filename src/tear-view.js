@@ -17,6 +17,7 @@ import {
   LinearFilter,
   LinearMipmapLinearFilter,
 } from 'three';
+import { scaleOf } from './tear.js';
 
 const LIGHT = 'vec3(-0.35, 0.5, 0.8)';
 
@@ -250,11 +251,12 @@ export function createTearView({ onContextLost } = {}) {
     if (!on) return;
     const arr = slot.geometry.attributes.position.array;
     const p = sim.pos;
+    const k = scaleOf(sim, rect); // the paper is simulated at one size and drawn at another
     for (let i = 0; i < sim.count; i++) {
       const o = i * 3;
-      arr[o] = rect.left + p[o];
-      arr[o + 1] = -(rect.top + p[o + 1]);
-      arr[o + 2] = p[o + 2];
+      arr[o] = rect.left + p[o] * k;
+      arr[o + 1] = -(rect.top + p[o + 1] * k);
+      arr[o + 2] = p[o + 2] * k;
     }
     slot.geometry.attributes.position.needsUpdate = true;
     slot.geometry.computeVertexNormals();
@@ -266,7 +268,8 @@ export function createTearView({ onContextLost } = {}) {
   }
 
   // Draw the sheet in hand (`active`, may be null) and the falling sheet (may be null),
-  // both given as simulations in sheet px (y down), at the paper's screen rect. A sheet
+  // both given as simulations (y down, src/tear.js SIM_WIDTH wide), scaled to the paper's
+  // screen rect. A sheet
   // that is `Elsewhere` is being drawn by the screen-wide overlay, so only its shadow on
   // the pad is drawn here.
   view.draw = (active, falling, rect, activeElsewhere = false, fallingElsewhere = false) => {

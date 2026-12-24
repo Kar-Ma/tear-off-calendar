@@ -237,6 +237,7 @@ final class FallOverlay: NSObject, SCNSceneRendererDelegate {
         sheet.node.addChildNode(sheet.back)
         view.scene?.rootNode.addChildNode(sheet.node)
         sheets[id] = sheet
+        raise()
     }
 
     /// One frame of a sheet: grid points in sheet coordinates (x right, y down, z towards
@@ -309,6 +310,16 @@ final class FallOverlay: NSObject, SCNSceneRendererDelegate {
         }
     }
 
+    /// Puts the overlay back above the calendar. A click on the calendar brings its window
+    /// to the front of its level, above an overlay that is already up (a sheet still
+    /// falling): the next sheet grabbed was then drawn behind the calendar, under the
+    /// sheet below it (owner, 24 Dec 2026). Called after every mouse-down on the calendar
+    /// and when a sheet is added.
+    func raise() {
+        guard shownOnce, let calendar = calendar else { return }
+        window.order(.above, relativeTo: calendar.windowNumber)
+    }
+
     /// The sheet lies still again or is out of sight.
     func remove(id: Int) {
         guard let sheet = sheets.removeValue(forKey: id) else { return }
@@ -359,6 +370,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     /// quick drag.)
     var dragHeight: CGFloat = 0
     var dragExclusions: [NSRect] = []
+    /// More places that drag the window (owner, 24 Dec 2026): the top of the board, or the
+    /// top of the stack of sheets when the board is off. Same coordinates as the header.
+    var dragAreas: [NSRect] = []
+    /// The resize grips at the board's corners (owner, 24 Dec 2026), reported by the page
+    /// with the header: where each is, in the same coordinates, and which corner it is
+    /// ("nw", "ne", "sw", "se"). The window has no frame to grab and is clear around the
+    /// board, so a mouse-down on a grip resizes the window here, synchronously, like the
+    /// header's drag. `resizeSlope` is how much taller the calendar gets per point of
+    /// width, so the window keeps the calendar's proportions while the page catches up.
+    var grips: [(rect: NSRect, corner: String)] = []
+    var resizeSlope: CGFloat = 1.15
+    var resizing = false
+    let widthLimits: ClosedRange<CGFloat> = 440...1200
     var mouseMonitor: Any?
     var loginMenuItem: NSMenuItem?
     /// Sparkle (docs/RELEASE.md). Started only when the build carries an update-signing key
@@ -397,8 +421,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window.backgroundColor = .clear
         window.hasShadow = false
         window.contentView = web
-        window.minSize = NSSize(width: 440, height: 380)
-        window.maxSize = NSSize(width: 1000, height: 1600)
+        window.minSize = NSSize(width: widthLimits.lowerBound, height: 380)
+        window.maxSize = NSSize(width: widthLimits.upperBound, height: 1600)
         window.delegate = self
         window.isReleasedWhenClosed = false
         window.setFrameAutosaveName("DayleafCalendar")
@@ -415,7 +439,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             else { return event }
             let p = event.locationInWindow
             let point = NSPoint(x: p.x, y: content.bounds.height - p.y)  // top-left origin
-            guard content.bounds.contains(p), point.y < self.dragHeight,
+            // This click brings the calendar to the front: keep a sheet in motion above it.
+            DispatchQueue.main.async { self.fallOverlay?.raise() }
+            if let grip = self.grips.first(where: { $0.rect.contains(point) }) {
+                self.resize(from: grip.corner)
+                return nil
+            }
+            guard content.bounds.contains(p),
+                point.y < self.dragHeight || self.dragAreas.contains(where: { $0.contains(point) }),
                 !self.dragExclusions.contains(where: { $0.contains(point) })
             else { return event }
             self.window.performDrag(with: event)
@@ -752,6 +783,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                         ? NSRect(x: num(r[0]), y: num(r[1]), width: num(r[2]), height: num(r[3]))
                         : nil
                 }
+                dragAreas = (region["areas"] as? [[Any]] ?? []).compactMap { r in
+                    r.count == 4
+                        ? NSRect(x: num(r[0]), y: num(r[1]), width: num(r[2]), height: num(r[3]))
+                        : nil
+                }
+                grips = (region["grips"] as? [[Any]] ?? []).compactMap { g in
+                    guard g.count == 5, let corner = g[4] as? String else { return nil }
+                    return (
+                        NSRect(x: num(g[0]), y: num(g[1]), width: num(g[2]), height: num(g[3])),
+                        corner
+                    )
+                }
+                if let slope = (region["slope"] as? NSNumber)?.doubleValue, slope > 0.2, slope < 5 {
+                    resizeSlope = CGFloat(slope)
+                }
             }
         case "haptic": haptic(body["value"] as? String ?? "tick")
         case "level": if let level = body["value"] as? String { applyLevel(level) }
@@ -821,7 +867,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 
+    /// A grip at the board's `corner` was pressed: follow the mouse until it is let go,
+    /// resizing the window around the opposite corner. The width follows the pointer
+    /// (or the height, whichever was dragged further) and the height follows the width by
+    /// `resizeSlope`, so the calendar keeps its proportions; the page fills the window's
+    /// width. It can't grow past the screen. AppKit's own resizing isn't used: the window
+    /// has no frame, and its edges are clear, well outside the board.
+    func resize(from corner: String) {
+        let start = NSEvent.mouseLocation
+        let from = window.frame
+        let slope = resizeSlope
+        let east = corner.hasSuffix("e")
+        let south = corner.hasPrefix("s")
+        let screen = (window.screen ?? NSScreen.main)?.visibleFrame ?? from
+        // How wide it may get before the calendar is taller or wider than the screen.
+        let room = from.width + max(0, screen.height - 30 - from.height) / slope
+        let widest = max(
+            widthLimits.lowerBound, min(widthLimits.upperBound, screen.width, room))
+        resizing = true
+        window.trackEvents(
+            matching: [.leftMouseDragged, .leftMouseUp], timeout: .infinity, mode: .eventTracking
+        ) { [self] event, stop in
+            guard let event = event, event.type == .leftMouseDragged else {
+                stop.pointee = true
+                return
+            }
+            let now = NSEvent.mouseLocation
+            let across = (now.x - start.x) * (east ? 1 : -1)
+            let down = (now.y - start.y) * (south ? -1 : 1) / slope
+            let grow = abs(across) > abs(down) ? across : down
+            let width = min(widest, max(widthLimits.lowerBound, from.width + grow)).rounded()
+            let height = (from.height + (width - from.width) * slope).rounded()
+            window.setFrame(
+                NSRect(
+                    x: east ? from.minX : from.maxX - width,
+                    y: south ? from.maxY - height : from.minY,
+                    width: width, height: height),
+                display: true)
+        }
+        resizing = false
+        fitContent()  // the page's real height at the new width, to the point
+    }
+
     func fitContent() {
+        guard !resizing else { return }
         web.evaluateJavaScript("Math.ceil(document.body.getBoundingClientRect().height)") {
             [weak self] value, _ in
             guard let self = self, let h = value as? Double else { return }

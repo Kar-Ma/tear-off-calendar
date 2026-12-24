@@ -1,5 +1,15 @@
 # Verification record
 
+## 24 December 2026: resizing the calendar by its corners
+
+- **Tests:** 49 pass. The new one pulls the same sheet, as fractions of its size, at 0.6×, 1× and 1.8×: it comes off on the same frame and the grabbed point moves the same way (within 0.01 px of simulation), so the tear doesn't depend on the calendar's size.
+- **Sizes, by eye** (review copy, resized through `$REVIEW_DIR/width`, see `tools/review/build-review.sh`): 460, 680 and 900 points wide. The board's border and padding, the staples, the page edges and Back to today scale with the sheet; the sheets are typeset again sharply after the resize. At 460 a falling sheet in the screen-wide overlay is the same size as the sheet on the pad.
+- **Stress probe** (review copy, overlay off so sheets stay in the window): at 680 and 740 wide, 4 runs, 0 of 100 failed. At 460 wide, 6 runs: the first three had 1, 1 and 2 pulls that didn't commit (the owner was working in other apps and Spaces at the time), the last three had none. The earlier records show the same occasional miss at the default size, so this is not counted against the size, but it is not explained either.
+- **Seen in passing:** while the probe tore sheets and the owner was in another Space, falling sheets were drawn over that Space (the calendar itself was not on it). Real tears need the calendar in front of you, so this needs a Space switch in the middle of a fall; "a full-screen app's Space" was already listed as unverified.
+- **Later the same day,** two more changes from the owner's hand test: the overlay is raised above the calendar after each mouse-down (a grabbed sheet showed behind the next one while another was still falling), and the board's top and the stack's top drag the window. Tests: 49 pass; the app and the review copy built. Neither was reproduced or checked by automation: both need real clicks on the window (synthetic pointer events don't bring a window forward or start a window drag). The owner tried both by hand in the review copy: "Both work". The cause of the first was read from the code: the overlay was ordered front once, and never again.
+- **By hand:** the corner drag follows the real mouse, which automation can't drive; the owner resized the review copy by its corners ("this is good").
+- **Not verified:** the grips with the board off (top corners only), a second display, and the limit at the screen's height by hand (on a 1080-point screen the calendar with its board can grow from 680 to about 755 points wide).
+
 ## 23 December 2026 (later): the torn edge of a sheet in motion
 
 - **Reproduced:** in a review copy with `tools/review/fall-probe.js`, a screen capture of a falling sheet showed a pale band with a straight top above the jagged line. The picture the overlay received (900 × 638) was read back in Swift: the rows above the tear line had alpha 242 to 251, not 0.

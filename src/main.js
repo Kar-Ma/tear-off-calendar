@@ -23,7 +23,7 @@ import { contentFor, LABELS } from './content.js';
 import { SLOT_NAMES, catalogue, familyOn, activePack, approved } from './packs.js';
 import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
 import { createTearView } from './tear-view.js';
-import { createTearController } from './tear.js';
+import { createTearController, scaleOf } from './tear.js';
 import { createTearAudio } from './audio.js';
 
 const $ = s => document.querySelector(s);
@@ -103,6 +103,8 @@ const topCanvas = $('#top');
 const underCanvas = $('#under');
 const stubCanvas = $('#stubs');
 let renderedKey = '';
+
+const DESIGN_WIDTH = 644; // px: the board's width in the app's first window (style.css --u)
 
 function sheetScale() {
   const w = $('#paper').getBoundingClientRect().width || 660;
@@ -369,6 +371,7 @@ const fallOverlay = (() => {
     frame(id, sim, rect, front) {
       const state = live.get(id);
       if (!state?.sent) return false;
+      const k = scaleOf(sim, rect); // simulated at one size, shown at the sheet's
       bridge('fall', {
         id,
         front,
@@ -376,7 +379,7 @@ const fallOverlay = (() => {
         top: rect.top,
         cols: sim.cols,
         rows: sim.rows,
-        pos: Array.from(sim.pos, v => Math.round(v * 100) / 100),
+        pos: Array.from(sim.pos, v => Math.round(v * k * 100) / 100),
       });
       return state.shown;
     },
@@ -429,6 +432,7 @@ function showToday(on) {
   b.tabIndex = on ? 0 : -1;
   b.setAttribute('aria-hidden', String(!on));
   $('#object').classList.toggle('offToday', on);
+  reportDragRegion(); // the button must stay clickable inside the board's drag area
 }
 
 // The way back rewinds the tear (owner's pick, 10 Dec 2026): from ahead, the sheets in between
@@ -573,13 +577,35 @@ $('#hide').onclick = () => {
 function reportDragRegion() {
   if (!native) return;
   const header = $('#handle').getBoundingClientRect();
-  const exclude = [...$('#handle').querySelectorAll('button')].map(b => {
-    const r = b.getBoundingClientRect();
-    return [r.left, r.top, r.width, r.height];
+  const exclude = [...$('#handle').querySelectorAll('button'), $('#backToToday.shown')]
+    .filter(Boolean)
+    .map(b => {
+      const r = b.getBoundingClientRect();
+      return [r.left, r.top, r.width, r.height];
+    });
+  // The calendar itself is a handle too (owner, 24 Dec 2026): everything from the top of
+  // the board down to the bound strip at the top of the sheets. Without the board that
+  // is just the strip, the top of the stack.
+  const strip = $('#padTop').getBoundingClientRect();
+  // The resize grips at the board's corners, each with the corner it is, and how much
+  // taller the calendar gets per px of width (the shell resizes the window to match while
+  // a grip is dragged, before the page has laid out again).
+  const object = $('#object').getBoundingClientRect();
+  const areas = [[object.left, object.top, object.width, strip.bottom - object.top]];
+  const grips = [...document.querySelectorAll('.grip')]
+    .map(g => [g.getBoundingClientRect(), g.classList[1]])
+    .filter(([r]) => r.width > 0)
+    .map(([r, corner]) => [r.left, r.top, r.width, r.height, corner]);
+  bridge('dragRegion', {
+    height: header.bottom,
+    exclude,
+    areas,
+    grips,
+    slope: object.width ? object.height / object.width : 1,
   });
-  bridge('dragRegion', { height: header.bottom, exclude });
 }
 new ResizeObserver(reportDragRegion).observe($('#handle'));
+new ResizeObserver(reportDragRegion).observe($('#object'));
 $('#level').onchange = e => {
   state.level = e.target.value;
   persist();
@@ -658,7 +684,20 @@ window.dayleaf = {
 };
 
 document.addEventListener('visibilitychange', () => !document.hidden && refresh());
-new ResizeObserver(() => render()).observe($('#paper'));
+// The calendar changed size (the Mac app's window was resized by a grip). The board's
+// details follow at once through --u. The sheets are stretched by CSS meanwhile and
+// typeset again at the new size only once the size has stopped changing: rendering a
+// sheet takes longer than a frame, and a drag passes through many sizes.
+let resizeTimer = 0;
+new ResizeObserver(() => {
+  if (native) {
+    const u = $('#object').getBoundingClientRect().width / DESIGN_WIDTH;
+    if (u > 0) $('#object').style.setProperty('--u', u.toFixed(4));
+  }
+  clearTimeout(resizeTimer);
+  if (!renderedKey) render();
+  else resizeTimer = setTimeout(render, 150);
+}).observe($('#paper'));
 
 // Cardboard grain: one small tile, generated once.
 function boardGrain() {
