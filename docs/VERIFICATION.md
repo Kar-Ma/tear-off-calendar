@@ -1,5 +1,13 @@
 # Verification record
 
+## 23 December 2026 (later): the torn edge of a sheet in motion
+
+- **Reproduced:** in a review copy with `tools/review/fall-probe.js`, a screen capture of a falling sheet showed a pale band with a straight top above the jagged line. The picture the overlay received (900 × 638) was read back in Swift: the rows above the tear line had alpha 242 to 251, not 0.
+- **Cause:** `renderSheet` cut the band with `destination-out` and the fill style left by `paper()`, the grain pattern, which is almost clear.
+- **After the fix:** the same capture shows the jagged edge as the sheet's top, with no band. The pad at rest looks as before (the stub fringe covers that strip).
+- **Tests:** 48 pass after `npm run fit` (11,348 texts, none that don't fit). Stress probe (review copy, overlay on): 0 of 25 failed, idle end state.
+- **Not verified:** the browser preview and the website demo by eye (same `renderSheet`, so the same cut); the release build was built but only the review copy was run.
+
 ## 23 December 2026: a sheet in motion is drawn across the whole screen
 
 - **Tests:** 48 pass (5 new, for the hand-over in `tests/tear-controller.test.mjs`).

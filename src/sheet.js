@@ -368,6 +368,9 @@ export function renderSheet(k, lang, scale, { choices = [], content = null } = {
   const ys = tearLine(k);
   g.save();
   g.globalCompositeOperation = 'destination-out';
+  // An opaque fill: destination-out removes only as much as the fill covers, and the last
+  // fill style is the nearly clear grain pattern, which left the band in place (23 Dec 2026).
+  g.fillStyle = '#000';
   tracePath(g, ys, true);
   g.fill();
   g.restore();
