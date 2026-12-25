@@ -69,15 +69,17 @@ main {
 /* --u is the calendar's size relative to the one it was designed at (644 px wide). The Mac
    app sets it when its window is resized (src/main.js), so the board's edges, the staples
    and the page edges grow with the sheet. Everywhere else it is 1. */
-#object {
+#card {
   --u: 1;
   position: relative;
-  transform-origin: center top;
   margin: 0 auto 18px;
   max-width: 700px;
 }
-body.native #object {
+body.native #card {
   max-width: none;
+}
+#object {
+  position: relative;
 }
 .board {
   background: #c4a879;
@@ -114,23 +116,24 @@ body.native #object {
   background: transparent;
   box-shadow: none;
 }
+/* Without the board there is no artwork: what is left of it is a strip of no height at the
+   top of the sheets, which the gear hangs from. It opens while Back to today is needed. */
 #object.bare #art {
-  display: none;
-}
-/* Without the board there is no artwork to press the button into: a strip opens above the
-   sheet while it is needed. */
-#object.bare.offToday #art {
-  display: block;
+  z-index: 4;
   aspect-ratio: auto;
-  height: 34px;
-  margin: 0 0 8px;
+  height: 0;
+  margin: 0;
   border: 0;
   box-shadow: none;
   filter: none;
   overflow: visible;
 }
-#object.bare.offToday #art img,
-#object.bare.offToday .hole {
+#object.bare.offToday #art {
+  height: 34px;
+  margin: 0 0 8px;
+}
+#object.bare #art img,
+#object.bare .hole {
   display: none;
 }
 #object.bare .today {
@@ -392,7 +395,6 @@ body.web #padTop {
   pointer-events: none;
   filter: drop-shadow(0 4px 6px #2a1d1040);
 }
-#settings,
 #detached {
   background: #f8f3e8;
   border: 1px solid #a99b82;
@@ -401,39 +403,14 @@ body.web #padTop {
   max-width: 700px;
   border-radius: 3px;
 }
-#settings h2 {
-  font: 23px Georgia;
-  margin: 0 0 14px;
-}
-#settings label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #d2c6b3;
-  gap: 12px;
-}
-#settings input {
-  accent-color: #9b382b;
-}
-#settings label:has(input) {
-  justify-content: flex-start;
-}
 .fine {
   font-size: 11px;
   color: #625b4d;
 }
-#settings h3 {
-  font-size: 13px;
-}
-#settings a,
 #detached a {
   font-size: 12px;
   color: #8b2c21;
   text-underline-offset: 3px;
-}
-#practice {
-  margin: 14px 0 0;
 }
 .receipt {
   display: flex;
@@ -455,22 +432,11 @@ body.web #padTop {
   font-size: 12px !important;
   color: #5b5346;
 }
-#saved {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
 #accessible p {
   margin: 7px 0;
 }
 ::selection {
   background: #dec499;
-}
-body.native #level {
-  max-width: 160px;
-}
-body.web .nativeOnly {
-  display: none;
 }
 body.embed {
   background: transparent;
@@ -557,4 +523,490 @@ body.embed #handle {
 }
 #top {
   filter: drop-shadow(0 2px 2px #392a1730);
+}
+
+/* --- The gear: the way to the settings ---------------------------------------------------
+   No button sits on the calendar all the time (owner, 24 Dec 2026). While the pointer is
+   over the calendar, or the gear has the keyboard focus, it shows in the row Back to today
+   uses and as the same label: paper with a gold rim, pressed into the artwork (owner, 24 Dec
+   2026). Without the board it sits at the top right of the sheets, or in the strip that
+   opens for Back to today. It turns the board over. */
+#gear {
+  position: absolute;
+  right: calc(14px * var(--u));
+  bottom: 9%;
+  width: calc(29px * var(--u) + 4px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(#f4ecda, #ebe0c8) padding-box,
+    linear-gradient(135deg, #f3dc95, #a77f2e 35%, #e9cd7d 60%, #8c6824) border-box;
+  box-shadow:
+    -1px -1px 0 #fff1cc59,
+    1px 1px 0 #1e140859,
+    inset 1px 1px 0 #fffaf0,
+    inset -1px -1px 0 #b8a27a80;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    scale 0.12s ease;
+}
+#gear svg {
+  display: block;
+  width: 56%;
+  margin: auto;
+  fill: none;
+  stroke: #2b2119;
+}
+#object:hover #gear,
+#gear:focus-visible {
+  opacity: 1;
+}
+#gear:hover {
+  background:
+    linear-gradient(#f9f2e2, #efe5cf) padding-box,
+    linear-gradient(135deg, #f7e3a3, #b28935 35%, #efd486 60%, #957029) border-box;
+}
+#gear:active {
+  scale: 0.97;
+  background:
+    linear-gradient(#e6dac0, #efe5cf) padding-box,
+    linear-gradient(135deg, #8c6824, #e9cd7d 40%, #a77f2e 65%, #f3dc95) border-box;
+  box-shadow:
+    -1px -1px 0 #1e140840,
+    1px 1px 0 #fff1cc59,
+    inset 1px 1px 2px #6b552f73,
+    inset -1px -1px 0 #fffaf0;
+}
+#object.bare #gear {
+  top: 4px;
+  bottom: auto;
+  right: calc(10px * var(--u));
+}
+#object.bare.offToday #gear {
+  top: auto;
+  bottom: 4px;
+}
+/* The website's demo has no settings. */
+body.embed #gear {
+  display: none;
+}
+@media (hover: none) {
+  #gear {
+    opacity: 1;
+  }
+}
+
+/* --- Turning the board over (turn() in src/main.js) ---------------------------------------
+   At rest nothing here is transformed: the front is as it always was, and the back, once
+   turned to, lies flat (`turned`). The two faces are set back to back only while the card
+   is turning (`flipping`). `open` gives the card the back's proportions from the moment it
+   starts to turn until it is the front again; without the board the front is shorter. */
+#card.open {
+  aspect-ratio: 644 / 752;
+}
+#card.flipping {
+  transform-style: preserve-3d;
+}
+#card.flipping > * {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+#card.flipping #back {
+  transform: rotateY(180deg);
+}
+#card.turned:not(.flipping) #object {
+  visibility: hidden;
+}
+
+/* --- The back of the board (src/back.js) ---------------------------------------------------
+   Plain cardboard, lighter and finer-grained than the front so the print reads well; the
+   grain fades further towards the middle, where the type is. Ink on this board is about
+   8.7:1 and the red about 5:1; nothing is smaller than 10.5 px at the default size or
+   lighter than semi-bold (owner, 24 Dec 2026: legibility first). */
+#back {
+  --ink: #2c1f16;
+  --red: #8a1c14;
+  --card: #cdb992;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(26px * var(--u)) calc(30px * var(--u)) calc(14px * var(--u));
+  color: var(--ink);
+  font:
+    calc(11px * var(--u)) / 1.3 'Helvetica Neue',
+    Helvetica,
+    'Tamil Sangam MN',
+    Arial,
+    sans-serif;
+  background: radial-gradient(ellipse 75% 70% at 50% 52%, #d2bf98 0 55%, #d2bf9800 100%),
+    var(--back-grain), var(--card);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px #9a845e,
+    inset 0 0 calc(26px * var(--u)) #6b552f30,
+    1px 3px 0 #8d714b,
+    2px 6px 0 #705839,
+    5px 13px 19px #21170e40;
+  outline: none;
+}
+#back .hole {
+  top: calc(9px * var(--u));
+}
+#back button,
+#back select {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border-radius: 0;
+}
+#back button:focus-visible,
+#back select:focus-visible,
+#back a:focus-visible,
+#back input:focus-visible + i {
+  outline: calc(2.5px * var(--u)) solid var(--red);
+  outline-offset: calc(2.5px * var(--u));
+}
+
+/* Everything printed on the back is printed as the sheets are (src/print.js): the ink is
+   thinned by the same fine speckle, here as a mask at the sheet's own scale (one sheet unit is
+   608/1200 px at the default size), and the name has the orange plate a little out of
+   register under it, like the big date. Ink through the speckle is still about 8:1. */
+#back .mast,
+#back .form,
+#back .imprint {
+  -webkit-mask: var(--print-wear) 0 0 / calc(236px * var(--u)) repeat;
+  mask: var(--print-wear) 0 0 / calc(236px * var(--u)) repeat;
+}
+/* The masthead: the marigold rising over a rule, the name, how to use it. */
+#back .mast {
+  flex: none;
+  text-align: center;
+}
+#back .flower {
+  display: block;
+  width: calc(236px * var(--u));
+  aspect-ratio: 660 / 312;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+#back .rule {
+  border-top: calc(2px * var(--u)) solid var(--ink);
+  margin: 0 0 calc(10px * var(--u));
+}
+#back .title {
+  margin: 0;
+  font: calc(58px * var(--u)) / 0.9 DatePrint;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-shadow: calc(1.6px * var(--u)) calc(1.8px * var(--u)) 0 #f4761bcc;
+}
+#back .how {
+  margin: calc(8px * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(3px * var(--u)) calc(11px * var(--u));
+  font-weight: 700;
+  font-size: calc(11px * var(--u));
+}
+#back .how li {
+  white-space: nowrap;
+}
+#back .how li::before {
+  counter-increment: n;
+  content: counter(n);
+  display: inline-block;
+  width: calc(15px * var(--u));
+  height: calc(15px * var(--u));
+  margin-right: calc(5px * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+  color: #e6d7b6;
+  font-weight: 800;
+  font-size: calc(10px * var(--u));
+  line-height: calc(15px * var(--u));
+  text-align: center;
+}
+/* With a long list of settings the masthead folds down to one line. */
+#back.compact .mast {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(12px * var(--u));
+  text-align: left;
+  border-bottom: calc(2px * var(--u)) solid var(--ink);
+}
+#back.compact .flower {
+  width: calc(104px * var(--u));
+  margin: 0;
+}
+#back.compact .rule,
+#back.compact .how {
+  display: none;
+}
+#back.compact .title {
+  font-size: calc(36px * var(--u));
+  padding-bottom: calc(3px * var(--u));
+}
+
+/* The form, printed on the board in the sheet's own style. */
+#back .form {
+  flex: 1;
+  min-height: 0;
+  margin-top: calc(20px * var(--u));
+  border: calc(2px * var(--u)) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+#back.compact .form {
+  margin-top: calc(16px * var(--u));
+}
+#back .band {
+  flex: none;
+  background: var(--ink);
+  color: #e6d7b6;
+  font: calc(21px * var(--u)) / 1 DatePrint;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: calc(8px * var(--u)) calc(12px * var(--u)) calc(5px * var(--u));
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+#back .band small {
+  font:
+    700 calc(10.5px * var(--u)) 'Helvetica Neue',
+    'Tamil Sangam MN',
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+#back .cells {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow-y: auto;
+}
+#back .col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#back .col + .col {
+  border-left: calc(1.5px * var(--u)) solid var(--ink);
+}
+#back .cell {
+  flex: 1 1 auto;
+  padding: calc(8px * var(--u)) calc(12px * var(--u)) calc(9px * var(--u));
+}
+#back .cell + .cell {
+  border-top: calc(1.5px * var(--u)) solid var(--ink);
+}
+#back .cell h3 {
+  margin: 0 0 calc(5px * var(--u));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(8px * var(--u));
+  min-height: calc(20px * var(--u));
+  font-size: calc(10.5px * var(--u));
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+/* A box to tick. The input itself is there but not drawn; the printed box follows it. */
+#back .opt {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: calc(8px * var(--u));
+  font-weight: 700;
+  font-size: calc(13.5px * var(--u));
+  padding: calc(3px * var(--u)) 0;
+  cursor: pointer;
+}
+#back .opt input {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(13px * var(--u));
+  height: calc(13px * var(--u));
+  margin: calc(-6.5px * var(--u)) 0 0;
+  opacity: 0;
+}
+#back .opt i {
+  flex: none;
+  align-self: center;
+  position: relative;
+  width: calc(13px * var(--u));
+  height: calc(13px * var(--u));
+  border: calc(1.5px * var(--u)) solid var(--ink);
+}
+#back .opt.round i {
+  border-radius: 50%;
+}
+/* The tick is made with a pen, not printed: red, a little outside the box. */
+#back .opt input:checked + i::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  top: -38%;
+  width: 55%;
+  height: 105%;
+  border: solid var(--red);
+  border-width: 0 calc(2.6px * var(--u)) calc(2.6px * var(--u)) 0;
+  rotate: 38deg;
+  border-radius: 1px;
+}
+#back .opt small,
+#back .sourced a,
+#back .note {
+  font-weight: 600;
+  font-size: calc(11px * var(--u));
+}
+#back .sourced {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 calc(6px * var(--u));
+}
+#back .sourced a {
+  color: var(--ink);
+  text-underline-offset: calc(2px * var(--u));
+}
+#back .sourced a::before {
+  content: '(';
+}
+#back .sourced a::after {
+  content: ')';
+}
+/* A choice with many options is one line to fill in, as on a printed form. */
+#back .pick {
+  flex: 1;
+  min-width: calc(96px * var(--u));
+}
+#back .pick select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-bottom: calc(1.5px * var(--u)) solid var(--ink);
+  padding: calc(2px * var(--u)) calc(16px * var(--u)) calc(3px * var(--u)) calc(2px * var(--u));
+  font-weight: 700;
+  font-size: calc(13.5px * var(--u));
+  background:
+    linear-gradient(45deg, #0000 50%, var(--ink) 50%) right calc(7px * var(--u)) center /
+      calc(5px * var(--u)) calc(5px * var(--u)) no-repeat,
+    linear-gradient(-45deg, #0000 50%, var(--ink) 50%) right calc(2px * var(--u)) center /
+      calc(5px * var(--u)) calc(5px * var(--u)) no-repeat;
+}
+#back .row {
+  display: flex;
+  align-items: center;
+  gap: calc(7px * var(--u));
+  flex-wrap: wrap;
+}
+/* A kept sheet: the stub of a torn sheet, with its date. */
+#back .stub {
+  font: calc(15px * var(--u)) / 1 DatePrint;
+  padding: calc(5px * var(--u)) calc(7px * var(--u)) calc(3px * var(--u));
+  border: 0;
+  background: #f7e2c8;
+  filter: drop-shadow(1px 1px 0 #2c1f1650);
+  clip-path: polygon(
+    0 12%,
+    6% 0,
+    14% 10%,
+    24% 2%,
+    36% 11%,
+    50% 1%,
+    63% 10%,
+    76% 2%,
+    88% 11%,
+    100% 3%,
+    100% 100%,
+    0 100%
+  );
+}
+#back .stub:hover {
+  background: #fdf0dc;
+}
+#back .stub:focus-visible {
+  clip-path: none;
+}
+#back .stamp {
+  font: calc(15px * var(--u)) / 1 DatePrint;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: calc(2px * var(--u)) solid var(--red);
+  border-radius: calc(4px * var(--u));
+  padding: calc(6px * var(--u)) calc(9px * var(--u)) calc(4px * var(--u));
+  rotate: -2deg;
+  white-space: nowrap;
+}
+#back .plain {
+  font-weight: 800;
+  font-size: calc(11px * var(--u));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: calc(1.5px * var(--u)) solid var(--ink);
+  padding: calc(4px * var(--u)) calc(8px * var(--u));
+  white-space: nowrap;
+}
+#back .plain:disabled {
+  opacity: 1;
+  border-style: dashed;
+}
+#back .stamp:hover,
+#back .plain:not(:disabled):hover,
+#back .pto:hover {
+  background: #2c1f1614;
+}
+#back .foot {
+  flex: none;
+  margin: 0;
+  padding: calc(6px * var(--u)) calc(12px * var(--u));
+  border-top: calc(1.5px * var(--u)) solid var(--ink);
+  font-weight: 600;
+  font-size: calc(10.5px * var(--u));
+}
+#back .imprint {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: calc(10px * var(--u));
+  padding-top: calc(8px * var(--u));
+  font-size: calc(10.5px * var(--u));
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+#back .pto {
+  display: flex;
+  align-items: center;
+  gap: calc(6px * var(--u));
+  border: 0;
+  padding: calc(3px * var(--u)) calc(4px * var(--u)) calc(1px * var(--u));
+  font: calc(17px * var(--u)) / 1 DatePrint;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#back .pto svg {
+  width: calc(20px * var(--u));
+  height: calc(20px * var(--u));
+  margin-top: calc(-3px * var(--u));
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

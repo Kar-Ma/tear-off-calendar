@@ -9,6 +9,7 @@
 //   tear-view.js  WebGL overlay used only while a sheet is moving
 //   tear.js       pointer/keyboard controller tying physics, view, sound and haptics
 //   audio.js      procedural tear sound
+//   back.js       the back of the board: the settings, drawn from a list of sections
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
 import {
   STORAGE_KEY,
@@ -25,6 +26,8 @@ import { renderSheet, drawStubs, sheetText, SHEET_W } from './sheet.js';
 import { createTearView } from './tear-view.js';
 import { createTearController, scaleOf } from './tear.js';
 import { createTearAudio } from './audio.js';
+import { renderBack } from './back.js';
+import { wearMask } from './print.js';
 
 const $ = s => document.querySelector(s);
 const native = !!window.webkit?.messageHandlers?.dayleaf;
@@ -107,7 +110,7 @@ let renderedKey = '';
 const DESIGN_WIDTH = 644; // px: the board's width in the app's first window (style.css --u)
 
 function sheetScale() {
-  const w = $('#paper').getBoundingClientRect().width || 660;
+  const w = $('#paper').offsetWidth || 660; // the laid-out width: unchanged while the board turns
   const px = (w * Math.min(window.devicePixelRatio || 1, 2)) / SHEET_W;
   return Math.max(0.5, Math.ceil(px * 4) / 4); // quantised: resizes rarely force a redraw
 }
@@ -145,17 +148,15 @@ function render() {
 
 const TEXT = {
   en: {
-    settingsButton: 'Settings',
     hide: 'Hide',
     save: 'Keep this sheet',
     saved: 'Sheet kept',
     today: 'Back to today',
     dismiss: 'Put away',
-    practice: 'Try the tear · practice mode',
+    practice: 'Try the tear',
     practiceEnd: 'Finish practice',
   },
   ta: {
-    settingsButton: 'அமைப்புகள்',
     hide: 'மறை',
     save: 'சேமி',
     saved: 'சேமிக்கப்பட்டது',
@@ -191,88 +192,186 @@ function statusText() {
   );
 }
 
-// One picker per block, listing the packs with approved items in this language. A block
-// with a single pack shows no picker. Switching takes effect from the sheet on top.
+// --- The back of the board: the settings ------------------------------------------------
+//
+// What is printed on the back, as a list of sections (src/back.js draws it). A new setting
+// is one more entry here. Changes take effect at once and the back is drawn again.
+
+// One section per block that has two or more packs with approved items in this language.
+// Switching takes effect from the sheet on top.
 const SLOT_LABELS = {
-  wisdom: ['Wisdom', 'அறிவுரை'],
+  wisdom: ['Wisdom of the day', 'இன்றைய அறிவுரை'],
   puzzle: ['Puzzle', 'புதிர்'],
   forecast: ['Forecast', 'கணிப்பு'],
   nudge: ['Embrace / Avoid', 'வரவேற்போம் / தவிர்ப்போம்'],
 };
-function packChoices() {
-  const host = $('#packChoices');
-  host.replaceChildren();
-  for (const slot of SLOT_NAMES) {
-    const options = catalogue(slot, lang());
-    if (options.length < 2) continue;
-    const label = document.createElement('label');
-    const name = document.createElement('span');
-    name.textContent = L(...SLOT_LABELS[slot]);
-    const select = document.createElement('select');
-    select.id = 'pack-' + slot;
-    for (const o of options) select.add(new Option(`${o.title} (${o.size})`, o.family));
-    select.value = familyOn(slot, current(), state.packs);
-    select.onchange = () => {
-      if (!tear.reset()) return ui();
-      state = choosePack(state, slot, select.value, current());
-      persist();
-      sync();
-    };
-    label.append(name, ' ', select);
-    host.append(label);
-  }
+// Where a pack's text comes from, printed in brackets after its name.
+const PACK_SOURCES = {
+  thirukkural: {
+    text: ['Project Madurai', 'மதுரைத் திட்டம்'],
+    href: 'https://www.projectmadurai.org/pm_etexts/utf8/pmuni0001.html',
+  },
+};
+// Whether the Mac app opens at login: a macOS login item owned by the native shell, not
+// part of the saved state. The shell reports it after load and after every change.
+let loginItem = false;
+
+function setOption(id, value) {
+  if (!tear.reset()) return ui();
+  state[id] = value;
+  audio.enabled = state.sound;
+  persist();
+  sync();
+  bridge('fit');
+}
+
+function backModel() {
+  const t = TEXT[lang()];
+  const packs = SLOT_NAMES.map(slot => [slot, catalogue(slot, lang())])
+    .filter(([, options]) => options.length > 1)
+    .map(([slot, options]) => ({
+      kind: 'choice',
+      id: 'pack-' + slot,
+      title: L(...SLOT_LABELS[slot]),
+      value: familyOn(slot, current(), state.packs),
+      options: options.map(o => {
+        const source = PACK_SOURCES[o.family];
+        return {
+          value: o.family,
+          label: o.title,
+          link: source && { text: L(...source.text), href: source.href },
+        };
+      }),
+      onChange: family => {
+        if (!tear.reset()) return ui();
+        state = choosePack(state, slot, family, current());
+        persist();
+        sync();
+      },
+    }));
+  const sections = [
+    {
+      kind: 'choice',
+      id: 'language',
+      title: L('Language', 'மொழி'),
+      value: lang(),
+      options: [
+        { value: 'en', label: 'English', note: lang() === 'ta' ? 'ஆங்கிலம்' : '' },
+        { value: 'ta', label: 'தமிழ்', note: lang() === 'en' ? 'Tamil' : '' },
+      ],
+      onChange: v => setOption('language', v),
+    },
+    ...packs,
+    {
+      kind: 'kept',
+      id: 'kept',
+      title: L('Kept sheets', 'சேமித்த தாள்கள்'),
+      sheets: state.saved.slice().reverse(),
+      empty: L('None kept yet.', 'இன்னும் இல்லை.'),
+      more: n => L(`${n} more`, `மேலும் ${n}`),
+      keep: {
+        label: state.saved.includes(current()) ? t.saved : t.save,
+        done: state.saved.includes(current()),
+        onClick: keepSheet,
+      },
+      onOpen: k => {
+        showKept(k);
+        ui(); // the menu of older kept sheets goes back to its first line
+      },
+    },
+    {
+      kind: 'choice',
+      id: 'level',
+      title: L('On the desktop', 'திரையில் அமைவிடம்'),
+      value: state.level,
+      options: [
+        { value: 'normal', label: L('Ordinary window', 'சாதாரண சாளரம்') },
+        { value: 'desktop', label: L('Behind app windows', 'பிற சாளரங்களுக்குப் பின்னால்') },
+        { value: 'floating', label: L('Above app windows', 'பிற சாளரங்களுக்கு மேலே') },
+      ],
+      onChange: setLevel,
+    },
+    {
+      kind: 'switches',
+      id: 'calendar',
+      title: L('The calendar', 'நாள்காட்டி'),
+      options: [
+        {
+          id: 'board',
+          label: L('Illustrated board', 'படத்துடன் அட்டை'),
+          checked: state.board,
+          onChange: on => setOption('board', on),
+        },
+        {
+          id: 'sound',
+          label: L('Paper sound', 'காகித ஒலி'),
+          checked: state.sound,
+          onChange: on => setOption('sound', on),
+        },
+        {
+          id: 'reduced',
+          label: L('Reduced motion', 'குறைந்த அசைவு'),
+          checked: state.reduced,
+          onChange: on => setOption('reduced', on),
+        },
+        native && {
+          id: 'login',
+          label: L('Open at login', 'கணினி தொடங்கும்போது திற'),
+          checked: loginItem,
+          onChange: on => bridge('login', on),
+        },
+      ].filter(Boolean),
+    },
+    {
+      kind: 'action',
+      id: 'practice',
+      title: L('Practice', 'பயிற்சி'),
+      label: mode() === 'practice' ? t.practiceEnd : t.practice,
+      note: L('Leaves your real calendar untouched.', 'உங்கள் நாள்காட்டித் தேதி மாறாது.'),
+      onClick: togglePractice,
+    },
+  ];
+  return {
+    title: 'Tear Off Calendar',
+    how: [
+      L('Each morning, tear off yesterday.', 'காலையில் நேற்றைய தாளைக் கிழிக்கவும்.'),
+      L('Pull a lower corner down.', 'கீழ் மூலையைக் கீழே இழுக்கவும்.'),
+      L('Riddle answers come tomorrow.', 'புதிரின் விடை நாளைய தாளில்.'),
+    ],
+    heading: L('Make it yours', 'உங்கள் விருப்பம்'),
+    hint: L('Tick what applies', 'பொருந்துவதைக் குறிக்கவும்'),
+    sections,
+    note: L(
+      'Quotations are from public-domain texts, credited on each sheet. Tamil copy is still under review.',
+      'மேற்கோள்கள் பொதுவுடைமை நூல்களிலிருந்து எடுக்கப்பட்டவை. தமிழ் உள்ளடக்கம் இன்னும் சரிபார்க்கப்படுகிறது.',
+    ),
+    imprint: L(
+      `Designed by Karthik Mahadevan · Version ${APP_VERSION}`,
+      `வடிவமைப்பு: Karthik Mahadevan · பதிப்பு ${APP_VERSION}`,
+    ),
+    turn: L('Turn over', 'திருப்பு'),
+    onTurn: () => turn(false),
+  };
 }
 
 function ui() {
   const t = TEXT[lang()];
   document.documentElement.lang = lang();
-  const captions = {
-    labelLanguage: ['Language', 'மொழி'],
-    labelLevel: ['Desktop position', 'திரையில் அமைவிடம்'],
-    labelBoard: ['Illustrated cardboard board', 'படத்துடன் அட்டை'],
-    labelSound: ['Paper sound', 'காகித ஒலி'],
-    labelReduced: ['Reduced motion', 'குறைந்த அசைவு'],
-    labelLogin: ['Open at login', 'கணினி தொடங்கும்போது திற'],
-    kuralSource: ['Thirukkural source · Project Madurai', 'திருக்குறள் மூலம் · மதுரைத் திட்டம்'],
-  };
-  for (const [id, v] of Object.entries(captions)) $('#' + id).textContent = L(...v);
-  const levels = [
-    ['Ordinary window', 'சாதாரண சாளரம்'],
-    ['Behind app windows', 'பிற சாளரங்களுக்குப் பின்னால்'],
-    ['Keep above app windows', 'பிற சாளரங்களுக்கு மேலே'],
-  ];
-  Array.from($('#level').options).forEach((o, i) => (o.textContent = L(...levels[i])));
-  for (const id of ['settingsButton', 'hide', 'dismiss']) $('#' + id).textContent = t[id];
-
-  $('#language').value = lang();
-  $('#board').checked = state.board;
-  $('#sound').checked = state.sound;
-  $('#reduced').checked = state.reduced;
-  $('#level').value = state.level;
+  for (const id of ['hide', 'dismiss']) $('#' + id).textContent = t[id];
   $('#object').classList.toggle('bare', !state.board);
-
-  $('#practice').textContent = mode() === 'practice' ? t.practiceEnd : t.practice;
-  $('#save').textContent = state.saved.includes(current()) ? t.saved : t.save;
+  $('#gear').setAttribute(
+    'aria-label',
+    L('Settings: turn the board over', 'அமைப்புகள்: அட்டையைத் திருப்பு'),
+  );
+  $('#back').setAttribute(
+    'aria-label',
+    L('Settings, on the back of the board', 'அமைப்புகள், அட்டையின் பின்புறம்'),
+  );
   $('#readable h2').textContent = L('This sheet as text', 'இந்தத் தாள் உரையாக');
   // The website demo starts a few sheets back on purpose: there it only offers a way back
   // from tearing ahead.
   showToday(!free() && (embedded ? current() > today() : offToday(current(), today())));
   $('#backToToday').textContent = t.today;
-  $('#settings h2').textContent = L('Make it yours', 'உங்கள் விருப்பம்');
-  $('#settings h3').textContent = L('Kept sheets', 'சேமித்த தாள்கள்');
-  $('#packNote').textContent = L(
-    'Quotations are from public-domain texts and translations, credited on each sheet. Tamil copy is still being reviewed by fluent readers.',
-    'மேற்கோள்கள் பொதுவுடைமை நூல்களிலிருந்து எடுக்கப்பட்டவை. தமிழ் உள்ளடக்கம் இன்னும் சரிபார்க்கப்படுகிறது.',
-  );
-  packChoices();
-  $('#languageNote').textContent = L(
-    'English and Tamil editions. More languages may follow.',
-    'ஆங்கிலம், தமிழ் பதிப்புகள். பிற மொழிகள் பின்னர் வரலாம்.',
-  );
-  $('#practiceNote').textContent = L(
-    'Practice leaves your real calendar progress untouched.',
-    'பயிற்சி உங்கள் நாள்காட்டித் தேதியை மாற்றாது.',
-  );
   $('#canvasHost').setAttribute(
     'aria-label',
     L(
@@ -280,16 +379,8 @@ function ui() {
       `${current()} நாள்காட்டித் தாள். கிழிக்க கீழே இழுக்கவும்.`,
     ),
   );
-  const saved = $('#saved');
-  saved.replaceChildren();
-  for (const k of state.saved.slice().reverse()) {
-    const b = document.createElement('button');
-    b.textContent = k;
-    b.onclick = () => showKept(k);
-    saved.append(b);
-  }
-  if (!state.saved.length)
-    saved.textContent = L('No sheets kept yet.', 'இன்னும் தாள்கள் சேமிக்கப்படவில்லை.');
+  // The back is drawn only while it can be seen: a tear costs nothing extra.
+  if (turned) renderBack($('#back'), backModel());
   status(statusText());
 }
 
@@ -527,7 +618,7 @@ $('#canvasHost').addEventListener('keydown', e => {
 
 // Undo the last tear with Cmd-Z (Ctrl-Z elsewhere). Looking ahead, it steps back a sheet.
 function undo() {
-  if (!tear.reset()) return;
+  if (turned || !tear.reset()) return;
   if (mode() === 'daily' && ahead) {
     const back = addDays(ahead, -1);
     ahead = back > today() ? back : null;
@@ -558,10 +649,6 @@ $('#dismiss').onclick = () => {
   $('#detached').hidden = true;
   bridge('fit');
 };
-$('#settingsButton').onclick = () => {
-  $('#settings').hidden = !$('#settings').hidden;
-  bridge('fit');
-};
 $('#hide').onclick = () => {
   if (native) bridge('hide');
   else
@@ -577,7 +664,7 @@ $('#hide').onclick = () => {
 function reportDragRegion() {
   if (!native) return;
   const header = $('#handle').getBoundingClientRect();
-  const exclude = [...$('#handle').querySelectorAll('button'), $('#backToToday.shown')]
+  const exclude = [...$('#handle').querySelectorAll('button'), $('#backToToday.shown'), $('#gear')]
     .filter(Boolean)
     .map(b => {
       const r = b.getBoundingClientRect();
@@ -591,8 +678,10 @@ function reportDragRegion() {
   // taller the calendar gets per px of width (the shell resizes the window to match while
   // a grip is dragged, before the page has laid out again).
   const object = $('#object').getBoundingClientRect();
-  const areas = [[object.left, object.top, object.width, strip.bottom - object.top]];
-  const grips = [...document.querySelectorAll('.grip')]
+  // Turned over, the handle is the back's masthead, and the corners don't resize.
+  const mast = turned && $('#back .mast')?.getBoundingClientRect();
+  const areas = [[object.left, object.top, object.width, (mast || strip).bottom - object.top]];
+  const grips = [...document.querySelectorAll(turned ? ':not(*)' : '.grip')]
     .map(g => [g.getBoundingClientRect(), g.classList[1]])
     .filter(([r]) => r.width > 0)
     .map(([r, corner]) => [r.left, r.top, r.width, r.height, corner]);
@@ -606,9 +695,10 @@ function reportDragRegion() {
 }
 new ResizeObserver(reportDragRegion).observe($('#handle'));
 new ResizeObserver(reportDragRegion).observe($('#object'));
-$('#level').onchange = e => {
-  state.level = e.target.value;
+function setLevel(level) {
+  state.level = level;
   persist();
+  ui();
   if (native) bridge('level', state.level);
   else
     status(
@@ -617,34 +707,125 @@ $('#level').onchange = e => {
         'இந்த அமைப்பு Mac செயலியில் கிடைக்கும்.',
       ),
     );
-};
-for (const id of ['language', 'board', 'sound', 'reduced'])
-  $('#' + id).onchange = e => {
-    if (!tear.reset()) return ui();
-    state[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    audio.enabled = state.sound;
-    persist();
-    sync();
-    bridge('fit');
-  };
-// Open at Login is a macOS login item owned by the native shell, not part of the saved
-// state: the shell reports the real status after load and after every change.
-$('#login').onchange = e => bridge('login', e.target.checked);
-$('#practice').onclick = () => {
+}
+// Practice happens on the front: the board turns back for it.
+function togglePractice() {
   if (!tear.reset()) return;
   practice = !practice;
   practiceDay = current();
   practiceUndo = null;
   $('#detached').hidden = true;
   sync();
-};
-$('#save').onclick = () => {
+  turn(false);
+}
+function keepSheet() {
   const k = current();
   if (state.saved.includes(k)) return;
   state.saved = [...state.saved, k].slice(-100);
   persist();
   ui();
-};
+}
+
+// --- Turning the board over ----------------------------------------------------------------
+//
+// The settings are on the back of the board (owner, 24 Dec 2026). The gear on the front,
+// ⌘, and the menu-bar item turn the board over; Turn over on the back and Escape turn it
+// to the front again. The card turns once around its upright axis, drawing back a little
+// on the way so its near edge stays inside the window; with Reduced Motion the faces
+// change with a short fade instead. Only the face that shows is live: the other is `inert`
+// (no pointer, no keyboard focus, hidden from screen readers), so a sheet can't be torn
+// from behind. One Web Animation per turn; nothing runs at rest, and at rest neither face
+// is transformed (style.css).
+let turned = false;
+let turning = false;
+const TURN_MS = 620;
+
+// The Mac app's window may have to grow first: the back keeps the size it was designed
+// at even when the calendar has been made smaller, and without the board the front is
+// shorter than the back. Wait until the window has room, but never for long (a hidden
+// window gets no frames).
+function roomToTurn() {
+  if (!native) return Promise.resolve();
+  return new Promise(done => {
+    const giveUp = setTimeout(done, 400);
+    const check = () => {
+      const wide = $('#card').offsetWidth >= DESIGN_WIDTH - 1;
+      const tall = innerHeight >= document.body.getBoundingClientRect().height;
+      if (!(wide && tall)) return requestAnimationFrame(check);
+      clearTimeout(giveUp);
+      done();
+    };
+    requestAnimationFrame(check);
+  });
+}
+
+async function turn(on) {
+  if (embedded || on === turned || turning || riffling) return;
+  if (on && !tear.reset()) return;
+  turning = true;
+  const card = $('#card');
+  const [front, back] = [$('#object'), $('#back')];
+  const [from, to] = on ? [front, back] : [back, front];
+  from.inert = true;
+  if (on) {
+    turned = true;
+    back.hidden = false;
+    back.inert = true;
+    card.classList.add('open');
+    $('#detached').hidden = true;
+    bridge('turn', true);
+    await roomToTurn();
+    ui(); // draws the back, at the size it will be seen at
+  }
+  if (document.hidden) {
+    // Nobody can see it (the calendar is hidden, or on another desktop), and a hidden
+    // window's animations don't run: the board is simply the other way up when it shows.
+    card.classList.toggle('turned', on);
+  } else if (reducedMotion()) {
+    await card.animate({ opacity: [1, 0] }, { duration: 110 }).finished.catch(() => {});
+    card.classList.toggle('turned', on);
+    await card.animate({ opacity: [0, 1] }, { duration: 110 }).finished.catch(() => {});
+  } else {
+    // Set back to back, then round once: the card ends the way the class says.
+    card.classList.add('flipping', 'turned');
+    const at = (deg, scale) => `perspective(2400px) rotateY(${deg}deg) scale(${scale})`;
+    const [a, b] = on ? [0, 180] : [180, 360];
+    await card
+      .animate(
+        { transform: [at(a, 1), at((a + b) / 2, 0.86), at(b, 1)] },
+        { duration: TURN_MS, easing: 'cubic-bezier(.45,.05,.3,1)' },
+      )
+      .finished.catch(() => {});
+    card.classList.remove('flipping');
+    card.classList.toggle('turned', on);
+  }
+  if (!on) {
+    turned = false;
+    back.hidden = true;
+    back.replaceChildren();
+    card.classList.remove('open');
+    $('#detached').hidden = true;
+    bridge('turn', false);
+    // The window is its own width again: fit its height once the page has laid out at it.
+    if (native) setTimeout(() => bridge('fit'), 80);
+  }
+  to.inert = false;
+  turning = false;
+  reportDragRegion();
+  // The keyboard goes with the board: into the back, or back to the gear it came from.
+  (on ? back : $('#gear')).focus({ preventScroll: true });
+  status(
+    on
+      ? L('Settings, on the back of the board.', 'அமைப்புகள், அட்டையின் பின்புறம்.')
+      : statusText(),
+  );
+}
+$('#gear').onclick = () => turn(true);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !turned) return;
+  e.preventDefault();
+  turn(false);
+});
 
 // --- Time: re-check the date at midnight, on wake and when the window becomes visible ----
 
@@ -665,13 +846,12 @@ function refresh() {
 }
 
 window.dayleaf = {
-  showSettings() {
-    $('#settings').hidden = false;
-    bridge('fit');
-  },
+  showSettings: () => turn(true),
+  turned: () => turned,
   refresh,
   setLoginItem(on) {
-    $('#login').checked = on;
+    loginItem = on;
+    if (turned) ui();
   },
   fallShown: (id, bottom) => fallOverlay.shown(id, bottom),
   snapshot: () => ({
@@ -691,8 +871,8 @@ document.addEventListener('visibilitychange', () => !document.hidden && refresh(
 let resizeTimer = 0;
 new ResizeObserver(() => {
   if (native) {
-    const u = $('#object').getBoundingClientRect().width / DESIGN_WIDTH;
-    if (u > 0) $('#object').style.setProperty('--u', u.toFixed(4));
+    const u = $('#card').offsetWidth / DESIGN_WIDTH; // not the drawn width: it narrows mid-turn
+    if (u > 0) $('#card').style.setProperty('--u', u.toFixed(4));
   }
   clearTimeout(resizeTimer);
   if (!renderedKey) render();
@@ -711,6 +891,16 @@ function boardGrain() {
     g.fillRect(r() * 180, r() * 180, 1 + (i % 3), 1);
   }
   document.documentElement.style.setProperty('--board-grain', `url(${c.toDataURL()})`);
+  // The back's grain is finer and fainter: type is printed on it.
+  g.clearRect(0, 0, 180, 180);
+  for (let i = 0; i < 6500; i++) {
+    g.fillStyle = i % 2 ? 'rgba(62,42,16,.1)' : 'rgba(255,247,218,.2)';
+    g.fillRect(r() * 180, r() * 180, 1 + (i % 3), 1);
+  }
+  document.documentElement.style.setProperty('--back-grain', `url(${c.toDataURL()})`);
+  // The back's type is printed like the sheets': the same speckle, as a mask (src/print.js).
+  // Made here, before anything can turn: type under a mask that hasn't loaded isn't drawn.
+  document.documentElement.style.setProperty('--print-wear', `url(${wearMask()})`);
 }
 
 async function start() {

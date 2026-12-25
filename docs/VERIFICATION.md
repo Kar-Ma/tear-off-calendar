@@ -1,5 +1,20 @@
 # Verification record
 
+## 24 December 2026 (later): the settings on the back of the board
+
+- `npm test`: 52 pass (3 new, for how sections are dealt into columns). `npm run format:check`, `npm run build` and `./build-mac.sh` pass. `npm run fit` was not re-run: the sheet's layout and content are unchanged (the fit report's hash test passes).
+- **Browser preview** (http://localhost:8765, driven by script and looked at): the gear shows on hover, in Back to today's row on the artwork with the board (same height, same line) and at the top right of the sheets without it; the back's type shows the sheet's speckle and the orange plate under the name; the board turns over and back; every control changes its setting and the back is drawn again with the keyboard focus kept on the control used; Keep this sheet adds a stub; Tamil fits with nothing overflowing; Escape and Turn over turn back and put the focus on the gear; the front is `inert` while turned and the back is hidden and emptied afterwards; without the board the card takes the back's height for the turn. No console errors.
+- **Mac review copy** (real WebKit, driven by a probe; stills of its own window only):
+  - With the board off: turned over and back four times; 79 to 83 frames in the 1.1 s around a turn, worst frame 22 ms after the first turn (75 ms on the first, when the back is first drawn); the window grew from the sheet's height to the back's (841) and shrank again. Stills show the card mid-turn in perspective, inside the window, and the back as designed.
+  - With the board on, at 460 points wide: turning over widened the window to 680 (`--u` 1.0), Escape and Turn over brought it back to 460; focus went to the back and then to the gear; `inert` and `hidden` were as intended at each step; Reduced Motion on and off; practice started from the back turned the board to the front in practice mode. The second half of this run happened while the window was not visible (another desktop), which exercised the no-animation path.
+  - Found and fixed on the way: `--u` and the sheet scale were read from the drawn width, which narrows mid-turn (now the laid-out width); a turn started while the window can't be seen waited for it to be seen (now it just changes face); the window was 3 points too tall after turning back at a small size (the height is fitted again after layout).
+- **Not verified:**
+  - **the 25-tear stress probe after this change**: the review copy's window was on a desktop the owner wasn't viewing, where WebKit runs no frames. `src/tear.js`, `src/physics.js` and `src/tear-view.js` are untouched and the controller tests pass; run `tools/review/build-review.sh tools/review/stress.js` before a release;
+  - the gear on hover and a real click on it in the Mac app (automation can't hover; the probe called `showSettings()` and clicked by script), ⌘, and the menu-bar item by hand, and that the gear and Turn over don't start a window drag;
+  - the feel of the turn by hand, the Reduced Motion fade by eye, the back at large sizes by eye (`--u` above 1), a screen narrower than 680 points;
+  - VoiceOver on the back; the Tamil wording on the back (drafted here, not reviewed by a fluent reader);
+  - idle cost after a turn was not measured (by construction: one animation per turn, no timers, the back's DOM removed when it turns back).
+
 ## 24 December 2026: resizing the calendar by its corners
 
 - **Tests:** 49 pass. The new one pulls the same sheet, as fractions of its size, at 0.6×, 1× and 1.8×: it comes off on the same frame and the grabbed point moves the same way (within 0.01 px of simulation), so the tear doesn't depend on the calendar's size.

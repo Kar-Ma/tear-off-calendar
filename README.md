@@ -54,10 +54,10 @@ The build produces a universal .app beside the repository, ad-hoc signed unless 
 - **Tearing:** each morning, tear off yesterday's sheet to reveal today. Grab a lower corner and pull down and away; the paper tears from the side you pull. You can also focus the sheet and press Enter or Space.
 - **Tearing ahead:** today's sheet and the ones after it tear too. Sheets past today are a look-ahead that isn't saved: **Back to today** fades in low in the artwork, a paper label with a gold rule, and puts them back. Tomorrow morning yesterday's sheet is still waiting.
 - **After days away**, tear the missed sheets one by one, or press **Back to today**.
-- **Undo** with ⌘Z restores the previous sheet, even after a restart. **Keep this sheet** is in Settings.
+- **Undo** with ⌘Z restores the previous sheet, even after a restart. **Keep this sheet** is with the settings.
 - **Yesterday's riddle answer** appears on today's sheet.
 
-Settings:
+Settings are printed on the back of the board. Move the pointer over the calendar and click the small gear (a gold-rimmed label on the artwork, in the row where Back to today appears; at the top right of the sheets when the board is off), press ⌘, or choose Settings in the menu-bar menu: the board turns over. **Turn over** or Escape turns it to the front again.
 
 - board or bare stack;
 - English or Tamil;

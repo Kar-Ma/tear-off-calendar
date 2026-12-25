@@ -17,7 +17,7 @@ The owner has signed off the tear mechanics after five hand-test rounds (docs/HA
 
 ## Explorations the owner wants to pick up
 
-- **Settings on the back of the board:** the board flips over, and the Settings button stops floating over the window. See [EXPLORE.md](EXPLORE.md).
+- **Settings on the back of the board:** built on 24 December 2026 (docs/PRODUCT.md). Open: a variation of the flower (needs new artwork), and pages for the form if it ever outgrows three columns.
 - **A torn sheet falls across the whole screen** instead of vanishing at the window's edge. See [EXPLORE.md](EXPLORE.md).
 
 ## Content foundation

@@ -382,6 +382,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var grips: [(rect: NSRect, corner: String)] = []
     var resizeSlope: CGFloat = 1.15
     var resizing = false
+    /// The window's width before the board was turned over, when turning it had to make
+    /// the window wider (see `turn`).
+    var widthBeforeTurn: CGFloat?
     let widthLimits: ClosedRange<CGFloat> = 440...1200
     var mouseMonitor: Any?
     var loginMenuItem: NSMenuItem?
@@ -803,6 +806,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "level": if let level = body["value"] as? String { applyLevel(level) }
         case "reset": resetPosition()
         case "fit": fitContent()
+        case "turn": turn((body["value"] as? Bool) ?? false)
         case "ready":
             closeFallOverlay()  // a reloaded page knows nothing of the sheets it had up
             fitContent()
@@ -907,6 +911,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         resizing = false
         fitContent()  // the page's real height at the new width, to the point
+    }
+
+    /// The board was turned over to its back, where the settings are printed, or to the
+    /// front again. The back keeps the size it was designed at so its print stays
+    /// readable (owner, 24 Dec 2026): a calendar that was made smaller gets the default
+    /// width for as long as it is turned, around the same middle, and its own width back
+    /// afterwards. The height follows the page either way (without the board the front is
+    /// shorter than the back).
+    func turn(_ on: Bool) {
+        let screen = (window.screen ?? NSScreen.main)?.visibleFrame ?? window.frame
+        var f = window.frame
+        var width = f.width
+        if on {
+            let readable = min(680, screen.width)
+            if f.width < readable {
+                widthBeforeTurn = f.width
+                width = readable
+            }
+        } else if let before = widthBeforeTurn {
+            widthBeforeTurn = nil
+            width = before
+        }
+        if width != f.width {
+            // Roughly the right height at once; fitContent() makes it exact.
+            let height = min(screen.height - 30, (f.height * width / f.width).rounded())
+            f = NSRect(x: f.midX - width / 2, y: f.maxY - height, width: width, height: height)
+            f.origin.x = max(screen.minX, min(f.origin.x, screen.maxX - width))
+            window.setFrame(f, display: true)
+        }
+        fitContent()
     }
 
     func fitContent() {

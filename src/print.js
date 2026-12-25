@@ -56,6 +56,20 @@ function speckle() {
   return tile;
 }
 
+// The same wear for type set in the page (the back of the board, src/style.css): a tile to
+// mask it with, opaque where the ink took. One tile pixel is one tile pixel of the sheet's.
+export function wearMask() {
+  const c = document.createElement('canvas');
+  c.width = c.height = TILE;
+  const g = c.getContext('2d');
+  g.fillRect(0, 0, TILE, TILE);
+  g.globalCompositeOperation = 'destination-out';
+  g.drawImage(speckle(), 0, 0);
+  const url = c.toDataURL();
+  c.width = c.height = 0;
+  return url;
+}
+
 // Print one plate onto `g`: `draw(q)` draws its ink on a clear layer the size of g's canvas,
 // in sheet units (w x h). `wear` is how strongly the speckle shows (0 to 1).
 export function printPlate(g, w, h, scale, wear, draw) {

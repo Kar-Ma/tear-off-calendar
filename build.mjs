@@ -17,6 +17,8 @@ await build({
   target: 'safari16',
   minify: false,
   legalComments: 'eof',
+  // Printed on the back of the board with the credit.
+  define: { APP_VERSION: JSON.stringify(JSON.parse(fs.readFileSync('package.json')).version) },
 });
 
 fs.copyFileSync('src/index.html', 'dist/index.html');

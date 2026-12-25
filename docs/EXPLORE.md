@@ -4,6 +4,8 @@ Noted by the owner on 10 December 2026, after the public-beta work, to pick up i
 
 ## 1. Settings on the back of the board
 
+**Built on 24 December 2026.** What was decided is in docs/PRODUCT.md; the notes below are the exploration as it was written. The way in became a gear that shows on hover; Hide stayed in the header.
+
 **What the owner wants:** settings shouldn't open below the calendar. The whole board flips over, and the settings are on its back. The Settings button shouldn't float on top of the window all the time; the way in should belong to the board itself.
 
 **Today:** `#settings` is a section under the calendar in `src/index.html`. The Settings and Hide buttons sit in the `#handle` header, which is also the native drag region (`reportDragRegion()` in `src/main.js`). Opening settings calls `bridge('fit')`, and `fitContent()` in `native/Dayleaf.swift` grows the borderless window to the page's height (capped to the screen). The menu-bar menu's "Settings" item calls `window.dayleaf.showSettings()`.
