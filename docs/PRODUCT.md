@@ -50,6 +50,7 @@ The owner agreed with this change after Claude's review.
   - **It grows without a redesign** (owner: "think of scalability"): the back is drawn from a list of sections (`backModel()` in `src/main.js`, drawn by `src/back.js`). A section is a choice (up to four options print as a list to tick; more become one line that opens a menu), a set of switches, the kept sheets, or a button. Sections are dealt into two columns; when they no longer fit, the masthead folds to one line and the form takes three. A block of the sheet gets a section as soon as it has two packs.
   - Without the board the back is still cardboard (the pad's own backing), at the same size; the window grows for it.
   - The website's demo has no settings and no gear.
+  - **No Hide button on the calendar** (owner, 26 Dec 2026). The first item of the menu-bar menu hides the calendar while it is showing and shows it otherwise.
 - **Undo** (⌘Z) restores the previous sheet. It survives a restart; looking ahead, it steps back one sheet.
 - Practice mode tears without limit and never touches real progress.
 - **Peeking is limited** (from when today's sheet was locked): a locked sheet curls back about a third of the way (`peekReach`), enough to glimpse tomorrow's riddle answer, and springs back. Folding it right over looked as if it had come off (owner, 2 Nov).

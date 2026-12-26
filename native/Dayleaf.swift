@@ -388,6 +388,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     let widthLimits: ClosedRange<CGFloat> = 440...1200
     var mouseMonitor: Any?
     var loginMenuItem: NSMenuItem?
+    var calendarMenuItem: NSMenuItem?
     /// Sparkle (docs/RELEASE.md). Started only when the build carries an update-signing key
     /// (SUPublicEDKey), so development builds never check for updates.
     var updaterController: SPUStandardUpdaterController!
@@ -508,7 +509,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             i.target = self
             menu.addItem(i)
         }
-        item("Show calendar", #selector(showCalendar))
+        // The calendar has no Hide button of its own (owner, 26 Dec 2026): this item hides it
+        // while it is showing and shows it otherwise (titled in menuNeedsUpdate).
+        item("Hide calendar", #selector(toggleCalendar))
+        calendarMenuItem = menu.items.last
         item("Settings", #selector(showSettings), ",")
         item("Reset position", #selector(resetPosition))
         item("Open at login", #selector(toggleLoginItem))
@@ -561,6 +565,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     @objc func showCalendar() {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+    }
+    @objc func toggleCalendar() {
+        guard window.isVisible else { return showCalendar() }
+        window.orderOut(nil)
+        closeFallOverlay()
     }
     @objc func showSettings() {
         showCalendar()
@@ -615,6 +624,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
     func menuNeedsUpdate(_ menu: NSMenu) {
         loginMenuItem?.state = opensAtLogin ? .on : .off
+        calendarMenuItem?.title = window.isVisible ? "Hide calendar" : "Show calendar"
         // Development builds carry no update-signing key and never update: hide both items.
         let updates = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil
         updateMenuItem?.isHidden = !updates
@@ -770,9 +780,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 // starts from this save rather than from launch (Codex review, 3 Nov).
                 installSavedState(value, into: userContentController)
             }
-        case "hide":
-            window.orderOut(nil)
-            closeFallOverlay()
         case "fall": if let value = body["value"] as? [String: Any] { fall(value) }
         case "dragRegion":
             if let region = body["value"] as? [String: Any] {

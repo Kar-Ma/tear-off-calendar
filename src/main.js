@@ -148,7 +148,6 @@ function render() {
 
 const TEXT = {
   en: {
-    hide: 'Hide',
     save: 'Keep this sheet',
     saved: 'Sheet kept',
     today: 'Back to today',
@@ -157,7 +156,6 @@ const TEXT = {
     practiceEnd: 'Finish practice',
   },
   ta: {
-    hide: 'மறை',
     save: 'சேமி',
     saved: 'சேமிக்கப்பட்டது',
     today: 'இன்றைக்குத் திரும்பு',
@@ -357,7 +355,7 @@ function backModel() {
 function ui() {
   const t = TEXT[lang()];
   document.documentElement.lang = lang();
-  for (const id of ['hide', 'dismiss']) $('#' + id).textContent = t[id];
+  $('#dismiss').textContent = t.dismiss;
   $('#object').classList.toggle('bare', !state.board);
   $('#gear').setAttribute(
     'aria-label',
@@ -649,27 +647,15 @@ $('#dismiss').onclick = () => {
   $('#detached').hidden = true;
   bridge('fit');
 };
-$('#hide').onclick = () => {
-  if (native) bridge('hide');
-  else
-    status(
-      L(
-        'In the Mac app, Hide returns the calendar to the menu bar.',
-        'Mac செயலியில் இது நாள்காட்டியை மறைக்கும்.',
-      ),
-    );
-};
 // Window dragging by the header is handled natively and synchronously: tell the shell
 // where the header is and which controls inside it must stay clickable.
 function reportDragRegion() {
   if (!native) return;
   const header = $('#handle').getBoundingClientRect();
-  const exclude = [...$('#handle').querySelectorAll('button'), $('#backToToday.shown'), $('#gear')]
-    .filter(Boolean)
-    .map(b => {
-      const r = b.getBoundingClientRect();
-      return [r.left, r.top, r.width, r.height];
-    });
+  const exclude = [$('#backToToday.shown'), $('#gear')].filter(Boolean).map(b => {
+    const r = b.getBoundingClientRect();
+    return [r.left, r.top, r.width, r.height];
+  });
   // The calendar itself is a handle too (owner, 24 Dec 2026): everything from the top of
   // the board down to the bound strip at the top of the sheets. Without the board that
   // is just the strip, the top of the stack.
