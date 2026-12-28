@@ -13,6 +13,7 @@
 import { dateKey, addDays, daySerial, msUntilNextDay } from './dates.js';
 import {
   STORAGE_KEY,
+  LEVELS,
   choosePack,
   readState,
   newestState,
@@ -283,9 +284,11 @@ function backModel() {
       title: L('On the desktop', 'திரையில் அமைவிடம்'),
       value: state.level,
       options: [
-        { value: 'normal', label: L('Ordinary window', 'சாதாரண சாளரம்') },
-        { value: 'desktop', label: L('Behind app windows', 'பிற சாளரங்களுக்குப் பின்னால்') },
-        { value: 'floating', label: L('Above app windows', 'பிற சாளரங்களுக்கு மேலே') },
+        {
+          value: 'desktop',
+          label: L('At the back, behind your windows', 'பின்னால், சாளரங்களுக்குப் பின்'),
+        },
+        { value: 'floating', label: L('In front of your windows', 'முன்னால், சாளரங்களுக்கு மேல்') },
       ],
       onChange: setLevel,
     },
@@ -361,6 +364,14 @@ function ui() {
     'aria-label',
     L('Settings: turn the board over', 'அமைப்புகள்: அட்டையைத் திருப்பு'),
   );
+  // Send to back / bring to front: named for what a click will do.
+  const front = state.level === 'floating';
+  const depthLabel = front
+    ? L('Send to back', 'பின்னால் அனுப்பு')
+    : L('Bring to front', 'முன்னால் கொண்டு வா');
+  $('#depth').classList.toggle('front', front);
+  $('#depth').setAttribute('aria-label', depthLabel);
+  $('#depth').title = depthLabel;
   $('#back').setAttribute(
     'aria-label',
     L('Settings, on the back of the board', 'அமைப்புகள், அட்டையின் பின்புறம்'),
@@ -652,7 +663,7 @@ $('#dismiss').onclick = () => {
 function reportDragRegion() {
   if (!native) return;
   const header = $('#handle').getBoundingClientRect();
-  const exclude = [$('#backToToday.shown'), $('#gear')].filter(Boolean).map(b => {
+  const exclude = [$('#backToToday.shown'), $('#gear'), $('#depth')].filter(Boolean).map(b => {
     const r = b.getBoundingClientRect();
     return [r.left, r.top, r.width, r.height];
   });
@@ -807,6 +818,7 @@ async function turn(on) {
   );
 }
 $('#gear').onclick = () => turn(true);
+$('#depth').onclick = () => setLevel(state.level === 'floating' ? 'desktop' : 'floating');
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !turned) return;
   e.preventDefault();
@@ -833,6 +845,14 @@ function refresh() {
 
 window.dayleaf = {
   showSettings: () => turn(true),
+  // The menu-bar menu sent the calendar to the back or brought it to the front: the shell
+  // has already moved the window.
+  levelChanged(level) {
+    if (!LEVELS.includes(level) || level === state.level) return;
+    state.level = level;
+    persist();
+    ui();
+  },
   turned: () => turned,
   refresh,
   setLoginItem(on) {
@@ -897,6 +917,9 @@ async function start() {
   sync();
   scheduleMidnight();
   bridge('ready');
+  // The saved state is where the level lives: the shell's own copy only places the window
+  // until the page has loaded, and follows the page from here.
+  bridge('level', state.level);
 }
 
 start().catch(e => {

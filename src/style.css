@@ -530,7 +530,7 @@ body.embed #handle {
    uses and as the same label: paper with a gold rim, pressed into the artwork (owner, 24 Dec
    2026). Without the board it sits at the top right of the sheets, or in the strip that
    opens for Back to today. It turns the board over. */
-#gear {
+.knob {
   position: absolute;
   right: calc(14px * var(--u));
   bottom: 9%;
@@ -552,23 +552,38 @@ body.embed #handle {
     opacity 0.25s ease,
     scale 0.12s ease;
 }
-#gear svg {
+.knob svg {
   display: block;
   width: 56%;
   margin: auto;
   fill: none;
   stroke: #2b2119;
 }
-#object:hover #gear,
-#gear:focus-visible {
+/* Send to back / bring to front sits to the gear's left: two sheets, the nearer one inked
+   while the calendar is in front of your windows. Only the Mac app can do it. */
+#depth,
+#object.bare #depth {
+  right: calc(51px * var(--u) + 8px);
+}
+#depth .ahead {
+  fill: #f1e7d0;
+}
+#depth.front .ahead {
+  fill: #2b2119;
+}
+body.web #depth {
+  display: none;
+}
+#object:hover .knob,
+.knob:focus-visible {
   opacity: 1;
 }
-#gear:hover {
+.knob:hover {
   background:
     linear-gradient(#f9f2e2, #efe5cf) padding-box,
     linear-gradient(135deg, #f7e3a3, #b28935 35%, #efd486 60%, #957029) border-box;
 }
-#gear:active {
+.knob:active {
   scale: 0.97;
   background:
     linear-gradient(#e6dac0, #efe5cf) padding-box,
@@ -579,21 +594,21 @@ body.embed #handle {
     inset 1px 1px 2px #6b552f73,
     inset -1px -1px 0 #fffaf0;
 }
-#object.bare #gear {
+#object.bare .knob {
   top: 4px;
   bottom: auto;
   right: calc(10px * var(--u));
 }
-#object.bare.offToday #gear {
+#object.bare.offToday .knob {
   top: auto;
   bottom: 4px;
 }
 /* The website's demo has no settings. */
-body.embed #gear {
+body.embed .knob {
   display: none;
 }
 @media (hover: none) {
-  #gear {
+  .knob {
     opacity: 1;
   }
 }

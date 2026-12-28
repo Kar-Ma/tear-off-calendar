@@ -22,7 +22,9 @@ import { isChoice } from './packs.js';
 
 export const STORAGE_KEY = 'dayleaf.v1'; // kept from the prototype so preferences survive
 export const LANGUAGES = ['en', 'ta'];
-export const LEVELS = ['normal', 'desktop', 'floating'];
+// At the back (on the desktop, behind app windows) or in front of them (owner, 28 Dec 2026).
+// An older save's 'normal' (an ordinary window) reads as the default, the back.
+export const LEVELS = ['desktop', 'floating'];
 const MAX_CHOICES = 50;
 
 // Record a pack switch for `slot`, effective from the sheet `from` (the one on top when the
@@ -40,7 +42,7 @@ export function defaultState(today) {
     board: true,
     sound: false,
     reduced: false,
-    level: 'normal',
+    level: 'desktop',
     saved: [],
     rev: 0,
     // Pack switches, oldest first: [{ slot, family, from: 'YYYY-MM-DD' }] (src/packs.js).

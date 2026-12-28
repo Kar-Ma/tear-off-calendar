@@ -92,7 +92,7 @@ gh release create v0.9.1 release/Tear-Off-Calendar.zip --notes "…"
 - A Mac that ran the prototype: progress carries over.
 - **Sleep before midnight and wake after it:** yesterday's sheet becomes tearable without relaunching.
 - Open at Login survives a log-out and log-in. Turning it off removes it from System Settings → General → Login Items.
-- Window levels (ordinary, behind app windows, above), Spaces, a second monitor, dragging by the header.
+- Send to back and bring to front, from the calendar's button and from the menu-bar menu. A fresh install starts at the back: try a tear, a corner resize and turning the board over there, Spaces, a second monitor, dragging by the header.
 - An Intel Mac (or Rosetta: `arch -x86_64` on the binary), and a non-Retina screen.
 - The downloaded zip from the website opens without a Gatekeeper warning.
 - The tear stress probe: `tools/review/build-review.sh tools/review/stress.js` reports `"fails":0`.

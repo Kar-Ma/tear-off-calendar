@@ -1,5 +1,20 @@
 # Verification record
 
+## 28 December 2026: send to back and bring to front
+
+- `npm run format`, `npm test` (52 pass), `npm run build` and `./build-mac.sh` pass. `npm run fit` passed before the two-place rework (0 texts don't fit) and was not re-run after it: the sheet is untouched.
+- **Mac review copy** (real WebKit; its defaults domain emptied with `migratedPrototype` set, and restored afterwards; window layers read from the window list):
+  - a fresh install wrote `windowLevel = desktop` and its window was on screen at layer -2147483602, the desktop-icon level plus one;
+  - a domain holding the old `windowLevel = normal` came up at the same layer, with `desktop` written back;
+  - a probe clicked the new button: the saved level went `desktop` → `floating`, the button's title went Bring to front → Send to back, and the window moved to layer 3 (floating); a second run clicked it the other way. A still of the window shows the button beside the gear, same size, 12 px apart;
+  - found and fixed: the page's saved level and the shell's `windowLevel` could disagree at launch (the review copy's web storage said one, its defaults the other). The page now sends its level once it has loaded and the shell follows it.
+- **The owner tried the rebuilt app by hand** the same day, starting at the back (his old `normal` setting had moved there): "it works". He did not say which of the points below he covered, so they stay listed.
+- **Not verified:**
+  - **the menu-bar item** (Bring to front / Send to back): automation can't open a menu-bar menu. It calls the same `applyLevel` and tells the page through `levelChanged`.
+  - **tearing, corner resizing and turning the board over at the back.** Behind the owner's app windows WebKit runs no frames, so the stress probe says nothing there. The owner has to try these by hand.
+  - the first-launch popover's new wording by eye, and clicks on the calendar while a Finder desktop icon lies under it.
+  - the new Tamil labels (பின்னால் அனுப்பு, முன்னால் கொண்டு வா and the two on the back of the board): drafted, not reviewed by a fluent reader.
+
 ## 24 December 2026 (later): the settings on the back of the board
 
 - `npm test`: 52 pass (3 new, for how sections are dealt into columns). `npm run format:check`, `npm run build` and `./build-mac.sh` pass. `npm run fit` was not re-run: the sheet's layout and content are unchanged (the fit report's hash test passes).

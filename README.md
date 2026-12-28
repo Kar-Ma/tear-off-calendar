@@ -65,7 +65,7 @@ Settings are printed on the back of the board. Move the pointer over the calenda
 - Open at login (Mac app);
 - reduced motion;
 - practice mode (tear freely without touching your progress);
-- window level (ordinary, behind app windows, above app windows).
+- send to back (on the desktop, behind app windows; the default) and bring to front, on the calendar and in the menu-bar menu.
 
 A Force Touch trackpad gives haptic ticks while you tear. Kept sheets are still text excerpts, not a visual archive.
 

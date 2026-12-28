@@ -1,7 +1,7 @@
 // Tear Off Calendar: a small AppKit shell around the offline web renderer.
 //
 // Responsibilities: menu-bar app (no Dock icon), a transparent borderless window that can
-// sit at three desktop levels, persistence of the renderer's state in UserDefaults, window
+// sit at the back of the desktop or in front of app windows, persistence of the renderer's state in UserDefaults, window
 // dragging, trackpad haptics during a tear, and telling the renderer when the date may
 // have changed (wake, midnight, clock change). Also: Open at Login, the About panel and a
 // one-time hint pointing at the menu-bar icon. Internal names still say "Dayleaf"; the
@@ -389,6 +389,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var mouseMonitor: Any?
     var loginMenuItem: NSMenuItem?
     var calendarMenuItem: NSMenuItem?
+    var depthMenuItem: NSMenuItem?
     /// Sparkle (docs/RELEASE.md). Started only when the build carries an update-signing key
     /// (SUPublicEDKey), so development builds never check for updates.
     var updaterController: SPUStandardUpdaterController!
@@ -433,7 +434,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         if let screen = window.screen, !screen.visibleFrame.intersects(window.frame) {
             window.center()
         }
-        applyLevel(UserDefaults.standard.string(forKey: "windowLevel") ?? "normal")
+        // A fresh install starts at the back, on the desktop (owner, 28 Dec 2026); `level` in
+        // src/state.js has the same default.
+        applyLevel(UserDefaults.standard.string(forKey: "windowLevel") ?? "desktop")
         buildMenus()
 
         mouseMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDown) {
@@ -513,6 +516,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         // while it is showing and shows it otherwise (titled in menuNeedsUpdate).
         item("Hide calendar", #selector(toggleCalendar))
         calendarMenuItem = menu.items.last
+        // One slot whose title flips with the state (titled in menuNeedsUpdate).
+        item("Bring to front", #selector(toggleDepth))
+        depthMenuItem = menu.items.last
         item("Settings", #selector(showSettings), ",")
         item("Reset position", #selector(resetPosition))
         item("Open at login", #selector(toggleLoginItem))
@@ -625,6 +631,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     func menuNeedsUpdate(_ menu: NSMenu) {
         loginMenuItem?.state = opensAtLogin ? .on : .off
         calendarMenuItem?.title = window.isVisible ? "Hide calendar" : "Show calendar"
+        depthMenuItem?.title = inFront ? "Send to back" : "Bring to front"
         // Development builds carry no update-signing key and never update: hide both items.
         let updates = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") != nil
         updateMenuItem?.isHidden = !updates
@@ -703,10 +710,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let defaults = UserDefaults.standard
         guard !defaults.bool(forKey: "welcomed"), let button = statusItem.button else { return }
         defaults.set(true, forKey: "welcomed")
+        // At the back, the calendar may open behind whatever is on screen: say so.
         let label = NSTextField(
             wrappingLabelWithString:
-                "Tear Off Calendar lives here in the menu bar. Click the icon with "
-                + "today's date to bring it back after you hide it.")
+                (inFront
+                    ? "Tear Off Calendar lives here in the menu bar. Click the icon with "
+                        + "today's date to send it to the back or hide it."
+                    : "Tear Off Calendar is on your desktop, behind your windows. Click the "
+                        + "icon with today's date here to bring it to the front, send it "
+                        + "back or hide it."))
         label.preferredMaxLayoutWidth = 260
         let login = NSButton(
             checkboxWithTitle: "Open at login", target: self, action: #selector(welcomeLogin(_:)))
@@ -744,20 +756,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         false
     }
 
+    /// The calendar is in one of two places (owner, 28 Dec 2026, as in his Lucky Dangle): at
+    /// the back, on the desktop just above the icons and behind every app window, or in
+    /// front of them. The ordinary window level of older versions reads as the back.
+    var inFront: Bool { UserDefaults.standard.string(forKey: "windowLevel") == "floating" }
+
     func applyLevel(_ level: String) {
-        switch level {
-        case "desktop":
+        let front = level == "floating"
+        if front {
+            window.level = .floating
+            window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        } else {
             window.level = NSWindow.Level(
                 rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
             window.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
-        case "floating":
-            window.level = .floating
-            window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        default:
-            window.level = .normal
-            window.collectionBehavior = []
         }
-        UserDefaults.standard.set(level, forKey: "windowLevel")
+        UserDefaults.standard.set(front ? "floating" : "desktop", forKey: "windowLevel")
+        if front, window.isVisible { window.orderFrontRegardless() }
+    }
+
+    /// Send to back / bring to front, from the menu-bar menu. The page keeps the level in
+    /// its saved state and shows it on its own button, so tell it.
+    @objc func toggleDepth() {
+        let level = inFront ? "desktop" : "floating"
+        applyLevel(level)
+        if level == "floating", !window.isVisible { showCalendar() }
+        web.evaluateJavaScript("window.dayleaf?.levelChanged('\(level)')")
     }
 
     /// Force Touch trackpad feedback while paper tears. Silently does nothing elsewhere.
