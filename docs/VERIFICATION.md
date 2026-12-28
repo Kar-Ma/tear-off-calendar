@@ -5,7 +5,10 @@
 - `tools/site/media.sh` ran end to end and wrote `site/card.png` (1200×630, 565 kB), `site/tear.mp4` (900×1200, 5.2 s, 1.65 MB, H.264) and `site/tear-poster.jpg`. Looked at: the card; frames pulled out of the finished MP4 at seven moments (still, corner lifting, tearing, falling, and 1-1-2027 alone at the end); and headless stills of the built page (`npm run site`) at 1280 px, where the film sits beside the ritual's steps and was mid-tear, so it plays.
 - `npm run format`, `npm test` (52 pass) and `npm run site` pass.
 - **The owner watched the film** the same day: "it works".
-- **Not verified:** Safari and phones; the live page in a link-preview debugger (the third box of #10); the repository's social preview, which the owner has to upload by hand.
+- **The live page in Safari on simulators (iOS 27)**, after the push:
+  - iPhone 17, portrait: the hero, the demo and the sections lay out in one column; a slow touch pull on the demo's lower right corner tore 25-12-2026 and showed 26-12-2026 (a quick 0.6 s flick before it did not tear; not looked into); the film sits under the ritual's steps, plays inline without a tap and reaches 1-1-2027. Landscape (784 px wide) is still one column, film centred and playing.
+  - iPad Pro 13-inch, portrait: the two-column layout, with the film beside the steps, playing.
+- **Not verified:** Safari on the Mac itself (it can be looked at but not driven from here; the iPad's Safari stands in for the wide layout); the reduced-motion path; the live page in a link-preview debugger (the third box of #10); the repository's social preview, which the owner has to upload by hand.
 - A first try at recording the Mac review copy on screen was dropped: the owner was using the Mac (the staged window was dragged and quit), and the display is 1×.
 
 ## 28 December 2026: send to back and bring to front
