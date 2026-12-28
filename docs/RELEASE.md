@@ -60,6 +60,16 @@ It was created fresh. The original repository had three third-party calendar ima
 
 Pages is set to build from **GitHub Actions**. The workflow publishes on every push to `main`. The website's Download button points at `releases/latest/download/Tear-Off-Calendar.zip` (one constant at the bottom of `site/index.html`).
 
+## Launch pictures (the social card and the tear video)
+
+`npm run build && tools/site/media.sh` makes three files in `site/`, which the website workflow publishes:
+
+- `card.png`, 1200×630: the social preview card (`og:image`, by its absolute URL). **GitHub has no API for a repository's social preview**: the owner uploads this file under Settings → General → Social preview.
+- `tear.mp4`, 900×1200, about five seconds and 1.6 MB: the sheet for 31 December 2026 torn off, uncovering 1 January 2027. It plays beside the ritual on the website and is the clip for the launch post.
+- `tear-poster.jpg`: its first frame.
+
+They are made off screen in headless Chrome from the browser build (`tools/site/capture.mjs`), not in the Mac app: the build Mac's display is 1×, a recording of the screen needs the screen to itself, and the page laid out at twice its size gives a true 2× picture. So the film shows the website's tear, where the sheet falls inside the page; the Mac app's sheet falling across the whole screen is not in it. The pull is real mouse input through the DevTools protocol; the sheets before 31 December are torn first as the look-ahead, and Back to today is hidden because on the morning of 1 January it would not be there. `tools/site/encode.swift` turns the frames into H.264 (AVFoundation; there is no ffmpeg on the build Mac).
+
 ## Making a release
 
 One-time setup, with the owner's Apple Developer account (US$99 a year):

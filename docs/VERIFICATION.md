@@ -1,5 +1,13 @@
 # Verification record
 
+## 28 December 2026 (later): the social card and the tear video
+
+- `tools/site/media.sh` ran end to end and wrote `site/card.png` (1200×630, 565 kB), `site/tear.mp4` (900×1200, 5.2 s, 1.65 MB, H.264) and `site/tear-poster.jpg`. Looked at: the card; frames pulled out of the finished MP4 at seven moments (still, corner lifting, tearing, falling, and 1-1-2027 alone at the end); and headless stills of the built page (`npm run site`) at 1280 px, where the film sits beside the ritual's steps and was mid-tear, so it plays.
+- `npm run format`, `npm test` (52 pass) and `npm run site` pass.
+- **The owner watched the film** the same day: "it works".
+- **Not verified:** Safari and phones; the live page in a link-preview debugger (the third box of #10); the repository's social preview, which the owner has to upload by hand.
+- A first try at recording the Mac review copy on screen was dropped: the owner was using the Mac (the staged window was dragged and quit), and the display is 1×.
+
 ## 28 December 2026: send to back and bring to front
 
 - `npm run format`, `npm test` (52 pass), `npm run build` and `./build-mac.sh` pass. `npm run fit` passed before the two-place rework (0 texts don't fit) and was not re-run after it: the sheet is untouched.

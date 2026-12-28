@@ -13,7 +13,17 @@
       property="og:description"
       content="A daily tear-off calendar for your Mac. Tear yesterday's sheet each morning to reveal today."
     />
-    <meta property="og:image" content="icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kar-ma.github.io/tear-off-calendar/" />
+    <!-- Absolute: link previews don't resolve a relative image. tools/site/media.sh makes it. -->
+    <meta property="og:image" content="https://kar-ma.github.io/tear-off-calendar/card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tear off yesterday. A tear-off calendar on its printed board, showing the sheet for 1 January 2027."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.png" />
     <link rel="stylesheet" href="site.css" />
   </head>
@@ -105,21 +115,37 @@
 
       <section id="ritual" class="band ritual">
         <h2><span class="num">03</span> A small morning ritual</h2>
-        <ol>
-          <li>
-            <strong>Tear yesterday.</strong> The paper follows your hand, tears along the
-            perforation from the side you pull, and leaves a stub that builds into a fringe over the
-            year.
-          </li>
-          <li>
-            <strong>Look ahead if you like.</strong> Tear past today to see what's coming;
-            <em>Back to today</em> appears in the picture above and puts the sheets back.
-          </li>
-          <li>
-            <strong>Away for a while?</strong> Tear the sheets one by one, or go back to today in
-            one go. Keep the sheets you like.
-          </li>
-        </ol>
+        <div class="with-clip">
+          <ol>
+            <li>
+              <strong>Tear yesterday.</strong> The paper follows your hand, tears along the
+              perforation from the side you pull, and leaves a stub that builds into a fringe over
+              the year.
+            </li>
+            <li>
+              <strong>Look ahead if you like.</strong> Tear past today to see what's coming;
+              <em>Back to today</em> appears in the picture above and puts the sheets back.
+            </li>
+            <li>
+              <strong>Away for a while?</strong> Tear the sheets one by one, or go back to today in
+              one go. Keep the sheets you like.
+            </li>
+          </ol>
+          <!-- One tear, recorded off screen from the calendar itself (tools/site/media.sh). -->
+          <video
+            class="clip"
+            src="tear.mp4"
+            poster="tear-poster.jpg"
+            width="900"
+            height="1200"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="The sheet for 31 December 2026 is torn off the calendar and falls away, leaving the sheet for 1 January 2027 on top."
+          ></video>
+        </div>
       </section>
 
       <section class="band quiet">
@@ -247,6 +273,13 @@
       const DOWNLOAD =
         'https://github.com/Kar-Ma/tear-off-calendar/releases/latest/download/Tear-Off-Calendar.zip';
       for (const a of document.querySelectorAll('[data-download]')) a.href = DOWNLOAD;
+      // People who asked for less motion start the film themselves.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+        for (const v of document.querySelectorAll('video.clip')) {
+          v.autoplay = false;
+          v.pause();
+          v.controls = true;
+        }
       // The embedded calendar reports its height so the frame never scrolls.
       const frame = document.getElementById('demo');
       addEventListener('message', e => {
