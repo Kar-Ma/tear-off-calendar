@@ -78,6 +78,8 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
+**29 December 2026:** the launch plan and the drafted posts are in [LAUNCH.md](LAUNCH.md). Posting is the owner's; so are the key backup, the social preview upload and the midnight check listed there.
+
 **28 December 2026: v0.9.0 is published** on GitHub Releases (build 49, from commit 075bbf1), with its appcast entry; the owner ran the release build by hand first ("it works"). Still open before the 1 January launch: the QA list in docs/RELEASE.md (sleep across midnight, a fresh account, a second Mac), the tear video and social card (#10), and backing up the Sparkle private key. A fix now means 0.9.1.
 
 **28 December 2026:** the calendar is **at the back or in front** (owner; docs/PRODUCT.md): on the desktop behind app windows by default, flipped by a button beside the gear or the menu-bar menu, as in the owner's Lucky Dangle. The ordinary-window level is gone. The back level is old code that nobody has used by hand: the owner still has to tear, resize and turn the board over there, and try the menu item (docs/VERIFICATION.md, 28 December).
