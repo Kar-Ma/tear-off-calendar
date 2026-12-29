@@ -12,17 +12,17 @@ The plan for putting Tear Off Calendar in front of people, the words to post, an
 
 ## Where things stand (29 December)
 
-| Thing                                         | State                                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------------------------ |
-| v0.9.0, signed and notarized                  | Published 28 Dec. The website's Download button serves it.                           |
-| Website                                       | Live, with the film and the social card. Checked in Safari on an iPhone and an iPad. |
-| Updates                                       | The feed lists 0.9.0. A fix after launch ships as 0.9.1 and installs reach it alone. |
-| Link preview                                  | The page's tags and the card were fetched as a crawler would (29 Dec): all present.  |
-| Repository social preview                     | **Not set.** Owner uploads `site/card.png` (GitHub has no API for it).               |
-| Sparkle private key backup                    | **Not done.** Without it, a lost keychain means no install can ever update.          |
-| Sleep across midnight, second Mac (#5)        | **Not done.** The one check that guards the ritual itself.                           |
-| Sound (#7), support link (#11)                | Owner's decisions. Neither blocks: sound is off by default, the link can come later. |
-| Tamil review (#8), day notes (#9), Intel (#4) | Open to contributors. The website says Tamil is still being reviewed.                |
+| Thing                                         | State                                                                                                                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| v0.9.0, signed and notarized                  | Published 28 Dec. The website's Download button serves it.                                                                                                                                                                                                               |
+| Website                                       | Live, with the film and the social card. Checked in Safari on an iPhone and an iPad.                                                                                                                                                                                     |
+| Updates                                       | The feed lists 0.9.0. A fix after launch ships as 0.9.1 and installs reach it alone.                                                                                                                                                                                     |
+| Link preview                                  | The page's tags and the card were fetched as a crawler would (29 Dec): all present.                                                                                                                                                                                      |
+| Repository social preview                     | **Not set.** Owner uploads `site/card.png` (GitHub has no API for it).                                                                                                                                                                                                   |
+| Sparkle private key backup                    | **Not done** (owner, 29 Dec: skip for now). Without it, a lost keychain means no install can ever update.                                                                                                                                                                |
+| Sleep across midnight, second Mac (#5)        | The website's download passes Gatekeeper's checks as a quarantined download, and a fresh first launch opens on yesterday's sheet (29 Dec, on this Mac). A probe is running over the night of 29 December for the midnight check. **A real second Mac is still untried.** |
+| Sound (#7), support link (#11)                | Owner's decisions. Neither blocks: sound is off by default, the link can come later.                                                                                                                                                                                     |
+| Tamil review (#8), day notes (#9), Intel (#4) | Open to contributors. The website says Tamil is still being reviewed.                                                                                                                                                                                                    |
 
 ## Before the launch (owner, about an hour in all)
 
@@ -35,17 +35,17 @@ The plan for putting Tear Off Calendar in front of people, the words to post, an
 
 ## The days
 
-| When (CET)                | What                                                                                                                                         |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Thu 31 Dec, evening       | Optional teaser on X: the film's first frame, "One sheet left." No link.                                                                     |
-| **Fri 1 Jan, 09:00**      | **The launch post on X** with the film (13:30 in India). Then the thread under it, and the reply in the original thread to people who asked. |
-| Fri 1 Jan, 09:30          | LinkedIn, Instagram and anywhere else you post as yourself. Bluesky and Mastodon take the X post as it is.                                   |
-| Fri 1 Jan, 16:00          | Quote your own post for the American morning: "It's still 1 January somewhere" line below.                                                   |
-| Sat 2 Jan                 | Reddit: r/macapps (read its self-promotion rule first; it changes). One post, then stay in the comments.                                     |
-| Mon 4 or Tue 5 Jan, 15:00 | Show HN. A weekday, not the holiday. Be at the keyboard for two hours after.                                                                 |
-| Tue 5 Jan or later        | Product Hunt, if you want it. It needs a gallery and a day of attention; the app doesn't depend on it.                                       |
-| Every day, first week     | Issues: crashes and install problems first. A real bug gets 0.9.1 the same day (`tools/release/release.sh`, RELEASE.md).                     |
-| Fri 8 Jan                 | One-week post: what people tore, what they asked for, the call for packs and translators again.                                              |
+| When (CET)                | What                                                                                                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thu 31 Dec, evening       | Optional teaser on X: the film's first frame, "One sheet left." No link.                                                                                                |
+| **Fri 1 Jan, 09:00**      | **The launch post on X** with the film (13:30 in India). Then the thread under it, and the reply in the original thread to people who asked.                            |
+| Fri 1 Jan, 09:30          | LinkedIn, the Instagram reel (the clearest source of Lucky Dangle's first sales) and anywhere else you post as yourself. Bluesky and Mastodon take the X post as it is. |
+| Fri 1 Jan, 16:00          | Quote your own post for the American morning: "It's still 1 January somewhere" line below.                                                                              |
+| Sat 2 Jan                 | Reddit: r/macapps (read its self-promotion rule first; it changes). One post, then stay in the comments.                                                                |
+| Mon 4 or Tue 5 Jan, 15:00 | Show HN. A weekday, not the holiday. Be at the keyboard for two hours after.                                                                                            |
+| Tue 5 Jan or later        | Product Hunt, if you want it. It needs a gallery and a day of attention; the app doesn't depend on it.                                                                  |
+| Every day, first week     | Issues: crashes and install problems first. A real bug gets 0.9.1 the same day (`tools/release/release.sh`, RELEASE.md).                                                |
+| Fri 8 Jan                 | One-week post: what people tore, what they asked for, the call for packs and translators again.                                                                         |
 
 ## The posts
 
@@ -189,6 +189,39 @@ The film in `site/` is good enough to launch with. A hand-recorded one of the Ma
 | 22–25   | Click the gear: the board turns over. Turn it back.                                         | Tear Off Calendar. Free, for your Mac.    |
 
 Keep it one take, with no cuts and no music. If it runs long, drop the last row.
+
+## The reel (35 seconds, with your voice)
+
+For Instagram and TikTok, in the shape of the Lucky Dangle charm reels: a hook, where it comes from, why you made it, the ritual, a close. About 100 words of voiceover. The line in `[brackets]` is a prompt for your own memory: it isn't made up for you, so replace it or cut it. Film 9:16; the screen recording from the shot list above covers beats four and five.
+
+| Beat            | Seconds | On screen                                                                                      |
+| --------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| Hook            | 0–3     | Text over a close-up of the date numerals: "How do you start a day?"                           |
+| Where it's from | 3–13    | A real daily calendar on a wall if you have one to film, or the app's board and sheet, slowly. |
+| The ritual      | 13–20   | The corner lifting, in close-up.                                                               |
+| Why I made it   | 20–28   | You, or the calendar on your own desktop among your windows.                                   |
+| The tear        | 28–33   | The full tear. The sheet falls. Today is on top.                                               |
+| Close           | 33–35   | "Tear Off Calendar. Free, for your Mac." and the website address.                              |
+
+Voiceover:
+
+```text
+In Tamil Nadu, the year hangs on the wall. A fat block of paper, one sheet for every day, nailed up in kitchens, tea shops and tailors.
+
+Each morning someone tears off yesterday, and there is today: the date in huge numbers, with a proverb and a little advice around it.
+
+[Who tore the sheet in your house? Were you allowed to?]
+
+I missed that small way of starting a day. So I made one for the Mac. You pull the corner, the paper tears, and yesterday falls away.
+
+Tear Off Calendar. It's free.
+```
+
+Caption:
+
+```text
+The tear-off calendar from the kitchen wall, on your Mac. Tear off yesterday each morning. Free and open source, link in bio.
+```
 
 ## Answers to keep ready
 

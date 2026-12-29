@@ -1,5 +1,12 @@
 # Verification record
 
+## 29 December 2026: the website's download, a fresh first launch, and a midnight probe left running
+
+- **The download, as Gatekeeper sees it.** The zip from the website's link (`releases/latest/download/Tear-Off-Calendar.zip`) was fetched with curl: the same SHA-256 as the build the owner tried (80f25622…). curl sets no quarantine flag, so one was written by hand on the zip and on the unzipped app, as a browser download has. Then: `spctl --assess --type execute` says accepted, "Notarized Developer ID"; `codesign --verify --deep --strict` passes; `stapler validate` passes; `syspolicy_check distribution` says it passed all pre-distribution checks. The binary holds no path under `/Users/`, links nothing outside the system but its own embedded Sparkle, and loads its page from `Contents/Resources/web`.
+- **A fresh first launch** (review copy; its defaults emptied with `migratedPrototype` set, and its WebKit storage moved aside, which earlier runs had not done): `windowLevel = desktop`, `welcomed` set, and the top sheet is 2026-12-28, yesterday's.
+- **A midnight probe is running** from 20:15 on 29 December: `tools/review/midnight.js` in that fresh review copy, at the back, logging every 1.5 s to the review folder's `debug.log`. At midnight its top sheet becomes two days old, so `off` and `backToToday` must turn true while `up` keeps counting (no relaunch). **Read the log on 30 December** and write the result here; the folder is in a scratch directory that a reboot clears.
+- **Not verified:** an actual second Mac or a second user account (creating one needs the owner); the downloaded copy was assessed, not launched (it would hand off to the owner's running copy, and macOS's first-open question is the owner's to answer); a tear in the fresh copy (at the back and covered, it draws no frames); the repository's social preview is still not uploaded (the Chrome reached from here was not signed in to GitHub); the update key is still not backed up (owner: "skip for now", 29 Dec).
+
 ## 28 December 2026 (later): the social card and the tear video
 
 - `tools/site/media.sh` ran end to end and wrote `site/card.png` (1200×630, 565 kB), `site/tear.mp4` (900×1200, 5.2 s, 1.65 MB, H.264) and `site/tear-poster.jpg`. Looked at: the card; frames pulled out of the finished MP4 at seven moments (still, corner lifting, tearing, falling, and 1-1-2027 alone at the end); and headless stills of the built page (`npm run site`) at 1280 px, where the film sits beside the ritual's steps and was mid-tear, so it plays.

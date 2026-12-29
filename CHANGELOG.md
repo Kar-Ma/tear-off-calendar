@@ -4,6 +4,7 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: release preparation and the website (10 December 2026)
 
+- **A midnight probe** for the review copy (`tools/review/midnight.js`): leave it running over a night and its log shows whether the page noticed the new day without a relaunch. docs/LAUNCH.md gained a 35-second voiceover reel script.
 - **A launch plan** (docs/LAUNCH.md, 29 Dec 2026): what is still open, the days around 1 January, and drafts of the posts (X, LinkedIn, Reddit, Show HN, Product Hunt), a shot list for a film of the Mac app, and answers to keep ready. The website now says where the calendar is after install (on the desktop, behind your windows, with Bring to front in the menu) and that this is the 0.9 public beta; the README's status says 0.9.0 is out.
 - **A social preview card and a film of one tear** for the launch (#10): `site/card.png` (1200×630, now the page's `og:image` by its absolute URL, with `twitter:card`) and `site/tear.mp4` (31 December 2026 torn off to show 1 January 2027; five seconds, 1.6 MB), which plays beside the ritual on the website. Both are made off screen by `tools/site/media.sh` (docs/RELEASE.md, "Launch pictures").
 - **v0.9.0 is published** (28 Dec 2026): [the release](https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.0), build 49, signed, notarized and stapled, and its entry in `site/appcast.xml`. The website's Download button works from now on.
