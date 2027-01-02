@@ -8,6 +8,15 @@
     <description>Updates to Tear Off Calendar for Mac.</description>
     <language>en</language>
     <item>
+      <title>Version 0.9.2</title>
+      <pubDate>Sat, 02 Jan 2027 15:51:40 GMT</pubDate>
+      <sparkle:version>59</sparkle:version>
+      <sparkle:shortVersionString>0.9.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.2</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/Kar-Ma/tear-off-calendar/releases/download/v0.9.2/Tear-Off-Calendar.zip" type="application/octet-stream" sparkle:edSignature="bWyhZRh2vyL1o78biqDKz0SxjRiRNaKcI6d+qCe0O3fqFOJ22xuFg5APppfKoQBRaICDr2BXgfu3v7i2OBG+Ag==" length="5723954" />
+    </item>
+    <item>
       <title>Version 0.9.1</title>
       <pubDate>Sat, 02 Jan 2027 14:27:46 GMT</pubDate>
       <sparkle:version>56</sparkle:version>
