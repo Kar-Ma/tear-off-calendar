@@ -4,7 +4,7 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: release preparation and the website (10 December 2026)
 
-- **Version 0.9.1** (2 Jan 2027): the new back of the board, and the website's new address in the app.
+- **v0.9.1 is published** (2 Jan 2027): [the release](https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.1), build 56, signed, notarized and stapled, and its entry in `site/appcast.xml`, so 0.9.0 installs update to it. It carries the new back of the board and the website's new address.
 - **The website is at karthikmahadevan.com/tear-off-calendar** (owner, 2 Jan 2027), served from the same GitHub Pages build through a rewrite in the owner's portfolio site. The update feed stays where installed copies look for it.
 - **On the website, a torn sheet falls across the whole page** (owner, 2 Jan 2027), not only inside the calendar's frame: the moving sheet is drawn on a layer over the page (`stage` in `src/tear-view.js`). The Mac app and the standalone `try/` page are unchanged.
 - **Kept sheets and Practice are gone from the back of the board** (owner, 30 Dec 2026). Kept sheets stay in the saved state, unused; the review probes switch practice on with `window.dayleaf.practice(true)`.
