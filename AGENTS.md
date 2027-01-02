@@ -1,5 +1,20 @@
 # Working on Tear Off Calendar (for Codex, Claude and people)
 
+**Were you asked to make this calendar someone's own** (their lines, their dates, their language, their artwork)? Read [docs/MAKE-IT-YOURS.md](docs/MAKE-IT-YOURS.md) and follow it: it is written for you, and it is all you need for that. The rest of this page is for work on the calendar itself.
+
+## Map
+
+| Where                  | What                                                                                                                                                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `content/packs/`       | Everything printed on a sheet, as JSON packs. `content/index.js` lists them.                                                                                                                                                            |
+| `src/`                 | The page: `main.js` (state, settings, the bridge), `back.js` (the back of the board), `days.js` (the bottom line and special dates), `style.css`, `sheet.js` (drawing a sheet), the tear in `tear.js`, `tear-view.js` and `physics.js`. |
+| `native/Dayleaf.swift` | The Mac shell: window, menu-bar item, updates.                                                                                                                                                                                          |
+| `assets/`              | Board artwork, the date font, the icon.                                                                                                                                                                                                 |
+| `tests/`               | `node:test`: calendar logic, physics, packs, layout.                                                                                                                                                                                    |
+| `tools/`               | Content drafting and review, the fit check, the review copy, the release and the website.                                                                                                                                               |
+| `site/`                | The website (GitHub Pages).                                                                                                                                                                                                             |
+| `docs/`                | Decisions and records. Start with HANDOFF.md.                                                                                                                                                                                           |
+
 Read [docs/HANDOFF.md](docs/HANDOFF.md) first (and [docs/EXPLORE.md](docs/EXPLORE.md) for the owner's next design explorations) (state, decisions, every hand-test round and what's next), then [README.md](README.md), [docs/PRODUCT.md](docs/PRODUCT.md) (decisions the owner made), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/TEAR.md](docs/TEAR.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md). [CHANGELOG.md](CHANGELOG.md) summarises what changed and why.
 
 ## Before every commit

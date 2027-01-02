@@ -7,14 +7,12 @@
 //   choice    pick one of `options`. Up to LIST_LIMIT options print as a list to tick; more
 //             than that become one line that opens a menu.
 //   switches  independent boxes to tick.
-//   kept      the kept sheets, as torn stubs, with a button to keep the one on top.
 //   action    one button with a note.
 //
 // Sections are dealt into columns, shortest column first, and stretch so the rules always
 // close the form's box. They start in two columns under the full masthead; when they don't
 // fit, the masthead folds down to one line and the form takes three.
 const LIST_LIMIT = 4;
-const KEPT_SHOWN = 4;
 
 function el(tag, props = {}, ...children) {
   const e = document.createElement(tag);
@@ -108,36 +106,6 @@ function cell(s) {
   } else if (s.kind === 'switches') {
     c.setAttribute('role', 'group');
     for (const o of s.options) c.append(tick('checkbox', { ...o, id: 'set-' + o.id }));
-  } else if (s.kind === 'kept') {
-    c.setAttribute('role', 'group');
-    heading.append(
-      el(
-        'button',
-        { class: 'plain', id: 'set-keep', disabled: s.keep.done, onclick: s.keep.onClick },
-        s.keep.label,
-      ),
-    );
-    const row = el('div', { class: 'row' });
-    for (const k of s.sheets.slice(0, KEPT_SHOWN))
-      row.append(
-        el('button', { class: 'stub', id: 'set-kept-' + k, onclick: () => s.onOpen(k) }, k),
-      );
-    const rest = s.sheets.slice(KEPT_SHOWN);
-    if (rest.length)
-      row.append(
-        menu({
-          id: 'set-kept-more',
-          labelledby: heading.id,
-          options: [
-            { value: '', label: s.more(rest.length) },
-            ...rest.map(k => ({ value: k, label: k })),
-          ],
-          value: '',
-          onChange: k => k && s.onOpen(k),
-        }),
-      );
-    if (!s.sheets.length) row.append(el('span', { class: 'note' }, s.empty));
-    c.append(row);
   } else if (s.kind === 'action') {
     c.append(
       el(
@@ -201,11 +169,32 @@ export function renderBack(host, model) {
       el('div', { class: 'band' }, el('span', {}, model.heading), el('small', {}, model.hint)),
       cells,
       model.note && el('p', { class: 'foot' }, model.note),
+      model.own &&
+        el(
+          'p',
+          { class: 'foot own' },
+          model.own.text + ' ',
+          el(
+            'a',
+            { href: model.own.link.href, target: '_blank', rel: 'noreferrer' },
+            model.own.link.text,
+          ),
+        ),
     ),
     el(
       'footer',
       { class: 'imprint' },
-      el('span', {}, model.imprint),
+      el(
+        'span',
+        {},
+        model.imprint.by + ' ',
+        el(
+          'a',
+          { href: model.imprint.href, target: '_blank', rel: 'noreferrer' },
+          model.imprint.name,
+        ),
+        ' · ' + model.imprint.version,
+      ),
       el('button', { class: 'pto', id: 'turnBack', onclick: model.onTurn }, model.turn, turnIcon()),
     ),
   );

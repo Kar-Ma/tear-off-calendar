@@ -12,7 +12,7 @@
   if (!window.__st && performance.now() > 2500) {
     window.__st = { fails: 0, n: 0, done: false };
     const S = window.__st;
-    if (window.dayleaf.snapshot().mode !== 'practice') document.querySelector('#practice').click();
+    window.dayleaf.practice(true);
     const host = document.querySelector('#canvasHost');
     const wait = ms => new Promise(f => setTimeout(f, ms));
     let seed = 7;

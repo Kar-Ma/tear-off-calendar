@@ -78,11 +78,11 @@ State is stored as JSON under `localStorage['dayleaf.v1']` in the browser. In th
 - `day` is the date on the top sheet. A fresh install starts at yesterday. A stored day later than today is clamped back to today.
 - `readState` merges with defaults, validates every field and drops anything invalid. Unknown or old fields (for example 0.1.0's `lower`) are ignored.
 - `undoDay` is kept whenever it is earlier than `day`, so Undo survives a restart and a multi-day catch-up.
-- Practice mode keeps its own in-memory day and undo, and never writes state.
+- Practice mode keeps its own in-memory day and undo, and never writes state. Since 30 Dec 2026 it has no control: the review probes switch it on with `window.dayleaf.practice(true)`.
 - Exactly one mode is active, `mode()` in `src/main.js`: `practice` for the session, else `daily`. (The 2027 test pad was removed in December 2026; old saves that carry `pad`, `padDay` or `padUndo` load without them.)
 - `rev` increments on every save; see above.
 - `packs` is the reader's history of pack switches (src/packs.js). For each block it stays ordered by `from`: a new switch replaces any later or same-day ones. Invalid entries are dropped on load.
-- Kept sheets are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
+- Kept sheets (`saved`) are still loaded and saved, but since 30 Dec 2026 nothing shows or adds to them (the `#detached` panel in `src/index.html` is unused). They are stored as date keys and re-derived from the schedule. If the content pack changes, a kept sheet shows the new content. A real archive would need content snapshots or version ids.
 
 The release bundle id is `io.github.kar-ma.tear-off-calendar` (December 2026). On first launch, when its defaults hold no calendar yet, the shell copies `calendarState`, `windowLevel` and the window frame from the prototype's domain (`local.dayleaf.prototype`) once (`migratePrototypeDefaults`). Internal names stay `dayleaf.v1`, `DAYLEAF_STATE`, `window.dayleaf`, the `dayleaf` bridge handler and the executable `Dayleaf`.
 

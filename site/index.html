@@ -36,6 +36,7 @@
         <a href="#sheet">The sheet</a>
         <a href="#ritual">The ritual</a>
         <a href="#install">Install</a>
+        <a href="#yours">Make it yours</a>
         <a href="#together">Make it with us</a>
         <a href="#questions">Questions</a>
         <a href="https://github.com/Kar-Ma/tear-off-calendar">GitHub</a>
@@ -188,6 +189,37 @@
         </p>
       </section>
 
+      <section id="yours" class="band yours">
+        <h2>Make it your own</h2>
+        <p class="lede">
+          Everything on a sheet comes from plain files, so the calendar can carry your family's
+          sayings, your friends' birthdays, your language or your own picture on the board. You
+          don't need to read the code: give this to a coding agent (Claude Code, Codex, Cursor or
+          another) and tell it what you'd like.
+        </p>
+        <div class="prompt">
+          <pre id="agentPrompt">
+I'd like my own version of Tear Off Calendar, an open-source tear-off calendar for the Mac:
+https://github.com/Kar-Ma/tear-off-calendar
+
+Clone it (fork it first if I say I want to share my version), then read AGENTS.md and docs/MAKE-IT-YOURS.md in it and follow that guide.
+
+Before you change anything, ask me what I want on my calendar: my own quotes, riddles or sayings, birthdays and other dates, another language, different artwork or colours.
+
+Then make the changes, run the checks the guide lists, build the Mac app, and tell me what you changed, what you could not check, and how to open my calendar.</pre
+          >
+          <button class="button" id="copyPrompt" type="button">Copy the prompt</button>
+          <span id="copied" role="status"></span>
+        </div>
+        <p class="note">
+          The repository has a
+          <a href="https://github.com/Kar-Ma/tear-off-calendar/blob/main/docs/MAKE-IT-YOURS.md"
+            >guide written for agents</a
+          >: where each thing lives, what to check, and how to build your Mac app. A version you
+          build yourself doesn't update itself, so it stays yours.
+        </p>
+      </section>
+
       <section id="together" class="band together">
         <h2>Make it with us</h2>
         <p class="lede">
@@ -264,7 +296,7 @@
 
     <footer>
       <p>
-        Made by Karthik Mahadevan and
+        Made by <a href="https://karthikmahadevan.com">Karthik Mahadevan</a> and
         <a href="https://github.com/Kar-Ma/tear-off-calendar/graphs/contributors">contributors</a>.
         <a href="https://github.com/Kar-Ma/tear-off-calendar">Source on GitHub</a> · code MIT,
         writing CC BY 4.0. Date numerals set in Barlow (SIL Open Font License).
@@ -283,6 +315,19 @@
           v.pause();
           v.controls = true;
         }
+      // Copy the prompt for a coding agent. Where the clipboard is refused, select the text
+      // so it can be copied by hand.
+      document.getElementById('copyPrompt').onclick = async () => {
+        const pre = document.getElementById('agentPrompt');
+        const said = document.getElementById('copied');
+        try {
+          await navigator.clipboard.writeText(pre.textContent);
+          said.textContent = 'Copied. Paste it into your agent.';
+        } catch {
+          getSelection().selectAllChildren(pre);
+          said.textContent = 'Selected. Press ⌘C to copy.';
+        }
+      };
       // The embedded calendar reports its height so the frame never scrolls.
       const frame = document.getElementById('demo');
       addEventListener('message', e => {

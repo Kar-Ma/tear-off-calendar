@@ -1,0 +1,11 @@
+# Tear Off Calendar
+
+> A tear-off daily calendar for the Mac desktop, free and open source. Each morning you tear off yesterday's sheet to reveal today: a line of wisdom, a riddle, a whimsical forecast, Embrace/Avoid and something about the day.
+
+The calendar is made to be changed. If someone asked you to make their own version (their lines, dates, language or artwork), clone the repository and follow the guide for agents.
+
+- [Guide for coding agents: make it yours](https://github.com/Kar-Ma/tear-off-calendar/blob/main/docs/MAKE-IT-YOURS.md): where each thing lives, what to check, how to build the Mac app
+- [AGENTS.md](https://github.com/Kar-Ma/tear-off-calendar/blob/main/AGENTS.md): map of the repository, conventions and invariants
+- [Contributing](https://github.com/Kar-Ma/tear-off-calendar/blob/main/CONTRIBUTING.md): what fits the main calendar, and the pack format
+- [Source](https://github.com/Kar-Ma/tear-off-calendar): code MIT, original writing CC BY 4.0
+- [Download](https://github.com/Kar-Ma/tear-off-calendar/releases/latest/download/Tear-Off-Calendar.zip): the notarized Mac app, macOS 13 or later

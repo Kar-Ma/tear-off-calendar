@@ -78,7 +78,7 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
-**29 December 2026, evening: a midnight probe is running** in a fresh review copy (`tools/review/midnight.js`; docs/VERIFICATION.md, 29 December). Whoever picks this up on 30 December: read the PROBE lines in the review folder's `debug.log`, record the result, and quit TearOffReview.
+**30 December 2026:** the midnight probe passed with the Mac awake (docs/VERIFICATION.md); sleep across midnight is still untried. The owner took Kept sheets and Practice off the back of the board, asked for his name to link to his website, a line about making the calendar your own, and a repository agents can be pointed at: docs/MAKE-IT-YOURS.md, the map at the top of AGENTS.md, `site/llms.txt` and the website's "Make it your own" section with a prompt to copy. The app changes ship with the next release (0.9.1); 0.9.0 still has the old back.
 
 **29 December 2026:** the launch plan and the drafted posts are in [LAUNCH.md](LAUNCH.md). Posting is the owner's; so are the key backup, the social preview upload and the midnight check listed there.
 

@@ -991,6 +991,20 @@ body.embed .knob {
   font-weight: 600;
   font-size: calc(10.5px * var(--u));
 }
+/* Links printed on the board: the board's own ink, underlined, never browser blue. */
+#back .foot a,
+#back .imprint a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: calc(1px * var(--u));
+  text-underline-offset: calc(2px * var(--u));
+}
+#back .foot.own {
+  border-top-style: dashed;
+}
+#back .foot.own a {
+  white-space: nowrap;
+}
 #back .imprint {
   flex: none;
   display: flex;

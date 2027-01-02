@@ -124,7 +124,7 @@
   const ready = !S.busy && now > 3000 && now - S.last > EVERY && now - S.hand > HANDS_OFF;
   if (window.__fallPause || !ready) return report();
 
-  if (window.dayleaf.snapshot().mode !== 'practice') document.querySelector('#practice').click();
+  window.dayleaf.practice(true);
   const pull = PULLS[S.n % PULLS.length];
   S.n++;
   S.last = now;

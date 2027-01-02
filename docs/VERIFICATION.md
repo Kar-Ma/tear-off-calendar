@@ -1,5 +1,14 @@
 # Verification record
 
+## 30 December 2026: the midnight probe's result; the back without Kept sheets and Practice; the agent guide
+
+- **The midnight probe** (review copy, started fresh at 20:14 on 29 December on the sheet for 28 December): at 00:00:01 its line changed to `off: true, backToToday: true`, with `up` at 13,512 seconds and still counting. So the page noticed the new day by its own midnight timer, without a relaunch. **The Mac did not sleep that night:** the log has a line every 1.5 seconds with no gap, so this shows midnight while awake, not a wake after midnight. The sleep case is still the owner's to try (#5). From 09:07 the log shows sheets being torn in that copy by hand (to 2027-01-04); it was then quit and the review defaults restored.
+- **The back of the board** (dist in headless Chrome, looked at in English and Tamil): four sections in English (Language, Wisdom of the day, On the desktop, The calendar), three in Tamil; no Kept sheets, no Practice; the form doesn't overflow. Its links read `Karthik Mahadevan -> https://karthikmahadevan.com/` and `kar-ma.github.io/tear-off-calendar -> …/#yours`, in the board's ink, the website's on one line.
+- **The probes' way into practice:** `window.dayleaf.practice(true)` twice, then `false`, gave `practice, practice, daily`.
+- **The website's prompt** (the built site, at 1280 and 390 wide): the section and the prompt fit with no sideways scroll. In headless Chrome the clipboard was refused, so the button's fallback ran (the prompt selected, "Press ⌘C to copy"). **The copy itself was not seen working**: try it once in a real browser.
+- `npm test` 52 pass; `npm run fit`: 0 texts don't fit; `./build-mac.sh` builds.
+- **Not verified:** the two links clicked in the Mac app (they use the same path as the Project Madurai link, which opens in the browser); the stress probe was not rerun in real WebKit after its first line changed (it needs the review copy in front of the owner's windows); the guide has not been followed end to end by another agent.
+
 ## 29 December 2026: the website's download, a fresh first launch, and a midnight probe left running
 
 - **The download, as Gatekeeper sees it.** The zip from the website's link (`releases/latest/download/Tear-Off-Calendar.zip`) was fetched with curl: the same SHA-256 as the build the owner tried (80f25622…). curl sets no quarantine flag, so one was written by hand on the zip and on the unzipped app, as a browser download has. Then: `spctl --assess --type execute` says accepted, "Notarized Developer ID"; `codesign --verify --deep --strict` passes; `stapler validate` passes; `syspolicy_check distribution` says it passed all pre-distribution checks. The binary holds no path under `/Users/`, links nothing outside the system but its own embedded Sparkle, and loads its page from `Contents/Resources/web`.

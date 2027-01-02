@@ -145,24 +145,19 @@ function render() {
   );
 }
 
+// The website: where the calendar is downloaded, and where it says how to change it.
+const SITE = 'https://kar-ma.github.io/tear-off-calendar/';
+
 // --- Words -------------------------------------------------------------------------------
 
 const TEXT = {
   en: {
-    save: 'Keep this sheet',
-    saved: 'Sheet kept',
     today: 'Back to today',
     dismiss: 'Put away',
-    practice: 'Try the tear',
-    practiceEnd: 'Finish practice',
   },
   ta: {
-    save: 'சேமி',
-    saved: 'சேமிக்கப்பட்டது',
     today: 'இன்றைக்குத் திரும்பு',
     dismiss: 'மூடு',
-    practice: 'கிழித்துப் பழகு',
-    practiceEnd: 'பயிற்சியை முடி',
   },
 };
 
@@ -262,23 +257,6 @@ function backModel() {
     },
     ...packs,
     {
-      kind: 'kept',
-      id: 'kept',
-      title: L('Kept sheets', 'சேமித்த தாள்கள்'),
-      sheets: state.saved.slice().reverse(),
-      empty: L('None kept yet.', 'இன்னும் இல்லை.'),
-      more: n => L(`${n} more`, `மேலும் ${n}`),
-      keep: {
-        label: state.saved.includes(current()) ? t.saved : t.save,
-        done: state.saved.includes(current()),
-        onClick: keepSheet,
-      },
-      onOpen: k => {
-        showKept(k);
-        ui(); // the menu of older kept sheets goes back to its first line
-      },
-    },
-    {
       kind: 'choice',
       id: 'level',
       title: L('On the desktop', 'திரையில் அமைவிடம்'),
@@ -323,14 +301,6 @@ function backModel() {
         },
       ].filter(Boolean),
     },
-    {
-      kind: 'action',
-      id: 'practice',
-      title: L('Practice', 'பயிற்சி'),
-      label: mode() === 'practice' ? t.practiceEnd : t.practice,
-      note: L('Leaves your real calendar untouched.', 'உங்கள் நாள்காட்டித் தேதி மாறாது.'),
-      onClick: togglePractice,
-    },
   ];
   return {
     title: 'Tear Off Calendar',
@@ -346,10 +316,20 @@ function backModel() {
       'Quotations are from public-domain texts, credited on each sheet. Tamil copy is still under review.',
       'மேற்கோள்கள் பொதுவுடைமை நூல்களிலிருந்து எடுக்கப்பட்டவை. தமிழ் உள்ளடக்கம் இன்னும் சரிபார்க்கப்படுகிறது.',
     ),
-    imprint: L(
-      `Designed by Karthik Mahadevan · Version ${APP_VERSION}`,
-      `வடிவமைப்பு: Karthik Mahadevan · பதிப்பு ${APP_VERSION}`,
-    ),
+    // The calendar is meant to be changed (owner, 30 Dec 2026): say so, and say where.
+    own: {
+      text: L(
+        'Open source, and yours to change: add your own lines, dates and artwork, or ask a coding agent to.',
+        'இது திறந்த மூல நாள்காட்டி. உங்கள் வரிகள், தேதிகள், படங்களைச் சேர்த்து உங்களுடையதாக்குங்கள்.',
+      ),
+      link: { text: SITE.replace('https://', '').replace(/\/$/, ''), href: SITE + '#yours' },
+    },
+    imprint: {
+      by: L('Designed by', 'வடிவமைப்பு:'),
+      name: 'Karthik Mahadevan',
+      href: 'https://karthikmahadevan.com',
+      version: L(`Version ${APP_VERSION}`, `பதிப்பு ${APP_VERSION}`),
+    },
     turn: L('Turn over', 'திருப்பு'),
     onTurn: () => turn(false),
   };
@@ -396,17 +376,6 @@ function ui() {
 function sync() {
   ui();
   render();
-}
-
-function showKept(k) {
-  const c = contentFor(k, lang(), state.packs);
-  const t = LABELS[lang()];
-  $('#detached').hidden = false;
-  $('#receiptDate').textContent = k;
-  $('#answerHeading').textContent = c.wisdom.credit;
-  $('#answer').textContent = c.wisdom.lines.join(' ');
-  $('#extra').textContent = `${c.riddle} · ${t.answer}: ${c.answer}`;
-  bridge('fit');
 }
 
 // --- Tearing -----------------------------------------------------------------------------
@@ -715,14 +684,6 @@ function togglePractice() {
   sync();
   turn(false);
 }
-function keepSheet() {
-  const k = current();
-  if (state.saved.includes(k)) return;
-  state.saved = [...state.saved, k].slice(-100);
-  persist();
-  ui();
-}
-
 // --- Turning the board over ----------------------------------------------------------------
 //
 // The settings are on the back of the board (owner, 24 Dec 2026). The gear on the front,
@@ -845,6 +806,11 @@ function refresh() {
 
 window.dayleaf = {
   showSettings: () => turn(true),
+  // Practice (every sheet tears, nothing is saved) has no control of its own since
+  // 30 Dec 2026; the review probes switch it on here.
+  practice(on = true) {
+    if (on !== practice) togglePractice();
+  },
   // The menu-bar menu sent the calendar to the back or brought it to the front: the shell
   // has already moved the window.
   levelChanged(level) {
