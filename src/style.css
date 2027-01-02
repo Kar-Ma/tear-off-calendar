@@ -116,6 +116,12 @@ body.native #card {
   background: transparent;
   box-shadow: none;
 }
+/* The board's grain is an overlay on the whole object (.board:before, below). Without the
+   board it would show as a speckle on the desktop wherever the object is clear: the strip
+   that opens for Back to today. */
+#object.bare:before {
+  display: none;
+}
 /* Without the board there is no artwork: what is left of it is a strip of no height at the
    top of the sheets, which the gear hangs from. It opens while Back to today is needed. */
 #object.bare #art {
@@ -443,6 +449,10 @@ body.embed {
   min-height: 0;
   padding-top: 8px;
 }
+/* The name is for the browser preview. On the desktop the header is only the invisible
+   strip the window is dragged by: dark type floating over the wallpaper read as a mistake
+   (owner, 2 Jan 2027). It keeps its height, so the drag region and the layout are as before. */
+body.native #handle > span,
 body.embed #handle > span {
   visibility: hidden;
 }
