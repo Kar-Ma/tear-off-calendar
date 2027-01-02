@@ -4,6 +4,7 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: release preparation and the website (10 December 2026)
 
+- **Version 0.9.2** (2 Jan 2027): the two fixes below, for the Mac app.
 - **No name above the calendar, and no speckle behind Back to today without the board** (owner, 2 Jan 2027). In the Mac app the header's "Tear Off Calendar" showed as dark type over the desktop; it is hidden there (the strip still drags the window). Without the board, the board's grain overlay was still drawn over the whole object, so it showed as noise on the clear strip that opens for Back to today, the gear and Send to back; it is off with the board. `src/style.css`.
 - **v0.9.1 is published** (2 Jan 2027): [the release](https://github.com/Kar-Ma/tear-off-calendar/releases/tag/v0.9.1), build 56, signed, notarized and stapled, and its entry in `site/appcast.xml`, so 0.9.0 installs update to it. It carries the new back of the board and the website's new address.
 - **The website is at karthikmahadevan.com/tear-off-calendar** (owner, 2 Jan 2027), served from the same GitHub Pages build through a rewrite in the owner's portfolio site. The update feed stays where installed copies look for it.
