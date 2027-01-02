@@ -96,7 +96,13 @@ const shadowFragment = /* glsl */ `
     gl_FragColor = vec4(0.16, 0.11, 0.05, vAlpha);
   }`;
 
-export function createTearView({ onContextLost } = {}) {
+// `stage` (optional) puts the layer in another window that contains this one: the website
+// embeds the calendar in a frame, and a sheet drawn in the frame would be cut off at the
+// frame's edge, so there the layer is the whole web page (owner, 2 Jan 2027).
+// `stage.win` is that window and `stage.offset()` is where this window sits in it.
+export function createTearView({ onContextLost, stage = null } = {}) {
+  const win = stage?.win ?? window;
+  const offset = () => stage?.offset() ?? { left: 0, top: 0 };
   let renderer = null;
   let scene;
   let camera;
@@ -148,13 +154,18 @@ export function createTearView({ onContextLost } = {}) {
     clearTimeout(releaseTimer);
     if (renderer) return true;
     try {
-      renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer = new WebGLRenderer({
+        canvas: win.document.createElement('canvas'),
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power',
+      });
     } catch (e) {
       console.warn('WebGL unavailable; tearing without animation.', e);
       renderer = null;
       return false;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(win.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     const el = renderer.domElement;
     el.id = 'tearLayer';
@@ -166,7 +177,9 @@ export function createTearView({ onContextLost } = {}) {
       view.release();
       onContextLost?.();
     });
-    document.body.append(el);
+    // The other window has none of this page's styles.
+    if (stage) el.style.cssText += 'position:fixed;inset:0;pointer-events:none;z-index:2147483000';
+    win.document.body.append(el);
     scene = new Scene();
     camera = new PerspectiveCamera(30, 1, 1, 10000);
     slots = { active: makeSlot(), falling: makeSlot() };
@@ -174,8 +187,8 @@ export function createTearView({ onContextLost } = {}) {
   };
 
   function resize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = win.innerWidth;
+    const h = win.innerHeight;
     if (w === size[0] && h === size[1]) return;
     size = [w, h];
     renderer.setSize(w, h, false);
@@ -272,15 +285,27 @@ export function createTearView({ onContextLost } = {}) {
   // screen rect. A sheet
   // that is `Elsewhere` is being drawn by the screen-wide overlay, so only its shadow on
   // the pad is drawn here.
-  view.draw = (active, falling, rect, activeElsewhere = false, fallingElsewhere = false) => {
+  view.draw = (active, falling, paper, activeElsewhere = false, fallingElsewhere = false) => {
     if (!renderer) return;
     resize();
+    const o = offset();
+    const rect = {
+      left: paper.left + o.left,
+      top: paper.top + o.top,
+      right: paper.right + o.left,
+      bottom: paper.bottom + o.top,
+      width: paper.width,
+      height: paper.height,
+    };
     place(slots.active, active, rect);
     place(slots.falling, falling, rect);
     if (activeElsewhere && slots.active.sheet) slots.active.sheet.visible = false;
     if (fallingElsewhere && slots.falling.sheet) slots.falling.sheet.visible = false;
     renderer.render(scene, camera);
   };
+
+  // The y, in this window's coordinates, below which a falling sheet is out of sight.
+  view.floor = () => win.innerHeight - offset().top + 20;
 
   // Free the GPU context after `ms` of not tearing.
   view.scheduleRelease = (ms = 20000) => {

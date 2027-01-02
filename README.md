@@ -2,7 +2,7 @@
 
 A tactile, secular desktop tear-off calendar inspired by Tamil daily-sheet wall calendars. Each morning you tear yesterday's sheet to reveal today: a riddle (answered on tomorrow's sheet), a whimsical forecast, a line of public-domain wisdom, Embrace/Avoid, and something fun about the day. Former working names: Dayleaf and, in an external concept, Kizhi.
 
-**Try it and download it at https://kar-ma.github.io/tear-off-calendar/** (Mac, macOS 13 or later).
+**Try it and download it at https://karthikmahadevan.com/tear-off-calendar/** (Mac, macOS 13 or later).
 
 **Make it your own.** Point a coding agent (Claude Code, Codex, Cursor or another) at this repository and tell it what you want on your calendar: your own lines, your family's dates, another language, different artwork. [docs/MAKE-IT-YOURS.md](docs/MAKE-IT-YOURS.md) tells it, and you, exactly what to change and how to build your Mac app; the website has a prompt to paste.
 

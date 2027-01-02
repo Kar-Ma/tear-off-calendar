@@ -195,7 +195,9 @@ export function createTearController({
     // overlay draws it), or a while after release.
     if (falling && falling !== held) {
       falling.releasedAt ??= falling.time;
-      const floor = falling.onScreen ? overlay.floor() : window.innerHeight + 20;
+      const floor = falling.onScreen
+        ? overlay.floor()
+        : (view.floor?.() ?? window.innerHeight + 20);
       const limit = falling.onScreen ? SCREEN_FALL_TIMEOUT : FALL_TIMEOUT;
       if (
         falling.top() * scaleOf(falling, r) + r.top > floor ||

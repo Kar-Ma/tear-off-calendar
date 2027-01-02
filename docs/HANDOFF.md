@@ -78,6 +78,8 @@ Later on 10 December: the public repo, Sparkle with the real key, and a new Deve
 
 ## What is next (tinkering and details)
 
+**2 January 2027:** the website's public address is now https://karthikmahadevan.com/tear-off-calendar/ (a rewrite in the owner's portfolio repository to GitHub Pages; docs/RELEASE.md), the app's link and the page's share tags use it, and the update feed stays on github.io. On the website a sheet in motion is drawn over the whole page (`stage`, src/tear-view.js). Version 0.9.1 carries the new back of the board; it is built and signed but **not notarized or published**: the `tear-off-notary` keychain profile was missing on 2 January, and the owner has to store it again (`xcrun notarytool store-credentials tear-off-notary`). The download is still 0.9.0.
+
 **30 December 2026:** the midnight probe passed with the Mac awake (docs/VERIFICATION.md); sleep across midnight is still untried. The owner took Kept sheets and Practice off the back of the board, asked for his name to link to his website, a line about making the calendar your own, and a repository agents can be pointed at: docs/MAKE-IT-YOURS.md, the map at the top of AGENTS.md, `site/llms.txt` and the website's "Make it your own" section with a prompt to copy. The app changes ship with the next release (0.9.1); 0.9.0 still has the old back.
 
 **29 December 2026:** the launch plan and the drafted posts are in [LAUNCH.md](LAUNCH.md). Posting is the owner's; so are the key backup, the social preview upload and the midnight check listed there.

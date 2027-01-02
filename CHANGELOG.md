@@ -4,6 +4,9 @@ Newest first. Each entry says what changed and why. The commit messages have the
 
 ## Unreleased: release preparation and the website (10 December 2026)
 
+- **Version 0.9.1** (2 Jan 2027): the new back of the board, and the website's new address in the app.
+- **The website is at karthikmahadevan.com/tear-off-calendar** (owner, 2 Jan 2027), served from the same GitHub Pages build through a rewrite in the owner's portfolio site. The update feed stays where installed copies look for it.
+- **On the website, a torn sheet falls across the whole page** (owner, 2 Jan 2027), not only inside the calendar's frame: the moving sheet is drawn on a layer over the page (`stage` in `src/tear-view.js`). The Mac app and the standalone `try/` page are unchanged.
 - **Kept sheets and Practice are gone from the back of the board** (owner, 30 Dec 2026). Kept sheets stay in the saved state, unused; the review probes switch practice on with `window.dayleaf.practice(true)`.
 - **The back links out** (owner, 30 Dec 2026): "Designed by Karthik Mahadevan" links to karthikmahadevan.com, and a new line says the calendar is open source and yours to change, with a link to the website.
 - **Made for coding agents** (owner, 30 Dec 2026): docs/MAKE-IT-YOURS.md is a guide an agent can follow to make someone their own calendar (what to ask, which file holds what, the checks, building the app); AGENTS.md starts with a pointer to it and a map of the repository; the website has a "Make it your own" section with a prompt to copy into an agent, and `llms.txt`. README no longer says the project has no open-source licence.

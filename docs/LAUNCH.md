@@ -1,12 +1,12 @@
-# Launch: 1 January 2027
+# Launch: 2 January 2027
 
-The plan for putting Tear Off Calendar in front of people, the words to post, and what is still open. Written on 29 December 2026. [RELEASE.md](RELEASE.md) covers building and publishing a release; this file covers telling people.
+The plan for putting Tear Off Calendar in front of people, the words to post, and what is still open. Written on 29 December 2026 for a launch on 1 January; **the owner announces on Saturday 2 January** (decided that day). [RELEASE.md](RELEASE.md) covers building and publishing a release; this file covers telling people.
 
-**The hook:** a tear-off calendar that goes live on New Year's Day. The film shows 31 December torn off and 1 January underneath.
+**The hook:** a tear-off calendar for the new year. The film shows 31 December torn off and 1 January underneath, which still reads as "the year starts here" on the 2nd.
 
 **Links to use everywhere**
 
-- Website (try it, download it): https://kar-ma.github.io/tear-off-calendar/
+- Website (try it, download it): https://karthikmahadevan.com/tear-off-calendar/
 - Source: https://github.com/Kar-Ma/tear-off-calendar
 - The film: `site/tear.mp4` (900×1200, 5 s, 1.6 MB, no sound). The card: `site/card.png` (1200×630).
 
@@ -37,15 +37,31 @@ The plan for putting Tear Off Calendar in front of people, the words to post, an
 
 | When (CET)                | What                                                                                                                                                                    |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Thu 31 Dec, evening       | Optional teaser on X: the film's first frame, "One sheet left." No link.                                                                                                |
-| **Fri 1 Jan, 09:00**      | **The launch post on X** with the film (13:30 in India). Then the thread under it, and the reply in the original thread to people who asked.                            |
-| Fri 1 Jan, 09:30          | LinkedIn, the Instagram reel (the clearest source of Lucky Dangle's first sales) and anywhere else you post as yourself. Bluesky and Mastodon take the X post as it is. |
-| Fri 1 Jan, 16:00          | Quote your own post for the American morning: "It's still 1 January somewhere" line below.                                                                              |
-| Sat 2 Jan                 | Reddit: r/macapps (read its self-promotion rule first; it changes). One post, then stay in the comments.                                                                |
-| Mon 4 or Tue 5 Jan, 15:00 | Show HN. A weekday, not the holiday. Be at the keyboard for two hours after.                                                                                            |
+| **Sat 2 Jan, today**      | **The launch post on X** with the film, then the thread under it, and the reply in the original thread to people who asked.                                             |
+| Sat 2 Jan, after it       | LinkedIn, the Instagram reel (the clearest source of Lucky Dangle's first sales) and anywhere else you post as yourself. Bluesky and Mastodon take the X post as it is. |
+| Sat 2 or Sun 3 Jan        | Reddit: r/macapps (read its self-promotion rule first; it changes). One post, then stay in the comments.                                                                |
+| Mon 4 or Tue 5 Jan, 15:00 | Show HN. A weekday, not the holiday weekend. Be at the keyboard for two hours after.                                                                                    |
 | Tue 5 Jan or later        | Product Hunt, if you want it. It needs a gallery and a day of attention; the app doesn't depend on it.                                                                  |
-| Every day, first week     | Issues: crashes and install problems first. A real bug gets 0.9.1 the same day (`tools/release/release.sh`, RELEASE.md).                                                |
-| Fri 8 Jan                 | One-week post: what people tore, what they asked for, the call for packs and translators again.                                                                         |
+| Every day, first week     | Issues: crashes and install problems first. A real bug gets a fix the same day (`tools/release/release.sh`, RELEASE.md).                                                |
+| Sat 9 Jan                 | One-week post: what people tore, what they asked for, the call for packs and translators again.                                                                         |
+
+The teaser and the afternoon quote post below were written for 31 December and 1 January. Skip them.
+
+## The announcement, spoken (30 seconds, over a screen recording)
+
+For a short video on X, LinkedIn or Instagram: record the Mac app (the shot list below), and say this over it. About 75 words.
+
+```text
+When I was growing up, there was a calendar on the wall with one sheet for every day. Each morning somebody tore off yesterday.
+
+I missed that. So I made one for the Mac.
+
+It sits on your desktop. You pull the corner, the paper tears, and there is today: a line of old wisdom, a riddle, and a forecast you shouldn't trust.
+
+It's free and open source, and you can make it your own. Happy new year.
+```
+
+On screen at the end: `karthikmahadevan.com/tear-off-calendar`
 
 ## The posts
 
@@ -60,7 +76,7 @@ I made one for the Mac. Every morning you tear off yesterday.
 
 Free and open source. Happy new year.
 
-https://kar-ma.github.io/tear-off-calendar/
+https://karthikmahadevan.com/tear-off-calendar/
 ```
 
 ### X: the thread under it
@@ -90,7 +106,7 @@ https://github.com/Kar-Ma/tear-off-calendar
 ### X: the reply in the original thread
 
 ```text
-It's out. You can tear a sheet on the website before you download anything: https://kar-ma.github.io/tear-off-calendar/
+It's out. You can tear a sheet on the website before you download anything: https://karthikmahadevan.com/tear-off-calendar/
 ```
 
 ### X: the afternoon quote post
@@ -115,7 +131,7 @@ I built that for the Mac. Tear Off Calendar sits on your desktop, and each morni
 It's free, it's open source, and it's in English and Tamil. It launches today because there is no better day to start a calendar.
 
 You can tear a sheet in your browser before downloading anything:
-https://kar-ma.github.io/tear-off-calendar/
+https://karthikmahadevan.com/tear-off-calendar/
 ```
 
 ### Reddit, r/macapps
@@ -140,7 +156,7 @@ Things this sub tends to ask:
 
 It's a 0.9 beta. I haven't been able to run it on an Intel Mac myself, so reports from one are very welcome.
 
-You can try the tear in your browser first: https://kar-ma.github.io/tear-off-calendar/
+You can try the tear in your browser first: https://karthikmahadevan.com/tear-off-calendar/
 Source: https://github.com/Kar-Ma/tear-off-calendar
 ```
 
@@ -163,7 +179,7 @@ The other thing I cared about is that it costs nothing while it sits there. Ther
 
 The Mac app is a thin AppKit shell around a web view, MIT licensed. The text on the sheets (quotations from public-domain translations, plus original riddles and joke forecasts) comes from JSON packs that anyone can add to. It's in English and Tamil; the Tamil still needs fluent review.
 
-https://kar-ma.github.io/tear-off-calendar/
+https://karthikmahadevan.com/tear-off-calendar/
 https://github.com/Kar-Ma/tear-off-calendar
 ```
 

@@ -146,7 +146,7 @@ function render() {
 }
 
 // The website: where the calendar is downloaded, and where it says how to change it.
-const SITE = 'https://kar-ma.github.io/tear-off-calendar/';
+const SITE = 'https://karthikmahadevan.com/tear-off-calendar/';
 
 // --- Words -------------------------------------------------------------------------------
 
@@ -382,7 +382,25 @@ function sync() {
 
 const audio = createTearAudio();
 audio.enabled = state.sound;
+// On the website the calendar is in a frame, and a sheet in motion is drawn over the whole
+// page around it, so it falls off the bottom of the browser window and not off the edge of
+// the frame (owner, 2 Jan 2027). Only where the page is ours to draw on (same origin).
+const stage = (() => {
+  if (!embedded) return null;
+  try {
+    const frame = window.frameElement;
+    if (!frame || !parent.document.body) return null;
+    // A part-torn sheet hangs still: keep it on the calendar while the page scrolls.
+    parent.addEventListener('scroll', () => window.dispatchEvent(new Event('scroll')), {
+      passive: true,
+    });
+    return { win: parent, offset: () => frame.getBoundingClientRect() };
+  } catch {
+    return null; // someone else's page
+  }
+})();
 const view = createTearView({
+  stage,
   onContextLost: () =>
     status(
       L('Graphics were reset. The next tear will restart them.', 'காட்சி மீட்டமைக்கப்பட்டது.'),
